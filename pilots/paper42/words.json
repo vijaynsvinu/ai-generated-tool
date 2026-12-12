@@ -3,57 +3,57 @@
  "speaker": 0,
  "length_scale": 1.2,
  "sample_rate": 22050,
- "duration": 45.319,
+ "duration": 40.484,
  "beats": [
   {
    "id": "b1",
    "start": 0.0,
-   "end": 4.667
+   "end": 4.46
   },
   {
    "id": "b2",
-   "start": 5.067,
-   "end": 7.805
+   "start": 4.76,
+   "end": 7.065
   },
   {
    "id": "b3",
-   "start": 8.205,
-   "end": 14.217
+   "start": 7.365,
+   "end": 11.815
   },
   {
    "id": "b4",
-   "start": 14.617,
-   "end": 17.381
+   "start": 12.115,
+   "end": 14.429
   },
   {
    "id": "b5",
-   "start": 17.781,
-   "end": 20.811
+   "start": 14.729,
+   "end": 17.383
   },
   {
    "id": "b6",
-   "start": 21.211,
-   "end": 23.312
+   "start": 17.683,
+   "end": 19.828
   },
   {
    "id": "b7",
-   "start": 23.712,
-   "end": 28.494
+   "start": 20.128,
+   "end": 24.498
   },
   {
    "id": "b8",
-   "start": 28.894,
-   "end": 35.604
+   "start": 24.798,
+   "end": 31.553
   },
   {
    "id": "b9",
-   "start": 36.004,
-   "end": 42.353
+   "start": 31.853,
+   "end": 37.241
   },
   {
    "id": "b10",
-   "start": 42.753,
-   "end": 45.319
+   "start": 37.541,
+   "end": 40.484
   }
  ],
  "words": [
@@ -75,20 +75,20 @@
    "beat": "b1",
    "word": "could",
    "start": 0.22,
-   "end": 0.34,
+   "end": 0.36,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "fold",
-   "start": 0.34,
-   "end": 0.52,
+   "start": 0.36,
+   "end": 0.56,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "a",
-   "start": 0.52,
+   "start": 0.56,
    "end": 0.7,
    "matched": true
   },
@@ -96,742 +96,742 @@
    "beat": "b1",
    "word": "sheet",
    "start": 0.7,
-   "end": 0.94,
+   "end": 0.92,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "of",
-   "start": 0.94,
-   "end": 1.08,
+   "start": 0.92,
+   "end": 1.02,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "paper",
-   "start": 1.08,
-   "end": 1.3,
+   "start": 1.02,
+   "end": 1.2,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "forty",
-   "start": 1.3,
-   "end": 1.74,
+   "start": 1.2,
+   "end": 1.62,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "two",
-   "start": 1.74,
-   "end": 2.36,
+   "start": 1.62,
+   "end": 2.0,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "times,",
-   "start": 2.36,
-   "end": 2.7,
+   "start": 2.0,
+   "end": 2.36,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "the",
-   "start": 2.96,
-   "end": 3.0,
+   "start": 2.62,
+   "end": 2.66,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "stack",
-   "start": 3.0,
-   "end": 3.26,
+   "start": 2.66,
+   "end": 2.94,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "would",
-   "start": 3.26,
-   "end": 3.44,
+   "start": 2.94,
+   "end": 3.2,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "reach",
-   "start": 3.44,
-   "end": 3.62,
+   "start": 3.2,
+   "end": 3.4,
    "matched": true
   },
   {
    "beat": "b1",
    "word": "past",
-   "start": 3.62,
+   "start": 3.4,
+   "end": 3.76,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "the",
+   "start": 3.76,
    "end": 4.02,
    "matched": true
   },
   {
    "beat": "b1",
-   "word": "the",
-   "start": 4.02,
-   "end": 4.24,
-   "matched": true
-  },
-  {
-   "beat": "b1",
    "word": "Moon.",
-   "start": 4.24,
-   "end": 4.38,
+   "start": 4.02,
+   "end": 4.2,
    "matched": true
   },
   {
    "beat": "b2",
    "word": "Sounds",
-   "start": 5.067,
-   "end": 5.447,
+   "start": 4.76,
+   "end": 5.08,
    "matched": true
   },
   {
    "beat": "b2",
    "word": "impossible.",
-   "start": 5.447,
-   "end": 6.107,
+   "start": 5.08,
+   "end": 5.64,
    "matched": true
   },
   {
    "beat": "b2",
    "word": "So",
-   "start": 7.007,
-   "end": 7.047,
+   "start": 6.2,
+   "end": 6.26,
    "matched": true
   },
   {
    "beat": "b2",
    "word": "let's",
-   "start": 7.047,
-   "end": 7.267,
+   "start": 6.26,
+   "end": 6.54,
    "matched": true
   },
   {
    "beat": "b2",
    "word": "count.",
-   "start": 7.267,
-   "end": 7.487,
+   "start": 6.54,
+   "end": 6.82,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "Paper",
-   "start": 8.205,
-   "end": 8.525,
+   "start": 7.365,
+   "end": 7.545,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "is",
-   "start": 8.525,
-   "end": 8.805,
+   "start": 7.545,
+   "end": 7.805,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "about",
-   "start": 8.805,
-   "end": 8.985,
+   "start": 7.805,
+   "end": 8.005,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "a",
-   "start": 8.985,
-   "end": 9.145,
+   "start": 8.005,
+   "end": 8.145,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "tenth",
-   "start": 9.145,
-   "end": 9.425,
+   "start": 8.145,
+   "end": 8.325,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "of",
-   "start": 9.425,
-   "end": 9.625,
+   "start": 8.325,
+   "end": 8.485,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "a",
-   "start": 9.625,
-   "end": 9.685,
+   "start": 8.485,
+   "end": 8.585,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "millimeter",
-   "start": 9.685,
-   "end": 10.125,
+   "start": 8.585,
+   "end": 8.985,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "thick.",
-   "start": 10.125,
-   "end": 10.425,
+   "start": 8.985,
+   "end": 9.265,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "Ten",
-   "start": 11.125,
-   "end": 11.325,
+   "start": 9.725,
+   "end": 9.745,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "folds:",
-   "start": 11.325,
-   "end": 11.685,
+   "start": 9.745,
+   "end": 10.045,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "ten",
-   "start": 12.865,
-   "end": 13.105,
+   "start": 10.585,
+   "end": 10.825,
    "matched": true
   },
   {
    "beat": "b3",
    "word": "centimeters.",
-   "start": 13.105,
-   "end": 13.585,
+   "start": 10.825,
+   "end": 11.325,
    "matched": true
   },
   {
    "beat": "b4",
    "word": "Twenty",
-   "start": 14.617,
-   "end": 14.797,
+   "start": 12.115,
+   "end": 12.235,
    "matched": true
   },
   {
    "beat": "b4",
    "word": "folds:",
-   "start": 14.797,
-   "end": 15.197,
+   "start": 12.235,
+   "end": 12.615,
    "matched": true
   },
   {
    "beat": "b4",
    "word": "a",
-   "start": 15.757,
-   "end": 15.917,
+   "start": 13.075,
+   "end": 13.175,
    "matched": true
   },
   {
    "beat": "b4",
    "word": "hundred",
-   "start": 15.917,
-   "end": 16.197,
+   "start": 13.175,
+   "end": 13.375,
    "matched": true
   },
   {
    "beat": "b4",
    "word": "and",
-   "start": 16.197,
-   "end": 16.377,
+   "start": 13.375,
+   "end": 13.535,
    "matched": true
   },
   {
    "beat": "b4",
    "word": "five",
-   "start": 16.377,
-   "end": 16.637,
+   "start": 13.535,
+   "end": 13.755,
    "matched": true
   },
   {
    "beat": "b4",
    "word": "meters.",
-   "start": 16.637,
-   "end": 16.977,
+   "start": 13.755,
+   "end": 14.115,
    "matched": true
   },
   {
    "beat": "b5",
    "word": "Twenty",
-   "start": 17.781,
-   "end": 17.981,
+   "start": 14.729,
+   "end": 14.789,
    "matched": true
   },
   {
    "beat": "b5",
    "word": "seven",
-   "start": 17.981,
-   "end": 18.381,
+   "start": 14.789,
+   "end": 15.189,
    "matched": true
   },
   {
    "beat": "b5",
    "word": "folds,",
-   "start": 18.381,
-   "end": 18.741,
+   "start": 15.189,
+   "end": 15.569,
    "matched": true
   },
   {
    "beat": "b5",
    "word": "and",
-   "start": 19.221,
-   "end": 19.281,
+   "start": 15.949,
+   "end": 16.109,
    "matched": true
   },
   {
    "beat": "b5",
    "word": "you've",
-   "start": 19.281,
-   "end": 19.441,
+   "start": 16.109,
+   "end": 16.289,
    "matched": true
   },
   {
    "beat": "b5",
    "word": "passed",
-   "start": 19.441,
-   "end": 19.641,
+   "start": 16.289,
+   "end": 16.469,
    "matched": true
   },
   {
    "beat": "b5",
    "word": "Mount",
-   "start": 19.641,
-   "end": 20.001,
+   "start": 16.469,
+   "end": 16.749,
    "matched": true
   },
   {
    "beat": "b5",
    "word": "Everest.",
-   "start": 20.001,
-   "end": 20.341,
+   "start": 16.749,
+   "end": 17.129,
    "matched": true
   },
   {
    "beat": "b6",
    "word": "Thirty:",
-   "start": 21.211,
-   "end": 21.491,
+   "start": 17.683,
+   "end": 17.903,
    "matched": true
   },
   {
    "beat": "b6",
    "word": "past",
-   "start": 21.831,
-   "end": 22.131,
+   "start": 18.203,
+   "end": 18.443,
    "matched": true
   },
   {
    "beat": "b6",
    "word": "the",
-   "start": 22.131,
-   "end": 22.371,
+   "start": 18.443,
+   "end": 18.723,
    "matched": true
   },
   {
    "beat": "b6",
    "word": "edge",
-   "start": 22.371,
-   "end": 22.511,
+   "start": 18.723,
+   "end": 18.963,
    "matched": true
   },
   {
    "beat": "b6",
    "word": "of",
-   "start": 22.511,
-   "end": 22.671,
+   "start": 18.963,
+   "end": 19.123,
    "matched": true
   },
   {
    "beat": "b6",
    "word": "space.",
-   "start": 22.671,
-   "end": 22.931,
+   "start": 19.123,
+   "end": 19.423,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "Here's",
-   "start": 23.712,
-   "end": 24.092,
+   "start": 20.128,
+   "end": 20.348,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "the",
-   "start": 24.092,
-   "end": 24.192,
+   "start": 20.348,
+   "end": 20.468,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "trick.",
-   "start": 24.192,
-   "end": 24.412,
+   "start": 20.468,
+   "end": 20.728,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "Every",
-   "start": 25.172,
-   "end": 25.192,
+   "start": 21.068,
+   "end": 21.328,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "fold",
-   "start": 25.192,
-   "end": 25.532,
+   "start": 21.328,
+   "end": 21.608,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "adds",
-   "start": 25.532,
-   "end": 25.912,
+   "start": 21.608,
+   "end": 21.968,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "as",
-   "start": 25.912,
-   "end": 26.172,
+   "start": 21.968,
+   "end": 22.248,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "much",
-   "start": 26.172,
-   "end": 26.372,
+   "start": 22.248,
+   "end": 22.508,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "height",
-   "start": 26.372,
-   "end": 26.672,
+   "start": 22.508,
+   "end": 22.808,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "as",
-   "start": 26.672,
-   "end": 26.872,
+   "start": 22.808,
+   "end": 23.008,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "the",
-   "start": 26.872,
-   "end": 27.012,
+   "start": 23.008,
+   "end": 23.168,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "whole",
-   "start": 27.012,
-   "end": 27.172,
+   "start": 23.168,
+   "end": 23.308,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "stack",
-   "start": 27.172,
-   "end": 27.512,
+   "start": 23.308,
+   "end": 23.648,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "already",
-   "start": 27.512,
-   "end": 27.832,
+   "start": 23.648,
+   "end": 24.008,
    "matched": true
   },
   {
    "beat": "b7",
    "word": "has.",
-   "start": 27.832,
-   "end": 28.172,
+   "start": 24.008,
+   "end": 24.328,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "So",
-   "start": 28.894,
-   "end": 29.074,
+   "start": 24.798,
+   "end": 24.918,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "fold",
-   "start": 29.074,
-   "end": 29.274,
+   "start": 24.918,
+   "end": 25.138,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "forty",
-   "start": 29.274,
-   "end": 29.634,
+   "start": 25.138,
+   "end": 25.498,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "two",
-   "start": 29.634,
-   "end": 30.234,
+   "start": 25.498,
+   "end": 25.938,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "alone",
-   "start": 30.234,
-   "end": 30.734,
+   "start": 25.938,
+   "end": 26.478,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "adds",
-   "start": 30.734,
-   "end": 30.914,
+   "start": 26.478,
+   "end": 26.838,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "two",
-   "start": 30.914,
-   "end": 31.134,
+   "start": 26.838,
+   "end": 27.158,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "hundred",
-   "start": 31.134,
-   "end": 31.414,
+   "start": 27.158,
+   "end": 27.498,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "twenty",
-   "start": 31.414,
-   "end": 31.654,
+   "start": 27.498,
+   "end": 27.718,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "thousand",
-   "start": 31.654,
-   "end": 32.234,
+   "start": 27.718,
+   "end": 28.098,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "kilometers,",
-   "start": 32.234,
-   "end": 32.454,
+   "start": 28.098,
+   "end": 28.618,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "as",
-   "start": 33.134,
-   "end": 33.414,
+   "start": 29.198,
+   "end": 29.458,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "much",
-   "start": 33.414,
-   "end": 33.594,
+   "start": 29.458,
+   "end": 29.718,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "as",
-   "start": 33.594,
-   "end": 33.774,
+   "start": 29.718,
+   "end": 29.918,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "the",
-   "start": 33.774,
-   "end": 33.894,
+   "start": 29.918,
+   "end": 30.058,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "first",
-   "start": 33.894,
-   "end": 34.134,
+   "start": 30.058,
+   "end": 30.258,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "forty",
-   "start": 34.134,
-   "end": 34.414,
+   "start": 30.258,
+   "end": 30.598,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "one",
-   "start": 34.414,
-   "end": 34.914,
+   "start": 30.598,
+   "end": 30.818,
    "matched": true
   },
   {
    "beat": "b8",
    "word": "combined.",
-   "start": 34.914,
-   "end": 35.194,
+   "start": 30.818,
+   "end": 31.098,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "Total:",
-   "start": 36.004,
-   "end": 36.204,
+   "start": 31.853,
+   "end": 32.133,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "four",
-   "start": 36.204,
-   "end": 37.064,
+   "start": 32.533,
+   "end": 32.673,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "hundred",
-   "start": 37.064,
-   "end": 37.364,
+   "start": 32.673,
+   "end": 33.073,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "forty",
-   "start": 37.364,
-   "end": 37.604,
+   "start": 33.073,
+   "end": 33.313,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "thousand",
-   "start": 37.604,
-   "end": 38.084,
+   "start": 33.313,
+   "end": 33.733,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "kilometers.",
-   "start": 38.084,
-   "end": 38.604,
+   "start": 33.733,
+   "end": 34.213,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "The",
-   "start": 39.504,
-   "end": 39.564,
+   "start": 34.813,
+   "end": 34.893,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "Moon",
-   "start": 39.564,
-   "end": 39.724,
+   "start": 34.893,
+   "end": 35.053,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "is",
-   "start": 39.724,
-   "end": 39.904,
+   "start": 35.053,
+   "end": 35.213,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "three",
-   "start": 39.904,
-   "end": 40.144,
+   "start": 35.213,
+   "end": 35.493,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "hundred",
-   "start": 40.144,
-   "end": 40.464,
+   "start": 35.493,
+   "end": 35.813,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "eighty",
-   "start": 40.464,
-   "end": 40.864,
+   "start": 35.813,
+   "end": 36.133,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "four",
-   "start": 40.864,
-   "end": 41.604,
+   "start": 36.133,
+   "end": 36.533,
    "matched": true
   },
   {
    "beat": "b9",
    "word": "thousand.",
-   "start": 41.604,
-   "end": 42.024,
+   "start": 36.533,
+   "end": 36.853,
    "matched": true
   },
   {
    "beat": "b10",
    "word": "Doubling",
-   "start": 42.753,
-   "end": 43.033,
+   "start": 37.541,
+   "end": 37.761,
    "matched": true
   },
   {
    "beat": "b10",
    "word": "feels",
-   "start": 43.033,
-   "end": 43.253,
+   "start": 37.761,
+   "end": 38.001,
    "matched": true
   },
   {
    "beat": "b10",
    "word": "slow,",
-   "start": 43.253,
-   "end": 43.713,
+   "start": 38.001,
+   "end": 38.401,
    "matched": true
   },
   {
    "beat": "b10",
    "word": "then",
-   "start": 43.933,
-   "end": 44.033,
+   "start": 38.781,
+   "end": 38.881,
    "matched": true
   },
   {
    "beat": "b10",
    "word": "suddenly",
-   "start": 44.033,
-   "end": 44.333,
+   "start": 38.881,
+   "end": 39.361,
    "matched": true
   },
   {
    "beat": "b10",
    "word": "enormous.",
-   "start": 44.333,
-   "end": 44.813,
+   "start": 39.361,
+   "end": 40.001,
    "matched": true
   }
  ]

@@ -4,7 +4,7 @@
 
 Piper (GPL-3 engine, CC BY 4.0 libritts_r voice) renders each beat separately, so beat boundaries are exact.
 faster-whisper (MIT) then times the words of each beat (Piper gives no word timings for this voice).
-Writes words.json next to the script and voice.wav into <out>/video_out/ (gitignored: audio is never committed).
+Writes words.json next to the script and voice.wav into <out>/video_out/audio/ (gitignored: audio is never committed).
 """
 import argparse, json, re, wave
 from pathlib import Path
@@ -12,9 +12,11 @@ import numpy as np
 
 MODEL_DIR = Path(__file__).resolve().parents[1] / "models" / "piper"
 VOICE = "en_US-libritts_r-medium"
-GAP = 0.4            # seconds of silence between beats
+GAP = 0.3            # seconds of silence between beats (after trimming Piper's own edge silence)
 LENGTH_SCALE = 1.2   # >1 = slower. Piper's default (1.0) sounded rushed for narration
-SENTENCE_SILENCE = 0.3  # pause between sentences inside a beat
+SENTENCE_SILENCE = 0.25  # pause between sentences inside a beat
+SILENCE_RMS = 0.03   # speech sits around 0.15+; Piper's noise floor is ~0.01, so 0.01 treated hiss as speech
+MAX_PAUSE = 0.3      # any silence inside a beat longer than this is shortened (removes the 'laggy' dead air)
 NOISE_W = 0.9        # a little more rhythm variation = less robotic
 
 
@@ -23,13 +25,38 @@ def synth_beat(voice, text, speaker, length_scale=LENGTH_SCALE):
     from piper_tts.config import SynthesisConfig
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
-        voice.synthesize_wav(text, w, SynthesisConfig(speaker_id=speaker, length_scale=length_scale,
+        voice.synthesize_wav(text.replace("-", " "), w, SynthesisConfig(speaker_id=speaker, length_scale=length_scale,
                                                       noise_w_scale=NOISE_W, sentence_silence=SENTENCE_SILENCE))
     buf.seek(0)
     with wave.open(buf, "rb") as r:
         sr = r.getframerate()
         pcm = np.frombuffer(r.readframes(r.getnframes()), dtype=np.int16)
     return sr, pcm
+
+
+def tidy(pcm, sr):
+    """Trim Piper's leading/trailing silence and shorten over-long internal pauses."""
+    f = 0.01                                   # 10 ms frames
+    n = int(sr * f)
+    frames = pcm[: len(pcm) // n * n].reshape(-1, n).astype(np.float32) / 32768.0
+    loud = np.sqrt((frames ** 2).mean(axis=1)) > SILENCE_RMS
+    if not loud.any():
+        return pcm
+    first, last = np.argmax(loud), len(loud) - 1 - np.argmax(loud[::-1])
+    keep_pad = 4                               # 40 ms of room at each edge
+    lo, hi = max(0, first - keep_pad), min(len(loud), last + 1 + keep_pad + 4)
+    out, i, max_frames = [], lo, int(MAX_PAUSE / f)
+    while i < hi:
+        if loud[i]:
+            out.append(frames[i]); i += 1; continue
+        j = i
+        while j < hi and not loud[j]: j += 1
+        run = frames[i:j]
+        if len(run) > max_frames:              # keep the head and tail of the pause so it still fades naturally
+            h = max_frames // 2
+            run = np.concatenate([run[:h], run[-(max_frames - h):]])
+        out.extend(run); i = j
+    return (np.concatenate(out).reshape(-1) * 32768.0).astype(np.int16)
 
 
 def resample_16k(pcm, sr):
@@ -77,7 +104,7 @@ def main():
     ap.add_argument("script")
     ap.add_argument("--speaker", type=int, default=0)
     ap.add_argument("--out", default=None, help="folder for words.json (default: script's folder)")
-    ap.add_argument("--audio-out", default=None, help="folder for voice.wav (default: <out>/video_out, which is gitignored)")
+    ap.add_argument("--audio-out", default=None, help="folder for voice.wav (default: <out>/video_out/audio, which is gitignored)")
     ap.add_argument("--length-scale", type=float, default=LENGTH_SCALE, help="speaking pace: 1.0 fast, 1.2 default, 1.3 slow")
     ap.add_argument("--whisper", default="base.en")
     a = ap.parse_args()
@@ -92,13 +119,16 @@ def main():
     chunks, words, beats, t0 = [], [], [], 0.0
     for b in script["beats"]:
         sr, pcm = synth_beat(voice, b["text"], a.speaker, a.length_scale)
+        pcm = tidy(pcm, sr)
         dur = len(pcm) / sr
         # Whisper needs 16 kHz mono float32. A raw array is assumed to already be 16 kHz, so feeding Piper's
         # 22.05 kHz audio directly would stretch every timestamp by 1.378x. Resample with ffmpeg.
         wav16 = resample_16k(pcm, sr)
+        lead = np.zeros(int(0.4 * 16000), dtype=np.float32)   # Whisper drops words that start right at 0 s; timings shifted back below
+        wav16 = np.concatenate([lead, wav16, lead])
         segs, _ = asr.transcribe(wav16, language="en", word_timestamps=True, beam_size=5,
                                  initial_prompt=b["text"])   # prompt biases Whisper to the script's spelling
-        heard = [(w.word.strip(), float(w.start), float(w.end)) for s in segs for w in s.words]
+        heard = [(w.word.strip(), max(0.0, float(w.start) - 0.4), max(0.0, float(w.end) - 0.4)) for s in segs for w in s.words]
         beat_words, ok = align_words(b["text"], heard, dur)
         beat_words = [{"beat": b["id"], "word": w, "start": round(t0 + st, 3), "end": round(t0 + en, 3), "matched": m}
                       for (w, st, en), m in zip(beat_words, ok)]
@@ -114,7 +144,7 @@ def main():
 
     audio = np.concatenate(chunks[:-1])  # no trailing silence
     out.mkdir(parents=True, exist_ok=True)
-    audio_dir = Path(a.audio_out) if a.audio_out else out / "video_out"
+    audio_dir = Path(a.audio_out) if a.audio_out else out / "video_out" / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
     with wave.open(str(audio_dir / "voice.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(audio.tobytes())
