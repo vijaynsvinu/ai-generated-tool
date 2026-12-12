@@ -11,3 +11,10 @@ Rules (always):
 - Read `docs/strategy.md` and `docs/licenses.md` before choosing assets.
 
 Flow: shorts-research -> shorts-script -> (voice + timestamps) -> shorts-scenes -> render (shorts-render-manim, anidoodle, huashu-art-motion) -> pipeline.compose -> shorts-qa -> shorts-publish.
+
+Automation (user wants "pick the idea, get the video"):
+- Claude does research -> script.json -> scenes + sync specs (manim only; s1/s7-style intro/outro are also Manim). Then ONE command does the rest:
+  `. .venv/Scripts/activate && python -m pipeline.make pilots/<topic> --fps 60` (voice+timestamps, timing, render, original music, captions, mix, QA).
+- Music is synthesised in code (`pipeline/music.py`), original, no download; record provenance via the music.json beside it.
+- Imported Drive style guides live in `.claude/skills/mythology-*` (only for Indian mythology reels; prompts, no tools).
+- Output goes to `video_out/final/` (gitignored). Upload stays private and only after explicit approval.

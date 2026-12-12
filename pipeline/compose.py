@@ -1,7 +1,10 @@
 """Compose clips + voice (+ optional music, captions) into a 1080x1920 final.mp4 with ffmpeg."""
 import pathlib, subprocess, sys, json, tempfile
 
-def run(cmd): subprocess.run(cmd, check=True, capture_output=True)
+def run(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"ffmpeg failed ({r.returncode}): {r.stderr[-800:]}")
 
 def compose(clips, voice, out, music=None, captions_ass=None, fps=30):
     out = pathlib.Path(out); out.parent.mkdir(parents=True, exist_ok=True)
@@ -19,8 +22,11 @@ def compose(clips, voice, out, music=None, captions_ass=None, fps=30):
         if music: cmd += ["-stream_loop", "-1", "-i", str(music)]
         vf = f"subtitles={captions_ass}" if captions_ass else "null"
         if music:
-            fc = ("[1:a]volume=1.0[v];[2:a]volume=0.12[m];"
-                  "[v][m]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=-14:TP=-1.5[a]")
+            # music sits ~18 dB under the voice and ducks further while the voice speaks (sidechain)
+            fc = ("[1:a]asplit=2[v][vs];[2:a]volume=0.45[m0];"
+                  "[m0][vs]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[m];"
+                  "[v][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+                  "loudnorm=I=-14:TP=-1.5[a]")
         else:
             fc = "[1:a]loudnorm=I=-14:TP=-1.5[a]"
         cmd += ["-filter_complex", fc, "-vf", vf, "-map", "0:v", "-map", "[a]",

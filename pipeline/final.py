@@ -30,7 +30,7 @@ def write_ass(words, path, total):
     pathlib.Path(path).write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("pilot"); ap.add_argument("--fps", type=int, default=60)
+    ap = argparse.ArgumentParser(); ap.add_argument("pilot"); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--name", default="final.mp4")
     a = ap.parse_args(); p = pathlib.Path(a.pilot)
     scenes = json.loads((p/"scenes.json").read_text(encoding="utf-8"))
     wj = json.loads((p/"words.json").read_text(encoding="utf-8"))
@@ -40,10 +40,11 @@ def main():
         f = list((vo/"videos"/"manim_scenes"/f"1920p{a.fps}").glob(f"{s['id']}_*{sfx}.mp4"))
         assert len(f) == 1, f"missing clip for {s['id']}: {f}"; clips.append(f[0])
     ass = vo/"captions.ass"; write_ass(wj["words"], ass, wj["duration"])
-    out = vo/"final"/"final.mp4"
+    out = vo/"final"/a.name
     # ffmpeg filter paths: use relative-safe form
     import os; cwd = os.getcwd()
     rel = os.path.relpath(ass, cwd).replace("\\", "/")
-    compose(clips, vo/"audio"/"voice.wav", out, captions_ass=rel, fps=a.fps)
+    music = vo/"audio"/"music.wav"
+    compose(clips, vo/"audio"/"voice.wav", out, music=music if music.exists() else None, captions_ass=rel, fps=a.fps)
     print(out)
 main()
