@@ -50,3 +50,7 @@ Review every one of the first ~30 videos by hand. The point is original insight 
 ## Status (honest)
 
 Tested: pilot facts, `pipeline/compose.py`, `pipeline/qa.py` (synthetic clips). NOT tested: Manim scenes, Anidoodle/Huashu renders, `upload.py`, plugin install commands, TTS (not chosen yet). YouTube API: unaudited projects may be locked private and have quota limits.
+
+
+## Music (shorts-music)
+`python -m pipeline.music_plan pilots/<topic>` -> approve the cue table -> `python -m pipeline.music_arc pilots/<topic>` -> `python -m pipeline.music_check pilots/<topic>` -> listen to the final mix. `pipeline.make` runs these by default (`--music calm` keeps the old soft pad). Measured, not heard: a person must listen.
