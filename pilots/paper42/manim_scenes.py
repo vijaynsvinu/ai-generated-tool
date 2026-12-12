@@ -101,6 +101,7 @@ class ZoomRuler(Scene):
             self._check_safe(texts)
         else:
             self.play(n.animate.set_value(upto), run_time=8, rate_func=linear)
+            self.wait(2)                           # hold so the final callout can be read
             self._check_safe(texts)
 
     def _check_safe(self, mobs):

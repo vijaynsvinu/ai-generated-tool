@@ -10,3 +10,12 @@ state.sqlite
 .claude/skills/vox-director
 .claude/skills/huashu-art-motion
 .claude/skills/brag*
+
+# generated render output
+pilots/*/stills/
+pilots/*/video_out/
+media/
+.pytest_cache/
+*.mp4
+*.wav
+*.mp3
