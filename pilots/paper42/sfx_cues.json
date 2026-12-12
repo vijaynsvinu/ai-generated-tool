@@ -1,0 +1,22 @@
+[
+ {"at":"s1.fold","dt":-0.05,"sound":"swipe/paper","weight":0.5,"why":"paper folds (narration: fold)"},
+ {"at":"s1.moon","sound":"riser/swell","weight":0.35,"align":"peak","why":"stack rushes toward the Moon"},
+ {"at":"s1.moon","sound":"cut_hit/sub","weight":0.45,"why":"stack passes the Moon - first big payoff"},
+ {"at":"s2.ten","sound":"pro_notify/ding_1822","weight":0.3,"why":"counter reaches fold 10"},
+ {"at":"s3.twenty","sound":"drip/plink","weight":0.45,"why":"fold 20 milestone"},
+ {"at":"s3.reveal_105m","sound":"hover_tick/ping","weight":0.4,"why":"105 m label appears"},
+ {"at":"s3.twenty_seven","sound":"drip/plink","weight":0.45,"why":"fold 27 milestone"},
+ {"at":"s3.reveal_everest","sound":"hover_tick/ping","weight":0.4,"why":"Everest label appears"},
+ {"at":"s3.thirty","sound":"drip/plink","weight":0.5,"why":"fold 30 milestone"},
+ {"at":"s3.reveal_space","sound":"shimmer/m4","weight":0.25,"dur":2.0,"why":"edge of space label"},
+ {"at":"s5.trick","sound":"whoosh_fast/crisp","weight":0.3,"why":"first bar grows"},
+ {"at":"s5.has","sound":"cut_hit/punch","weight":0.4,"why":"x2 lands (last fold doubles everything)"},
+ {"at":"s5.b8","sound":"whoosh_fast/tight","weight":0.3,"why":"switch to the two-bars comparison"},
+ {"at":"s5.combined","sound":"pro_notify/ding_2045","weight":0.35,"why":"41 folds + fold 42 add up equal"},
+ {"at":"s6.forty_two","sound":"riser/build","weight":0.35,"align":"peak","why":"bar rushes through fold 42"},
+ {"at":"s6.forty_two","sound":"sub_drop/punch","weight":0.45,"why":"fold 42 reached"},
+ {"at":"s6.reveal_moon","sound":"hover_tick/ping","weight":0.4,"why":"Moon line appears"},
+ {"at":"s6.callout","sound":"impact/deep","dur":2.5,"weight":0.5,"why":"+55,000 km past the Moon callout"},
+ {"at":"s7.enormous","sound":"riser/tension","weight":0.35,"align":"peak","why":"doubling turns enormous"},
+ {"at":"s7.enormous","sound":"sub_drop/long","weight":0.4,"why":"closing hit"}
+]

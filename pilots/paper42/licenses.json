@@ -1,0 +1,15 @@
+{
+ "music": {
+  "file": "video_out/audio/music.wav",
+  "source": "synthesised by pipeline/music.py --mood surreal (numpy); original, no samples",
+  "licence": "none required (own work)"
+ },
+ "sfx": {
+  "engine": "earshot 1.0.0 sound bank (code-made / CC0-recording-derived), see video_out/audio/sfx_log.json"
+ },
+ "voice": {
+  "model": "Piper en_US-libritts_r-medium, speaker 0",
+  "licence": "CC BY 4.0 voice data; Piper engine GPL-3",
+  "note": "credit LibriTTS-R in description if required"
+ }
+}

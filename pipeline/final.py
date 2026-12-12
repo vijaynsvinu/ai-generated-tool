@@ -45,6 +45,7 @@ def main():
     import os; cwd = os.getcwd()
     rel = os.path.relpath(ass, cwd).replace("\\", "/")
     music = pathlib.Path(a.music) if a.music else vo/"audio"/"music.wav"
-    compose(clips, vo/"audio"/"voice.wav", out, music=music if music.exists() else None, captions_ass=rel, fps=a.fps)
+    sfx = vo/"audio"/"sfx.wav"
+    compose(clips, vo/"audio"/"voice.wav", out, sfx=sfx if sfx.exists() else None, music=music if music.exists() else None, captions_ass=rel, fps=a.fps)
     print(out)
 main()
