@@ -29,6 +29,9 @@ class ZoomRuler(Scene):
 
     Manim scenes take no constructor args, so it is read from the environment:
       PAPER42_UPTO  last fold animated (default 30)
+      PAPER42_START fold to start the animation from (default 0); the scale still spans fold 0..upto,
+                    so a 30->42 run matches the 0->42 ruler (s6 = START 30, UPTO 42)
+      PAPER42_RUN   animation seconds (default 8 from fold 0, 5 when START is set)
       PAPER42_AT    optional: freeze at this fold and just draw one frame (for `manim -s` stills)
     """
     # Safe zone: 12%..78% of frame height, measured from the top (frame is 16 units tall)
@@ -41,6 +44,8 @@ class ZoomRuler(Scene):
         self.camera.background_color = BG
         upto = int(os.environ.get("PAPER42_UPTO", 30))
         at = os.environ.get("PAPER42_AT")
+        start = int(os.environ.get("PAPER42_START", 0))
+        run_time = float(os.environ.get("PAPER42_RUN", 5 if start else 8))
         lo = math.log10(height_m(0))
         hi = math.log10(height_m(upto)) + 0.25      # headroom so the bar can overshoot the last line
         def y(m): return self.Y_BOT + (self.Y_TOP - self.Y_BOT) * (math.log10(m) - lo) / (hi - lo)
@@ -55,7 +60,7 @@ class ZoomRuler(Scene):
         ]
         landmarks = [(m, t) for m, t in landmarks if math.log10(m) <= hi]
 
-        n = ValueTracker(0)
+        n = ValueTracker(start)
         cur_m = lambda: height_m(int(n.get_value()))
         axis = Line([self.AXIS_X, self.Y_BOT, 0], [self.AXIS_X, self.Y_TOP, 0], stroke_width=3)
         self.add(axis)
@@ -100,7 +105,7 @@ class ZoomRuler(Scene):
             self.update_mobjects(0)
             self._check_safe(texts)
         else:
-            self.play(n.animate.set_value(upto), run_time=8, rate_func=linear)
+            self.play(n.animate.set_value(upto), run_time=run_time, rate_func=linear)
             self.wait(2)                           # hold so the final callout can be read
             self._check_safe(texts)
 

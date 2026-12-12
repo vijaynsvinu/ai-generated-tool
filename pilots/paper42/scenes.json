@@ -4,6 +4,6 @@
  {"id": "s3", "renderer": "manim", "beats": ["b4", "b5", "b6"], "params": {"scene": "ZoomRuler", "upto": 30}},
  {"id": "s4", "renderer": "huashu", "beats": ["b5", "b6"], "params": {"cards": ["Everest 8.8 km", "Edge of space 100 km"]}},
  {"id": "s5", "renderer": "manim", "beats": ["b7", "b8"], "params": {"scene": "DoublingBars"}},
- {"id": "s6", "renderer": "manim", "beats": ["b9"], "params": {"scene": "ZoomRuler", "upto": 42}},
+ {"id": "s6", "renderer": "manim", "beats": ["b9"], "params": {"scene": "ZoomRuler", "start": 30, "upto": 42, "run_time": 5}},
  {"id": "s7", "renderer": "anidoodle", "beats": ["b10"], "params": {"prompt": "tiny paper next to a huge moon, word: doubling"}}
 ]
