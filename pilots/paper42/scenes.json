@@ -39,7 +39,11 @@
   "start": 0.0,
   "end": 4.76,
   "duration": 4.76,
-  "overlay": false
+  "overlay": false,
+  "enhanced": {
+   "renderer": "anidoodle",
+   "film": "paperFold"
+  }
  },
  {
   "id": "s2",
@@ -360,6 +364,10 @@
   "start": 37.541,
   "end": 40.484,
   "duration": 2.943,
-  "overlay": false
+  "overlay": false,
+  "enhanced": {
+   "renderer": "anidoodle",
+   "film": "paperBoom"
+  }
  }
 ]

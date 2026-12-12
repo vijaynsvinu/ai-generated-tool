@@ -1,6 +1,6 @@
 """One command: everything after the script + scene spec exist.
    python -m pipeline.make pilots/<topic> [--fps 60] [--mood curious] [--skip-voice] [--name final.mp4]
-Steps (sound design = skill shorts-sound-design; sfx_cues.json must exist): voice+word timestamps -> scene timings -> render every manim scene -> music -> captions+mix -> QA.
+Steps (sound design = skill shorts-sound-design; sfx_cues.json must exist): voice+word timestamps -> scene timings -> render every scene (manim / anidoodle / huashu; --look enhanced) -> music -> captions+mix -> QA.
 Not automated (done by Claude beforehand): research, script.json, writing the topic's manim scenes + sync specs."""
 import argparse, json, pathlib, subprocess, sys
 
@@ -12,14 +12,12 @@ def sh(*cmd):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("pilot"); ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--mood", default="surreal"); ap.add_argument("--skip-voice", action="store_true")
-    ap.add_argument("--name", default="final.mp4"); ap.add_argument("--music-file", default=None); a = ap.parse_args()
+    ap.add_argument("--name", default="final.mp4"); ap.add_argument("--music-file", default=None); ap.add_argument("--look", default="classic", choices=["classic", "enhanced"]); a = ap.parse_args()
     p = pathlib.Path(a.pilot); vo = p / "video_out"
     if not a.skip_voice: sh("pipeline.voice", str(p / "script.json"))
     sh("pipeline.timing", str(p))
     scenes = json.loads((p / "scenes.json").read_text(encoding="utf-8"))
-    bad = [s["id"] for s in scenes if s.get("renderer") != "manim"]
-    if bad: sys.exit(f"scenes not renderable by make.py (renderer != manim): {bad}")
-    for s in scenes: sh("pipeline.render_scene", str(p), s["id"], "--fps", str(a.fps))
+    for s in scenes: sh("pipeline.render_scene", str(p), s["id"], "--fps", str(a.fps), "--look", a.look)
     dur = json.loads((p / "words.json").read_text(encoding="utf-8"))["duration"]
     if not a.music_file: sh("pipeline.music", str(vo / "audio" / "music.wav"), "--duration", f"{dur + 0.05:.2f}", "--mood", a.mood)
     if (p / "sfx_cues.json").exists(): sh("pipeline.sfx", str(p))

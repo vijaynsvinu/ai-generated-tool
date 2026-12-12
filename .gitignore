@@ -21,3 +21,5 @@ media/
 *.mp3
 models/
 assets/sfx_library/
+renderers/anidoodle/
+node_modules/

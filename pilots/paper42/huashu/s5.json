@@ -1,0 +1,23 @@
+{
+  "grammar": "t3_finance_chart",
+  "width": 1080, "height": 1920,
+  "theme": {"name": "navy", "bg": "#0b0f1a", "surface": "#141b2d", "ink": "#f1e9d2", "sub": "#9aa6c4", "accent": "#f5d76e", "accent2": "#7fd1a8"},
+  "safe": {"top": 220, "bottom": 420, "left": 60, "right": 60},
+  "data": {
+    "title": "The last fold doubles everything",
+    "unit": "Height added, kilometres",
+    "source": "0.1 mm paper, doubled 41 and 42 times",
+    "chart": "bar", "decimals": 0, "suffix": " km",
+    "series": [
+      {"label": "First 41 folds", "value": "fact:h41_km"},
+      {"label": "Fold 42 alone", "value": "fact:fold42_adds_km"}
+    ]
+  },
+  "cues": [
+    {"at": 0.1, "kind": "title"},
+    {"at": "trick", "kind": "bar", "data": {"index": 0}},
+    {"at": "has", "kind": "bar", "data": {"index": 1}},
+    {"at": "alone", "kind": "highlight", "data": {"index": 1}, "text": "Fold 42"},
+    {"at": "combined", "kind": "highlight", "data": {"index": 0}, "text": "Equal!"}
+  ]
+}

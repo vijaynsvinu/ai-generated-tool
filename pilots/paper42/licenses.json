@@ -68,5 +68,5 @@
   "spacedrone3": "spacedrone3.wav, Elektrocell, CC0, https://freesound.org/people/Elektrocell/sounds/20705",
   "synth": "pipeline/music.py --mood surreal, original"
  },
- "music_chosen": "PENDING user choice among final_A/B/C"
+ "music_chosen": "A: synthesised surreal bed (pipeline/music.py --mood surreal), original; earshot-bank SFX. Chosen by user."
 }

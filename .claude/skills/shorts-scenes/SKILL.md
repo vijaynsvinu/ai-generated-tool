@@ -9,8 +9,10 @@ Input: `script.json`, `voice.wav`, `words.json` (word timestamps). Output `scene
 
 Renderer choice:
 - **manim**: numbers, growth, graphs, geometry, algorithms. See `shorts-render-manim`.
-- **anidoodle**: objects, people, metaphors, hand-drawn feel (use the anidoodle skill, 9:16).
-- **huashu**: milestone cards, title cards, transitions (use the huashu-art-motion skill, portrait).
+- **anidoodle**: hook and payoff scenes, objects, metaphors, hand-drawn feel (skill `shorts-render-art`). Default for the first and last scene: they carry the look.
+- **huashu**: data charts / kinetic type with frequent events (skill `shorts-render-art`).
 - **vox-director / lemo-opuscar**: only on explicit request; they cost tokens or money.
 
 Rules: scene `start/end` come from `words.json`, never guessed. No scene over 8 s without a visual change. Rotate the style mix so consecutive videos do not look identical. Keep all content original: no known characters, logos, or third-party footage.
+
+After scenes.json: run `shorts-sound-design` (sfx_cues.json), then `python -m pipeline.make pilots/<topic> --look enhanced`.

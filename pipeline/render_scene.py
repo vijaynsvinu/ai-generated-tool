@@ -1,4 +1,5 @@
-"""Render one Manim scene of a pilot with its params from scenes.json (low quality unless --quality given).
+"""Render one scene of a pilot (renderer: manim | anidoodle | huashu) with its params from scenes.json.
+Every renderer ends in <pilot>/video_out/clips/<id>.mp4 (pipeline/clips.py). --look enhanced applies a scene's "enhanced" override.
 
     python -m pipeline.render_scene pilots/paper42 s3 [--stills] [-q l]
 
@@ -6,6 +7,8 @@
 """
 import argparse, json, os, subprocess, sys
 from pathlib import Path
+
+from pipeline import clips
 
 
 def scene_env(s):
@@ -25,11 +28,17 @@ def main():
     ap.add_argument("--fps", type=int, default=30, help="frames per second (60 = smoother). Output gets a _<fps>fps suffix when not 30")
     ap.add_argument("--stills", action="store_true")
     ap.add_argument("--stills-only", action="store_true", help="skip rendering; cut stills from the existing mp4")
+    ap.add_argument("--look", default="classic", choices=["classic", "enhanced"])
     a = ap.parse_args()
     pilot = Path(a.pilot).resolve()
     scenes = json.loads((pilot / "scenes.json").read_text(encoding="utf-8"))
     s = next(x for x in scenes if x["id"] == a.scene_id)
-    if s["renderer"] != "manim": sys.exit(f"{a.scene_id} is a {s['renderer']} scene")
+    if a.look == "enhanced": s = {**s, **s.get("enhanced", {})}
+    if s["renderer"] != "manim":
+        if s["renderer"] == "anidoodle": from pipeline.render_anidoodle import render; src = render(s, s["film"], a.fps)
+        elif s["renderer"] == "huashu": from pipeline.render_huashu import render; src = render(s, pilot, s["spec"], a.fps)
+        else: sys.exit(f"{a.scene_id}: unknown renderer {s['renderer']}")
+        print(f"rendered {clips.normalize(src, pilot, s['id'], s['duration'], a.fps)} ({s['renderer']})"); return
     name = f"{s['id']}_{s['params']['scene']}" + (f"_{a.fps}fps" if a.fps != 30 else "")
     env = {**os.environ, **scene_env(s), "PAPER42_FPS": str(a.fps)}
     cmd = [sys.executable, "-m", "manim", "render", f"-q{a.q}", "--media_dir", "video_out", "--progress_bar", "none", "-o", name, "manim_scenes.py", s["params"]["scene"]]
@@ -37,6 +46,7 @@ def main():
         subprocess.run(cmd, cwd=pilot, env=env, check=True, stdout=subprocess.DEVNULL)
     mp4 = next((pilot / "video_out" / "videos").rglob(f"{name}.mp4"))
     print(f"rendered {mp4} (scene duration {s['duration']}s)")
+    clips.normalize(mp4, pilot, s["id"], s["duration"], a.fps)
     if a.stills or a.stills_only:
         out = pilot / "stills"; out.mkdir(exist_ok=True)
         for old in out.glob(f"{s['id']}_*.png"): old.unlink()        # only this scene's stills, so stale names don't pile up

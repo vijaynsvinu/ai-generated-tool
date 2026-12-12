@@ -34,11 +34,11 @@ def main():
     a = ap.parse_args(); p = pathlib.Path(a.pilot)
     scenes = json.loads((p/"scenes.json").read_text(encoding="utf-8"))
     wj = json.loads((p/"words.json").read_text(encoding="utf-8"))
-    vo = p/"video_out"; sfx = "_60fps" if a.fps == 60 else ""
+    vo = p/"video_out"
     clips = []
     for s in scenes:
-        f = list((vo/"videos"/"manim_scenes"/f"1920p{a.fps}").glob(f"{s['id']}_*{sfx}.mp4"))
-        assert len(f) == 1, f"missing clip for {s['id']}: {f}"; clips.append(f[0])
+        f = vo/"clips"/f"{s['id']}.mp4"
+        assert f.exists(), f"missing clip for {s['id']}: run pipeline.render_scene"; clips.append(f)
     ass = vo/"captions.ass"; write_ass(wj["words"], ass, wj["duration"])
     out = vo/"final"/a.name
     # ffmpeg filter paths: use relative-safe form
