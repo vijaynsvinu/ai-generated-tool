@@ -22,3 +22,4 @@ Automation (user wants "pick the idea, get the video"):
 - SOUND IS ALWAYS PART OF A SHORT (standing user request): run skill `shorts-sound-design` after scenes.json: real CC0 recordings first (`pipeline.sfxlib` via openverse-sfx; earshot bank only as fallback), deep surreal music (Cornfield-Chase-like style, never the track itself), `sfx_cues.json` tied to marks, `pipeline.sfx`, `pipeline.final --music`, `licenses.json`. `pipeline.make` refuses to run without `sfx_cues.json`.
 - Generated files are disposable: after approval keep only the final video (`python -m pipeline.clean pilots/<topic> --keep <final>.mp4 --yes`).
 - Every finished video ships with a title, description with sources (`metadata.json`) and a thumbnail; generate them without being asked.
+- Titles/descriptions: formatted with emojis (style in skill `shorts-publish`); deliver them as `metadata.txt` via `python -m pipeline.metadata`.
