@@ -1,8 +1,8 @@
 """Single source of truth for the pilot numbers. Narration is built from these."""
-THICKNESS_M = 0.1e-3          # assumption: copy paper ~0.1 mm (verify)
-MOON_KM = 384_400             # average Earth-Moon distance (verify)
-KARMAN_KM = 100               # conventional edge of space (verify)
-EVEREST_M = 8_849             # verify
+THICKNESS_M = 0.1e-3          # assumption: 80 gsm copy paper ~0.1 mm (qinprinting.com paper thickness chart: 0.097 mm)
+MOON_KM = 384_400             # average Earth-Moon distance (science.nasa.gov/moon/facts)
+KARMAN_KM = 100               # FAI Karman line, a convention
+EVEREST_M = 8_849             # 8,848.86 m, China/Nepal 2020 (NPR 2020-12-08)
 
 def height_m(n: int) -> float:
     return THICKNESS_M * 2 ** n

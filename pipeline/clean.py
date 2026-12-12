@@ -9,6 +9,7 @@ def main():
     a = ap.parse_args(); root = pathlib.Path(__file__).resolve().parent.parent; p = pathlib.Path(a.pilot).resolve(); vo = p / "video_out"
     assert p.parent == root / "pilots", f"refusing: {p} is not a pilot folder"
     keep = {vo / "final" / k for k in a.keep} | {vo / "audio" / "voice.wav"}
+    if (vo / "final" / "thumbnail.png").exists(): keep.add(vo / "final" / "thumbnail.png")
     missing = [k for k in keep if not k.exists()]
     assert not missing, f"refusing: files to keep do not exist: {missing}"
     targets = [f for f in vo.rglob("*") if f.is_file() and f not in keep]

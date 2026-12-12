@@ -1,0 +1,13 @@
+{
+ "title": "If You Folded Paper 42 Times, You'd Pass the Moon",
+ "description": "Every fold doubles the stack. Start with 0.1 mm of paper, fold it 42 times, and on paper (math only, no real sheet can do this) you get about 439,805 km - farther than the Moon.\n\n10 folds = 10 cm\n20 folds = 105 m\n27 folds = past Mount Everest\n30 folds = past the edge of space\n42 folds = past the Moon\n\nAssumption: paper is about 0.1 mm thick (typical 80 gsm copy paper).\n\nSources\nMoon distance (average 384,400 km): https://science.nasa.gov/moon/facts/\nEverest (8,848.86 m): https://www.npr.org/2020/12/08/944152693/everest-gets-a-growth-spurt-as-china-nepal-revise-official-elevation-upward\nEdge of space (100 km, a convention): https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line\nPaper thickness: https://www.qinprinting.com/paper-weight-and-paper-thickness/\n\nNarration is a synthetic voice (Piper; voice data LibriTTS-R, CC BY 4.0). Original animation and music.\n\n#Shorts #math #science #exponentialgrowth",
+ "tags": [
+  "paper folding",
+  "exponential growth",
+  "math",
+  "moon",
+  "doubling"
+ ],
+ "categoryId": "27",
+ "ai_disclosure": true
+}
