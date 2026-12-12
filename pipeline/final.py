@@ -30,7 +30,7 @@ def write_ass(words, path, total):
     pathlib.Path(path).write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("pilot"); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--name", default="final.mp4")
+    ap = argparse.ArgumentParser(); ap.add_argument("pilot"); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--name", default="final.mp4"); ap.add_argument("--music", default=None)
     a = ap.parse_args(); p = pathlib.Path(a.pilot)
     scenes = json.loads((p/"scenes.json").read_text(encoding="utf-8"))
     wj = json.loads((p/"words.json").read_text(encoding="utf-8"))
@@ -44,7 +44,7 @@ def main():
     # ffmpeg filter paths: use relative-safe form
     import os; cwd = os.getcwd()
     rel = os.path.relpath(ass, cwd).replace("\\", "/")
-    music = vo/"audio"/"music.wav"
+    music = pathlib.Path(a.music) if a.music else vo/"audio"/"music.wav"
     compose(clips, vo/"audio"/"voice.wav", out, music=music if music.exists() else None, captions_ass=rel, fps=a.fps)
     print(out)
 main()

@@ -18,3 +18,4 @@ Automation (user wants "pick the idea, get the video"):
 - Music is synthesised in code (`pipeline/music.py`), original, no download; record provenance via the music.json beside it.
 - Imported Drive style guides live in `.claude/skills/mythology-*` (only for Indian mythology reels; prompts, no tools).
 - Output goes to `video_out/final/` (gitignored). Upload stays private and only after explicit approval.
+- Music/SFX skills (installed from skills.sh, reviewed): `.claude/skills/openverse-sfx` (Openverse CC0/CC-BY/PDM search+fetch; prefer CC0; credits.txt mandatory for CC-BY; budget ~200 searches/day) and `.claude/skills/earshot` (`earshot` CLI in .venv: make SFX/foley, no models). Music order of preference: CC0 from Openverse > pipeline/music.py synthesised. Log every track in `licenses.json`. `pipeline.final --music FILE` mixes a chosen track.
