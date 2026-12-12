@@ -35,10 +35,10 @@ def main():
     s = next(x for x in scenes if x["id"] == a.scene_id)
     if a.look == "enhanced": s = {**s, **s.get("enhanced", {})}
     if s["renderer"] != "manim":
-        if s["renderer"] == "anidoodle": from pipeline.render_anidoodle import render; src = render(s, s["film"], a.fps)
+        if s["renderer"] == "anidoodle": from pipeline.render_anidoodle import render; src = render(s, s["film"], a.fps, pilot)
         elif s["renderer"] == "huashu": from pipeline.render_huashu import render; src = render(s, pilot, s["spec"], a.fps)
         else: sys.exit(f"{a.scene_id}: unknown renderer {s['renderer']}")
-        print(f"rendered {clips.normalize(src, pilot, s['id'], s['duration'], a.fps)} ({s['renderer']})"); return
+        print(f"rendered {clips.normalize(src, pilot, s['id'], clips.frames_of(s, a.fps), a.fps)} ({s['renderer']})"); return
     name = f"{s['id']}_{s['params']['scene']}" + (f"_{a.fps}fps" if a.fps != 30 else "")
     env = {**os.environ, **scene_env(s), "PAPER42_FPS": str(a.fps)}
     cmd = [sys.executable, "-m", "manim", "render", f"-q{a.q}", "--media_dir", "video_out", "--progress_bar", "none", "-o", name, "manim_scenes.py", s["params"]["scene"]]
@@ -46,7 +46,7 @@ def main():
         subprocess.run(cmd, cwd=pilot, env=env, check=True, stdout=subprocess.DEVNULL)
     mp4 = next((pilot / "video_out" / "videos").rglob(f"{name}.mp4"))
     print(f"rendered {mp4} (scene duration {s['duration']}s)")
-    clips.normalize(mp4, pilot, s["id"], s["duration"], a.fps)
+    clips.normalize(mp4, pilot, s["id"], clips.frames_of(s, a.fps), a.fps)
     if a.stills or a.stills_only:
         out = pilot / "stills"; out.mkdir(exist_ok=True)
         for old in out.glob(f"{s['id']}_*.png"): old.unlink()        # only this scene's stills, so stale names don't pile up

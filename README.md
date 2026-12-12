@@ -24,6 +24,8 @@ You need `ffmpeg` (7+ if you will use Lemo), Python 3.11+, Node 20+.
 | `shorts-render-manim` | write/render 1080x1920 Manim scenes |
 | `shorts-qa` | fact, policy, copyright, audio/video gate |
 | `shorts-publish` | private upload + logging |
+| `shorts-render-art` | hand-drawn (Anidoodle) and animated-chart (huashu) scenes |
+| `shorts-sound-design` | music bed, sound effects, levels, licence log |
 
 Third-party skills (linked from `vendor/`, not committed): `huashu-art-motion`, `vox-director` (paid API, off unless asked). Plugin installs: `anidoodle`, `lemo-opuscar` (heavy, use sparingly). `brag` is not used. Check `docs/licenses.md`: Lemo ships some non-commercial assets.
 

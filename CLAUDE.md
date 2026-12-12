@@ -10,7 +10,7 @@ Rules (always):
 - Keep Claude usage low: Claude does research/script/scene spec/QA; scripts in `pipeline/` do rendering, mixing, upload.
 - Read `docs/strategy.md` and `docs/licenses.md` before choosing assets.
 
-Flow: shorts-research -> shorts-script -> (voice + timestamps) -> shorts-scenes -> render (shorts-render-manim, anidoodle, huashu-art-motion) -> pipeline.compose -> shorts-qa -> shorts-publish.
+Flow: shorts-research -> shorts-script -> (voice + timestamps) -> shorts-scenes (art scenes: shorts-render-art) -> shorts-sound-design -> pipeline.make --look enhanced -> shorts-qa -> shorts-publish.
 
 Automation (user wants "pick the idea, get the video"):
 - Claude is the only brain: ideas, research, script.json, scenes + sync specs (manim, plus anidoodle/huashu art scenes via skill `shorts-render-art`), sfx cues. Then ONE command does the rest:
@@ -20,4 +20,4 @@ Automation (user wants "pick the idea, get the video"):
 - Output goes to `video_out/final/` (gitignored). Upload stays private and only after explicit approval.
 - Music/SFX skills (installed from skills.sh, reviewed): `.claude/skills/openverse-sfx` (Openverse CC0/CC-BY/PDM search+fetch; prefer CC0; credits.txt mandatory for CC-BY; budget ~200 searches/day) and `.claude/skills/earshot` (`earshot` CLI in .venv: make SFX/foley, no models). Music order of preference: CC0 from Openverse > pipeline/music.py synthesised. Log every track in `licenses.json`. `pipeline.final --music FILE` mixes a chosen track.
 - SOUND IS ALWAYS PART OF A SHORT (standing user request): run skill `shorts-sound-design` after scenes.json: real CC0 recordings first (`pipeline.sfxlib` via openverse-sfx; earshot bank only as fallback), deep surreal music (Cornfield-Chase-like style, never the track itself), `sfx_cues.json` tied to marks, `pipeline.sfx`, `pipeline.final --music`, `licenses.json`. `pipeline.make` refuses to run without `sfx_cues.json`.
-- Generated files are disposable: after approval keep only the final video (`python -m pipeline.clean pilots/<topic>`).
+- Generated files are disposable: after approval keep only the final video (`python -m pipeline.clean pilots/<topic> --keep <final>.mp4 --yes`).

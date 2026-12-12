@@ -46,7 +46,7 @@ const draw = (c: Ctx, f: number, env: Env) => {
     c.save(); c.translate(828, 800); c.rotate(-0.09); const sc = 1 + (1 - stamp) * 0.8; c.scale(sc, sc);
     c.globalAlpha = stamp * (1 - span(f, past - 8, past + 8) * 0.25);
     c.font = "bold 130px 'Segoe Print', 'Comic Sans MS', cursive"; c.textAlign = "center"; c.fillStyle = "#f5d76e"; c.strokeStyle = "#3a2f10"; c.lineWidth = 10;
-    c.strokeText("×42", 0, 0); c.fillText("×42", 0, 0); c.restore();
+    c.strokeText(`×${DATA.folds}`, 0, 0); c.fillText(`×${DATA.folds}`, 0, 0); c.restore();
   }
   c.restore();
 };
