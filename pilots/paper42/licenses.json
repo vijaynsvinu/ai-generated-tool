@@ -1,15 +1,72 @@
 {
- "music": {
-  "file": "video_out/audio/music.wav",
-  "source": "synthesised by pipeline/music.py --mood surreal (numpy); original, no samples",
-  "licence": "none required (own work)"
- },
- "sfx": {
-  "engine": "earshot 1.0.0 sound bank (code-made / CC0-recording-derived), see video_out/audio/sfx_log.json"
- },
  "voice": {
   "model": "Piper en_US-libritts_r-medium, speaker 0",
-  "licence": "CC BY 4.0 voice data; Piper engine GPL-3",
-  "note": "credit LibriTTS-R in description if required"
- }
+  "licence": "CC BY 4.0 voice data (LibriTTS-R); Piper engine GPL-3"
+ },
+ "sfx": {
+  "paper": {
+   "file": "paper_9ce06fd3.wav",
+   "title": "paper1.wav",
+   "creator": "XTYL33",
+   "license": "cc0",
+   "landing": "https://freesound.org/people/XTYL33/sounds/68220",
+   "source": "freesound"
+  },
+  "tick": {
+   "file": "tick_a1e70c65.wav",
+   "title": "Click Tick.wav",
+   "creator": "malle99",
+   "license": "cc0",
+   "landing": "https://freesound.org/people/malle99/sounds/384187",
+   "source": "freesound"
+  },
+  "ding": {
+   "file": "ding_21a7cbf7.wav",
+   "title": "zilbel 6in chk3.mp3",
+   "creator": "IowaSpaceWizard",
+   "license": "cc0",
+   "landing": "https://freesound.org/people/IowaSpaceWizard/sounds/316964",
+   "source": "freesound"
+  },
+  "whoosh": {
+   "file": "whoosh_34ba7605.wav",
+   "title": "Whoosh #1",
+   "creator": "Kinoton",
+   "license": "cc0",
+   "landing": "https://freesound.org/people/Kinoton/sounds/427823",
+   "source": "freesound"
+  },
+  "riser": {
+   "file": "riser_7549f802.wav",
+   "title": "Metallic Horror Riser FX.wav",
+   "creator": "eldiariosonoro_",
+   "license": "cc0",
+   "landing": "https://freesound.org/people/eldiariosonoro_/sounds/545798",
+   "source": "freesound"
+  },
+  "hit_sub": {
+   "file": "hit_sub_8a856be2.wav",
+   "title": "SUB OCEANO B.wav",
+   "creator": "uzerx",
+   "license": "cc0",
+   "landing": "https://freesound.org/people/uzerx/sounds/81146",
+   "source": "freesound"
+  },
+  "hit_big": {
+   "file": "hit_big_e26ac0c1.wav",
+   "title": "Cinematic Impact Boom Metalic",
+   "creator": "EminYILDIRIM",
+   "license": "cc0",
+   "landing": "https://freesound.org/people/EminYILDIRIM/sounds/535413",
+   "source": "freesound"
+  }
+ },
+ "sfx_note": "licence as reported by Openverse API; not re-verified on source pages; all CC0 so no credit required",
+ "music_candidates": {
+  "parallel_universe": "Parallel Universe, Andrewkn, CC0, https://freesound.org/ (Openverse id 4c140c7e)",
+  "ambience04": "ambience04.wav, yewbic, CC0, https://freesound.org/people/yewbic/sounds/36043",
+  "spacedrone3": "spacedrone3.wav, Elektrocell, CC0, https://freesound.org/people/Elektrocell/sounds/20705",
+  "synth": "pipeline/music.py --mood surreal, original"
+ },
+ "music_chosen": "PENDING user choice"
 }

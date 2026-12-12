@@ -12,6 +12,12 @@
       "sourceType": "github",
       "skillPath": "skills/openverse-sfx/SKILL.md",
       "computedHash": "4afe90d20d4b39d22eeb0c9391d02e2a06562314e6b7cc81d47fd1e95f84271a"
+    },
+    "real-sound": {
+      "source": "leonxlnx/earshot",
+      "sourceType": "github",
+      "skillPath": "skills/real-sound/SKILL.md",
+      "computedHash": "0376c695fdcdd5d2ff0a50f6be5f21c9981e68a6bcafc8f337563cc8856e38b2"
     }
   }
 }

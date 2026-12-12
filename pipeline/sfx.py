@@ -3,10 +3,11 @@ python -m pipeline.sfx pilots/<topic>   (reads <topic>/sfx_cues.json + scenes.js
 
 sfx_cues.json: [{"at": "s3.reveal_105m", "dt": 0.0, "sound": "hover_tick/ping", "weight": 0.4, "align": "start|peak", "dur": null, "why": "label appears"}]
   at   = "<scene id>.<mark name>" or "<scene id>.start" (times follow scenes.json, so retiming never breaks sync)
-  sound = earshot bank id (earshot sfx list) ; weight = level vs peak (0.5 = -6 dB) ; align=peak puts the loudest moment on the cue.
+  role = key of pipeline.sfxlib.ROLES (real recording); sound = earshot bank id used only as fallback (earshot sfx list) ; weight = level vs peak (0.5 = -6 dB) ; align=peak puts the loudest moment on the cue.
 """
 import json, pathlib, subprocess, sys
 import numpy as np, soundfile as sf
+from pipeline import sfxlib
 
 SR = 44100
 
@@ -28,18 +29,23 @@ def build(pilot, total=None):
     track = np.zeros(int((total + 1) * SR)); log = []
     for i, c in enumerate(cues):
         t = resolve(scenes, c["at"]) + c.get("dt", 0.0)
-        f = cache / f"{i:02d}_{c['sound'].replace('/', '_')}.wav"
-        render(c["sound"], c.get("seed", 0), c.get("dur"), f)
-        x, sr = sf.read(str(f), always_2d=True); x = x.mean(axis=1) * c.get("weight", 0.5)
+        role = c.get("role"); man = sfxlib.load_manifest()
+        if role and role in man and (sfxlib.LIB / man[role]["file"]).exists():        # real recording (preferred)
+            x, sr = sf.read(str(sfxlib.LIB / man[role]["file"]), always_2d=True); src = f"real:{role}:{man[role]['file']}"
+            if c.get("dur"): x = x[:int(c["dur"] * sr)].copy(); k = min(int(0.03 * sr), len(x) // 4); x[-k:] *= np.linspace(1, 0, k)[:, None]
+        else:                                                                           # fallback: earshot bank
+            f = cache / f"{i:02d}_{c['sound'].replace('/', '_')}.wav"; render(c["sound"], c.get("seed", 0), c.get("dur"), f)
+            x, sr = sf.read(str(f), always_2d=True); src = f"bank:{c['sound']}"
+        x = x.mean(axis=1) * c.get("weight", 0.5)
         lead = float(np.argmax(np.abs(x)) / sr) if c.get("align") == "peak" else 0.0
         a = max(0, int((t - lead) * SR)); b = min(len(track), a + len(x))
         fade = min(int(0.02 * SR), len(x) // 4); x = x.copy(); x[-fade:] *= np.linspace(1, 0, fade)   # no clicks at the cut-off
         track[a:b] += x[:b - a]
-        log.append({"t": round(t, 3), "sound": c["sound"], "weight": c.get("weight", 0.5), "align": c.get("align", "start"), "why": c.get("why", "")})
+        log.append({"t": round(t, 3), "sound": src, "weight": c.get("weight", 0.5), "align": c.get("align", "start"), "why": c.get("why", "")})
     track = np.clip(track, -1, 1)
     out = vo / "audio" / "sfx.wav"; out.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(out), track[:int(total * SR)].astype("float32"), SR, subtype="PCM_16")
-    (vo / "audio" / "sfx_log.json").write_text(json.dumps({"engine": "earshot (code-made / CC0-derived bank)", "cues": log}, indent=1), encoding="utf-8")
+    (vo / "audio" / "sfx_log.json").write_text(json.dumps({"engine": "real Openverse recordings (assets/sfx_manifest.json) with earshot-bank fallback", "cues": log}, indent=1), encoding="utf-8")
     return out, log
 
 if __name__ == "__main__":

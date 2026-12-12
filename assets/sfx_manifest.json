@@ -1,0 +1,142 @@
+{
+ "paper": {
+  "file": "paper_9ce06fd3.wav",
+  "query": "paper fold",
+  "title": "paper1.wav",
+  "creator": "XTYL33",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/XTYL33/sounds/68220",
+  "attribution": "\"paper1.wav\" by XTYL33 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+  "source": "freesound",
+  "measured": {
+   "dur": 0.794,
+   "peak_db": -3.0,
+   "attack": 0.1221,
+   "tail_db": -44.6,
+   "centroid": 4268
+  },
+  "score": 0.59,
+  "licence_note": "licence as reported by Openverse API; not re-verified on the source page"
+ },
+ "tick": {
+  "file": "tick_a1e70c65.wav",
+  "query": "ui click tick",
+  "title": "Click Tick.wav",
+  "creator": "malle99",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/malle99/sounds/384187",
+  "attribution": "\"Click Tick.wav\" by malle99 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+  "source": "freesound",
+  "measured": {
+   "dur": 0.114,
+   "peak_db": -3.0,
+   "attack": 0.0238,
+   "tail_db": -85.8,
+   "centroid": 6451
+  },
+  "score": 0.14,
+  "licence_note": "licence as reported by Openverse API; not re-verified on the source page"
+ },
+ "ding": {
+  "file": "ding_21a7cbf7.wav",
+  "query": "bell ding single",
+  "title": "zilbel 6in chk3.mp3",
+  "creator": "IowaSpaceWizard",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/IowaSpaceWizard/sounds/316964",
+  "attribution": "\"zilbel 6in chk3.mp3\" by IowaSpaceWizard is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+  "source": "freesound",
+  "measured": {
+   "dur": 1.443,
+   "peak_db": -3.0,
+   "attack": 0.0008,
+   "tail_db": -75.1,
+   "centroid": 6915
+  },
+  "score": 0.19,
+  "licence_note": "licence as reported by Openverse API; not re-verified on the source page"
+ },
+ "whoosh": {
+  "file": "whoosh_34ba7605.wav",
+  "query": "whoosh",
+  "title": "Whoosh #1",
+  "creator": "Kinoton",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/Kinoton/sounds/427823",
+  "attribution": "\"Whoosh #1\" by Kinoton is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+  "source": "freesound",
+  "measured": {
+   "dur": 0.678,
+   "peak_db": -3.0,
+   "attack": 0.059,
+   "tail_db": -77.8,
+   "centroid": 3011
+  },
+  "score": 0.22,
+  "licence_note": "licence as reported by Openverse API; not re-verified on the source page"
+ },
+ "riser": {
+  "file": "riser_7549f802.wav",
+  "query": "riser",
+  "title": "Metallic Horror Riser FX.wav",
+  "creator": "eldiariosonoro_",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/eldiariosonoro_/sounds/545798",
+  "attribution": "\"Metallic Horror Riser FX.wav\" by eldiariosonoro_ is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+  "source": "freesound",
+  "measured": {
+   "dur": 2.2,
+   "peak_db": -3.0,
+   "attack": 1.3243,
+   "tail_db": -177.0,
+   "centroid": 2312
+  },
+  "score": 0.5,
+  "licence_note": "licence as reported by Openverse API; not re-verified on the source page"
+ },
+ "hit_sub": {
+  "file": "hit_sub_8a856be2.wav",
+  "query": "sub bass hit",
+  "title": "SUB OCEANO B.wav",
+  "creator": "uzerx",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/uzerx/sounds/81146",
+  "attribution": "\"SUB OCEANO B.wav\" by uzerx is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+  "source": "freesound",
+  "measured": {
+   "dur": 2.0,
+   "peak_db": -3.0,
+   "attack": 0.0039,
+   "tail_db": -15.8,
+   "centroid": 87
+  },
+  "score": 0.52,
+  "licence_note": "licence as reported by Openverse API; not re-verified on the source page"
+ },
+ "hit_big": {
+  "file": "hit_big_e26ac0c1.wav",
+  "query": "cinematic impact",
+  "title": "Cinematic Impact Boom Metalic",
+  "creator": "EminYILDIRIM",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/EminYILDIRIM/sounds/535413",
+  "attribution": "\"Cinematic Impact Boom Metalic\" by EminYILDIRIM is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+  "source": "freesound",
+  "measured": {
+   "dur": 3.0,
+   "peak_db": -3.0,
+   "attack": 0.3847,
+   "tail_db": -44.7,
+   "centroid": 590
+  },
+  "score": 0.57,
+  "licence_note": "licence as reported by Openverse API; not re-verified on the source page"
+ }
+}
