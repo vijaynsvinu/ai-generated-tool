@@ -1,12 +1,40 @@
 [
  {
   "id": "s1",
-  "renderer": "anidoodle",
+  "renderer": "manim",
   "beats": [
    "b1"
   ],
   "params": {
-   "prompt": "hand-drawn sheet of paper folding, small moon doodle above"
+   "scene": "PaperToMoon",
+   "note": "was an Anidoodle prompt: hand-drawn sheet of paper folding, small moon doodle above",
+   "sync": [
+    {
+     "name": "fold",
+     "beat": "b1",
+     "phrase": "fold",
+     "edge": "start"
+    },
+    {
+     "name": "times",
+     "beat": "b1",
+     "phrase": "times",
+     "edge": "end"
+    },
+    {
+     "name": "moon",
+     "beat": "b1",
+     "phrase": "Moon",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "fold": 0.36,
+    "times": 2.36,
+    "moon": 4.2
+   },
+   "run_time": 4.76,
+   "hold": 0.0
   },
   "start": 0.0,
   "end": 4.76,
@@ -301,12 +329,33 @@
  },
  {
   "id": "s7",
-  "renderer": "anidoodle",
+  "renderer": "manim",
   "beats": [
    "b10"
   ],
   "params": {
-   "prompt": "tiny paper next to a huge moon, word: doubling"
+   "scene": "DoublingBoom",
+   "note": "was an Anidoodle prompt: tiny paper next to a huge moon, word: doubling",
+   "sync": [
+    {
+     "name": "slow",
+     "beat": "b10",
+     "phrase": "slow",
+     "edge": "end"
+    },
+    {
+     "name": "enormous",
+     "beat": "b10",
+     "phrase": "enormous",
+     "edge": "start"
+    }
+   ],
+   "marks": {
+    "slow": 0.86,
+    "enormous": 1.82
+   },
+   "run_time": 2.943,
+   "hold": 0.0
   },
   "start": 37.541,
   "end": 40.484,

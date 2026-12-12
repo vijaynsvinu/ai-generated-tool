@@ -257,3 +257,72 @@ class DoublingBars(Scene):
         self.add(scene_group)
         texts = lambda: [x for x in scene_group.submobjects if isinstance(x, Text)]
         drive(self, tt, sorted(m.values()) + [dur], hold=0.0, check=lambda: check_safe(texts()))
+
+def _moon(x, y, r, color="#e9e4cf"):
+    """Flat doodle moon: disc + three craters."""
+    g = VGroup(Circle(radius=r, fill_color=color, fill_opacity=1, stroke_color="#b8b29a", stroke_width=6).move_to([x, y, 0]))
+    for dx, dy, cr in ((-0.35, 0.25, 0.22), (0.3, 0.05, 0.15), (-0.05, -0.4, 0.18)):
+        g.add(Circle(radius=cr * r / 1.0, fill_color="#cfc9b0", fill_opacity=1, stroke_width=0).move_to([x + dx * r, y + dy * r, 0]))
+    return g
+
+def _stars(seed=7):
+    import random
+    rnd = random.Random(seed)
+    g = VGroup()
+    for _ in range(14):
+        g.add(Dot([rnd.uniform(-4.0, 4.0), rnd.uniform(-1.5, 5.8), 0], radius=rnd.uniform(0.02, 0.05), color="#8a93b5"))
+    return g
+
+class PaperToMoon(Scene):
+    """s1 - b1 'If you could fold a sheet of paper forty-two times, the stack would reach past the Moon.'
+    A sheet is folded in half again and again (marks fold -> times), then the thin stack shoots up past a moon doodle
+    (times -> moon). Marks: fold, times, moon (seconds from scene start)."""
+    BASE = -3.0
+    def construct(self):
+        self.camera.background_color = BG
+        m = load_marks() or {"fold": 0.9, "times": 2.4, "moon": 3.7}
+        dur = float(os.environ.get("PAPER42_DURATION", 4.76))
+        W0, H0, WMIN = 2.6, 3.4, 0.28
+        self.add(_stars())
+        self.add(_moon(0, 3.9, 0.95))
+        def build(t):
+            g = VGroup()
+            appear = ramp(t, 0.0, 0.5)
+            folds = ramp(t, m["fold"], m["times"]) * 5.0            # five visible folds
+            width = max(WMIN, W0 * 0.5 ** folds)
+            rise = ramp(t, m["times"], m["moon"])                    # the stack climbs past the moon
+            height = H0 + rise ** 2 * 5.2                            # accelerates, like doubling
+            h = height * appear
+            if h > 0.01:
+                sheet = Rectangle(width=width, height=h, fill_color="#f4efe2", fill_opacity=1, stroke_color="#cfc7b0", stroke_width=4)
+                sheet.move_to([0, self.BASE + h / 2, 0])
+                g.add(sheet)
+                for k in range(1, int(folds) + 1):                  # fold creases get darker as the stack thickens
+                    g.add(Line([-width / 2, self.BASE + h * 0.5, 0], [width / 2, self.BASE + h * 0.5, 0], stroke_width=0))
+                g.add(Rectangle(width=width, height=min(0.06 + 0.04 * folds, 0.3), fill_color="#d9d1b8", fill_opacity=1, stroke_width=0)
+                      .move_to([0, self.BASE + min(0.06 + 0.04 * folds, 0.3) / 2, 0]))
+            return g
+        tt = ValueTracker(0)
+        self.add(always_redraw(lambda: build(tt.get_value())))
+        drive(self, tt, sorted(m.values()) + [dur], hold=0.0)
+
+class DoublingBoom(Scene):
+    """s7 - b10 'Doubling feels slow, then suddenly enormous.' A tiny paper stack beside a huge moon; its height
+    doubles at a steady rate, so it creeps at first and then explodes. Marks: slow, enormous."""
+    BASE = -3.0
+    def construct(self):
+        self.camera.background_color = BG
+        m = load_marks() or {"slow": 1.2, "enormous": 1.9}
+        dur = float(os.environ.get("PAPER42_DURATION", 2.94))
+        self.add(_stars(3))
+        self.add(_moon(1.7, 1.3, 1.9))
+        self.add(Rectangle(width=1.2, height=0.03, fill_color="#f4efe2", fill_opacity=1, stroke_width=0).move_to([-1.6, self.BASE, 0]))  # ground line
+        def build(t):
+            u = ramp(t, 0.0, dur)
+            h = 0.12 * 2 ** (6.3 * u)                                # doubling at a constant rate: slow, then enormous
+            h = min(h, 9.0)
+            return Rectangle(width=0.7, height=h, fill_color="#f4efe2", fill_opacity=1, stroke_color="#cfc7b0", stroke_width=4) \
+                .move_to([-1.6, self.BASE + h / 2, 0])
+        tt = ValueTracker(0)
+        self.add(always_redraw(lambda: build(tt.get_value())))
+        drive(self, tt, sorted(m.values()) + [dur], hold=0.0)
