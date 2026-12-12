@@ -2,3 +2,5 @@ manim>=0.18        # Manim Community (Cairo renderer; headless-friendly). ManimG
 google-api-python-client
 google-auth-oauthlib
 pytest
+piper-tts          # offline TTS (GPL-3 engine); voice model downloaded to models/piper/ (see pipeline/voice.py)
+faster-whisper     # MIT; word timestamps for voiceover
