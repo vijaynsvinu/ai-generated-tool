@@ -1,0 +1,13 @@
+{"topic_id": "paper42", "title": "If you folded paper 42 times",
+ "beats": [
+  {"id": "b1", "text": "If you could fold a sheet of paper forty-two times, the stack would reach past the Moon.", "claims": ["moon_fold"], "visual_hint": "doodle paper folding + moon"},
+  {"id": "b2", "text": "Sounds impossible. So let's count.", "claims": [], "visual_hint": "counter 0, 0.1 mm"},
+  {"id": "b3", "text": "Paper is about a tenth of a millimeter thick. Ten folds: ten centimeters.", "claims": ["h10_cm"], "visual_hint": "stack grows"},
+  {"id": "b4", "text": "Twenty folds: a hundred and five meters.", "claims": ["h20_m"], "visual_hint": "zoom out log ruler"},
+  {"id": "b5", "text": "Twenty-seven folds, and you've passed Mount Everest.", "claims": ["everest_fold"], "visual_hint": "everest marker"},
+  {"id": "b6", "text": "Thirty: past the edge of space.", "claims": ["space_fold"], "visual_hint": "karman line"},
+  {"id": "b7", "text": "Here's the trick. Every fold adds as much height as the whole stack already has.", "claims": [], "visual_hint": "equal bars"},
+  {"id": "b8", "text": "So fold forty-two alone adds two hundred twenty thousand kilometers, as much as the first forty-one combined.", "claims": ["fold42_adds_km"], "visual_hint": "big bar"},
+  {"id": "b9", "text": "Total: four hundred forty thousand kilometers. The Moon is three hundred eighty-four thousand.", "claims": ["h42_km"], "visual_hint": "moon overshoot"},
+  {"id": "b10", "text": "Doubling feels slow, then suddenly enormous.", "claims": [], "visual_hint": "doodle close"}
+ ]}

@@ -1,0 +1,12 @@
+vendor/
+out/
+.venv/
+__pycache__/
+*.pyc
+.env
+client_secret*.json
+token*.json
+state.sqlite
+.claude/skills/vox-director
+.claude/skills/huashu-art-motion
+.claude/skills/brag*

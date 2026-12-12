@@ -1,0 +1,3 @@
+manim>=0.18        # Manim Community (Cairo renderer; headless-friendly). ManimGL is optional, see README.
+google-api-python-client
+google-auth-oauthlib
