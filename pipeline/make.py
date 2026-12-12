@@ -22,10 +22,10 @@ def main():
     for s in scenes: sh("pipeline.render_scene", str(p), s["id"], "--fps", str(a.fps))
     dur = json.loads((p / "words.json").read_text(encoding="utf-8"))["duration"]
     if not a.music_file: sh("pipeline.music", str(vo / "audio" / "music.wav"), "--duration", f"{dur + 0.05:.2f}", "--mood", a.mood)
-    sh("pipeline.sfxlib", "--all")
     if (p / "sfx_cues.json").exists(): sh("pipeline.sfx", str(p))
     else: sys.exit("missing sfx_cues.json - run the shorts-sound-design skill first (every Short gets sound effects)")
-    music = pathlib.Path(a.music_file) if a.music_file else vo / "audio" / "music.wav"
+    raw = pathlib.Path(a.music_file) if a.music_file else vo / "audio" / "music.wav"
+    music = vo / "audio" / "bed.wav"; sh("pipeline.bed", str(raw), str(music), "--dur", f"{dur + 0.05:.2f}")   # LEVEL RULE: bed at -18 LUFS
     sh("pipeline.final", str(p), "--fps", str(a.fps), "--name", a.name, "--music", str(music))
     sh("pipeline.qa", "check", str(vo / "final" / a.name), str(p / "script.json"))
     print(f"\nDONE {vo / 'final' / a.name}\nNext (only on approval): shorts-publish -> private upload")

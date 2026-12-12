@@ -20,55 +20,54 @@
   "sound": "cut_hit/sub",
   "weight": 0.45,
   "why": "stack passes the Moon - first big payoff",
-  "role": "hit_sub",
-  "align": "peak"
+  "role": "hit_sub"
  },
  {
   "at": "s2.ten",
   "sound": "pro_notify/ding_1822",
-  "weight": 0.25,
+  "weight": 0.3,
   "why": "counter reaches fold 10",
   "role": "ding"
  },
  {
   "at": "s3.twenty",
   "sound": "drip/plink",
-  "weight": 0.28,
+  "weight": 0.45,
   "why": "fold 20 milestone",
   "role": "ding"
  },
  {
   "at": "s3.reveal_105m",
   "sound": "hover_tick/ping",
-  "weight": 0.5,
+  "weight": 0.4,
   "why": "105 m label appears",
   "role": "tick"
  },
  {
   "at": "s3.twenty_seven",
   "sound": "drip/plink",
-  "weight": 0.28,
+  "weight": 0.45,
   "why": "fold 27 milestone",
   "role": "ding"
  },
  {
   "at": "s3.reveal_everest",
   "sound": "hover_tick/ping",
-  "weight": 0.5,
+  "weight": 0.4,
   "why": "Everest label appears",
   "role": "tick"
  },
  {
   "at": "s3.thirty",
   "sound": "drip/plink",
-  "weight": 0.28,
+  "weight": 0.5,
   "why": "fold 30 milestone",
   "role": "ding"
  },
  {
   "at": "s3.reveal_space",
   "sound": "shimmer/m4",
-  "weight": 0.18,
+  "weight": 0.25,
   "dur": 2.0,
   "why": "edge of space label",
   "role": "ding"
@@ -83,11 +82,9 @@
  {
   "at": "s5.has",
   "sound": "cut_hit/punch",
-  "weight": 0.3,
+  "weight": 0.4,
   "why": "x2 lands (last fold doubles everything)",
-  "role": "hit_sub",
-  "dur": 0.8,
-  "align": "peak"
+  "role": "hit_sub"
  },
  {
   "at": "s5.b8",
@@ -99,7 +96,7 @@
  {
   "at": "s5.combined",
   "sound": "pro_notify/ding_2045",
-  "weight": 0.3,
+  "weight": 0.35,
   "why": "41 folds + fold 42 add up equal",
   "role": "ding"
  },
@@ -116,13 +113,12 @@
   "sound": "sub_drop/punch",
   "weight": 0.45,
   "why": "fold 42 reached",
-  "role": "hit_sub",
-  "align": "peak"
+  "role": "hit_sub"
  },
  {
   "at": "s6.reveal_moon",
   "sound": "hover_tick/ping",
-  "weight": 0.5,
+  "weight": 0.4,
   "why": "Moon line appears",
   "role": "tick"
  },
@@ -132,8 +128,7 @@
   "dur": 2.5,
   "weight": 0.5,
   "why": "+55,000 km past the Moon callout",
-  "role": "hit_big",
-  "align": "peak"
+  "role": "hit_big"
  },
  {
   "at": "s7.enormous",
@@ -148,7 +143,6 @@
   "sound": "sub_drop/long",
   "weight": 0.4,
   "why": "closing hit",
-  "role": "hit_sub",
-  "align": "peak"
+  "role": "hit_sub"
  }
 ]

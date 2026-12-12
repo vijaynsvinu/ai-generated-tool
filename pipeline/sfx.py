@@ -1,5 +1,5 @@
 """Build one sound-effects track from a cue sheet.
-python -m pipeline.sfx pilots/<topic>   (reads <topic>/sfx_cues.json + scenes.json; writes video_out/audio/sfx.wav + sfx_log.json)
+python -m pipeline.sfx pilots/<topic> [--real]   (default = earshot bank, the sound the user approved; --real = Openverse recordings) (reads <topic>/sfx_cues.json + scenes.json; writes video_out/audio/sfx.wav + sfx_log.json)
 
 sfx_cues.json: [{"at": "s3.reveal_105m", "dt": 0.0, "sound": "hover_tick/ping", "weight": 0.4, "align": "start|peak", "dur": null, "why": "label appears"}]
   at   = "<scene id>.<mark name>" or "<scene id>.start" (times follow scenes.json, so retiming never breaks sync)
@@ -22,7 +22,7 @@ def render(sound, seed, dur, out):
     if r.returncode: raise RuntimeError(f"earshot failed for {sound}: {r.stderr[-300:]}")
     return json.loads(r.stdout) if r.stdout.strip().startswith("{") else {}
 
-def build(pilot, total=None):
+def build(pilot, total=None, prefer="bank"):
     p = pathlib.Path(pilot); scenes = json.loads((p / "scenes.json").read_text(encoding="utf-8"))
     cues = json.loads((p / "sfx_cues.json").read_text(encoding="utf-8"))
     total = total or scenes[-1]["end"]; vo = p / "video_out"; cache = vo / "sfx"; cache.mkdir(parents=True, exist_ok=True)
@@ -30,7 +30,7 @@ def build(pilot, total=None):
     for i, c in enumerate(cues):
         t = resolve(scenes, c["at"]) + c.get("dt", 0.0)
         role = c.get("role"); man = sfxlib.load_manifest()
-        if role and role in man and (sfxlib.LIB / man[role]["file"]).exists():        # real recording (preferred)
+        if prefer == "real" and role and role in man and (sfxlib.LIB / man[role]["file"]).exists():        # real recording (preferred)
             x, sr = sf.read(str(sfxlib.LIB / man[role]["file"]), always_2d=True); src = f"real:{role}:{man[role]['file']}"
             if c.get("dur"): x = x[:int(c["dur"] * sr)].copy(); k = min(int(0.03 * sr), len(x) // 4); x[-k:] *= np.linspace(1, 0, k)[:, None]
         else:                                                                           # fallback: earshot bank
@@ -49,6 +49,6 @@ def build(pilot, total=None):
     return out, log
 
 if __name__ == "__main__":
-    out, log = build(sys.argv[1])
+    out, log = build(sys.argv[1], prefer="real" if "--real" in sys.argv else "bank")
     for l in log: print(f"{l['t']:7.2f}s  {l['sound']:24s} w={l['weight']}  {l['why']}")
     print(out)

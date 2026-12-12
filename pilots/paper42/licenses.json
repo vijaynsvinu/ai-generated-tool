@@ -61,12 +61,12 @@
    "source": "freesound"
   }
  },
- "sfx_note": "licence as reported by Openverse API; not re-verified on source pages; all CC0 so no credit required",
+ "sfx_note": "Default SFX = earshot 1.0.0 bank (user-approved). Openverse real-recording library (assets/sfx_manifest.json, all CC0) is optional A/B only.",
  "music_candidates": {
-  "parallel_universe": "Parallel Universe, Andrewkn, CC0, https://freesound.org/ (Openverse id 4c140c7e)",
+  "parallel_universe": "Parallel Universe, Andrewkn, CC0, Openverse id 4c140c7e (layered in variant B, solo in C)",
   "ambience04": "ambience04.wav, yewbic, CC0, https://freesound.org/people/yewbic/sounds/36043",
   "spacedrone3": "spacedrone3.wav, Elektrocell, CC0, https://freesound.org/people/Elektrocell/sounds/20705",
   "synth": "pipeline/music.py --mood surreal, original"
  },
- "music_chosen": "PENDING user choice"
+ "music_chosen": "PENDING user choice among final_A/B/C"
 }
