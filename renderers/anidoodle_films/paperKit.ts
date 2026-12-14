@@ -7,6 +7,9 @@ export const ease = (x: number) => { const t = clamp(x); return t * t * (3 - 2 *
 export const span = (f: number, a: number, b: number) => ease((f - a) / Math.max(1, b - a));
 export const boil = (f: number) => Math.floor(f / 6);          // lines redraw 10x a second: a drawn, living edge
 
+// captions own the band below y=1270 px: art is scaled to 0.84 and lifted 125 px (the backdrop stays full frame)
+export function stage(c: Ctx) { c.translate(540, 960 - 125); c.scale(0.84, 0.84); c.translate(-540, -960); }
+
 export function backdrop(c: Ctx, W: number, H: number, f: number) {
   const g = c.createRadialGradient(W * 0.5, H * 0.3, 60, W * 0.5, H * 0.45, H * 0.75);
   g.addColorStop(0, "#1a2338"); g.addColorStop(1, BG);

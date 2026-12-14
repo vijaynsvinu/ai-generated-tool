@@ -12,7 +12,7 @@ def sh(*cmd):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("pilot"); ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--mood", default="surreal"); ap.add_argument("--skip-voice", action="store_true")
-    ap.add_argument("--name", default="final.mp4"); ap.add_argument("--music-file", default=None); ap.add_argument("--look", default="classic", choices=["classic", "enhanced"]); a = ap.parse_args()
+    ap.add_argument("--name", default="final.mp4"); ap.add_argument("--music-file", default=None); ap.add_argument("--caption-style", default="bold", choices=["bold", "pill", "editorial"]); ap.add_argument("--look", default="classic", choices=["classic", "enhanced"]); a = ap.parse_args()
     p = pathlib.Path(a.pilot); vo = p / "video_out"
     if not a.skip_voice: sh("pipeline.voice", str(p / "script.json"))
     sh("pipeline.timing", str(p))
@@ -24,7 +24,7 @@ def main():
     else: sys.exit("missing sfx_cues.json - run the shorts-sound-design skill first (every Short gets sound effects)")
     raw = pathlib.Path(a.music_file) if a.music_file else vo / "audio" / "music.wav"
     music = vo / "audio" / "bed.wav"; sh("pipeline.bed", str(raw), str(music), "--dur", f"{dur + 0.05:.2f}")   # LEVEL RULE: bed at -18 LUFS
-    sh("pipeline.final", str(p), "--fps", str(a.fps), "--name", a.name, "--music", str(music))
+    sh("pipeline.final", str(p), "--fps", str(a.fps), "--name", a.name, "--music", str(music), "--caption-style", a.caption_style)
     sh("pipeline.qa", "check", str(vo / "final" / a.name), str(p / "script.json"))
     print(f"\nDONE {vo / 'final' / a.name}\nNext (only on approval): shorts-publish -> private upload")
 

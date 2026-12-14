@@ -12,11 +12,17 @@ All times are seconds from the start of the scene.
 import json, math, os
 from types import SimpleNamespace
 from manim import *
+import numpy as np
 from facts import height_m, facts, EVEREST_M, KARMAN_KM, MOON_KM
 
 config.pixel_width, config.pixel_height = 1080, 1920
 config.frame_width, config.frame_height = 9, 16
 config.frame_rate = int(os.environ.get("PAPER42_FPS", 30))   # 60 for smoother motion; the -q flag does NOT change this
+# LAYOUT: captions own the band below y=1270 px, so scenes are zoomed out to 0.84 and lifted 125 px.
+_S, _LIFT = 0.84, 125
+config.frame_width, config.frame_height = 9 / _S, 16 / _S
+def _layout(self): self.camera.frame_center = np.array([0.0, -_LIFT / (_S * 120), 0.0])
+Scene.setup = _layout
 BG = "#0b0f1a"
 # Safe zone: 12%..78% of frame height, measured from the top (frame is 16 units tall)
 SAFE_TOP = 8 - 0.12 * 16     # +6.08

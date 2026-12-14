@@ -2,13 +2,14 @@
 import { Ctx, Env, rng } from "./core";
 import { Film } from "./film";
 import { backdrop, sketch, hatch, moon, span, clamp } from "./paperKit";
+import { stage } from "./paperKit";
 import { DATA } from "./paperData";
 
 const { fps: FPS, frames: N, marks: M } = DATA;
 
 const draw = (c: Ctx, f: number, env: Env) => {
   const W = env.W * env.scale, H = env.H * env.scale;
-  c.save(); backdrop(c, W, H, f); c.scale(env.scale, env.scale);
+  c.save(); backdrop(c, W, H, f); c.scale(env.scale, env.scale); stage(c);
   const big = Math.round((M.enormous ?? 1.8) * FPS);
   const shake = f >= big && f < big + 30 ? (1 - (f - big) / 30) * 16 : 0;
   const r = rng(f + 3); c.translate((r() - 0.5) * shake, (r() - 0.5) * shake);

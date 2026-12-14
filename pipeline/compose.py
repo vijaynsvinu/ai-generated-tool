@@ -6,7 +6,7 @@ def run(cmd):
     if r.returncode:
         raise RuntimeError(f"ffmpeg failed ({r.returncode}): {r.stderr[-800:]}")
 
-def compose(clips, voice, out, music=None, captions_ass=None, fps=30, sfx=None):
+def compose(clips, voice, out, music=None, captions_ass=None, fps=30, sfx=None, captions_video=None, captions_y=0):
     out = pathlib.Path(out); out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
         norm = []
@@ -24,6 +24,9 @@ def compose(clips, voice, out, music=None, captions_ass=None, fps=30, sfx=None):
         mi, si = (2 if music else None), (3 if (music and sfx) else (2 if sfx else None))
         vf = f"subtitles={captions_ass}" if captions_ass else "null"
         parts = []
+        if captions_video:   # transparent word-animation band (pipeline/captions.py)
+            ci = 2 + bool(music) + bool(sfx); cmd += ["-i", str(captions_video)]
+            parts += [f"[0:v][{ci}:v]overlay=0:{captions_y}:eof_action=pass[vout]"]
         if music:   # music ~18 dB under the voice and ducks further while the voice speaks (sidechain)
             parts += ["[1:a]asplit=2[v][vs]", f"[{mi}:a]volume=0.45[m0]",
                       "[m0][vs]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[m]"]
@@ -32,7 +35,7 @@ def compose(clips, voice, out, music=None, captions_ass=None, fps=30, sfx=None):
         mix = ["[v]"] + (["[m]"] if music else [])
         if sfx: parts += [f"[{si}:a]volume=1.0[fx]"]; mix += ["[fx]"]
         parts += ["".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-14:TP=-1.5[a]"]
-        cmd += ["-filter_complex", ";".join(parts), "-vf", vf, "-map", "0:v", "-map", "[a]",
+        cmd += ["-filter_complex", ";".join(parts), *([] if captions_video else ["-vf", vf]), "-map", "[vout]" if captions_video else "0:v", "-map", "[a]",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "20",
                 "-c:a", "aac", "-b:a", "160k", "-shortest", str(out)]
         run(cmd)

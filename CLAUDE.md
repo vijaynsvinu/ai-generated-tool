@@ -23,3 +23,4 @@ Automation (user wants "pick the idea, get the video"):
 - Generated files are disposable: after approval keep only the final video (`python -m pipeline.clean pilots/<topic> --keep <final>.mp4 --yes`).
 - Every finished video ships with a title, description with sources (`metadata.json`) and a thumbnail; generate them without being asked.
 - Titles/descriptions: formatted with emojis (style in skill `shorts-publish`); deliver them as `metadata.txt` via `python -m pipeline.metadata`.
+- Captions: skill `shorts-captions` (animated, centre y=1345, clear of the Shorts UI; visuals must end above y=1270).

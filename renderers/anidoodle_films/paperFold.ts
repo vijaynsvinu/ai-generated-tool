@@ -2,6 +2,7 @@
 import { Ctx, Env, rng } from "./core";
 import { Film } from "./film";
 import { backdrop, sketch, hatch, moon, span, INK } from "./paperKit";
+import { stage } from "./paperKit";
 import { DATA } from "./paperData";
 
 const { fps: FPS, frames: N, marks: M } = DATA;
@@ -9,7 +10,7 @@ const at = (k: string, d: number) => Math.round((M[k] ?? d) * FPS);
 
 const draw = (c: Ctx, f: number, env: Env) => {
   const W = env.W * env.scale, H = env.H * env.scale;
-  c.save(); backdrop(c, W, H, f); c.scale(env.scale, env.scale);
+  c.save(); backdrop(c, W, H, f); c.scale(env.scale, env.scale); stage(c);
   const fold = at("fold", 0.4), times = at("times", 2.4), past = at("moon", 4.2);
   const launch = span(f, times, past);
   const cam = launch * 320;                                      // the camera climbs with the stack
