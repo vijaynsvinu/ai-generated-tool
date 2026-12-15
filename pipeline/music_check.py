@@ -43,6 +43,21 @@ def chain(voice, music, out):
 
 def db(p): return 10 * np.log10(max(p, 1e-12))
 
+def levels(words, voice, music):
+    """Voice vs ducked music, through the compose.py chain. Also used by review.py on the approved bed (no cue plan needed)."""
+    with tempfile.TemporaryDirectory() as t:
+        mix = pathlib.Path(t) / "mix.wav"; chain(voice, music, mix)
+        x, v = read_wav(mix), read_wav(voice)
+    n = min(len(x), len(v)); x, v = x[:n], v[:n]
+    mask = windows(words, n / SR)[:n]
+    Pm_s, Pv_s = (x[mask] ** 2).mean(), (v[mask] ** 2).mean()
+    Pmusic_s = max(Pm_s - Pv_s, 1e-12)
+    out = {"voice_over_music_db": float(db(Pv_s) - db(Pmusic_s)), "gap_dbfs": None, "gap_lift_db": None}
+    gap = ~mask; gap[:int(0.2 * SR)] = False; gap[-int(0.2 * SR):] = False
+    if gap.sum() > 0.3 * SR:
+        lvl = db((x[gap] ** 2).mean()); out["gap_dbfs"], out["gap_lift_db"] = float(lvl), float(lvl - db(Pmusic_s))
+    return out
+
 def check(pilot):
     p = pathlib.Path(pilot); aud = p / "video_out" / "audio"
     plan = json.loads((aud / "music_plan.json").read_text())
@@ -57,21 +72,14 @@ def check(pilot):
         ok &= good; res.append((f"cue {c['kind']} @ {c['t']:.2f}s", f"onset error {err:.0f} ms" if err is not None else "no onset found", good))
     pk = float(np.abs(m).max()); good = pk < 0.95; ok &= good; res.append(("peak", f"{pk:.2f}", good))
     if voice.exists():
-        with tempfile.TemporaryDirectory() as t:
-            mix = pathlib.Path(t) / "mix.wav"; chain(voice, music, mix)
-            x, v = read_wav(mix), read_wav(voice); n = min(len(x), len(v)); x, v = x[:n], v[:n]
-            mask = windows(words, n / SR)[:n]
-            Pm_s, Pv_s = (x[mask] ** 2).mean(), (v[mask] ** 2).mean()
-            Pmusic_s = max(Pm_s - Pv_s, 1e-12)
-            ratio = db(Pv_s) - db(Pmusic_s); good = 12 <= ratio <= 24; ok &= good
-            res.append(("music under voice", f"voice is {ratio:.1f} dB above music (need 12-24: clear voice, music not buried)", good))
-            gap = ~mask; gap[:int(0.2 * SR)] = False; gap[-int(0.2 * SR):] = False
-            if gap.sum() > 0.3 * SR:
-                Pg = (x[gap] ** 2).mean(); lvl = db(Pg); lift = lvl - db(Pmusic_s)
-                good = lvl > -50 and lift >= 3; ok &= good
-                res.append(("music in gaps", f"{lvl:.1f} dBFS, {lift:+.1f} dB vs under speech", good))
-            else:
-                res.append(("music in gaps", "no gaps longer than 0.3 s to measure", True))
+        lv = levels(words, voice, music)
+        good = 12 <= lv["voice_over_music_db"] <= 24; ok &= good
+        res.append(("music under voice", f"voice is {lv['voice_over_music_db']:.1f} dB above music (need 12-24: clear voice, music not buried)", good))
+        if lv["gap_dbfs"] is not None:
+            good = lv["gap_dbfs"] > -50 and lv["gap_lift_db"] >= 3; ok &= good
+            res.append(("music in gaps", f"{lv['gap_dbfs']:.1f} dBFS, {lv['gap_lift_db']:+.1f} dB vs under speech", good))
+        else:
+            res.append(("music in gaps", "no gaps longer than 0.3 s to measure", True))
     else:
         res.append(("voice check", "voice.wav not found, skipped", True))
     for k, msg, g in res: print(f"[{'PASS' if g else 'FAIL'}] {k}: {msg}")

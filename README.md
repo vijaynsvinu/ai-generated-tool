@@ -56,3 +56,6 @@ Tested: pilot facts, `pipeline/compose.py`, `pipeline/qa.py` (synthetic clips). 
 
 ## Music (shorts-music)
 `python -m pipeline.music_plan pilots/<topic>` -> approve the cue table -> `python -m pipeline.music_arc pilots/<topic>` -> `python -m pipeline.music_check pilots/<topic>` -> listen to the final mix. `pipeline.make` keeps the approved surreal bed by default; `--score arc` runs this planned score instead. Measured, not heard: a person must listen.
+
+## Review loop (shorts-review)
+`python -m pipeline.loop pilots/<topic> --video <rendered mp4>` measures the video and writes contact sheets; Claude reads them, scores them in `judged.json`, and each further `python -m pipeline.loop pilots/<topic>` applies at most 3 fixes and re-reviews. It ends at "ready for human review", never "approved". Locks: `pilots/<topic>/approved.json` and `"approved": true` on a scene. Details: skill `shorts-review`.

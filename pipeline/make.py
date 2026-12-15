@@ -3,19 +3,21 @@
 Steps (sound design = skill shorts-sound-design; sfx_cues.json must exist): voice+word timestamps -> scene timings -> render every scene (manim / anidoodle / huashu; --look enhanced) -> music -> captions+mix -> QA.
 --score bed (default) is the approved surreal bed; --score arc is the planned energetic score of the shorts-music skill, measured by music_check.
 Not automated (done by Claude beforehand): research, script.json, writing the topic's manim scenes + sync specs."""
-import argparse, json, pathlib, subprocess, sys
+import argparse, json, pathlib, subprocess, sys, time
+from pipeline import progress
 
 def sh(*cmd):
-    print("\n$", " ".join(cmd), flush=True)
+    progress.say("START " + " ".join(cmd)); t0 = time.time()
     r = subprocess.run([sys.executable, "-W", "ignore", "-m", *cmd])
     if r.returncode: sys.exit(f"step failed: {' '.join(cmd)}")
+    progress.say(f"DONE  {cmd[0]}{' ' + cmd[2] if cmd[0] == 'pipeline.render_scene' else ''} in {time.time() - t0:.0f}s")
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("pilot"); ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--mood", default="surreal"); ap.add_argument("--skip-voice", action="store_true")
     ap.add_argument("--score", default="bed", choices=["bed", "arc"])
     ap.add_argument("--name", default="final.mp4"); ap.add_argument("--music-file", default=None); ap.add_argument("--caption-style", default="bold", choices=["bold", "pill", "editorial"]); ap.add_argument("--look", default="classic", choices=["classic", "enhanced"]); a = ap.parse_args()
-    p = pathlib.Path(a.pilot); vo = p / "video_out"
+    p = pathlib.Path(a.pilot); vo = p / "video_out"; progress.to_file(vo / "progress.log")
     if not a.skip_voice: sh("pipeline.voice", str(p / "script.json"))
     sh("pipeline.timing", str(p))
     scenes = json.loads((p / "scenes.json").read_text(encoding="utf-8"))
