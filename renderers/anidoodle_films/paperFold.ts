@@ -13,7 +13,7 @@ const draw = (c: Ctx, f: number, env: Env) => {
   c.save(); backdrop(c, W, H, f); c.scale(env.scale, env.scale); stage(c);
   const fold = at("fold", 0.4), times = at("times", 2.4), past = at("moon", 4.2);
   const launch = span(f, times, past);
-  const cam = launch * 320;                                      // the camera climbs with the stack
+  const cam = launch * 130;                                      // the camera climbs with the stack; capped so the stack base stays above y=1270 (captions own the band below)
   moon(c, 540, 430 + cam * 0.55, 150, f);
   c.translate(0, cam);
   const baseY = 1330;
@@ -39,7 +39,7 @@ const draw = (c: Ctx, f: number, env: Env) => {
     for (let y = baseY - 14; y > y0 + 6; y -= 26) { c.strokeStyle = "#8d8469"; c.lineWidth = 2; c.beginPath(); c.moveTo(x0 + 5, y); c.lineTo(x0 + w - 5, y - 2); c.stroke(); }
     const r = rng(Math.floor(f / 3) + 2);                        // speed lines
     c.strokeStyle = "rgba(241,233,210,0.55)"; c.lineWidth = 4; c.lineCap = "round";
-    for (let i = 0; i < 14; i++) { const side = i % 2 ? 1 : -1, x = 540 + side * (w / 2 + 24 + r() * 150), y = y0 + r() * h * 0.9, len = 40 + launch * 150 * r(); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + len); c.stroke(); }
+    for (let i = 0; i < 14; i++) { const side = i % 2 ? 1 : -1, x = 540 + side * (w / 2 + 24 + r() * 150), y = y0 + r() * h * 0.9, len = Math.min(40 + launch * 150 * r(), baseY - y); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + len); c.stroke(); }
   }
   c.translate(0, -cam);
   const stamp = span(f, times - 6, times + 10);                  // "x42" lands on "times"

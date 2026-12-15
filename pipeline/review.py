@@ -51,7 +51,7 @@ def decode(path, sr=SR):
 
 def tokens(words):
     """[(token, time)] with number words and digits made comparable: 'forty-two' == '42', '440,000' == '440000'."""
-    split = [{**w, "word": part} for w in words for part in w["word"].replace("-", " ").split()]
+    split = [{"start": w["start"], "end": w.get("end", w["start"]), "word": part} for w in words for part in w["word"].replace("-", " ").split()]
     out = [(re.sub(r"[^a-z0-9]", "", w["word"].lower()), w["start"]) for w in captions.digits(split)]
     return [t for t in out if t[0]]
 
