@@ -1,0 +1,47 @@
+{
+ "how_many_earths_fit_across_t": {
+  "features": {
+   "title": "☀️ 109 Earths Fit Across the Sun 🌍 (It Gets Wilder)",
+   "length_s": 37.4,
+   "words": 112,
+   "hook_emotion": "neutral",
+   "hook_type": "statement",
+   "emotions_used": [
+    "neutral"
+   ],
+   "voice_tone": null,
+   "voice_speaker": 0,
+   "pace_wpm": null,
+   "music_style": null,
+   "scenes": 7,
+   "has_3d": false,
+   "thumbnail_big": "109x"
+  }
+ },
+ "paper42": {
+  "features": {
+   "title": "📄 Fold Paper 42 Times and You'd Pass the Moon 🌕",
+   "length_s": 40.5,
+   "words": 106,
+   "hook_emotion": "hook",
+   "hook_type": "statement",
+   "emotions_used": [
+    "awe",
+    "excited",
+    "hook",
+    "hush",
+    "neutral",
+    "playful",
+    "warm",
+    "wonder"
+   ],
+   "voice_tone": null,
+   "voice_speaker": 0,
+   "pace_wpm": null,
+   "music_style": null,
+   "scenes": 6,
+   "has_3d": false,
+   "thumbnail_big": null
+  }
+ }
+}

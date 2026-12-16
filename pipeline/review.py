@@ -16,7 +16,7 @@ from pipeline import progress
 from pipeline.progress import say
 
 RUBRIC = ("visual_clarity", "readability", "motion", "hierarchy", "consistency", "safe_zones")
-EXTRA = ("explanation", "ending")      # optional story scores (skill shorts-review-story): counted in the mean when the reviewer gives them
+EXTRA = ("explanation", "ending", "hook", "variety", "depth")      # optional story scores (skill shorts-review-story): counted in the mean when the reviewer gives them
 SEVERITY = ("blocker", "major", "minor")
 PENALTY = {"blocker": 20, "major": 5, "minor": 1}      # measured issues only; judged ones are already inside the rubric scores
 SAFE_TOP, SAFE_BOTTOM = 0.12 * 1920, 0.78 * 1920
@@ -144,6 +144,10 @@ def speech_checks(pilot, video):
             if w > med * BEAT_SPREAD and w > PACE_WPM[1]:
                 out.append(issue(t, "major" if w > med * 1.5 else "minor", f"beat {i} is read at {w:.0f} wpm while the typical beat is {med:.0f}: it will sound rushed next to the others",
                                  "voice tone/pace (suggest-only)", check="beat_pace"))
+    emos = [x.get("emotion") or "neutral" for x in words["beats"]]; m["emotions"] = emos
+    if len(emos) >= 6 and len(set(emos)) < 3:
+        out.append(issue(0, "minor", f"the narration is delivered in {len(set(emos))} manner(s) ({', '.join(sorted(set(emos)))}): give each beat an emotion (hook / wonder / awe / hush / excited ...) so it does not sound monotone",
+                         "script beat emotion + re-voice (suggest-only)", check="emotion"))
     dur = float(json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_format", "-of", "json", str(video)], capture_output=True, text=True).stdout)["format"]["duration"])
     tail = dur - words["words"][-1]["end"] if words["words"] else 9.0
     m["tail_after_last_word_s"] = round(tail, 2)

@@ -24,17 +24,32 @@ PROFILES = {
     "legacy":    dict(length_scale=1.20, gap=0.30, sentence=0.25, noise_w=0.90, clause=0.0, target_wpm=None, tail=0.0),
 }
 DEFAULT_TONE = "curious"
+# Per-beat emotion (script.json beat "emotion"). libritts_r has no emotion control, so emotion is made from what Piper does expose:
+# pace (pace < 1 = slower, more weight), noise (variation in intonation: higher = livelier, lower = flatter/graver), noise_w (rhythm
+# variation) and a breath before the beat. Honest limit: this is a change of delivery, not acting; a human has to listen.
+EMOTIONS = {
+    "neutral": dict(pace=1.00, noise=0.667, noise_w=None, pause=0.00),
+    "hook":    dict(pace=1.05, noise=0.85,  noise_w=1.00, pause=0.00),   # fast, lively opening line
+    "awe":     dict(pace=0.90, noise=0.80,  noise_w=0.95, pause=0.30),   # slower with a breath before the big reveal
+    "wonder":  dict(pace=0.95, noise=0.85,  noise_w=1.00, pause=0.20),
+    "excited": dict(pace=1.08, noise=0.95,  noise_w=1.05, pause=0.05),
+    "urgent":  dict(pace=1.10, noise=0.80,  noise_w=0.95, pause=0.00),
+    "warm":    dict(pace=0.97, noise=0.70,  noise_w=0.85, pause=0.10),
+    "serious": dict(pace=0.92, noise=0.50,  noise_w=0.70, pause=0.15),   # flatter and graver
+    "playful": dict(pace=1.04, noise=0.95,  noise_w=1.05, pause=0.05),
+    "hush":    dict(pace=0.85, noise=0.50,  noise_w=0.80, pause=0.35),   # slow, low variation: the quiet line before the payoff
+}
 AUDITION_SPEAKERS = (0, 130, 310, 520, 780)
 AUDITION_TEXT = "A light year is the distance light travels in one year. That is nearly ten trillion kilometres, and it is still only a small step across space."
 
 
-def synth_beat(voice, text, speaker, length_scale, noise_w, sentence):
+def synth_beat(voice, text, speaker, length_scale, noise_w, sentence, noise=None):
     import io
     from piper_tts.config import SynthesisConfig
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
         voice.synthesize_wav(text.replace("-", " "), w, SynthesisConfig(speaker_id=speaker, length_scale=length_scale,
-                                                      noise_w_scale=noise_w, sentence_silence=sentence))
+                                                      noise_w_scale=noise_w, sentence_silence=sentence, noise_scale=noise))
     buf.seek(0)
     with wave.open(buf, "rb") as r:
         sr = r.getframerate()
@@ -51,11 +66,12 @@ def clauses(text, min_words=3):
     return out
 
 
-def synth_text(voice, text, speaker, scale, prof):
+def synth_text(voice, text, speaker, scale, prof, emo=None):
     """One beat as speech: clauses synthesised separately and joined with a short breath (prof['clause'] seconds)."""
     pieces = clauses(text) if prof["clause"] else [text]; sr, chunks = None, []
     for i, piece in enumerate(pieces):
-        sr, pcm = synth_beat(voice, piece, speaker, scale, prof["noise_w"], prof["sentence"])
+        e = emo or EMOTIONS["neutral"]
+        sr, pcm = synth_beat(voice, piece, speaker, scale, e["noise_w"] or prof["noise_w"], prof["sentence"], e["noise"])
         if i: chunks.append(np.zeros(int(prof["clause"] * sr), dtype=np.int16))
         chunks.append(tidy(pcm, sr, max(0.3, prof["sentence"] + 0.08)) if prof["clause"] else pcm)
     return sr, np.concatenate(chunks)
@@ -138,20 +154,27 @@ def synth_all(voice, beats, speaker, prof, scale, fit=None):
     out = []
     for b in beats:
         n = len(b["text"].replace("-", " ").split()); sc = scale
+        emo = EMOTIONS[b.get("emotion") or "neutral"]; sp = b.get("speaker", speaker)    # a beat may change speaker only for a quoted voice
+        goal = fit * emo["pace"] if fit else None
         for attempt in range(3):
-            sr, pcm = synth_text(voice, b["text"], speaker, sc, prof)
+            sr, pcm = synth_text(voice, b["text"], sp, sc, prof, emo)
             pcm = tidy(pcm, sr, max(0.3, prof["sentence"] + 0.08))
-            if not fit or attempt == 2: break
+            if not goal or attempt == 2: break
             beat_wpm = n / (len(pcm) / sr) * 60
-            if fit * 0.9 <= beat_wpm <= fit * 1.1: break
-            sc = round(min(MAX_SCALE, max(1.05, sc * beat_wpm / fit)), 3)       # slower when too fast, faster when too slow
+            if goal * 0.9 <= beat_wpm <= goal * 1.1: break
+            sc = round(min(MAX_SCALE, max(1.05, sc * beat_wpm / goal)), 3)       # slower when too fast, faster when too slow
         out.append((sr, pcm))
     return out
 
 
+def gap_before(beats, i, gap):
+    """Silence before beat i: the profile's gap plus the breath its emotion asks for (awe, hush: a pause before the reveal)."""
+    return gap + EMOTIONS[beats[i].get("emotion") or "neutral"]["pause"]
+
+
 def wpm_of(parts, beats, gap):
     words = sum(len(b["text"].replace("-", " ").split()) for b in beats)
-    secs = sum(len(p) / sr for sr, p in parts) + gap * (len(parts) - 1)
+    secs = sum(len(p) / sr for sr, p in parts) + sum(gap_before(beats, i, gap) for i in range(1, len(parts)))
     return words / secs * 60
 
 
@@ -165,6 +188,13 @@ def audition(a):
         with wave.open(str(out / f"speaker_{sp}.wav"), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(tidy(pcm, sr).tobytes())
         print(f"  wrote {out / f'speaker_{sp}.wav'}")
+    # the same line in every emotion, in the first speaker: hear what "awe" or "hush" actually changes
+    sp0 = a.speaker if a.speaker is not None else 0
+    for name, e in EMOTIONS.items():
+        sr, pcm = synth_beat(voice, AUDITION_TEXT, sp0, prof["length_scale"] / e["pace"], e["noise_w"] or prof["noise_w"], prof["sentence"], e["noise"])
+        with wave.open(str(out / f"emotion_{name}.wav"), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(tidy(pcm, sr).tobytes())
+    print(f"  wrote {len(EMOTIONS)} emotion samples (emotion_<name>.wav) for speaker {sp0}")
     print(f"\nListen, then pick one:  python -m pipeline.voice <script.json> --speaker N   (or save it for all new videos: put {{\"speaker\": N}} in .studio/prefs.json)")
 
 
@@ -205,8 +235,10 @@ def main():
     print(f"voice: tone={tone} speaker={speaker} base length_scale={scale} (each beat fitted to about {target or 'n/a'} wpm), overall pace about {wpm:.0f} wpm, {prof['gap']:.2f}s between beats, {prof['tail']:.1f}s of silence after the last word")
 
     chunks, words, beats, t0 = [], [], [], 0.0
-    for b, (sr, pcm) in zip(script["beats"], parts):
+    for bi, (b, (sr, pcm)) in enumerate(zip(script["beats"], parts)):
         dur = len(pcm) / sr
+        if bi:
+            gap_s = gap_before(script["beats"], bi, prof["gap"]); chunks.append(np.zeros(int(gap_s * sr), dtype=np.int16)); t0 += gap_s
         # Whisper needs 16 kHz mono float32. A raw array is assumed to already be 16 kHz, so feeding Piper's
         # 22.05 kHz audio directly would stretch every timestamp by 1.378x. Resample with ffmpeg.
         wav16 = resample_16k(pcm, sr)
@@ -222,13 +254,12 @@ def main():
             miss = [x["word"] for x in beat_words if not x["matched"]]
             print(f"  note: {b['id']}: {len(miss)} word(s) had no match in Whisper's transcript, timing interpolated: {miss}")
         words += beat_words
-        beats.append({"id": b["id"], "start": round(t0, 3), "end": round(t0 + dur, 3)})
+        beats.append({"id": b["id"], "start": round(t0, 3), "end": round(t0 + dur, 3), "emotion": b.get("emotion") or "neutral"})
         chunks.append(pcm)
-        chunks.append(np.zeros(int(prof["gap"] * sr), dtype=np.int16))
-        t0 += dur + prof["gap"]
+        t0 += dur
 
-    speech_end = t0 - prof["gap"]
-    audio = np.concatenate(chunks[:-1] + [np.zeros(int(prof["tail"] * sr), dtype=np.int16)])   # the closing silence: the video must not end on the last word
+    speech_end = t0
+    audio = np.concatenate(chunks + [np.zeros(int(prof["tail"] * sr), dtype=np.int16)])   # the closing silence: the video must not end on the last word
     out.mkdir(parents=True, exist_ok=True)
     audio_dir = Path(a.audio_out) if a.audio_out else out / "video_out" / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)

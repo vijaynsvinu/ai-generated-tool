@@ -186,3 +186,33 @@ def test_loop_can_add_a_sound_effect_but_not_on_top_of_another(pilot):
     stages, said = loop.apply_fix(pilot, {"op": "sfx_add", "cue": new}, st)
     assert stages == ["sfx", "final"] and json.loads((pilot / "sfx_cues.json").read_text(encoding="utf-8"))[-1]["weight"] == 0.5
     with pytest.raises(loop.Refused, match="within 0.4s"): loop.apply_fix(pilot, {"op": "sfx_add", "cue": new}, st)
+
+
+def test_beat_emotions_are_validated_and_add_a_breath_before_the_beat(pilot):
+    from pipeline import voice
+    s = json.loads((pilot / "script.json").read_text(encoding="utf-8"))
+    for b in s["beats"]: b.pop("emotion", None)
+    (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8")
+    with pytest.raises(studio.StageError, match="emotion"): studio.check_script(pilot, "paper42")
+    s["beats"][0]["emotion"] = "sparkly"; (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8")
+    with pytest.raises(studio.StageError, match="sparkly"): studio.check_script(pilot, "paper42")
+    beats = [{"emotion": "neutral"}, {"emotion": "awe"}, {"emotion": "hush"}]
+    assert voice.gap_before(beats, 1, 0.5) == pytest.approx(0.8) and voice.gap_before(beats, 2, 0.5) == pytest.approx(0.85)
+
+
+def test_metadata_must_carry_thumbnail_text_and_the_thumbnail_and_ab_log_work(pilot, tmp_path, monkeypatch):
+    from pipeline import abtest, thumbnail
+    m = json.loads((pilot / "metadata.json").read_text(encoding="utf-8")); m.pop("thumbnail", None)
+    (pilot / "metadata.json").write_text(json.dumps(m), encoding="utf-8")
+    with pytest.raises(studio.StageError, match="thumbnail"): studio.check_metadata(pilot, "paper42")
+    m["thumbnail"] = {"big": "42 folds", "small": "to the Moon"}; (pilot / "metadata.json").write_text(json.dumps(m), encoding="utf-8")
+    studio.check_metadata(pilot, "paper42")
+    assert thumbnail.texts(pilot, m) == ("42 FOLDS", "TO THE MOON")
+    from PIL import Image
+    img = thumbnail.design(Image.new("RGB", (1080, 1920), (20, 60, 160)), "109X", "EARTHS FIT ACROSS THE SUN")
+    assert img.size == (1080, 1920) and thumbnail.design(Image.new("RGB", (1080, 1920)), "1", "x", "landscape").size == (1280, 720)
+    monkeypatch.setattr(abtest, "LOG", tmp_path / "ab.json")
+    f = abtest.features(pilot); assert f["has_3d"] is False and f["hook_emotion"] == "hook"
+    abtest.cmd_log(type("A", (), {"pilot": str(pilot), "video_id": None})())
+    abtest.cmd_stats(type("A", (), {"topic": str(pilot), "views": 10, "retention": 70.0, "swipe_away": None, "likes": None, "subs": None})())
+    assert abtest.load()["paper42"]["stats"]["retention"] == 70.0

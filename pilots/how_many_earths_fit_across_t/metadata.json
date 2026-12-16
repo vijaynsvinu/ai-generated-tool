@@ -9,5 +9,9 @@
   "astronomy"
  ],
  "categoryId": "27",
- "ai_disclosure": true
+ "ai_disclosure": true,
+ "thumbnail": {
+  "big": "109x",
+  "small": "Earths fit across the Sun"
+ }
 }

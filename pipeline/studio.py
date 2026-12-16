@@ -194,6 +194,10 @@ def check_script(pilot, pid):
     if s.get("topic_id") != pid: raise StageError(f"topic_id must be '{pid}'")
     tone = (s.get("voice") or {}).get("tone")
     if tone is not None and tone not in voice.PROFILES: raise StageError(f"voice.tone '{tone}' is not one of {sorted(voice.PROFILES)}")
+    emos = [b.get("emotion") for b in beats]
+    badE = sorted({e for e in emos if e and e not in voice.EMOTIONS})
+    if badE: raise StageError(f"beat emotion {badE} is not one of {sorted(voice.EMOTIONS)}")
+    if len({e for e in emos if e}) < 3: raise StageError("give each beat an emotion (hook, awe, wonder, warm, serious, hush, excited...): a narration needs at least 3 different deliveries, with the opening beat 'hook' and the reveal 'awe' or 'excited'")
     style = (s.get("music") or {}).get("style")
     if style is not None and style not in music.STYLES: raise StageError(f"music.style '{style}' is not one of {sorted(music.STYLES)}")
     used = used_music_styles(pilot.parent.parent) if pilot.parent.name == "pilots" else []
@@ -226,6 +230,9 @@ def check_metadata(pilot, pid):
     if not m.get("title") or len(m["title"]) > 70: raise StageError("metadata title missing or over 70 characters")
     if len(m.get("description", "")) < 200 or "http" not in m["description"]: raise StageError("description is too short or lists no source URL")
     if re.search(r"[<>]", m["title"] + m["description"]): raise StageError("title/description may not contain < or >")
+    t = m.get("thumbnail") or {}
+    if not (t.get("big") and t.get("small")): raise StageError("metadata needs thumbnail {big (the key number or one word, max 10 chars), small (3-5 words, max 34 chars, does not repeat the big text)}")
+    if len(t["big"]) > 10 or len(t["small"]) > 34: raise StageError("thumbnail.big max 10 chars, thumbnail.small max 34 chars")
 
 
 def check_sound(pilot, pid):
@@ -293,7 +300,7 @@ def prompts(pid, idea, done):
                      "MORE EFFECTS (standing user request): about one cue every 2-3 s of video - one at EVERY scene change, one on every label or number that appears, a build-up riser and a hit on the payoff, soft ticks on reveals. "
                      "Vary the sounds (the same id no more than 3 times in a row), nothing louder than the voice (weight <= 0.5), no cue closer than 0.4 s to another." % (pid, pid),
         "metadata": c + "TASK: follow skill shorts-publish style rules. Write pilots/%s/metadata.json {title (max 70 chars, emoji-formatted), description (emoji sections, the numbers, assumptions, a SOURCES list of real URLs from facts.py, "
-                        "synthetic-voice note, original-animation note, hashtags), tags, categoryId:'27', ai_disclosure:true} in the style of pilots/paper42/metadata.json. No < or > characters. Open each source URL with WebFetch first." % (pid,),
+                        "synthetic-voice note, original-animation note, hashtags), tags, categoryId:'27', ai_disclosure:true, thumbnail:{big:'the key number or one word, max 10 chars, e.g. 109x', small:'3-5 words, max 34 chars, adds to the big text, never repeats it'}} in the style of pilots/paper42/metadata.json. No < or > characters. Open each source URL with WebFetch first." % (pid,),
     }
 
 
@@ -371,8 +378,13 @@ def publish_kit(pilot, pid, idea, done, best_video, cost, ask=claude_cli.ask, mo
     if rc: raise StageError("metadata check failed: " + tail[-300:])
     thumb = pilot / "video_out" / "final" / "thumbnail.png"
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(best_video)]).decode().strip())
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, dur - 3.0):.2f}", "-i", str(best_video), "-frames:v", "1", str(thumb)], check=True)
-    say(f"  thumbnail (a plain frame from the closing seconds, no designed title yet): {thumb}")
+    rc, tail = run_cmd(py("pipeline.thumbnail", str(pilot), "--video", str(best_video)), "thumbnail")
+    if rc or not thumb.exists():       # never block the kit on the design step: fall back to a plain frame
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, dur - 3.0):.2f}", "-i", str(best_video), "-frames:v", "1", str(thumb)], check=True)
+        say(f"  designed thumbnail failed ({tail[-200:]}), used a plain frame: {thumb}")
+    else: say(f"  designed thumbnail (look at it before upload): {thumb}")
+    rc, tail = run_cmd(py("pipeline.abtest", "log", str(pilot)), "ab log")      # remember the creative choices; Studio numbers are added later by hand
+    if rc: say(f"  note: A/B log skipped ({tail[-120:]})")
 
 
 # ------------------------------------------------------------------ the run

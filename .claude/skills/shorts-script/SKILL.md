@@ -5,7 +5,9 @@ description: Write a Shorts script, as long as the idea needs (never squeezed to
 # Shorts script
 
 Input: `out/<id>/research.json`. Output: `out/<id>/script.json`:
-`{"beats":[{"id","text","claims":["c1"],"visual_hint"}]}`
+`{"beats":[{"id","text","claims":["c1"],"visual_hint","emotion"}],"voice":{"tone"},"music":{"style"}}`
+
+Every beat gets an `emotion` (hook, wonder, awe, excited, urgent, warm, serious, playful, hush, neutral) - at least 3 different ones; the studio check refuses a script without them. Read `shorts-visual-design` first: the hook, the visual variety and which beat is the 3D hero scene shape the script.
 
 Rules:
 - Length follows the content: explain every step the viewer needs, one idea per beat, and stop when the idea is complete. Typically 8-16 beats and 110-260 words (about 45-100 s); never cut an explanation short to hit a time, never pad. NEVER speed the voice up or slow it down to fit a length - the pipeline keeps one natural pace. Hook in the first 3 seconds, ideally a surprising number or a "what if".

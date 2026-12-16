@@ -46,6 +46,10 @@ word (blocker under 0.6 s, major under 1.2 s), audio actually ends with the scri
 background music identical to another video's. Story questions (is every term explained, does it end only when the explanation is done)
 are judged by you: skill `shorts-review-story`, two optional scores `explanation` and `ending` in judged.json `scores` (counted in the mean when present).
 
+Design scores (optional, in `scores`, counted in the mean when given; rules in `shorts-visual-design`): `hook` (is the first 3 s a surprising picture + number already moving, no title card?),
+`variety` (does every beat have a different composition and camera move, or is it one picture repeated?), `depth` (is there at least one real 3D / lit scene and parallax, or is everything flat discs?).
+Under 60 on any of them is a **major** issue: name the beat and the fix (new composition, a 3D hero scene, a camera move).
+
 Severity: **blocker** = must not ship (wrong fact or number, unreadable key text, broken frame, missing audio);
 **major** = a viewer would notice and it hurts; **minor** = polish.
 Score = rubric mean, minus 20 / 5 / 1 for each measured blocker / major / minor.

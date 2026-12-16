@@ -13,6 +13,8 @@ Renderer choice:
 - **huashu**: data charts / kinetic type with frequent events (skill `shorts-render-art`).
 - **vox-director / lemo-opuscar**: only on explicit request; they cost tokens or money.
 
+Design (read `shorts-visual-design`): a different composition every beat; at least one 3D hero scene (hook or payoff, anidoodle three.js, `renderers/anidoodle_films/sizeLadder3d.ts` is the template for size/distance topics); camera moves vary; the key number is big. Check the beat table (composition, renderer, camera) before rendering.
+
 Rules: scene `start/end` come from `words.json`, never guessed. No scene over 8 s without a visual change. Rotate the style mix so consecutive videos do not look identical. Keep all content original: no known characters, logos, or third-party footage.
 
 After scenes.json: run `shorts-sound-design` (sfx_cues.json), then `python -m pipeline.make pilots/<topic> --look enhanced`.
