@@ -1,0 +1,424 @@
+[
+ {
+  "id": "s1",
+  "renderer": "manim",
+  "beats": [
+   "b1",
+   "b2"
+  ],
+  "params": {
+   "scene": "EarthsAcrossSun",
+   "note": "109 Earths march across the Sun disc, counter to 109, edges marked, 0.2 Earth sliver pointed out",
+   "sync": [
+    {
+     "name": "line",
+     "beat": "b1",
+     "phrase": "Line",
+     "edge": "start"
+    },
+    {
+     "name": "earths",
+     "beat": "b1",
+     "phrase": "Earths",
+     "edge": "start"
+    },
+    {
+     "name": "nine",
+     "beat": "b1",
+     "phrase": "nine",
+     "edge": "end"
+    },
+    {
+     "name": "edge",
+     "beat": "b2",
+     "phrase": "Edge",
+     "edge": "start"
+    },
+    {
+     "name": "sliver",
+     "beat": "b2",
+     "phrase": "sliver",
+     "edge": "start"
+    },
+    {
+     "name": "spare",
+     "beat": "b2",
+     "phrase": "spare",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "line": 0.0,
+    "earths": 0.28,
+    "nine": 2.6,
+    "edge": 3.393,
+    "sliver": 5.353,
+    "spare": 6.193
+   },
+   "run_time": 6.716,
+   "hold": 0.0
+  },
+  "start": 0.0,
+  "end": 6.716,
+  "duration": 6.716,
+  "overlay": false
+ },
+ {
+  "id": "s2",
+  "renderer": "manim",
+  "beats": [
+   "b3",
+   "b4"
+  ],
+  "params": {
+   "scene": "SunFlood",
+   "note": "row fades while the Sun pulses, then Earth dots flood the disc and the counter spins to 1.3 million",
+   "sync": [
+    {
+     "name": "row",
+     "beat": "b3",
+     "phrase": "row",
+     "edge": "start"
+    },
+    {
+     "name": "size",
+     "beat": "b3",
+     "phrase": "size",
+     "edge": "end"
+    },
+    {
+     "name": "fill",
+     "beat": "b4",
+     "phrase": "Fill",
+     "edge": "start"
+    },
+    {
+     "name": "earths",
+     "beat": "b4",
+     "phrase": "Earths",
+     "edge": "start"
+    },
+    {
+     "name": "million",
+     "beat": "b4",
+     "phrase": "million",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "row": 0.12,
+    "size": 1.52,
+    "fill": 2.146,
+    "earths": 2.826,
+    "million": 5.706
+   },
+   "run_time": 6.427,
+   "hold": 0.0
+  },
+  "start": 6.716,
+  "end": 13.143,
+  "duration": 6.427,
+  "overlay": false
+ },
+ {
+  "id": "s3",
+  "renderer": "manim",
+  "beats": [
+   "b5"
+  ],
+  "params": {
+   "scene": "WidthToVolume",
+   "note": "line of 109 becomes a square then a cube; w x w x w and 109 x 109 x 109",
+   "sync": [
+    {
+     "name": "width",
+     "beat": "b5",
+     "phrase": "Width",
+     "edge": "start"
+    },
+    {
+     "name": "volume",
+     "beat": "b5",
+     "phrase": "Volume",
+     "edge": "start"
+    },
+    {
+     "name": "cubed",
+     "beat": "b5",
+     "phrase": "cubed",
+     "edge": "start"
+    },
+    {
+     "name": "cubed_end",
+     "beat": "b5",
+     "phrase": "cubed",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "width": 0.0,
+    "volume": 1.12,
+    "cubed": 1.94,
+    "cubed_end": 2.48
+   },
+   "run_time": 2.854,
+   "hold": 0.0
+  },
+  "start": 13.143,
+  "end": 15.997,
+  "duration": 2.854,
+  "overlay": false
+ },
+ {
+  "id": "s4",
+  "renderer": "manim",
+  "beats": [
+   "b6"
+  ],
+  "params": {
+   "scene": "JupiterRow",
+   "note": "ladder rung 1: Sun zooms out, ten Jupiters line up across it",
+   "sync": [
+    {
+     "name": "zoom",
+     "beat": "b6",
+     "phrase": "zoom",
+     "edge": "start"
+    },
+    {
+     "name": "out",
+     "beat": "b6",
+     "phrase": "out",
+     "edge": "end"
+    },
+    {
+     "name": "jupiter",
+     "beat": "b6",
+     "phrase": "Jupiter",
+     "edge": "start"
+    },
+    {
+     "name": "fits",
+     "beat": "b6",
+     "phrase": "fits",
+     "edge": "start"
+    },
+    {
+     "name": "ten",
+     "beat": "b6",
+     "phrase": "ten",
+     "edge": "end"
+    },
+    {
+     "name": "times",
+     "beat": "b6",
+     "phrase": "times",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "zoom": 0.18,
+    "out": 0.62,
+    "jupiter": 1.22,
+    "fits": 3.18,
+    "ten": 4.64,
+    "times": 5.0
+   },
+   "run_time": 5.608,
+   "hold": 0.0
+  },
+  "start": 15.997,
+  "end": 21.605,
+  "duration": 5.608,
+  "overlay": false
+ },
+ {
+  "id": "s5",
+  "renderer": "manim",
+  "beats": [
+   "b7"
+  ],
+  "params": {
+   "scene": "ArcturusRung",
+   "note": "ladder rung 2: Sun shrinks beside Arcturus, 25.4 Suns across",
+   "sync": [
+    {
+     "name": "then",
+     "beat": "b7",
+     "phrase": "Then",
+     "edge": "start"
+    },
+    {
+     "name": "arcturus",
+     "beat": "b7",
+     "phrase": "Arcturus",
+     "edge": "end"
+    },
+    {
+     "name": "about",
+     "beat": "b7",
+     "phrase": "about",
+     "edge": "start"
+    },
+    {
+     "name": "suns",
+     "beat": "b7",
+     "phrase": "Suns",
+     "edge": "end"
+    },
+    {
+     "name": "wide",
+     "beat": "b7",
+     "phrase": "wide",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "then": 0.0,
+    "arcturus": 0.54,
+    "about": 1.18,
+    "suns": 2.16,
+    "wide": 2.46
+   },
+   "run_time": 3.024,
+   "hold": 0.0
+  },
+  "start": 21.605,
+  "end": 24.629,
+  "duration": 3.024,
+  "overlay": false
+ },
+ {
+  "id": "s6",
+  "renderer": "manim",
+  "beats": [
+   "b8",
+   "b9"
+  ],
+  "params": {
+   "scene": "BetelgeuseRung",
+   "note": "ladder rung 3: Sun is a speck beside pulsing Betelgeuse, 764 Suns, then ~83,000 Earths",
+   "sync": [
+    {
+     "name": "betelgeuse",
+     "beat": "b8",
+     "phrase": "Betelgeuse",
+     "edge": "end"
+    },
+    {
+     "name": "seven",
+     "beat": "b8",
+     "phrase": "seven",
+     "edge": "start"
+    },
+    {
+     "name": "four",
+     "beat": "b8",
+     "phrase": "four",
+     "edge": "end"
+    },
+    {
+     "name": "pulses",
+     "beat": "b8",
+     "phrase": "pulses",
+     "edge": "start"
+    },
+    {
+     "name": "estimate",
+     "beat": "b8",
+     "phrase": "estimate",
+     "edge": "end"
+    },
+    {
+     "name": "b9",
+     "beat": "b9",
+     "edge": "start"
+    },
+    {
+     "name": "earths",
+     "beat": "b9",
+     "phrase": "Earths",
+     "edge": "start"
+    },
+    {
+     "name": "across",
+     "beat": "b9",
+     "phrase": "across",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "betelgeuse": 0.5,
+    "seven": 1.3,
+    "four": 2.78,
+    "pulses": 4.14,
+    "estimate": 5.44,
+    "b9": 6.027,
+    "earths": 6.147,
+    "across": 8.687
+   },
+   "run_time": 9.4,
+   "hold": 0.0
+  },
+  "start": 24.629,
+  "end": 34.029,
+  "duration": 9.4,
+  "overlay": false
+ },
+ {
+  "id": "s7",
+  "renderer": "manim",
+  "beats": [
+   "b10"
+  ],
+  "params": {
+   "scene": "SizeLadder",
+   "note": "full ladder Earth, Jupiter, Sun, Arcturus, Betelgeuse; Sun highlighted then dimmed",
+   "sync": [
+    {
+     "name": "sun",
+     "beat": "b10",
+     "phrase": "Sun",
+     "edge": "start"
+    },
+    {
+     "name": "huge",
+     "beat": "b10",
+     "phrase": "huge",
+     "edge": "end"
+    },
+    {
+     "name": "small",
+     "beat": "b10",
+     "phrase": "small",
+     "edge": "start"
+    },
+    {
+     "name": "tall",
+     "beat": "b10",
+     "phrase": "tall",
+     "edge": "start"
+    },
+    {
+     "name": "ladder",
+     "beat": "b10",
+     "phrase": "ladder",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "sun": 0.1,
+    "huge": 1.04,
+    "small": 1.7,
+    "tall": 2.6,
+    "ladder": 3.1
+   },
+   "run_time": 3.352,
+   "hold": 0.0
+  },
+  "start": 34.029,
+  "end": 37.381,
+  "duration": 3.352,
+  "overlay": false
+ }
+]

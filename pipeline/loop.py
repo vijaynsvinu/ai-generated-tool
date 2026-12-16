@@ -15,7 +15,7 @@ from pipeline.progress import say
 
 MAX_ROUNDS, MAX_FIXES, TARGET = 4, 3, 85
 TIMING_KEYS = {"marks", "keys", "run_time", "hold"}      # written by pipeline.timing; editing them would be overwritten
-LOCK_OF = {"sfx_cue": "sfx", "music_arc": "music", "caption_style": "captions", "voice_speed": "voice"}
+LOCK_OF = {"sfx_cue": "sfx", "sfx_add": "sfx", "music_arc": "music", "music_style": "music", "caption_style": "captions", "voice_speed": "voice"}
 READY, OPEN = "ready for human review", "stopped with open issues - needs human review"
 
 
@@ -67,6 +67,22 @@ def apply_fix(pilot, fix, state):
             cues[i][key] = new; said.append(f"cue {i} ({cues[i]['at']}).{key}: {old!r} -> {new!r}")
         write(p / "sfx_cues.json", cues)
         return ["sfx", "final"], "; ".join(said)
+    if op == "sfx_add":
+        from pipeline import sfx
+        cues = read(p / "sfx_cues.json"); c = dict(fix["cue"]); scenes = read(p / "scenes.json")
+        try: t = sfx.resolve(scenes, c["at"]) + c.get("dt", 0.0)
+        except (KeyError, StopIteration, ValueError): raise Refused(f"'{c.get('at')}' is not a scene mark")
+        if any(abs(t - (sfx.resolve(scenes, x["at"]) + x.get("dt", 0.0))) < 0.4 for x in cues if x.get("at")): raise Refused("a cue already sits within 0.4s of that moment")
+        c["weight"] = min(float(c.get("weight", 0.35)), 0.5)
+        cues.append(c); write(p / "sfx_cues.json", cues)
+        return ["sfx", "final"], f"added sound effect at {c['at']} ({c.get('sound') or c.get('role')}, weight {c['weight']})"
+    if op == "music_style":
+        from pipeline import music
+        if fix["style"] not in music.STYLES: raise Refused(f"unknown music style {fix['style']!r} (have: {', '.join(music.STYLES)})")
+        if state["settings"].get("score") == "arc": raise Refused("this video uses the planned arc score")
+        old = state["settings"].get("music_style", "pilot default"); _not_a_revert(state, "music_style", old, fix["style"])
+        state["settings"]["music_style"] = fix["style"]; state["settings"]["music_seed"] = int(fix.get("seed", 2))
+        return ["music_style", "final"], f"background music: {old} -> {fix['style']} (seed {state['settings']['music_seed']})"
     if op == "caption_style":
         old = state["settings"]["caption_style"]; new = fix["style"]
         if new == old: raise Refused(f"captions already use {new}")
@@ -133,10 +149,15 @@ def sh(*cmd):
 def run_stages(pilot, stages, state, out):
     """Re-run only what the fixes touched. 'final' always last."""
     p = pathlib.Path(pilot); s = state["settings"]; aud = p / "video_out" / "audio"
-    for st in stages:
-        if st.startswith("render:"):
-            sh("pipeline.render_scene", str(p), st.split(":")[1], "--fps", str(s["fps"]), "--look", s["look"])
+    ids = [st.split(":")[1] for st in stages if st.startswith("render:")]
+    if ids:
+        from pipeline import parallel
+        parallel.render_scenes(p, [x for x in read(p / "scenes.json") if x["id"] in ids], s["fps"], s["look"])
     if "sfx" in stages: sh("pipeline.sfx", str(p))
+    if "music_style" in stages:
+        dur = read(p / "words.json")["duration"]
+        sh("pipeline.music", str(aud / "music.wav"), "--duration", f"{dur + 0.05:.2f}", "--mood", s["music_style"], "--seed", str(s.get("music_seed", 2)))
+        sh("pipeline.bed", str(aud / "music.wav"), str(aud / "bed.wav"), "--dur", f"{dur + 0.05:.2f}")
     if "music" in stages:
         dur = read(p / "words.json")["duration"]
         sh("pipeline.music_plan", str(p)); sh("pipeline.music_arc", str(p))

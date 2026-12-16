@@ -1,0 +1,48 @@
+"""Render several scenes at the same time, then let the caller assemble them in script order.
+
+    from pipeline.parallel import render_scenes
+    render_scenes(pilot, scenes, fps=60, look="enhanced", jobs=4)
+
+Scenes are independent (each reads only its own timing from scenes.json), so they can render side by side. Manim is mostly one
+CPU core per process; each scene gets its own media folder (video_out/_media/<id>) so Tex/text caches never collide. Browser
+renderers (anidoodle, huashu) run one at a time after the manim scenes. The final video still concatenates clips in scenes.json order.
+"""
+import concurrent.futures as cf, os, pathlib, subprocess, sys, time
+from pipeline.progress import say
+
+
+def default_jobs():
+    return max(1, min(4, (os.cpu_count() or 2) // 2))
+
+
+def _one(pilot, s, fps, look, isolated):
+    cmd = [sys.executable, "-W", "ignore", "-m", "pipeline.render_scene", str(pilot), s["id"], "--fps", str(fps), "--look", look]
+    if isolated: cmd += ["--media-dir", f"video_out/_media/{s['id']}"]
+    say(f"START scene {s['id']} ({s['params'].get('scene') or s['renderer']}, {s['duration']:.1f}s of video)")
+    t0 = time.time()
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
+    took = int(time.time() - t0)
+    if r.returncode:
+        say(f"FAILED scene {s['id']} after {took}s: " + (r.stderr or r.stdout).strip().splitlines()[-1][:200] if (r.stderr or r.stdout).strip() else f"FAILED scene {s['id']}")
+        return s["id"], (r.stderr or r.stdout)[-1500:]
+    say(f"DONE  scene {s['id']} in {took}s")
+    return s["id"], None
+
+
+def render_scenes(pilot, scenes, fps=60, look="enhanced", jobs=None):
+    """Render the given scene dicts. Raises SystemExit naming every scene that failed (not just the first)."""
+    jobs = jobs or default_jobs(); t0 = time.time()
+    manim = [s for s in scenes if s["renderer"] == "manim"]; other = [s for s in scenes if s["renderer"] != "manim"]
+    n = max(1, min(jobs, len(manim)))
+    say(f"rendering {len(scenes)} scene(s): {len(manim)} manim on {n} worker(s) at once, {len(other)} browser-based one at a time")
+    failed = {}
+    if manim:
+        with cf.ThreadPoolExecutor(max_workers=n) as ex:
+            for sid, err in ex.map(lambda s: _one(pilot, s, fps, look, n > 1), manim):
+                if err: failed[sid] = err
+    for s in other:
+        sid, err = _one(pilot, s, fps, look, False)
+        if err: failed[sid] = err
+    say(f"all scenes finished in {int(time.time() - t0)}s" + (f"; FAILED: {', '.join(failed)}" if failed else ""))
+    if failed:
+        raise SystemExit("scene render failed: " + "; ".join(f"{k}: {v.strip().splitlines()[-1][:300]}" for k, v in failed.items()))

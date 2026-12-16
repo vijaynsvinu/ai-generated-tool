@@ -1,0 +1,131 @@
+[
+ {
+  "at": "s1.earths",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "row of Earths starts marching across the Sun",
+  "role": "whoosh"
+ },
+ {
+  "at": "s1.nine",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.35,
+  "why": "counter lands on 109",
+  "role": "ding"
+ },
+ {
+  "at": "s1.sliver",
+  "sound": "hover_tick/ping",
+  "weight": 0.4,
+  "why": "0.2 Earth sliver is pointed out",
+  "role": "tick"
+ },
+ {
+  "at": "s2.row",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "row fades, Sun pulses",
+  "role": "whoosh"
+ },
+ {
+  "at": "s2.fill",
+  "sound": "riser/build",
+  "weight": 0.35,
+  "align": "peak",
+  "why": "Earth dots flood the disc up to 1.3 million",
+  "role": "riser"
+ },
+ {
+  "at": "s2.million",
+  "sound": "cut_hit/sub",
+  "weight": 0.45,
+  "why": "payoff: counter lands on 1.3 million Earths",
+  "role": "hit_sub"
+ },
+ {
+  "at": "s3.width",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "line of 109 becomes a square",
+  "role": "tick"
+ },
+ {
+  "at": "s3.cubed",
+  "sound": "cut_hit/punch",
+  "weight": 0.35,
+  "why": "square becomes a cube (109 cubed)",
+  "role": "hit_sub"
+ },
+ {
+  "at": "s4.zoom",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "Sun zooms out for the ladder",
+  "role": "whoosh"
+ },
+ {
+  "at": "s4.jupiter",
+  "sound": "hover_tick/ping",
+  "weight": 0.4,
+  "why": "first Jupiter appears across the Sun",
+  "role": "tick"
+ },
+ {
+  "at": "s4.ten",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.35,
+  "why": "ten Jupiters fit across the Sun",
+  "role": "ding"
+ },
+ {
+  "at": "s5.then",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "Sun shrinks beside Arcturus",
+  "role": "whoosh"
+ },
+ {
+  "at": "s5.suns",
+  "sound": "drip/plink",
+  "weight": 0.45,
+  "why": "25.4 Suns across Arcturus",
+  "role": "ding"
+ },
+ {
+  "at": "s6.betelgeuse",
+  "sound": "sub_drop/punch",
+  "weight": 0.4,
+  "why": "Betelgeuse appears, Sun a speck",
+  "role": "hit_sub"
+ },
+ {
+  "at": "s6.four",
+  "sound": "hover_tick/ping",
+  "weight": 0.4,
+  "why": "764 Suns label lands",
+  "role": "tick"
+ },
+ {
+  "at": "s6.earths",
+  "sound": "impact/deep",
+  "dur": 2.5,
+  "weight": 0.45,
+  "why": "~83,000 Earths across callout",
+  "role": "hit_big"
+ },
+ {
+  "at": "s7.tall",
+  "sound": "shimmer/m4",
+  "weight": 0.25,
+  "dur": 2.0,
+  "why": "full ladder stands tall",
+  "role": "ding"
+ },
+ {
+  "at": "s7.ladder",
+  "sound": "sub_drop/long",
+  "weight": 0.28,
+  "why": "closing hit on the ladder",
+  "role": "hit_sub"
+ }
+]

@@ -59,3 +59,8 @@ Tested: pilot facts, `pipeline/compose.py`, `pipeline/qa.py` (synthetic clips). 
 
 ## Review loop (shorts-review)
 `python -m pipeline.loop pilots/<topic> --video <rendered mp4>` measures the video and writes contact sheets; Claude reads them, scores them in `judged.json`, and each further `python -m pipeline.loop pilots/<topic>` applies at most 3 fixes and re-reviews. It ends at "ready for human review", never "approved". Locks: `pilots/<topic>/approved.json` and `"approved": true` on a scene. Details: skill `shorts-review`.
+
+## One command (shorts-studio)
+`python -m pipeline.studio` -> arrow-key menu: category -> 1 of 10 researched ideas -> improvement passes (1/5/10/15) -> the video is generated with live logs and ends at "ready for human review". Resume with `--resume <id>`.
+Two paths, chosen automatically: **cli** (your terminal; headless `claude -p`, found on PATH, `CLAUDE_BIN` or the VS Code extension) and **claude-code** (run from inside a Claude Code session: no second Claude is started; thinking steps become task files in `pilots/<id>/handoff/`, exit code 10, the session does them and runs `--resume`). `--mode cli|claude-code` forces one.
+Length follows the content (no time target, hard cap 3 min), the voice keeps one natural pace and ends with a closing silence, scenes render in parallel (`--jobs`), the music style varies per video (`pipeline/music.py` STYLES), and the review checks pace, ending, effects density and repeated music (skills `shorts-review-audio`, `shorts-review-story`).

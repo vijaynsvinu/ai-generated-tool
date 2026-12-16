@@ -23,6 +23,14 @@ def digits(words):
     """'four hundred forty thousand' -> '440,000'. A lone 'one' stays a word ('one more fold')."""
     out, i = [], 0
     while i < len(words):
+        # 'one point three million' -> '1.3 million' (never '3,000,000')
+        if i + 3 < len(words) and _bare(words[i]["word"]) in UNITS and _bare(words[i + 1]["word"]) == "point" \
+                and _bare(words[i + 2]["word"]) in UNITS and _bare(words[i + 3]["word"]) in ("thousand", "million"):
+            tail = re.search(r"[.,:;?!]*$", words[i + 3]["word"]).group()
+            out.append({**words[i], "word": f"{UNITS[_bare(words[i]['word'])]}.{UNITS[_bare(words[i + 2]['word'])]} "
+                        f"{_bare(words[i + 3]['word'])}" + tail, "end": words[i + 3]["end"], "key": True})
+            i += 4
+            continue
         j, total, cur, used = i, 0, 0, 0
         while j < len(words):
             b = _bare(words[j]["word"])

@@ -40,6 +40,12 @@ eyes. The loop ends at **"ready for human review"** and never at "approved". Onl
 | consistency | one palette, type and drawing style; same object looks the same | style jumps between scenes |
 | safe_zones | nothing under the title area, buttons or captions | content covered or cut off |
 
+## Also measured every round (audio and ending)
+Details and what to do: skill `shorts-review-audio`. Pace (120-160 wpm; >160 minor, >170 major), per-beat pace spread, closing tail after the last
+word (blocker under 0.6 s, major under 1.2 s), audio actually ends with the script's last words, effects per 10 s and scene cuts with no effect,
+background music identical to another video's. Story questions (is every term explained, does it end only when the explanation is done)
+are judged by you: skill `shorts-review-story`, two optional scores `explanation` and `ending` in judged.json `scores` (counted in the mean when present).
+
 Severity: **blocker** = must not ship (wrong fact or number, unreadable key text, broken frame, missing audio);
 **major** = a viewer would notice and it hurts; **minor** = polish.
 Score = rubric mean, minus 20 / 5 / 1 for each measured blocker / major / minor.
@@ -50,6 +56,8 @@ Score = rubric mean, minus 20 / 5 / 1 for each measured blocker / major / minor.
 | `{"op":"scene_param","scene":"s3","key":"…","value":…}` | that scene, final. Only params the scene code reads |
 | `{"op":"rerender","scene":"s3","note":"…"}` after you edited that scene's drawing code (never an approved scene's) | that scene, final |
 | `{"op":"sfx_cue","index":4,"set":{"weight":0.3}}` | sfx, final |
+| `{"op":"sfx_add","cue":{"at":"s4.start","role":"whoosh","sound":"...","weight":0.3,"why":"..."}}` (needs a real mark; not within 0.4 s of another cue) | sfx, final |
+| `{"op":"music_style","style":"glass","seed":7}` (any style in `pipeline.music.STYLES`; never on a locked or arc video) | music, final |
 | `{"op":"caption_style","style":"pill"}` | final |
 | `{"op":"music_arc","beat":"b9","energy":0.6}` (only videos built with `--score arc`) | music, final |
 | `{"op":"voice_speed"}` | never applied: suggest it to the user |

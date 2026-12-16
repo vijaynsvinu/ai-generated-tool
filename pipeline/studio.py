@@ -1,0 +1,552 @@
+"""Pick the idea, get the video. One command; Claude is the only brain. Two ways to reach Claude, chosen automatically:
+
+  cli          you run it in your own terminal: arrow-key menus, and Claude is run headless (`claude -p`, your own login).
+  claude-code  it runs inside a Claude Code session (env CLAUDECODE): Python never starts a second Claude. It does the mechanical
+               steps, writes each thinking step as a task file pilots/<id>/handoff/<stage>.md, and exits with code 10; the Claude Code
+               session does that task and runs --resume. Same validators in both. Force one with --mode cli|claude-code.
+
+    python -m pipeline.studio                       # cli: menus category -> 10 ideas -> iterations -> generation
+    python -m pipeline.studio --resume <id>         # continue a video that stopped part-way (both modes)
+    python -m pipeline.studio --category 2 --idea 4 --iterations 5     # skip the menus
+    python -m pipeline.studio --plan-only           # menus and idea files only, no generation (no render cost)
+    python -m pipeline.studio --history             # claude-code: what we already made
+    python -m pipeline.studio --save-ideas F.json --category NAME      # claude-code: validate + number the ideas Claude wrote
+    python -m pipeline.studio --pick 4 --iterations 5                  # claude-code: start idea 4 from .studio/ideas.json
+
+Flow: categories (Claude: trends + what we already made) -> 10 ideas -> iterations -> research -> script -> voice ->
+scenes -> sound -> render+mix -> review loop (Claude scores the frames) -> metadata + thumbnail -> private-ready candidate.
+Never uploads. Ends at "ready for human review", not "approved". Everything is logged live and to <pilot>/video_out/progress.log.
+"Iterations" = improvement passes of the review loop (review -> fix -> re-check); the loop may stop earlier when the video passes.
+"""
+import argparse, json, os, pathlib, re, shutil, subprocess, sys, time
+
+from pipeline import catalog, claude_cli, loop, music, progress, review, state, tui, voice
+from pipeline.claude_cli import ClaudeError, READ_ONLY, WRITE
+from pipeline.progress import say
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ITERATIONS = (1, 5, 10, 15)
+STAGES = ("research", "script", "voice", "scenes", "sound", "render", "review", "publish_kit")
+LIGHT_MODEL = os.environ.get("STUDIO_LIGHT_MODEL", "sonnet")     # categories, ideas and metadata do not need the strongest model (set STUDIO_LIGHT_MODEL=default to skip)
+CACHE_DAYS = 7                                                   # categories are cached this long: no web research on every run
+MAX_NARRATION_S = 170                                            # YouTube Shorts can be up to 3 minutes; this leaves room for the closing silence
+HANDOFF_EXIT = 10                                                # claude-code mode: "a thinking step is waiting for the Claude Code session"
+
+RULES = ("Project rules (CLAUDE.md applies): original visuals from code only, no third-party clips/characters/logos; every number comes from the "
+         "topic's facts.py with a source; no health, legal, finance or political advice; upload is never part of this task.")
+
+CATEGORY_SCHEMA = {"type": "object", "required": ["categories"], "properties": {"categories": {"type": "array", "minItems": 5, "maxItems": 8, "items": {
+    "type": "object", "required": ["name", "description", "why_now", "made_so_far", "risk"], "properties": {
+        "name": {"type": "string"}, "description": {"type": "string"}, "why_now": {"type": "string"},
+        "made_so_far": {"type": "integer"}, "risk": {"type": "string"}}}}}}
+IDEA_SCHEMA = {"type": "object", "required": ["ideas"], "properties": {"ideas": {"type": "array", "minItems": 10, "maxItems": 10, "items": {
+    "type": "object", "required": ["title", "hook", "key_number", "why_viral", "trend_evidence", "visual_plan", "difficulty"], "properties": {
+        "title": {"type": "string"}, "hook": {"type": "string"}, "key_number": {"type": "string"}, "why_viral": {"type": "string"},
+        "trend_evidence": {"type": "string"}, "visual_plan": {"type": "string"}, "difficulty": {"type": "string", "enum": ["easy", "medium", "hard"]}}}}}}
+JUDGE_SCHEMA = {"type": "object", "required": ["done"], "properties": {"done": {"type": "boolean"}}}
+
+
+class StageError(Exception):
+    pass
+
+
+# ------------------------------------------------------------------ menus
+
+def choose(title, options, input_fn=input, preset=None):
+    """options: list of printable blocks (first line = the label, the rest = details). -> index (0-based), or None to quit.
+    'r' re-rolls (returns -1). In a real terminal this is the arrow-key menu; with a preset or an input_fn it is the numbered prompt."""
+    if preset is None and input_fn is input and tui.interactive():
+        items = [(o.splitlines()[0].strip(), "\n".join(l.strip() for l in o.splitlines()[1:])) for o in options]
+        return tui.select(title, items)
+    print(f"\n{title}\n" + "-" * len(title))
+    for i, block in enumerate(options, 1): print(f"{i:>2}. {block}")
+    while True:
+        if preset is not None:
+            n = preset; preset = None
+        else:
+            raw = input_fn(f"\nType a number 1-{len(options)} (r = new list, q = quit): ").strip().lower()
+            if raw == "q": return None
+            if raw == "r": return -1
+            n = int(raw) if raw.isdigit() else 0
+        if 1 <= n <= len(options): return n - 1
+        print("  not a valid choice")
+
+
+def past_block(done):
+    if not done: return "Nothing made yet."
+    return "\n".join(f"  - [{v['category']}] {v['title']} ({v['status']})" for v in done)
+
+
+def cached_categories(done, days=CACHE_DAYS, root=ROOT):
+    """Categories found in the last `days` days (no web research needed), with their made-so-far counts refreshed from the catalog."""
+    f = root / ".studio" / "categories.json"
+    try: c = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError): return None
+    if time.time() - c.get("saved", 0) > days * 86400: return None
+    for cat in c["categories"]: cat["made_so_far"] = sum(1 for v in done if v["category"] == cat["name"])
+    return c["categories"]
+
+
+def save_categories(cats, root=ROOT):
+    (root / ".studio").mkdir(exist_ok=True)
+    (root / ".studio" / "categories.json").write_text(json.dumps({"saved": time.time(), "categories": cats}, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def get_categories(done, ask=claude_cli.ask):
+    prompt = (f"{RULES}\n\nYou are the research brain for a faceless educational YouTube Shorts channel (9:16, as long as the explanation needs, original code-made animation, "
+              f"synthetic narration). Use WebSearch to see what educational short-form topics are trending right now, and read docs/strategy.md.\n\n"
+              f"Videos we have already made:\n{past_block(done)}\n\nPropose 6-8 video CATEGORIES to choose from. For each: a short name, what kinds of videos it "
+              f"covers, why_now (concrete trend evidence from your search, with the source name), made_so_far (how many of the videos above belong to it; 0 for new ones), "
+              f"and risk (copyright/monetization/policy risk and whether code animation suits it). Include categories we have not tried. "
+              f"Reply only with the structured answer.")
+    r = ask(prompt, tools=READ_ONLY, schema=CATEGORY_SCHEMA, label="categories", timeout=900, model=model_arg())
+    return r["data"]["categories"], r["cost"]
+
+
+def get_ideas(category, done, ask=claude_cli.ask):
+    prompt = (f"{RULES}\n\nCategory chosen: {category['name']} - {category['description']}\n\nWe have already made:\n{past_block(done)}\n\n"
+              f"Use WebSearch to find what is trending and performing in this niche right now (look at recent popular educational Shorts, search interest, "
+              f"seasonal hooks). Then give EXACTLY 10 different video ideas that could go viral for a faceless channel. Each needs: title (max 60 chars), hook "
+              f"(the first spoken sentence), key_number (the one surprising checkable number and its source), why_viral (the specific reason, tied to the trend), "
+              f"trend_evidence (what you found, with a source name or URL), visual_plan (what the code-drawn animation shows), difficulty (easy/medium/hard for "
+              f"Manim-style code animation). Do not repeat or lightly rename anything already made. Prefer one clear number the viewer can check. "
+              f"Reply only with the structured answer.")
+    r = ask(prompt, tools=READ_ONLY, schema=IDEA_SCHEMA, label="ideas", timeout=1200, model=model_arg())
+    ideas = r["data"]["ideas"]
+    clean = []
+    for i in ideas:
+        dup = catalog.too_similar(i["title"], done)
+        if dup: say(f"  dropped idea '{i['title']}': too close to '{dup}'")
+        else: clean.append(i)
+    return clean, r["cost"]
+
+
+def model_arg():
+    return None if LIGHT_MODEL in ("", "default") else LIGHT_MODEL
+
+
+def show_categories(cats):
+    return [f"{c['name']}  (made so far: {c['made_so_far']})\n      {c['description']}\n      trend: {c['why_now']}\n      risk: {c['risk']}" for c in cats]
+
+
+def show_ideas(ideas):
+    return [f"{i['title']}   [{i['difficulty']}]\n      hook: {i['hook']}\n      number: {i['key_number']}\n      viral: {i['why_viral']}\n      trend: {i['trend_evidence']}" for i in ideas]
+
+
+# ------------------------------------------------------------------ helpers for stages
+
+def run_cmd(cmd, label):
+    """Run a pipeline step, echoing its output line by line. -> (returncode, last 60 lines)."""
+    say(f"START {label}")
+    t0 = time.time(); tail = []
+    p = subprocess.Popen(cmd, cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
+    for line in p.stdout:
+        line = line.rstrip()
+        if line: tail.append(line); tail = tail[-60:]; say("    " + line[:160])
+    p.wait()
+    say(f"{'DONE ' if p.returncode == 0 else 'FAILED'} {label} in {int(time.time() - t0)}s")
+    return p.returncode, "\n".join(tail)
+
+
+def py(*args): return [sys.executable, "-W", "ignore", "-m", *args]
+
+
+def read_json(path, what):
+    try: return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    except OSError: raise StageError(f"{what} was not written ({path})")
+    except ValueError as e: raise StageError(f"{what} is not valid JSON: {e}")
+
+
+def fact_keys(pilot):
+    r = subprocess.run([sys.executable, "-c", "import json, facts; print(json.dumps(sorted(facts.facts())))"], cwd=str(pilot), capture_output=True, text=True)
+    if r.returncode: raise StageError(f"facts.py does not run: {r.stderr.strip()[-300:]}")
+    return set(json.loads(r.stdout.strip().splitlines()[-1]))
+
+
+# ------------------------------------------------------------------ validators
+
+def check_research(pilot, pid):
+    keys = fact_keys(pilot)
+    src = (pilot / "facts.py").read_text(encoding="utf-8")
+    if len(re.findall(r"https?://|\b[a-z0-9-]+\.(?:com|org|gov|edu|net|io|int|ac\.uk)\b", src)) < 2:
+        raise StageError("facts.py needs a source (URL or site name) beside each number; found fewer than 2")
+    if not keys: raise StageError("facts() returned no facts")
+    if not (pilot / "research.json").exists(): raise StageError("research.json missing")
+
+
+def used_music_styles(root=ROOT):
+    out = []
+    for f in sorted((root / "pilots").glob("*/video_out/audio/music.json"), key=lambda p: p.stat().st_mtime):
+        k = catalog.read(f); out.append(k.get("style") or k.get("mood"))
+    return [x for x in out if x]
+
+
+def check_script(pilot, pid):
+    s = read_json(pilot / "script.json", "script.json")
+    beats = s.get("beats") or []
+    if not 6 <= len(beats) <= 20: raise StageError(f"script has {len(beats)} beats (want 6-20, typically 8-16: one idea per beat)")
+    n = len(" ".join(b["text"] for b in beats).replace("-", " ").split())
+    if not 80 <= n <= 360: raise StageError(f"script has {n} words (hard limits 80-360; length follows the content, typically 110-260)")
+    if n / 155 * 60 > MAX_NARRATION_S: raise StageError(f"script is about {n / 155 * 60:.0f}s spoken: a Short can be at most 3 minutes")
+    keys = fact_keys(pilot)
+    bad = sorted({c for b in beats for c in b.get("claims", [])} - keys)
+    if bad: raise StageError(f"claims {bad} are not keys of facts()")
+    if s.get("topic_id") != pid: raise StageError(f"topic_id must be '{pid}'")
+    tone = (s.get("voice") or {}).get("tone")
+    if tone is not None and tone not in voice.PROFILES: raise StageError(f"voice.tone '{tone}' is not one of {sorted(voice.PROFILES)}")
+    style = (s.get("music") or {}).get("style")
+    if style is not None and style not in music.STYLES: raise StageError(f"music.style '{style}' is not one of {sorted(music.STYLES)}")
+    used = used_music_styles(pilot.parent.parent) if pilot.parent.name == "pilots" else []
+    if style and used and style == used[-1]: raise StageError(f"music.style '{style}' was the last video's background music: pick a different style")
+    text = " ".join(b["text"] for b in beats)
+    try: state.register(pid, s.get("title", pid), text)
+    except Exception as e:
+        if "UNIQUE" in str(e) and "script_hash" in str(e): raise StageError("this script duplicates one already made")
+        if "UNIQUE" not in str(e): raise
+
+
+def check_scenes(pilot, pid):
+    from pipeline import timing
+    sc = read_json(pilot / "scenes.json", "scenes.json")
+    if not (pilot / "manim_scenes.py").exists(): raise StageError("manim_scenes.py missing")
+    src = (pilot / "manim_scenes.py").read_text(encoding="utf-8")
+    for s in sc:
+        if s.get("renderer") != "manim": raise StageError(f"{s.get('id')}: use renderer 'manim' for generated videos")
+        if f"class {s['params'].get('scene')}" not in src: raise StageError(f"{s['id']}: class {s['params'].get('scene')} not in manim_scenes.py")
+    try: _, _, built, problems = timing.build(pilot)
+    except SystemExit as e: raise StageError(f"timing: {e}")
+    if problems: raise StageError("timing problems: " + "; ".join(problems))
+    thin = [f"{x['id']} runs {x['duration']:.0f}s with only {len(x['params'].get('marks') or {})} synced visual event(s)" for x in built
+            if x["duration"] > 8 and len(x["params"].get("marks") or {}) < int(x["duration"] // 3)]
+    if thin: raise StageError("scenes are too thin for their length (add a synced event roughly every 3 s: an object appears when it is named, a comparison is drawn, a number counts up): " + "; ".join(thin))
+
+
+def check_metadata(pilot, pid):
+    m = read_json(pilot / "metadata.json", "metadata.json")
+    if not m.get("title") or len(m["title"]) > 70: raise StageError("metadata title missing or over 70 characters")
+    if len(m.get("description", "")) < 200 or "http" not in m["description"]: raise StageError("description is too short or lists no source URL")
+    if re.search(r"[<>]", m["title"] + m["description"]): raise StageError("title/description may not contain < or >")
+
+
+def check_sound(pilot, pid):
+    from pipeline import sfx
+    cues = read_json(pilot / "sfx_cues.json", "sfx_cues.json")
+    scenes = json.loads((pilot / "scenes.json").read_text(encoding="utf-8"))
+    total = read_json(pilot / "words.json", "words.json")["duration"]
+    want = max(8, int(total / 3.2))                      # about one effect every 3 s, more is fine
+    if len(cues) < want: raise StageError(f"only {len(cues)} sound-effect cues for {total:.0f}s of video (want at least {want}: one at every scene change, every label or number, the build-up and the payoff)")
+    if len(cues) > int(total / 1.2): raise StageError(f"{len(cues)} cues in {total:.0f}s is too busy (at most {int(total / 1.2)})")
+    for c in cues:
+        try: sfx.resolve(scenes, c["at"])
+        except (KeyError, StopIteration, ValueError): raise StageError(f"cue at '{c.get('at')}' is not a scene mark in scenes.json")
+
+
+# ------------------------------------------------------------------ Claude stages
+
+class Handoff(Exception):
+    """claude-code mode: a thinking step is written to a task file and the run stops here (exit code 10) for the Claude Code session."""
+    def __init__(self, stage, path, why=""):
+        super().__init__(stage); self.stage, self.path, self.why = stage, path, why
+
+
+def write_handoff(pilot, pid, name, text):
+    d = pilot / "handoff"; d.mkdir(parents=True, exist_ok=True); f = d / f"{name}.md"
+    f.write_text(text + f"\n\n---\nWhen the files are written, run:  python -m pipeline.studio --resume {pid} --mode claude-code\n"
+                 "(it checks your files with code and carries on; long steps such as rendering must use run_in_background).\n", encoding="utf-8")
+    return f
+
+
+def ctx(pid, idea, done):
+    return (f"{RULES}\n\nTopic id: {pid}. Working folder: pilots/{pid}/ (create it if needed; never touch other pilots).\n"
+            f"Chosen idea: {idea['title']}. Hook: {idea['hook']}. Key number: {idea['key_number']}. Visual plan: {idea['visual_plan']}.\n"
+            f"Already made (do not repeat): {[v['title'] for v in done]}\nFormat reference: pilots/paper42/ (read only the file you are told to copy). "
+            f"The pipeline code validates your files and sends you its error if one is wrong.\n")
+
+
+def prompts(pid, idea, done):
+    c = ctx(pid, idea, done)
+    styles = ", ".join(music.STYLES); recent = ", ".join(dict.fromkeys(used_music_styles()[-3:])) or "none yet"
+    return {
+        "research": c + "TASK: follow skill shorts-research (steps 3-6) for this topic. Write pilots/%s/facts.py in the style of pilots/paper42/facts.py: every constant has a source URL in its comment "
+                    "(primary sources first; use WebSearch/WebFetch to verify each), computed values live in def facts() -> dict, every number the narration will use is a key. Gather enough verified facts and "
+                    "comparisons that the idea can be EXPLAINED completely (define each quantity, give each big number something to compare with). Try to refute each claim and fix "
+                    "or drop shaky ones. Also write pilots/%s/research.json {topic, angle, claims:[{id,text,value,unit,source_url,how_computed}]}." % (pid, pid),
+        "script": c + "TASK: follow skill shorts-script. Write pilots/%s/script.json like pilots/paper42/script.json: {topic_id:'%s', title, voice:{tone}, music:{style}, beats:[{id:'b1',text,claims:[keys of facts()],visual_hint}]}.\n"
+                      "LENGTH FOLLOWS THE CONTENT: explain every step a first-time viewer needs, one idea per beat; typically 8-16 beats and 110-260 words (about 45-100 s); hard limits 80-360 words and 3 minutes. "
+                      "Never squeeze an explanation to hit a time and never pad: the pipeline never speeds the voice up or slows it down to fit a length, so do not write for a target time. Be thorough but not long-winded: each beat earns its place.\n"
+                      "Hook in the first beat; define each term before using it; numbers spelled as words and only numbers that facts.py produces; short spoken sentences with commas where a person would breathe; one original insight; "
+                      "the last beat states the payoff plainly and ends the idea (the video already adds 1.6 s of silence after the last word, so no filler outro); a different structure from the videos already made.\n"
+                      "voice.tone, one of calm|curious|energetic|serious, chosen to suit the content (calm for awe and scale, curious for puzzles, energetic for fast surprising facts, serious for risk or history). "
+                      "music.style, one of %s, chosen to suit the content (wonder/scale: glass or drift, tech/counting: pulse, everyday: warm, mystery/risk: tense, otherwise surreal/curious/calm/epic). "
+                      "Recently used styles to avoid: %s." % (pid, pid, styles, recent),
+        "scenes": c + "TASK: follow skills shorts-scenes and shorts-render-manim. words.json (exact word timings) and script.json are in pilots/%s/. Write pilots/%s/scenes.json (renderer 'manim' for EVERY scene; "
+                      "params.scene = a class name; params.sync = word-anchored milestones exactly like pilots/paper42/scenes.json; never write start/end/marks/keys/run_time/hold, pipeline.timing derives them) and "
+                      "pilots/%s/manim_scenes.py. Copy the contract and the LAYOUT block from pilots/paper42/manim_scenes.py: scenes read PAPER42_* environment variables (that name is kept for every pilot), "
+                      "config.frame_rate from PAPER42_FPS, scene zoomed to 0.84 and lifted so artwork ends above y=1270 and stays inside 12%%-78%% of the height (captions own the band below), dark background, large type, "
+                      "numbers imported from facts.py, scenes differ visually from the other pilots, cover every beat exactly once.\n"
+                      "ELABORATE, DO NOT RUSH: every scene must SHOW the idea step by step in sync with the words (an object appears when it is named, a comparison is drawn, a number counts up, an arrow shows how one thing leads to the next): "
+                      "a synced event about every 3 s, build the picture up rather than swapping whole pictures, label only what the viewer must read (at most 6 text items on screen), no scene static for more than ~4 s, "
+                      "a different composition from the scene before. Keep animations smooth (ease in/out, no jumps). The LAST scene must finish its animation by the last spoken word and then simply hold: the video continues 1.6 s "
+                      "in silence after the last word so the ending can land. Do not make a scene longer than the narration needs." % (pid, pid, pid),
+        "sound": c + "TASK: follow skill shorts-sound-design (default path: the approved earshot-bank effects, 'sound' ids as in pilots/paper42/sfx_cues.json; reuse sound ids that appear there). Write pilots/%s/sfx_cues.json: "
+                     "like pilots/paper42/sfx_cues.json, each 'at' = '<scene id>.<mark name>' or '<scene id>.start' using marks that exist in pilots/%s/scenes.json (after pipeline.timing), with role/weight/why. "
+                     "MORE EFFECTS (standing user request): about one cue every 2-3 s of video - one at EVERY scene change, one on every label or number that appears, a build-up riser and a hit on the payoff, soft ticks on reveals. "
+                     "Vary the sounds (the same id no more than 3 times in a row), nothing louder than the voice (weight <= 0.5), no cue closer than 0.4 s to another." % (pid, pid),
+        "metadata": c + "TASK: follow skill shorts-publish style rules. Write pilots/%s/metadata.json {title (max 70 chars, emoji-formatted), description (emoji sections, the numbers, assumptions, a SOURCES list of real URLs from facts.py, "
+                        "synthetic-voice note, original-animation note, hashtags), tags, categoryId:'27', ai_disclosure:true} in the style of pilots/paper42/metadata.json. No < or > characters. Open each source URL with WebFetch first." % (pid,),
+    }
+
+
+def claude_stage(name, pilot, pid, idea, done, validate, cost, ask=claude_cli.ask, mode="cli", model=None):
+    """Claude writes the files; code validates them. cli: ask headless Claude, resend the error once. claude-code: write the task file and stop for the session."""
+    prompt = prompts(pid, idea, done)[name]
+    if mode == "claude-code":
+        req = pilot / "handoff" / f"{name}.md"
+        if not req.exists(): raise Handoff(name, write_handoff(pilot, pid, name, prompt))
+        try: validate(pilot, pid)
+        except StageError as e:
+            say(f"  CHECK FAILED ({name}): {e}")
+            raise Handoff(name, write_handoff(pilot, pid, name, prompt + f"\n\nYour previous files failed this check: {e}\nFix the files in pilots/{pid}/ and make sure they pass."), str(e))
+        say(f"  checked: {name} files are valid"); os.replace(req, req.with_suffix(".done.md")); return
+    for attempt in (1, 2):
+        cost[0] += ask(prompt, tools=WRITE, label=name if attempt == 1 else f"{name} (fix)", timeout=1800, model=model)["cost"]
+        try:
+            validate(pilot, pid); say(f"  checked: {name} files are valid"); return
+        except StageError as e:
+            say(f"  CHECK FAILED ({name}): {e}")
+            if attempt == 2: raise
+            prompt = prompts(pid, idea, done)[name] + f"\n\nYour previous files failed this check: {e}\nFix the files in pilots/{pid}/ and make sure they pass."
+
+
+def render_stage(pilot, pid, idea, done, fps, cost, ask=claude_cli.ask, mode="cli", jobs=None):
+    name = f"{pid}_v1.mp4"
+    for attempt in (1, 2, 3):
+        rc, tail = run_cmd(py("pipeline.make", str(pilot), "--fps", str(fps), "--look", "enhanced", "--skip-voice", "--name", name, *(["--jobs", str(jobs)] if jobs else [])), f"render + mix ({name})")
+        if rc == 0: return pilot / "video_out" / "final" / name
+        task = (ctx(pid, idea, done) + f"TASK: `python -m pipeline.make pilots/{pid}` failed. Last output:\n{tail}\n\nFix the cause in pilots/{pid}/ "
+                f"(manim_scenes.py, scenes.json params, sfx_cues.json). Do not edit pipeline/ or other pilots. Keep the layout rules and facts.py numbers.")
+        if mode == "claude-code": raise Handoff("render_repair", write_handoff(pilot, pid, "render_repair", task), "render failed")
+        if attempt == 3: raise StageError("render kept failing; last output:\n" + tail[-800:])
+        say(f"  asking Claude to repair the render failure (attempt {attempt})")
+        cost[0] += ask(task, tools=WRITE, label="render repair", timeout=1800)["cost"]
+
+
+def judge_prompt(pid, pilot, n):
+    rd = review.round_dir(pilot, n)
+    m = read_json(rd / "measured.json", "measured.json")
+    issues = [f"- [{i['severity']}] {i['time']}s {i['what']} (knob: {i['knob']})" for i in m["measured_issues"]] or ["- none"]
+    return (f"{RULES}\n\nYou are the frame reviewer (skills shorts-review, shorts-review-story, shorts-review-audio). You cannot watch video or hear audio: you score still frames and read the script.\n"
+            f"Round {n} of pilots/{pid}. Open and LOOK AT every image: " + ", ".join(str(rd / f) for f in m["frames_to_review"]) + f". Also read pilots/{pid}/script.json and pilots/{pid}/scenes.json.\n"
+            f"Measured issues already found by code:\n" + "\n".join(issues) + "\n\n"
+            f"Write {rd / 'judged.json'} exactly: {{\"video_sha\": \"{m['video_sha']}\", \"scores\": {{{', '.join(chr(34) + k + chr(34) + ': 0-100' for k in review.RUBRIC + review.EXTRA)}}}, "
+            f"\"issues\": [{{\"time\": s, \"severity\": \"blocker|major|minor\", \"what\": \"concrete\", \"knob\": \"...\", \"fix\": null or a fix}}]}}.\n"
+            f"Be honest and harsh: 90+ only if you would post it. Rubric: visual_clarity, readability, motion, hierarchy, consistency, safe_zones (captions own y>1270; nothing under them); "
+            f"explanation (is every term explained before it is used, does each beat show what it says, nothing skipped); ending (the payoff is spoken, its picture is on screen while it is spoken and holds for the closing silence, "
+            f"nothing new appears in the last second, the last frame is complete).\n"
+            f"Fix forms the loop can apply (max 3 per round): {{\"op\":\"rerender\",\"scene\":\"s2\",\"note\":\"...\"}} AFTER you edited that scene's class in pilots/{pid}/manim_scenes.py; "
+            f"{{\"op\":\"scene_param\",\"scene\":\"s2\",\"key\":\"...\",\"value\":...}}; {{\"op\":\"sfx_cue\",\"index\":N,\"set\":{{\"weight\":0.3}}}}; "
+            f"{{\"op\":\"sfx_add\",\"cue\":{{\"at\":\"s3.start\",\"sound\":\"<id used in sfx_cues.json>\",\"weight\":0.3,\"why\":\"...\"}}}}; "
+            f"{{\"op\":\"music_style\",\"style\":\"<one of {', '.join(music.STYLES)}>\",\"seed\":N}}; {{\"op\":\"caption_style\",\"style\":\"pill\"}}. "
+            f"Never change numbers (facts.py) or the narration, and never ask for the voice to be sped up. Fix at most the 3 most important problems by editing code yourself when you attach a rerender fix. "
+            f"Label only what you saw; say nothing about sound quality you cannot hear.")
+
+
+def review_stage(pilot, pid, video, iterations, fps, cost, ask=claude_cli.ask, mode="cli"):
+    st = loop.step(pilot, video, fps=fps, look="enhanced", caption_style="bold", max_rounds=iterations + 1)
+    while not st["done"]:
+        n = st["current"]; judged = review.round_dir(pilot, n) / "judged.json"
+        if mode == "claude-code":
+            if not judged.exists(): raise Handoff(f"review_round_{n}", write_handoff(pilot, pid, f"review_round_{n}", judge_prompt(pid, pilot, n)))
+        else:
+            say(f"=== review round {n}: Claude is scoring the frames ===")
+            cost[0] += ask(judge_prompt(pid, pilot, n), tools=WRITE, label=f"frame review round {n}", timeout=1800)["cost"]
+            if not judged.exists(): raise StageError(f"Claude did not write round_{n}/judged.json")
+        st = loop.step(pilot, fps=fps, look="enhanced", caption_style="bold", max_rounds=iterations + 1)
+    return st
+
+
+def publish_kit(pilot, pid, idea, done, best_video, cost, ask=claude_cli.ask, mode="cli"):
+    claude_stage("metadata", pilot, pid, idea, done, check_metadata, cost, ask, mode, model=model_arg())
+    rc, tail = run_cmd(py("pipeline.metadata", str(pilot)), "metadata.txt")
+    if rc: raise StageError("metadata check failed: " + tail[-300:])
+    thumb = pilot / "video_out" / "final" / "thumbnail.png"
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(best_video)]).decode().strip())
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, dur - 3.0):.2f}", "-i", str(best_video), "-frames:v", "1", str(thumb)], check=True)
+    say(f"  thumbnail (a plain frame from the closing seconds, no designed title yet): {thumb}")
+
+
+# ------------------------------------------------------------------ the run
+
+def load_state(pilot):
+    f = pilot / "studio_state.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"done": [], "cost": 0.0}
+
+
+def save_state(pilot, st): (pilot / "studio_state.json").write_text(json.dumps(st, indent=1), encoding="utf-8")
+
+
+def detect_mode(arg=None):
+    """cli = our own terminal (menus, headless Claude); claude-code = inside a Claude Code session (no second Claude is started)."""
+    if arg in ("cli", "claude-code"): return arg
+    if os.environ.get("CLAUDECODE") or os.environ.get("CLAUDE_CODE_ENTRYPOINT"): return "claude-code"
+    return "cli" if tui.interactive() else "claude-code"
+
+
+def generate(pid, idea, iterations, fps=60, ask=claude_cli.ask, mode="cli", jobs=None):
+    pilot = ROOT / "pilots" / pid; pilot.mkdir(parents=True, exist_ok=True)
+    progress.to_file(pilot / "video_out" / "progress.log")
+    st = load_state(pilot); cost = [st.get("cost", 0.0)]
+    done = [v for v in catalog.done_videos() if v["id"] != pid]
+    (pilot / "idea.json").write_text(json.dumps(idea, indent=1, ensure_ascii=False), encoding="utf-8")
+    say(f"=== STUDIO ({mode} mode): making '{idea['title']}' in pilots/{pid}  ({iterations} improvement pass(es) at most, {fps} fps) ===")
+    say(f"live log: {pilot / 'video_out' / 'progress.log'}")
+
+    def stage(name, fn):
+        i = STAGES.index(name) + 1
+        if name in st["done"]: say(f"[{i}/{len(STAGES)}] {name}: already done, skipping"); return None
+        say(f"[{i}/{len(STAGES)}] {name}")
+        out = fn(); st["done"].append(name); st["cost"] = cost[0]; save_state(pilot, st); say(f"[{i}/{len(STAGES)}] {name}: OK"); return out
+
+    try:
+        stage("research", lambda: claude_stage("research", pilot, pid, idea, done, check_research, cost, ask, mode))
+        stage("script", lambda: claude_stage("script", pilot, pid, idea, done, check_script, cost, ask, mode))
+
+        def make_voice():
+            rc, tail = run_cmd(py("pipeline.voice", str(pilot / "script.json")), "voice + word timestamps (Piper + Whisper)")
+            if rc: raise StageError("voice failed:\n" + tail[-500:])
+            w = read_json(pilot / "words.json", "words.json")
+            say(f"  narration: {w['speech_end']:.1f}s of speech (+{w['tail']:.1f}s closing silence), tone {w['tone']}, about {w['pace_wpm']} words/min")
+            if w["speech_end"] > MAX_NARRATION_S: raise StageError(f"narration is {w['speech_end']:.0f}s: a Short can be at most 3 minutes. Shorten the script (no speed-up is applied).")
+            if w["speech_end"] < 12: raise StageError(f"narration is only {w['speech_end']:.0f}s: too short to explain anything")
+        stage("voice", make_voice)
+        stage("scenes", lambda: claude_stage("scenes", pilot, pid, idea, done, check_scenes, cost, ask, mode))
+        run_cmd(py("pipeline.timing", str(pilot)), "scene timings")
+        stage("sound", lambda: claude_stage("sound", pilot, pid, idea, done, check_sound, cost, ask, mode))
+        video = stage("render", lambda: render_stage(pilot, pid, idea, done, fps, cost, ask, mode, jobs)) or next((pilot / "video_out" / "final").glob(f"{pid}_v1.mp4"))
+        stage("review", lambda: review_stage(pilot, pid, video, iterations, fps, cost, ask, mode))
+        rs = loop.read(pilot / "video_out" / "review" / "state.json"); best = review.round_dir(pilot, rs["best_round"]) / "final.mp4"
+        cand = pilot / "video_out" / "final" / f"{pid}_CANDIDATE.mp4"; shutil.copyfile(best, cand)
+        stage("publish_kit", lambda: publish_kit(pilot, pid, idea, done, cand, cost, ask, mode))
+    except Handoff as h:
+        say(f"WAITING FOR CLAUDE CODE: stage '{h.stage}' needs the session's brain" + (f" (last check failed: {h.why})" if h.why else ""))
+        print(f"\nNEXT FOR CLAUDE (this is not a failure)\n  1. Read {h.path}\n  2. Do exactly that task: write the files it names\n"
+              f"  3. Run: python -m pipeline.studio --resume {pid} --mode claude-code\n")
+        return None
+    except (StageError, ClaudeError, subprocess.CalledProcessError) as e:
+        say(f"STOPPED: {e}")
+        say(f"Nothing is lost: fix the cause, then continue with   python -m pipeline.studio --resume {pid}")
+        print(f"\nFAILED. Log: {pilot / 'video_out' / 'progress.log'}\nResume: python -m pipeline.studio --resume {pid}")
+        return False
+    rows = rs["rounds"]; last = rows[-1]
+    print("\n" + "=" * 64 + f"\nSUCCESS: '{idea['title']}' is ready for HUMAN REVIEW (not approved)\n" + "=" * 64)
+    print(f"Video     : {cand}\nThumbnail : {pilot / 'video_out' / 'final' / 'thumbnail.png'}\nMetadata  : {pilot / 'metadata.txt'}")
+    print(f"Review    : {len(rows)} round(s), best round {rs['best_round']}, last score {last['score']}  ->  {rs['done']}")
+    print(f"Compare   : every round kept in {pilot / 'video_out' / 'review'}  (log.md has the change log)")
+    if mode == "cli": print(f"Claude use: about ${cost[0]:.2f} of API-equivalent usage")
+    print("\nYour turn (only you can answer): is every word clear and the pace comfortable? does the ending land? does the music help or fight the voice?\n"
+          "do the effects feel right? are the captions easy to read? would you stop scrolling?\nNothing was uploaded. Upload stays private and needs your explicit approval.")
+    return True
+
+
+def exit_for(result):
+    return HANDOFF_EXIT if result is None else (0 if result else 1)
+
+
+# ------------------------------------------------------------------ claude-code mode helpers (no menus, no second Claude)
+
+def history_text(done):
+    cats = cached_categories(done)
+    return ("Already made:\n" + past_block(done) + "\n\nCached categories (from an earlier run, refresh with web research if older than a week or missing):\n"
+            + ("\n".join(f"  - {c['name']} (made so far: {c['made_so_far']})" for c in cats) if cats else "  none"))
+
+
+def save_ideas(path, category, done):
+    data = catalog.read(path); ideas = data.get("ideas", data) if isinstance(data, dict) else data
+    if not isinstance(ideas, list) or not ideas: sys.exit(f"{path}: expected {{\"ideas\": [...]}}")
+    need = ("title", "hook", "key_number", "why_viral", "trend_evidence", "visual_plan", "difficulty"); clean = []
+    for i in ideas:
+        miss = [k for k in need if k not in i]
+        if miss: sys.exit(f"idea {i.get('title', '?')!r} lacks {miss}")
+        dup = catalog.too_similar(i["title"], done)
+        if dup: say(f"  dropped idea '{i['title']}': too close to '{dup}'")
+        else: clean.append(i)
+    (ROOT / ".studio").mkdir(exist_ok=True)
+    (ROOT / ".studio" / "ideas.json").write_text(json.dumps({"category": category, "ideas": clean}, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"Ideas for '{category}' (pick one with --pick N):")
+    for n, i in enumerate(clean, 1): print(f"{n:>2}. {i['title']} [{i['difficulty']}]\n      hook: {i['hook']}\n      number: {i['key_number']}\n      viral: {i['why_viral']}")
+
+
+def start(idea, n, a, done, mode):
+    pid = catalog.slug(idea["title"], {v["id"] for v in done})
+    pilot = ROOT / "pilots" / pid; pilot.mkdir(parents=True, exist_ok=True)
+    (pilot / "studio_state.json").write_text(json.dumps({"done": [], "cost": 0.0, "iterations": n}), encoding="utf-8")
+    if a.plan_only:
+        (pilot / "idea.json").write_text(json.dumps(idea, indent=1, ensure_ascii=False), encoding="utf-8")
+        print(f"\nPlan saved: pilots/{pid}/idea.json ({n} passes). Generate it with: python -m pipeline.studio --resume {pid}"); return 0
+    return exit_for(generate(pid, idea, n, a.fps, mode=mode, jobs=a.jobs))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--resume"); ap.add_argument("--category"); ap.add_argument("--idea", type=int); ap.add_argument("--pick", type=int)
+    ap.add_argument("--iterations", type=int, choices=ITERATIONS); ap.add_argument("--fps", type=int, default=60)
+    ap.add_argument("--plan-only", action="store_true"); ap.add_argument("--mode", choices=["cli", "claude-code"])
+    ap.add_argument("--jobs", type=int, default=None, help="scenes rendered at the same time (default: half the CPU cores, at most 4)")
+    ap.add_argument("--history", action="store_true"); ap.add_argument("--save-ideas"); ap.add_argument("--save-categories")
+    a = ap.parse_args()
+    os.chdir(ROOT); progress.to_file(ROOT / ".studio" / "studio.log")
+    mode = detect_mode(a.mode); done = catalog.done_videos()
+    if a.history: print(history_text(done)); return
+    if a.save_categories:
+        data = catalog.read(a.save_categories); cats = data.get("categories", data)
+        save_categories(cats); print(f"saved {len(cats)} categories for {CACHE_DAYS} days"); return
+    if a.save_ideas: save_ideas(a.save_ideas, a.category or "unspecified", done); return
+    if a.resume:
+        pilot = ROOT / "pilots" / a.resume
+        idea = catalog.read(pilot / "idea.json"); st = catalog.read(pilot / "studio_state.json")
+        if not idea: sys.exit(f"nothing to resume in {pilot}")
+        sys.exit(exit_for(generate(a.resume, idea, a.iterations or st.get("iterations") or 5, a.fps, mode=mode, jobs=a.jobs)))
+    if a.pick:                                                         # claude-code mode: the idea list Claude saved with --save-ideas
+        data = catalog.read(ROOT / ".studio" / "ideas.json")
+        if not data or not 1 <= a.pick <= len(data["ideas"]): sys.exit("no such idea: run --save-ideas first, then --pick N")
+        idea = data["ideas"][a.pick - 1]; idea["category"] = data["category"]
+        sys.exit(start(idea, a.iterations or 5, a, done, mode))
+    if mode == "claude-code":
+        print("CLAUDE CODE MODE: no menus here; the session is the brain and the chooser. Steps for the session:\n"
+              "  1. python -m pipeline.studio --history                   what we already made + cached categories\n"
+              "  2. propose categories (WebSearch yourself; trends + gaps), let the user choose (AskUserQuestion allows 4 options: list the rest as text)\n"
+              "  3. write 10 ideas as JSON, then: python -m pipeline.studio --save-ideas ideas.json --category NAME\n"
+              "  4. the user picks a number and 1/5/10/15 passes, then: python -m pipeline.studio --pick N --iterations K\n"
+              "  5. each time it exits with code 10, do the task file it names, then run --resume <id>. Details: skill shorts-studio.\n"
+              "Want menus and headless Claude instead? run it in your own terminal, or add --mode cli.")
+        return
+    print("Already made:\n" + past_block(done))
+    cat = idea = None; force = False
+    while idea is None:
+        if cat is None:
+            cats = None if force else cached_categories(done)
+            if cats: say(f"using the categories found earlier (no web research); press r in the menu for a fresh list")
+            else:
+                say("asking Claude for categories (web research, about 1-2 minutes)"); cats, _ = get_categories(done); save_categories(cats)
+            j = None if a.category is None else (int(a.category) if str(a.category).isdigit() else None)
+            i = choose("Select a video category", show_categories(cats), preset=j); a.category = None
+            if i is None: return
+            if i == -1: force = True; continue
+            cat = cats[i]
+        say(f"asking Claude for 10 ideas in '{cat['name']}' (trend research, about 2-3 minutes)")
+        ideas, _ = get_ideas(cat, done)
+        i = choose(f"Select an idea - {cat['name']}", show_ideas(ideas), preset=a.idea); a.idea = None
+        if i is None: return
+        if i == -1: continue
+        idea = ideas[i]; idea["category"] = cat["name"]
+    n = a.iterations
+    if n is None:
+        j = choose("How many improvement passes? (each = frame review + fixes + re-render; most videos pass in 2-3, it stops early when they do)",
+                   [f"{k} pass{'es' if k > 1 else ''}" for k in ITERATIONS])
+        if j is None or j == -1: return
+        n = ITERATIONS[j]
+    sys.exit(start(idea, n, a, done, mode))
+
+
+if __name__ == "__main__":
+    main()

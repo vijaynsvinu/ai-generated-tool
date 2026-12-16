@@ -1,0 +1,27 @@
+---
+name: shorts-studio
+description: The one-command "pick the idea, get the video" flow - categories, 10 researched ideas, iteration choice, then research, script, voice, scenes, sound, render, review loop and publish kit, driven by Claude either headless (own terminal) or from inside a Claude Code session. Use when the user wants to make a new Short from scratch or resume one that stopped.
+---
+# Shorts studio
+
+`python -m pipeline.studio` (venv active). Claude is the only brain. The path is chosen automatically (`--mode cli|claude-code` forces one):
+
+| | cli (user's own terminal) | claude-code (inside a Claude Code session, env `CLAUDECODE`) |
+|---|---|---|
+| choosing | arrow-key menus (up/down + Enter, colours, details under the list; `r` new list, `q` quit) | the session asks the user (AskUserQuestion: max 4 options, so list 10 ideas as text and take a number) |
+| thinking steps | `claude -p` headless, own login, no API key | Python NEVER starts a second Claude: it writes `pilots/<id>/handoff/<stage>.md`, exits with **code 10**; the session does the task, then runs `--resume <id> --mode claude-code` |
+| checks | same validators in code, error sent back | same validators; a failed check rewrites the task file with the error |
+
+Claude-code steps: `--history` (what exists + cached categories) -> propose categories with your own WebSearch (check the catalog; save with `--save-categories`) -> user picks -> write 10 ideas JSON -> `--save-ideas F.json --category NAME` (drops repeats, numbers them) -> user picks number + 1/5/10/15 -> `--pick N --iterations K` -> every exit code 10: read the named task file, do it, `--resume`. Render and review steps run long: use `run_in_background`. Judge frames yourself (Read the sheets) when the task file is `review_round_N.md`.
+Token honesty: the session path avoids repeated ~8k-token headless start-ups but every turn re-sends this conversation; start it in a fresh session. Real savings: categories cached 7 days, `STUDIO_LIGHT_MODEL` (default sonnet) for categories/ideas/metadata, short stage prompts, fewer passes.
+
+1. **Categories**: Claude searches the web for trends and reads `pipeline.catalog` (everything already made), proposes 6-8 categories.
+2. **10 ideas** for the chosen category: title, hook, key number, why it could go viral, trend evidence, visual plan, difficulty. Ideas too close to a finished video are dropped.
+3. **Iterations** 1 / 5 / 10 / 15 = improvement passes of the review loop (`--max-rounds = passes + 1`). It stops earlier when the video passes.
+4. **Generation** (each stage logged live; each Claude stage is checked by code and gets one retry with the error):
+   research (`facts.py`, sources) -> script (length follows the content, no time target; voice tone + music style chosen per video) -> voice (Piper+Whisper, even pace, closing silence) -> scenes (manim for every scene) -> sound cues -> render+mix (`pipeline.make`: scenes render in parallel, `--jobs`; up to 2 Claude repairs) -> review loop (Claude scores frames, see shorts-review) -> metadata + thumbnail.
+5. **Ends at "ready for human review"**, never "approved", and never uploads. Output: `pilots/<id>/video_out/final/<id>_CANDIDATE.mp4`, every round in `video_out/review/`.
+
+Resume after a stop: `python -m pipeline.studio --resume <id>` (finished stages are skipped). Menu-free: `--category N --idea N --iterations N`. Menus only: `--plan-only`.
+
+Claude calls cost usage (research/ideas each ~1-3 min; generation is dozens of calls). Say so before a long run. Claude cannot watch or hear: the human gate questions stay with the user.

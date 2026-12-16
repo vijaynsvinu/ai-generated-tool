@@ -1,0 +1,20 @@
+---
+name: shorts-review-audio
+description: Audio review of a rendered Short - narration pace and smoothness, closing silence, effects density, background-music variety. Use with shorts-review, or when the user says the voice sounds fast, the video ends too early, there are too few effects or the music repeats.
+---
+# Shorts audio review
+
+You cannot hear. These checks are numbers from files (`pipeline.review`, section `speech` and `audio` of `measured.json`); the user's ears decide.
+
+| check | measured how | limit | knob |
+|---|---|---|---|
+| pace | script words / spoken span | 120-160 wpm clean; >160 minor; >170 major | voice tone/pace (re-records the narration: suggest-only in the loop; in the studio fix it before scenes exist) |
+| beat pace | each beat's wpm vs the median beat | a beat >25% faster than the median (and >160) is rushed | same |
+| tail | video length minus the last word's end | <0.6 s blocker, <1.2 s major | `voice.py` closing silence (profile `tail`), last scene hold |
+| ending heard | final-mix transcript ends with the script's last 3 tokens | missing = blocker | cut-off or masked ending |
+| effects | cues per 10 s; scene cuts with no cue within 0.6 s | >=3 per 10 s, a sound at every cut | `sfx_add` / `sfx_cue` |
+| music reuse | style + seed vs other pilots' `music.json` | identical = major | `music_style` |
+| music level | voice over music (dB) | 12-24 | `music_arc` |
+
+Narration profiles live in `pipeline/voice.py` (`PROFILES`: calm, curious, energetic, serious): they change pace, breaths and rhythm, NOT the timbre. Set `"voice": {"tone": "calm"}` in script.json; the timbre is a speaker id (`python -m pipeline.voice --audition DIR` writes 5 samples; the user picks once, saved in `.studio/prefs.json`). Never say a voice "suits the content" as a fact: say which profile you chose and why, and that only the user can judge the sound.
+Never squeeze or stretch the voice to hit a duration.

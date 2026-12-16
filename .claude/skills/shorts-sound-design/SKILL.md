@@ -16,7 +16,7 @@ version had worse effects and an inaudible bed. So:
    (library built by `pipeline/sfxlib.py`, CC0/PDM first, manifest in `assets/sfx_manifest.json`) for A/B only.
    Real recordings here were picked by measurement alone and a 1.4 s bell/ding repeated 6 times was one likely weak
    spot; improve by choosing short, dry recordings per role and listening feedback, not by default.
-2. **Music default = synthesised surreal bed** (`pipeline.music --mood surreal`), optionally layered with a real CC0
+2. **Music default = a synthesised bed that VARIES per video** (`pipeline.music --pilot <pilot>`: the script's `music.style`, else the least-used fitting style; styles: surreal curious calm epic glass pulse warm drift tense, each a different instrument set/tempo/harmony; the seed transposes and re-rolls it). Pick by content: wonder/scale -> glass or drift, tech/counting -> pulse, everyday -> warm, mystery/risk -> tense. Never reuse the previous video's style (the review flags a repeated bed). Only a user-locked video (approved.json) keeps surreal seed 1. Optionally layered with a real CC0
    drone (`pipeline.bed --layer`). A pure real-recording bed is an alternative to offer, never the silent default.
 3. Never use AI-generated sound, YouTube rips, NC/ND/SA licences, or the reference track the user names.
 
@@ -33,6 +33,9 @@ render the mix with and without the bed and compare residual RMS (bed should sit
 | `openverse-sfx` | search/fetch policy, CC0/CC-BY filter, `credits.txt`, ~200 searches/day (search a kind once), `-3 dBTP` SFX / `-20 LUFS` bed normalisation rules, `verify_mix.py` |
 | `real-sound` | principles: sound only where something on screen happens; one material palette; music drop on the hero reveal; no sound for cursor/scroll/hard cuts; real recordings only; licence audit + credits; ~5 effects per 10 s ceiling. Its full multi-agent pipeline is for premium films - for Shorts apply its rules via the lite flow below |
 | `earshot` | `earshot sfx list/render` (fallback bank). Listening tools (`realness`, `timeline`, `critique`) need ~2 GB of models + torch: NOT installed. Do not claim earshot listened to anything unless `earshot doctor` shows the models loaded |
+
+## More effects (standing user request)
+Aim for 3-5 effects per 10 s: one at EVERY scene change (whoosh or tick), one on every number or label that appears, build-ups and hits on the payoff, a soft ambience-style tick on each reveal. Keep weights <= 0.5 and under the voice. `pipeline.review` measures density and lists scene cuts with no sound.
 
 ## Flow (all automatic)
 1. **Cue sheet** `pilots/<topic>/sfx_cues.json` from scenes.json marks. Fields: `at "<scene>.<mark>"`, `dt`, `role`,

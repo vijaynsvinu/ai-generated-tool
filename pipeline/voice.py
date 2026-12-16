@@ -12,21 +12,29 @@ import numpy as np
 
 MODEL_DIR = Path(__file__).resolve().parents[1] / "models" / "piper"
 VOICE = "en_US-libritts_r-medium"
-GAP = 0.3            # seconds of silence between beats (after trimming Piper's own edge silence)
-LENGTH_SCALE = 1.2   # >1 = slower. Piper's default (1.0) sounded rushed for narration
-SENTENCE_SILENCE = 0.25  # pause between sentences inside a beat
 SILENCE_RMS = 0.03   # speech sits around 0.15+; Piper's noise floor is ~0.01, so 0.01 treated hiss as speech
-MAX_PAUSE = 0.3      # any silence inside a beat longer than this is shortened (removes the 'laggy' dead air)
-NOISE_W = 0.9        # a little more rhythm variation = less robotic
+MAX_SCALE = 1.4      # never slow the phonemes past this: a slow Piper voice sounds draggy; pauses carry the rest of the pace
+# Narration profiles. Only pace, pauses and rhythm change; the speaker (timbre) is chosen separately (--speaker / --audition).
+# The first video (paper42) used "legacy" and is pinned to it by its approved.json.
+PROFILES = {
+    "calm":      dict(length_scale=1.30, gap=0.60, sentence=0.50, noise_w=0.80, clause=0.36, target_wpm=145, tail=1.8),
+    "curious":   dict(length_scale=1.25, gap=0.50, sentence=0.42, noise_w=0.90, clause=0.30, target_wpm=155, tail=1.6),
+    "energetic": dict(length_scale=1.15, gap=0.40, sentence=0.32, noise_w=1.00, clause=0.22, target_wpm=165, tail=1.4),
+    "serious":   dict(length_scale=1.35, gap=0.65, sentence=0.55, noise_w=0.70, clause=0.42, target_wpm=140, tail=1.8),
+    "legacy":    dict(length_scale=1.20, gap=0.30, sentence=0.25, noise_w=0.90, clause=0.0, target_wpm=None, tail=0.0),
+}
+DEFAULT_TONE = "curious"
+AUDITION_SPEAKERS = (0, 130, 310, 520, 780)
+AUDITION_TEXT = "A light year is the distance light travels in one year. That is nearly ten trillion kilometres, and it is still only a small step across space."
 
 
-def synth_beat(voice, text, speaker, length_scale=LENGTH_SCALE):
+def synth_beat(voice, text, speaker, length_scale, noise_w, sentence):
     import io
     from piper_tts.config import SynthesisConfig
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
         voice.synthesize_wav(text.replace("-", " "), w, SynthesisConfig(speaker_id=speaker, length_scale=length_scale,
-                                                      noise_w_scale=NOISE_W, sentence_silence=SENTENCE_SILENCE))
+                                                      noise_w_scale=noise_w, sentence_silence=sentence))
     buf.seek(0)
     with wave.open(buf, "rb") as r:
         sr = r.getframerate()
@@ -34,8 +42,27 @@ def synth_beat(voice, text, speaker, length_scale=LENGTH_SCALE):
     return sr, pcm
 
 
-def tidy(pcm, sr):
-    """Trim Piper's leading/trailing silence and shorten over-long internal pauses."""
+def clauses(text, min_words=3):
+    """Split a beat at commas, semicolons and colons so each clause can be followed by a breath. Tiny clauses stay joined to their neighbour."""
+    parts = re.split(r"(?<=[,;:])\s+", text.strip()); out = []
+    for p in parts:
+        if out and (len(p.split()) < min_words or len(out[-1].split()) < min_words): out[-1] += " " + p
+        else: out.append(p)
+    return out
+
+
+def synth_text(voice, text, speaker, scale, prof):
+    """One beat as speech: clauses synthesised separately and joined with a short breath (prof['clause'] seconds)."""
+    pieces = clauses(text) if prof["clause"] else [text]; sr, chunks = None, []
+    for i, piece in enumerate(pieces):
+        sr, pcm = synth_beat(voice, piece, speaker, scale, prof["noise_w"], prof["sentence"])
+        if i: chunks.append(np.zeros(int(prof["clause"] * sr), dtype=np.int16))
+        chunks.append(tidy(pcm, sr, max(0.3, prof["sentence"] + 0.08)) if prof["clause"] else pcm)
+    return sr, np.concatenate(chunks)
+
+
+def tidy(pcm, sr, max_pause=0.3):
+    """Trim Piper's leading/trailing silence and shorten over-long internal pauses (longer than max_pause)."""
     f = 0.01                                   # 10 ms frames
     n = int(sr * f)
     frames = pcm[: len(pcm) // n * n].reshape(-1, n).astype(np.float32) / 32768.0
@@ -45,7 +72,7 @@ def tidy(pcm, sr):
     first, last = np.argmax(loud), len(loud) - 1 - np.argmax(loud[::-1])
     keep_pad = 4                               # 40 ms of room at each edge
     lo, hi = max(0, first - keep_pad), min(len(loud), last + 1 + keep_pad + 4)
-    out, i, max_frames = [], lo, int(MAX_PAUSE / f)
+    out, i, max_frames = [], lo, int(max_pause / f)
     while i < hi:
         if loud[i]:
             out.append(frames[i]); i += 1; continue
@@ -99,27 +126,86 @@ def align_words(text, heard, dur):
     return [(script[k], start[k], min(end[k], dur)) for k in range(len(script))], ok
 
 
+def locked(script_path):
+    f = Path(script_path).parent / "approved.json"
+    try: return "voice" in json.loads(f.read_text(encoding="utf-8")).get("locked", [])
+    except (OSError, ValueError): return False
+
+
+def synth_all(voice, beats, speaker, prof, scale, fit=None):
+    """-> [(sr, pcm)], every beat synthesised and tidied. With fit (a words-per-minute target) each beat is re-synthesised up to twice
+    so that short or number-heavy beats do not race ahead of the rest: an even pace is what sounds smooth."""
+    out = []
+    for b in beats:
+        n = len(b["text"].replace("-", " ").split()); sc = scale
+        for attempt in range(3):
+            sr, pcm = synth_text(voice, b["text"], speaker, sc, prof)
+            pcm = tidy(pcm, sr, max(0.3, prof["sentence"] + 0.08))
+            if not fit or attempt == 2: break
+            beat_wpm = n / (len(pcm) / sr) * 60
+            if fit * 0.9 <= beat_wpm <= fit * 1.1: break
+            sc = round(min(MAX_SCALE, max(1.05, sc * beat_wpm / fit)), 3)       # slower when too fast, faster when too slow
+        out.append((sr, pcm))
+    return out
+
+
+def wpm_of(parts, beats, gap):
+    words = sum(len(b["text"].replace("-", " ").split()) for b in beats)
+    secs = sum(len(p) / sr for sr, p in parts) + gap * (len(parts) - 1)
+    return words / secs * 60
+
+
+def audition(a):
+    """One short sample per speaker id, so the voice is chosen by ear once and then stored. Nobody can judge a voice from code."""
+    from piper_tts import PiperVoice
+    prof = PROFILES[DEFAULT_TONE]; voice = PiperVoice.load(str(MODEL_DIR / f"{VOICE}.onnx"))
+    out = Path(a.audition); out.mkdir(parents=True, exist_ok=True)
+    for sp in AUDITION_SPEAKERS:
+        sr, pcm = synth_beat(voice, AUDITION_TEXT, sp, prof["length_scale"], prof["noise_w"], prof["sentence"])
+        with wave.open(str(out / f"speaker_{sp}.wav"), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(tidy(pcm, sr).tobytes())
+        print(f"  wrote {out / f'speaker_{sp}.wav'}")
+    print(f"\nListen, then pick one:  python -m pipeline.voice <script.json> --speaker N   (or save it for all new videos: put {{\"speaker\": N}} in .studio/prefs.json)")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("script")
-    ap.add_argument("--speaker", type=int, default=0)
+    ap.add_argument("script", nargs="?")
+    ap.add_argument("--speaker", type=int, default=None, help="voice id (default: script.json voice.speaker, then .studio/prefs.json, then 0)")
+    ap.add_argument("--tone", default=None, choices=sorted(PROFILES), help="pace/pause profile (default: script.json voice.tone, else curious)")
     ap.add_argument("--out", default=None, help="folder for words.json (default: script's folder)")
     ap.add_argument("--audio-out", default=None, help="folder for voice.wav (default: <out>/video_out/audio, which is gitignored)")
-    ap.add_argument("--length-scale", type=float, default=LENGTH_SCALE, help="speaking pace: 1.0 fast, 1.2 default, 1.3 slow")
-    ap.add_argument("--whisper", default="base.en")
+    ap.add_argument("--length-scale", type=float, default=None, help="fixed phoneme speed (1.0 fast ... 1.5 slow). Default: chosen so the narration lands near the tone's target pace")
+    ap.add_argument("--target-wpm", type=float, default=None); ap.add_argument("--whisper", default="base.en")
+    ap.add_argument("--audition", metavar="DIR", help="write a short sample for several speakers into DIR and stop")
+    ap.add_argument("--force", action="store_true", help="re-synthesise even if approved.json locks the voice")
     a = ap.parse_args()
+    if a.audition: return audition(a)
+    if not a.script: ap.error("script.json is required")
 
     from piper_tts import PiperVoice
     from faster_whisper import WhisperModel
     script = json.loads(Path(a.script).read_text(encoding="utf-8"))
     out = Path(a.out or Path(a.script).parent)
+    if locked(a.script) and (out / "words.json").exists() and not a.force:
+        print("voice is locked by approved.json: not re-synthesising (use --force to override)"); return
+    sv = script.get("voice") or {}
+    tone = a.tone or sv.get("tone") or DEFAULT_TONE
+    prefs = {}
+    try: prefs = json.loads((Path(__file__).resolve().parents[1] / ".studio" / "prefs.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError): pass
+    speaker = a.speaker if a.speaker is not None else sv.get("speaker", prefs.get("speaker", 0))
+    prof = dict(PROFILES[tone]); target = a.target_wpm or prof["target_wpm"]
     voice = PiperVoice.load(str(MODEL_DIR / f"{VOICE}.onnx"))
     asr = WhisperModel(a.whisper, device="cpu", compute_type="int8")
 
+    scale = a.length_scale or prof["length_scale"]
+    parts = synth_all(voice, script["beats"], speaker, prof, scale, fit=None if (a.length_scale or not target) else target)
+    wpm = wpm_of(parts, script["beats"], prof["gap"])
+    print(f"voice: tone={tone} speaker={speaker} base length_scale={scale} (each beat fitted to about {target or 'n/a'} wpm), overall pace about {wpm:.0f} wpm, {prof['gap']:.2f}s between beats, {prof['tail']:.1f}s of silence after the last word")
+
     chunks, words, beats, t0 = [], [], [], 0.0
-    for b in script["beats"]:
-        sr, pcm = synth_beat(voice, b["text"], a.speaker, a.length_scale)
-        pcm = tidy(pcm, sr)
+    for b, (sr, pcm) in zip(script["beats"], parts):
         dur = len(pcm) / sr
         # Whisper needs 16 kHz mono float32. A raw array is assumed to already be 16 kHz, so feeding Piper's
         # 22.05 kHz audio directly would stretch every timestamp by 1.378x. Resample with ffmpeg.
@@ -138,20 +224,21 @@ def main():
         words += beat_words
         beats.append({"id": b["id"], "start": round(t0, 3), "end": round(t0 + dur, 3)})
         chunks.append(pcm)
-        gap = np.zeros(int(GAP * sr), dtype=np.int16)
-        chunks.append(gap)
-        t0 += dur + GAP
+        chunks.append(np.zeros(int(prof["gap"] * sr), dtype=np.int16))
+        t0 += dur + prof["gap"]
 
-    audio = np.concatenate(chunks[:-1])  # no trailing silence
+    speech_end = t0 - prof["gap"]
+    audio = np.concatenate(chunks[:-1] + [np.zeros(int(prof["tail"] * sr), dtype=np.int16)])   # the closing silence: the video must not end on the last word
     out.mkdir(parents=True, exist_ok=True)
     audio_dir = Path(a.audio_out) if a.audio_out else out / "video_out" / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
     with wave.open(str(audio_dir / "voice.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(audio.tobytes())
     total = len(audio) / sr
-    (out / "words.json").write_text(json.dumps({"voice": VOICE, "speaker": a.speaker, "length_scale": a.length_scale, "sample_rate": sr,
+    (out / "words.json").write_text(json.dumps({"voice": VOICE, "speaker": speaker, "tone": tone, "length_scale": scale, "fitted_to_wpm": target, "pace_wpm": round(wpm),
+                                               "sample_rate": sr, "speech_end": round(speech_end, 3), "tail": prof["tail"],
                                                "duration": round(total, 3), "beats": beats, "words": words}, indent=1), encoding="utf-8")
-    print(f"wrote {audio_dir/'voice.wav'} ({total:.1f}s) and words.json ({len(words)} words, {len(beats)} beats)")
+    print(f"wrote {audio_dir/'voice.wav'} ({total:.1f}s, speech ends at {speech_end:.1f}s) and words.json ({len(words)} words, {len(beats)} beats)")
 
 
 if __name__ == "__main__":

@@ -113,7 +113,8 @@ def build(pilot: Path):
                 p["run_time"] = round(last, 3)
                 p["hold"] = round(s["duration"] - last, 3)
             else:                                  # marks-only scene (DoublingBars): moves for the whole scene
-                p["run_time"] = s["duration"]; p["hold"] = 0.0
+                tail = words.get("tail", 0.0) if s["end"] >= total - 1e-6 else 0.0   # ...except the closing silence: the finished picture is held there
+                p["run_time"] = round(s["duration"] - tail, 3); p["hold"] = round(tail, 3)
             if p["hold"] < 0: problems.append(f"{s['id']}: last milestone is after the scene ends")
         elif s["renderer"] == "manim" and p.get("scene") in HOLD:
             p["hold"] = HOLD[p["scene"]]

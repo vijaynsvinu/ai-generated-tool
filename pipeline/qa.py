@@ -12,6 +12,8 @@ def mean_volume(path):
     m = re.search(r"mean_volume: (-?[\d.]+) dB", r.stderr)
     return float(m.group(1)) if m else None
 
+MAX_SHORT_S = 180      # YouTube Shorts allow up to 3 minutes (since late 2024, from memory - not re-checked today)
+
 def technical(path):
     info, issues = probe(path), []
     v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
@@ -19,8 +21,8 @@ def technical(path):
     dur = float(info["format"]["duration"])
     if not v: return ["no video stream"]
     if (v["width"], v["height"]) != (1080, 1920): issues.append(f"resolution {v['width']}x{v['height']} != 1080x1920")
-    if dur > 60: issues.append(f"duration {dur:.1f}s > 60s")
-    if dur < 15: issues.append(f"duration {dur:.1f}s < 15s")
+    if dur > MAX_SHORT_S: issues.append(f"duration {dur:.1f}s > {MAX_SHORT_S}s (the longest a YouTube Short can be, as far as we know: re-check YouTube's current limit)")
+    if dur < 15: issues.append(f"duration {dur:.1f}s < 15s")   # no upper target: length follows the content
     if not a: issues.append("no audio stream")
     else:
         mv = mean_volume(path)

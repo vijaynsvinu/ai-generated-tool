@@ -1,6 +1,6 @@
 # Faceless Shorts Studio
 
-Goal: automated, original, faceless educational YouTube Shorts (9:16, 40-48 s) for channel UChgURSd_KjhgdC8jtNZRaPA.
+Goal: automated, original, faceless educational YouTube Shorts (9:16; length follows the content, never squeezed or padded to fit a target: usually 45-120 s, hard cap 3 min) for channel UChgURSd_KjhgdC8jtNZRaPA.
 
 Rules (always):
 - All visuals generated from code or our own skills. No third-party clips, characters, logos, or mascots.

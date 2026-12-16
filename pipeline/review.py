@@ -16,10 +16,13 @@ from pipeline import progress
 from pipeline.progress import say
 
 RUBRIC = ("visual_clarity", "readability", "motion", "hierarchy", "consistency", "safe_zones")
+EXTRA = ("explanation", "ending")      # optional story scores (skill shorts-review-story): counted in the mean when the reviewer gives them
 SEVERITY = ("blocker", "major", "minor")
 PENALTY = {"blocker": 20, "major": 5, "minor": 1}      # measured issues only; judged ones are already inside the rubric scores
 SAFE_TOP, SAFE_BOTTOM = 0.12 * 1920, 0.78 * 1920
-PACE_WPM = (130, 200)
+PACE_WPM = (120, 160)      # above 160 = minor, above 170 = major (explainer narration sits near 140-160; the first two videos ran 166 and 186)
+PACE_MAJOR = 170
+BEAT_SPREAD = 1.25        # a beat reading 25% faster than the median beat sounds rushed
 MAX_PAUSE = 0.8
 HUMAN_GATE = ["Is every word clear?", "Does the music help or fight the voice?", "Do the effects feel right?",
               "Are the captions easy to read?", "Would you stop scrolling?"]
@@ -128,8 +131,28 @@ def speech_checks(pilot, video):
     n_words = len(" ".join(b["text"] for b in script["beats"]).replace("-", " ").split())
     span = (words["words"][-1]["end"] - words["words"][0]["start"]) if words["words"] else 1
     m["pace_wpm"] = round(n_words / span * 60)
-    if not PACE_WPM[0] <= m["pace_wpm"] <= PACE_WPM[1]:
-        out.append(issue(0, "major", f"speaking pace {m['pace_wpm']} wpm (target {PACE_WPM[0]}-{PACE_WPM[1]})", "voice speed"))
+    if m["pace_wpm"] > PACE_WPM[1] or m["pace_wpm"] < PACE_WPM[0]:
+        out.append(issue(0, "major" if m["pace_wpm"] > PACE_MAJOR else "minor", f"speaking pace {m['pace_wpm']} wpm (target {PACE_WPM[0]}-{PACE_WPM[1]}): "
+                         + ("it will sound rushed" if m["pace_wpm"] > PACE_WPM[1] else "it will sound slow"), "voice tone/pace (suggest-only)", check="pace"))
+    per = []                                                      # pace beat by beat: smooth narration keeps one speed
+    for b in words["beats"]:
+        text = next((x["text"] for x in script["beats"] if x["id"] == b["id"]), "")
+        per.append((b["id"], len(text.replace("-", " ").split()) / max(b["end"] - b["start"], 0.1) * 60, b["start"]))
+    if per:
+        med = float(np.median([w for _, w, _ in per])); m["beat_wpm"] = {i: round(w) for i, w, _ in per}
+        for i, w, t in per:
+            if w > med * BEAT_SPREAD and w > PACE_WPM[1]:
+                out.append(issue(t, "major" if w > med * 1.5 else "minor", f"beat {i} is read at {w:.0f} wpm while the typical beat is {med:.0f}: it will sound rushed next to the others",
+                                 "voice tone/pace (suggest-only)", check="beat_pace"))
+    dur = float(json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_format", "-of", "json", str(video)], capture_output=True, text=True).stdout)["format"]["duration"])
+    tail = dur - words["words"][-1]["end"] if words["words"] else 9.0
+    m["tail_after_last_word_s"] = round(tail, 2)
+    if tail < 0.6: out.append(issue(dur - 0.1, "blocker", f"the video ends {tail:.1f}s after the last spoken word: the viewer gets no time to take the ending in", "voice tail / scene hold", check="tail"))
+    elif tail < 1.2: out.append(issue(dur - 0.1, "major", f"only {tail:.1f}s after the last spoken word before the video ends (want 1.2s or more)", "voice tail / scene hold", check="tail"))
+    want, got = [t for t, _ in tokens(spoken)][-3:], [t for t, _ in tokens(heard)][-8:]
+    m["ending_heard"] = all(t in got for t in want)
+    if not m["ending_heard"]:
+        out.append(issue(dur - 0.5, "blocker", f"the audio does not end with the script's last words ('{' '.join(want)}'); the ending is cut off or covered", "voice tail / sfx cue", check="ending"))
     gaps = pauses(decode(voice) if voice.exists() else decode(video))
     m["pauses_over_0.8s"] = [{"time": round(t, 2), "length": round(d, 2)} for t, d in gaps]
     for t, d in gaps: out.append(issue(t, "major" if d > 1.5 else "minor", f"{d:.1f}s pause in the narration", "voice speed"))
@@ -235,6 +258,45 @@ def frozen_checks(pilot):
     return out, {"static_stretches": m}
 
 
+def sfx_density(p, m):
+    """Enough effects, and one at every scene change. Returns issues; fills m['sfx_density']."""
+    from pipeline import sfx
+    scenes = json.loads((p / "scenes.json").read_text(encoding="utf-8")); cues = json.loads((p / "sfx_cues.json").read_text(encoding="utf-8"))
+    total = json.loads((p / "words.json").read_text(encoding="utf-8"))["duration"]
+    times = []
+    for c in cues:
+        try: times.append(sfx.resolve(scenes, c["at"]) + c.get("dt", 0.0))
+        except (KeyError, StopIteration, ValueError): pass
+    per10 = len(times) / max(total, 1) * 10
+    bare = [x for x in scenes[1:] if all(abs(t - x["start"]) > 0.6 for t in times)]
+    m["sfx_density"] = {"cues": len(times), "per_10s": round(per10, 1), "scene_cuts_without_sound": [x["id"] for x in bare]}
+    out = []
+    if per10 < 3: out.append(issue(0, "minor", f"only {len(times)} sound effects ({per10:.1f} per 10 s); this kind of short wants about 3-5 per 10 s", "sfx cue", check="sfx_density"))
+    for x in bare[:6]: out.append(issue(x["start"], "minor", f"no sound effect at the cut to scene {x['id']}", "sfx cue", check="sfx_density"))
+    return out
+
+
+def music_reuse(p, m, locked_music=False):
+    """Same synthesised bed (style + seed) as another video in pilots/? Viewers notice a repeated bed."""
+    from pipeline import music
+    mine = (json.loads((p / "video_out" / "audio" / "music.json").read_text(encoding="utf-8"))
+            if (p / "video_out" / "audio" / "music.json").exists() else None)
+    if not mine: return []
+    key = (mine.get("style") or mine.get("mood"), mine.get("seed"))
+    used, same = set(), []
+    for f in sorted(p.parent.glob("*/video_out/audio/music.json")):
+        if f.parent.parent.parent == p: continue
+        try: o = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError: continue
+        used.add(o.get("style") or o.get("mood"))
+        if (o.get("style") or o.get("mood"), o.get("seed")) == key: same.append(f.parent.parent.parent.name)
+    m["music_style"] = {"style": key[0], "seed": key[1], "same_as": same}
+    if not same: return []
+    free = [x for x in music.STYLES if x not in used and x != key[0]] or [x for x in music.STYLES if x != key[0]]
+    return [issue(0, "major", f"the background music ({key[0]}, seed {key[1]}) is identical to the one in {', '.join(same)}: viewers will hear the same bed again", "music style",
+                  fix={"op": "music_style", "style": free[0], "seed": (abs(hash(p.name)) % 900) + 2}, check="music_reuse")]
+
+
 def audio_checks(pilot):
     p = pathlib.Path(pilot); aud = p / "video_out" / "audio"; out, m = [], {}
     if (p / "sfx_cues.json").exists() and (aud / "sfx.wav").exists():
@@ -245,6 +307,7 @@ def audio_checks(pilot):
                 cues = json.loads((p / "sfx_cues.json").read_text(encoding="utf-8"))
                 fix = {"op": "sfx_cue", "index": f["cue"], "set": {"weight": round(cues[f["cue"]].get("weight", 0.5) * 0.7, 3)}}
             out.append(issue(f["time"], f["severity"], f["what"], "sfx cue", fix=fix, check="sfx"))
+        out += sfx_density(p, m)
     else:
         out.append(issue(0, "blocker", "no sound-effects track (every Short needs one)", "sfx cue", check="sfx"))
     music = aud / "bed.wav" if (aud / "bed.wav").exists() else aud / "music.wav"
@@ -263,6 +326,7 @@ def audio_checks(pilot):
         if m["music_cue_check"] == "fail": out.append(issue(0, "major", "music_check failed (run it for details)", "music plan arc", check="music"))
     else:
         m["music_cue_check"] = "n/a: approved bed path, no cue plan to check"
+    out += music_reuse(p, m)
     return out, m
 
 
@@ -311,7 +375,8 @@ def extract_frames(pilot, video, caps, total, rdir):
 def score_of(judged, issues):
     """rubric mean minus penalties for measured issues; None until someone has looked at the frames."""
     if not judged: return None
-    base = sum(judged["scores"][k] for k in RUBRIC) / len(RUBRIC)
+    keys = list(RUBRIC) + [k for k in EXTRA if k in judged["scores"]]
+    base = sum(judged["scores"][k] for k in keys) / len(keys)
     return max(0, round(base - sum(PENALTY[i["severity"]] for i in issues if i["source"] == "measured")))
 
 
