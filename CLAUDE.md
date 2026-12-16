@@ -1,11 +1,12 @@
 # Faceless Shorts Studio
 
-Goal: automated, original, faceless educational YouTube Shorts (9:16; length follows the content, never squeezed or padded to fit a target: usually 45-120 s, hard cap 3 min) for channel UChgURSd_KjhgdC8jtNZRaPA.
+Goal: automated, original, faceless educational YouTube Shorts (9:16; length follows the content, never squeezed or padded to fit a target: usually 45-120 s, hard cap 3 min) for channel UCyZbC0A-XvK5r1UDBLuWfvw.
 
 Rules (always):
 - All visuals generated from code or our own skills. No third-party clips, characters, logos, or mascots.
 - Every number comes from the topic's `facts.py` and has a source. No health, legal, finance or political advice.
 - Upload PRIVATE only. Never publish or schedule publicly without explicit approval per video.
+- STANDING: after every finished render, upload the candidate as PRIVATE to the Dreamloom channel (UCyZbC0A-XvK5r1UDBLuWfvw) through the user's Chrome (skill `shorts-publish`; no Google Cloud API). Do it without being asked, then report. Stop and ask if Chrome is not connected, the channel differs, the file is over 10 MB, or Google asks for any sign-in step.
 - Never claim a tool works until it has been run. Say what was and was not tested.
 - Keep Claude usage low: Claude does research/script/scene spec/QA; scripts in `pipeline/` do rendering, mixing, upload.
 - Read `docs/strategy.md` and `docs/licenses.md` before choosing assets.

@@ -1,6 +1,6 @@
 # Faceless Shorts Channel: Strategy, Guardrails, Pipeline and Pilot
 
-Prepared 2026-12-12. Channel ID UChgURSd_KjhgdC8jtNZRaPA. Status: plan only. Nothing here has been rendered or uploaded. Manim is not installed in the build sandbox and installs were blocked, so all code below is an untested outline.
+Prepared 2026-12-12. Channel ID UCyZbC0A-XvK5r1UDBLuWfvw (changed 2026-12-16 from UChgURSd_KjhgdC8jtNZRaPA: the user made a new channel for generated videos). Status: plan only. Nothing here has been rendered or uploaded. Manim is not installed in the build sandbox and installs were blocked, so all code below is an untested outline.
 
 ## 0. What I verified about your stack (and what I could not)
 

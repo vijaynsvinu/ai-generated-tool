@@ -20,7 +20,7 @@ Token honesty: the session path avoids repeated ~8k-token headless start-ups but
 3. **Iterations** 1 / 5 / 10 / 15 = improvement passes of the review loop (`--max-rounds = passes + 1`). It stops earlier when the video passes.
 4. **Generation** (each stage logged live; each Claude stage is checked by code and gets one retry with the error):
    research (`facts.py`, sources) -> script (length follows the content, no time target; voice tone + music style chosen per video) -> voice (Piper+Whisper, even pace, closing silence) -> scenes (manim for every scene) -> sound cues -> render+mix (`pipeline.make`: scenes render in parallel, `--jobs`; up to 2 Claude repairs) -> review loop (Claude scores frames, see shorts-review) -> metadata + thumbnail.
-5. **Ends at "ready for human review"**, never "approved", and never uploads. Output: `pilots/<id>/video_out/final/<id>_CANDIDATE.mp4`, every round in `video_out/review/`.
+5. **Ends at "ready for human review"**, never "approved". The studio script itself never uploads, but the session then runs skill `shorts-publish` (standing instruction): upload the candidate to the Dreamloom channel as PRIVATE through Chrome, every time, and report it. Output: `pilots/<id>/video_out/final/<id>_CANDIDATE.mp4`, every round in `video_out/review/`.
 
 Resume after a stop: `python -m pipeline.studio --resume <id>` (finished stages are skipped). Menu-free: `--category N --idea N --iterations N`. Menus only: `--plan-only`.
 

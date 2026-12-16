@@ -7,7 +7,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
-CHANNEL_ID = "UChgURSd_KjhgdC8jtNZRaPA"
+CHANNEL_ID = "UCyZbC0A-XvK5r1UDBLuWfvw"
 
 def creds():
     tok, sec = pathlib.Path(os.getenv("YT_TOKEN", "token.json")), os.getenv("YT_CLIENT_SECRET", "client_secret.json")
