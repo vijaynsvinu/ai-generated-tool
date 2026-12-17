@@ -1,6 +1,6 @@
 # Faceless Shorts Studio
 
-Goal: automated, original, faceless educational YouTube Shorts (9:16; length follows the content, never squeezed or padded to fit a target: usually 45-120 s, hard cap 3 min) for channel UCyZbC0A-XvK5r1UDBLuWfvw.
+Goal: automated, original, faceless educational YouTube Shorts (9:16; Claude decides how long each concept needs and records it as runtime {seconds, why}: never squeezed or padded to fit a target, the voice is never sped up or slowed, hard platform cap 3 min). Every idea list has two sections: trending ideas and unknown gems (obscure, verifiable, under-covered topics for a different taste). A Short is ready for review only when it passes the perfection gate: no blocker or major issue, score 85 or more, every judged score 80 or more for channel UCyZbC0A-XvK5r1UDBLuWfvw.
 
 Rules (always):
 - All visuals generated from code or our own skills. No third-party clips, characters, logos, or mascots.
@@ -10,6 +10,8 @@ Rules (always):
 - Never claim a tool works until it has been run. Say what was and was not tested.
 - Keep Claude usage low: Claude does research/script/scene spec/QA; scripts in `pipeline/` do rendering, mixing, upload.
 - Read `docs/strategy.md` and `docs/licenses.md` before choosing assets.
+
+Streamer incidents (category "Streamer incidents (animated)", skill `shorts-streamer-stories`): original animated dramatizations of documented public incidents of the streamers listed in `docs/streamers.json` (at most 12, chosen by the user); 2+ independent sources, no sensitive topics, no real footage/likeness/clips/licensed music, labelled "animated dramatization".
 
 Flow: shorts-research -> shorts-script -> (voice + timestamps) -> shorts-scenes (art scenes: shorts-render-art) -> shorts-sound-design -> pipeline.make --look enhanced -> shorts-qa -> shorts-publish.
 

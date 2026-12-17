@@ -75,6 +75,9 @@ Every round is kept (`round_N/final.mp4`, review.json, snapshots of scenes/cues/
 `video_out/review/log.md`. A value already tried is never flipped back. To start over, move `video_out/review/` aside
 (do not delete the user's comparison copies).
 
+## Perfection gate (what "ready for human review" means)
+Ready = no blocker, no major issue, mean score 85 or more, AND every single judged score at 80 or more (`pipeline/loop.py` FLOOR): a good average cannot hide a weak hook or an unclear explanation. Also required by earlier checks: narration within 20% of the planned runtime, pace in band, tail 1.2 s or more, opening sound present, effects varied, stereo 48 kHz, every term explained. If the rounds run out, report "stopped with open issues", name the lowest score and what would raise it, and let the user decide: never round up.
+
 ## Human gate (ask these; do not answer them yourself)
 1. Is every word clear?
 2. Does the music help or fight the voice?

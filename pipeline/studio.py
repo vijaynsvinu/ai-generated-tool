@@ -20,7 +20,7 @@ Never uploads. Ends at "ready for human review", not "approved". Everything is l
 """
 import argparse, json, os, pathlib, re, shutil, subprocess, sys, time
 
-from pipeline import catalog, claude_cli, loop, music, progress, review, state, tui, voice
+from pipeline import catalog, claude_cli, loop, music, progress, review, state, streamers, tui, voice
 from pipeline.claude_cli import ClaudeError, READ_ONLY, WRITE
 from pipeline.progress import say
 
@@ -29,6 +29,7 @@ ITERATIONS = (1, 5, 10, 15)
 STAGES = ("research", "script", "voice", "scenes", "sound", "render", "review", "publish_kit")
 LIGHT_MODEL = os.environ.get("STUDIO_LIGHT_MODEL", "sonnet")     # categories, ideas and metadata do not need the strongest model (set STUDIO_LIGHT_MODEL=default to skip)
 CACHE_DAYS = 7                                                   # categories are cached this long: no web research on every run
+GEMS = 5                                                       # of the 10 ideas, this many are "unknown gems" (the rest trending); override with {"gems": N} in .studio/prefs.json
 MAX_NARRATION_S = 170                                            # YouTube Shorts can be up to 3 minutes; this leaves room for the closing silence
 HANDOFF_EXIT = 10                                                # claude-code mode: "a thinking step is waiting for the Claude Code session"
 
@@ -40,9 +41,12 @@ CATEGORY_SCHEMA = {"type": "object", "required": ["categories"], "properties": {
         "name": {"type": "string"}, "description": {"type": "string"}, "why_now": {"type": "string"},
         "made_so_far": {"type": "integer"}, "risk": {"type": "string"}}}}}}
 IDEA_SCHEMA = {"type": "object", "required": ["ideas"], "properties": {"ideas": {"type": "array", "minItems": 10, "maxItems": 10, "items": {
-    "type": "object", "required": ["title", "hook", "key_number", "why_viral", "trend_evidence", "visual_plan", "difficulty"], "properties": {
+    "type": "object", "required": ["kind", "title", "hook", "key_number", "why_viral", "trend_evidence", "novelty_evidence", "visual_plan", "difficulty", "runtime_s", "runtime_why"], "properties": {
+        "kind": {"type": "string", "enum": ["trending", "gem"]},
         "title": {"type": "string"}, "hook": {"type": "string"}, "key_number": {"type": "string"}, "why_viral": {"type": "string"},
-        "trend_evidence": {"type": "string"}, "visual_plan": {"type": "string"}, "difficulty": {"type": "string", "enum": ["easy", "medium", "hard"]}}}}}}
+        "trend_evidence": {"type": "string"}, "novelty_evidence": {"type": "string"}, "visual_plan": {"type": "string"},
+        "streamer": {"type": "string"}, "incident_date": {"type": "string"}, "sources": {"type": "array", "items": {"type": "string"}},
+        "difficulty": {"type": "string", "enum": ["easy", "medium", "hard"]}, "runtime_s": {"type": "integer", "minimum": 20, "maximum": 180}, "runtime_why": {"type": "string"}}}}}}
 JUDGE_SCHEMA = {"type": "object", "required": ["done"], "properties": {"done": {"type": "boolean"}}}
 
 
@@ -87,7 +91,14 @@ def cached_categories(done, days=CACHE_DAYS, root=ROOT):
     return c["categories"]
 
 
+def with_streamers(cats, done=()):
+    """The streamer-incident category is permanent (a fixed format with its own rules), added after Claude's trend-based list."""
+    if any(streamers.is_streamer_category(c.get("name")) for c in cats): return cats
+    return list(cats) + [streamers.category_entry(sum(1 for v in done if streamers.is_streamer_category(v.get("category"))))]
+
+
 def save_categories(cats, root=ROOT):
+    cats = with_streamers(cats)
     (root / ".studio").mkdir(exist_ok=True)
     (root / ".studio" / "categories.json").write_text(json.dumps({"saved": time.time(), "categories": cats}, indent=1, ensure_ascii=False), encoding="utf-8")
 
@@ -103,14 +114,40 @@ def get_categories(done, ask=claude_cli.ask):
     return r["data"]["categories"], r["cost"]
 
 
+def gem_count():
+    try: return max(0, min(10, int(json.loads((ROOT / ".studio" / "prefs.json").read_text(encoding="utf-8")).get("gems", GEMS))))
+    except (OSError, ValueError, TypeError): return GEMS
+
+
+STREAMER_FIELDS = ("Every idea needs: kind ('trending'), title (max 60 chars), hook (the first spoken sentence), key_number (the one checkable number in the story and its source), why_viral, trend_evidence (what makes it "
+                   "talked about, with a source), novelty_evidence ('n/a'), visual_plan (the original-character scenes, shot by shot in one sentence), difficulty, streamer, incident_date, sources (a list of at least two URLs), "
+                   "runtime_s (how many seconds the story needs; stories like this are usually 30-60) and runtime_why. Do not repeat anything already made.")
+
+
+def ideas_brief(category=None):
+    """The instructions for the idea list, shared by the cli path and the claude-code handoff: two sections, trending and unknown gems, each with the runtime it needs."""
+    if category is not None and streamers.is_streamer_category(category):
+        b = streamers.brief()
+        if b is None: raise StageError("the streamer list is empty: put the streamers you choose in docs/streamers.json (at most 12), then try again")
+        return b + " " + STREAMER_FIELDS
+    g = gem_count(); t = 10 - g
+    return (f"Give EXACTLY 10 different video ideas for a faceless channel, in TWO sections.\n"
+            f"SECTION 1, kind 'trending' ({t} ideas): use WebSearch to find what is trending and performing in this niche right now (recent popular educational Shorts, search interest, seasonal hooks); "
+            f"trend_evidence = what you found, with a source name or URL; novelty_evidence = 'n/a'.\n"
+            f"SECTION 2, kind 'gem' ({g} ideas): UNKNOWN GEMS, a different taste for our viewers. Topics that are NOT popular: obscure, surprising, little-covered things that are still real, checkable and visual "
+            f"(an odd record, a forgotten experiment, a strange unit or scale, a counter-intuitive mechanism, a place, an animal, a number nobody quotes). Rules: (a) prove it is under-covered: WebSearch the topic and its key number and "
+            f"say what exists in novelty_evidence (e.g. 'top results are 2 text articles and 1 long lecture; no Short found'); if good popular Shorts already exist it is NOT a gem; (b) it still needs ONE checkable number with a "
+            f"primary or institutional source, and must be explainable honestly (no myths, no unverifiable claims, nothing a single blog asserts); (c) unique does not mean random: it must hold a first-time viewer for the whole video; "
+            f"(d) trend_evidence = why a curious viewer would care now (or 'evergreen').\n"
+            f"Every idea needs: kind, title (max 60 chars), hook (the first spoken sentence), key_number (the one surprising checkable number and its source), why_viral (the specific reason a viewer stays and shares), "
+            f"trend_evidence, novelty_evidence, visual_plan (what the code-drawn animation shows), difficulty (easy/medium/hard for code animation), runtime_s (how many seconds THIS concept needs to be explained completely and "
+            f"perfectly, 20-180: count the steps a first-time viewer must understand, one idea per beat, do not pad or squeeze) and runtime_why (those steps in one sentence). "
+            f"Do not repeat or lightly rename anything already made. Prefer one clear number the viewer can check.")
+
+
 def get_ideas(category, done, ask=claude_cli.ask):
     prompt = (f"{RULES}\n\nCategory chosen: {category['name']} - {category['description']}\n\nWe have already made:\n{past_block(done)}\n\n"
-              f"Use WebSearch to find what is trending and performing in this niche right now (look at recent popular educational Shorts, search interest, "
-              f"seasonal hooks). Then give EXACTLY 10 different video ideas that could go viral for a faceless channel. Each needs: title (max 60 chars), hook "
-              f"(the first spoken sentence), key_number (the one surprising checkable number and its source), why_viral (the specific reason, tied to the trend), "
-              f"trend_evidence (what you found, with a source name or URL), visual_plan (what the code-drawn animation shows), difficulty (easy/medium/hard for "
-              f"Manim-style code animation). Do not repeat or lightly rename anything already made. Prefer one clear number the viewer can check. "
-              f"Reply only with the structured answer.")
+              + ideas_brief(category["name"]) + " Reply only with the structured answer.")
     r = ask(prompt, tools=READ_ONLY, schema=IDEA_SCHEMA, label="ideas", timeout=1200, model=model_arg())
     ideas = r["data"]["ideas"]
     clean = []
@@ -130,7 +167,9 @@ def show_categories(cats):
 
 
 def show_ideas(ideas):
-    return [f"{i['title']}   [{i['difficulty']}]\n      hook: {i['hook']}\n      number: {i['key_number']}\n      viral: {i['why_viral']}\n      trend: {i['trend_evidence']}" for i in ideas]
+    tag = lambda i: ("GEM" if i.get("kind") == "gem" else "TREND")
+    return [f"{tag(i)} | {i['title']}   [{i['difficulty']}, about {i.get('runtime_s', '?')}s]\n      hook: {i['hook']}\n      number: {i['key_number']}\n      viral: {i['why_viral']}\n      "
+            + (f"why unknown: {i.get('novelty_evidence', '')}" if i.get("kind") == "gem" else f"trend: {i['trend_evidence']}") + f"\n      needs about {i.get('runtime_s', '?')}s because: {i.get('runtime_why', '')}" for i in ideas]
 
 
 # ------------------------------------------------------------------ helpers for stages
@@ -188,12 +227,22 @@ def check_script(pilot, pid):
     n = len(" ".join(b["text"] for b in beats).replace("-", " ").split())
     if not 80 <= n <= 360: raise StageError(f"script has {n} words (hard limits 80-360; length follows the content, typically 110-260)")
     if n / 155 * 60 > MAX_NARRATION_S: raise StageError(f"script is about {n / 155 * 60:.0f}s spoken: a Short can be at most 3 minutes")
+    rt = s.get("runtime") or {}
+    if not (isinstance(rt.get("seconds"), int) and 20 <= rt["seconds"] <= 180): raise StageError("runtime.seconds must be a whole number from 20 to 180: how long this concept needs (the platform limit is 3 minutes)")
+    if len((rt.get("why") or "").split()) < 5: raise StageError("runtime.why: the steps a first-time viewer must understand, which is why the concept needs that long")
+    spoken = n / 2.5
+    if abs(spoken - rt["seconds"]) > 0.2 * rt["seconds"]: raise StageError(f"the script is about {spoken:.0f}s spoken but runtime.seconds is {rt['seconds']}: change the plan or the script until they agree within 20% (never speed the voice to fit)")
     keys = fact_keys(pilot)
     bad = sorted({c for b in beats for c in b.get("claims", [])} - keys)
     if bad: raise StageError(f"claims {bad} are not keys of facts()")
     if s.get("topic_id") != pid: raise StageError(f"topic_id must be '{pid}'")
     tone = (s.get("voice") or {}).get("tone")
     if tone is not None and tone not in voice.PROFILES: raise StageError(f"voice.tone '{tone}' is not one of {sorted(voice.PROFILES)}")
+    for b in beats:
+        if b.get("voice_name") and b["voice_name"] not in voice.KOKORO_VOICES: raise StageError(f"beat {b.get('id')}: voice_name '{b['voice_name']}' is not one of {sorted(voice.KOKORO_VOICES)}")
+    if (catalog.read(pilot / "idea.json") or {}).get("streamer"):
+        bad = streamers.script_problems(s)
+        if bad: raise StageError("streamer video guardrails: " + "; ".join(bad))
     sv = s.get("voice") or {}
     if sv.get("engine") not in voice.ENGINES: raise StageError(f"voice.engine must be one of {list(voice.ENGINES)} (kokoro is the default for new videos); choose the narrator from the content")
     if sv["engine"] == "kokoro":
@@ -237,6 +286,8 @@ def check_metadata(pilot, pid):
     if not m.get("title") or len(m["title"]) > 70: raise StageError("metadata title missing or over 70 characters")
     if len(m.get("description", "")) < 200 or "http" not in m["description"]: raise StageError("description is too short or lists no source URL")
     if re.search(r"[<>]", m["title"] + m["description"]): raise StageError("title/description may not contain < or >")
+    if (catalog.read(pilot / "idea.json") or {}).get("streamer") and streamers.DISCLOSURE not in m["description"].lower():
+        raise StageError(f"the description of a streamer video must say '{streamers.DISCLOSURE}' (original characters, not real footage) and list the 2+ source URLs")
     t = m.get("thumbnail") or {}
     if not (t.get("big") and t.get("small")): raise StageError("metadata needs thumbnail {big (the key number or one word, max 10 chars), small (3-5 words, max 34 chars, does not repeat the big text)}")
     if len(t["big"]) > 10 or len(t["small"]) > 34: raise StageError("thumbnail.big max 10 chars, thumbnail.small max 34 chars")
@@ -272,9 +323,17 @@ def write_handoff(pilot, pid, name, text):
     return f
 
 
+STREAMER_RULES = ("STREAMER-INCIDENT VIDEO (skill shorts-streamer-stories, read it): an ORIGINAL animated dramatization of a documented public incident of {s}. Sources: {src}. Original characters only (no real likeness, no stream clips, no logos, "
+                  "no real footage, no licensed music). Facts and numbers only from the sources (facts.py); a line is quoted only if a source prints it, otherwise it is dramatized dialogue and the description says 'animated dramatization'. "
+                  "Never crime, abuse, sexual conduct, minors, death, self-harm, illness, legal cases, politics, hate, family or relationships, rumours. Script.json carries incident:{{streamer, date, sources:[2+ URLs], dramatized:true}}; "
+                  "characters speak with their own voice: a beat may set voice_name (one of the approved Kokoro voices) for a character line; the narrator voice stays voice.name. ")
+
+
 def ctx(pid, idea, done):
-    return (f"{RULES}\n\nTopic id: {pid}. Working folder: pilots/{pid}/ (create it if needed; never touch other pilots).\n"
-            f"Chosen idea: {idea['title']}. Hook: {idea['hook']}. Key number: {idea['key_number']}. Visual plan: {idea['visual_plan']}.\n"
+    extra = STREAMER_RULES.format(s=idea["streamer"], src=", ".join(idea.get("sources", []))) + "\n" if idea.get("streamer") else ""
+    return (f"{RULES}{extra and chr(10) + extra}\n\nTopic id: {pid}. Working folder: pilots/{pid}/ (create it if needed; never touch other pilots).\n"
+            f"Chosen idea: {idea['title']} ({'UNKNOWN GEM: under-covered, so sources must be primary or institutional and every claim double-checked' if idea.get('kind') == 'gem' else 'trending'}). Hook: {idea['hook']}. Key number: {idea['key_number']}. Visual plan: {idea['visual_plan']}. "
+            f"Runtime the idea was estimated to need: {idea.get('runtime_s', 'decide it')} s ({idea.get('runtime_why', '')}).\n"
             f"Already made (do not repeat): {[v['title'] for v in done]}\nFormat reference: pilots/paper42/ (read only the file you are told to copy). "
             f"The pipeline code validates your files and sends you its error if one is wrong.\n")
 
@@ -287,14 +346,18 @@ def prompts(pid, idea, done):
                     "(primary sources first; use WebSearch/WebFetch to verify each), computed values live in def facts() -> dict, every number the narration will use is a key. Gather enough verified facts and "
                     "comparisons that the idea can be EXPLAINED completely (define each quantity, give each big number something to compare with). Try to refute each claim and fix "
                     "or drop shaky ones. Also write pilots/%s/research.json {topic, angle, claims:[{id,text,value,unit,source_url,how_computed}]}." % (pid, pid),
-        "script": c + "TASK: follow skill shorts-script. Write pilots/%s/script.json like pilots/paper42/script.json: {topic_id:'%s', title, voice:{tone}, music:{style}, beats:[{id:'b1',text,claims:[keys of facts()],visual_hint}]}.\n"
+        "script": c + "TASK: follow skill shorts-script. Write pilots/%s/script.json like pilots/paper42/script.json: {topic_id:'%s', title, runtime:{seconds,why}, voice:{engine:'kokoro',name,tone,why}, music:{style,why}, beats:[{id:'b1',text,claims:[keys of facts()],visual_hint,emotion}]}.\n"
+                      "RUNTIME IS YOURS TO DECIDE: runtime.seconds = how long THIS concept needs to be explained completely and perfectly (whole seconds, at most 180, the platform limit), runtime.why = the steps a first-time viewer must understand; "
+                      "the spoken narration (words / 2.5 per second) must land within 20%% of it. Perfect means: every term defined before use, every step shown, the payoff stated, nothing padded, nothing rushed.\n"
+                      "voice.engine 'kokoro' and voice.name chosen BY YOU from the content and the planned visuals, one of %s (catalogue with what each suits: pipeline/voice.py KOKORO_VOICES), voice.why = one sentence; vary the narrator from the last videos. "
+                      "Every beat has an emotion, one of %s (at least 3 different: first beat 'hook', the reveal 'awe' or 'excited', the line before it 'hush'). music.why = one sentence on why this bed fits the topic, narrator and visuals.\n"
                       "LENGTH FOLLOWS THE CONTENT: explain every step a first-time viewer needs, one idea per beat; typically 8-16 beats and 110-260 words (about 45-100 s); hard limits 80-360 words and 3 minutes. "
                       "Never squeeze an explanation to hit a time and never pad: the pipeline never speeds the voice up or slows it down to fit a length, so do not write for a target time. Be thorough but not long-winded: each beat earns its place.\n"
                       "Hook in the first beat; define each term before using it; numbers spelled as words and only numbers that facts.py produces; short spoken sentences with commas where a person would breathe; one original insight; "
                       "the last beat states the payoff plainly and ends the idea (the video already adds 1.6 s of silence after the last word, so no filler outro); a different structure from the videos already made.\n"
                       "voice.tone, one of calm|curious|energetic|serious, chosen to suit the content (calm for awe and scale, curious for puzzles, energetic for fast surprising facts, serious for risk or history). "
                       "music.style, one of %s, chosen to suit the content (wonder/scale: glass or drift, tech/counting: pulse, everyday: warm, mystery/risk: tense, otherwise surreal/curious/calm/epic). "
-                      "Recently used styles to avoid: %s." % (pid, pid, styles, recent),
+                      "Recently used styles to avoid: %s." % (pid, pid, ", ".join(voice.KOKORO_VOICES), ", ".join(voice.EMOTIONS), styles, recent),
         "scenes": c + "TASK: follow skills shorts-scenes and shorts-render-manim. words.json (exact word timings) and script.json are in pilots/%s/. Write pilots/%s/scenes.json (renderer 'manim' for EVERY scene; "
                       "params.scene = a class name; params.sync = word-anchored milestones exactly like pilots/paper42/scenes.json; never write start/end/marks/keys/run_time/hold, pipeline.timing derives them) and "
                       "pilots/%s/manim_scenes.py. Copy the contract and the LAYOUT block from pilots/paper42/manim_scenes.py: scenes read PAPER42_* environment variables (that name is kept for every pilot), "
@@ -307,7 +370,9 @@ def prompts(pid, idea, done):
         "sound": c + "TASK: follow skill shorts-sound-design (default path: the approved earshot-bank effects, 'sound' ids as in pilots/paper42/sfx_cues.json; reuse sound ids that appear there). Write pilots/%s/sfx_cues.json: "
                      "like pilots/paper42/sfx_cues.json, each 'at' = '<scene id>.<mark name>' or '<scene id>.start' using marks that exist in pilots/%s/scenes.json (after pipeline.timing), with role/weight/why. "
                      "MORE EFFECTS (standing user request): about one cue every 2-3 s of video - one at EVERY scene change, one on every label or number that appears, a build-up riser and a hit on the payoff, soft ticks on reveals. "
-                     "Vary the sounds (the same id no more than 3 times in a row), nothing louder than the voice (weight <= 0.5), no cue closer than 0.4 s to another." % (pid, pid),
+                     "Vary the sounds (the same id no more than 3 times in a row), nothing louder than the voice (weight <= 0.5; only a hit placed in a pause of the narration may use 0.6-0.8), no cue closer than 0.4 s to another. "
+                     "OPENING SOUND (required, the check refuses without it): a rising sweep (role riser, dur about 0.9) starting at the first frame and an impact (role hit_sub) at about 0.9 s where the first visual lands (see 'Opening sound' in skill shorts-sound-design). "
+                     "Put the biggest impact (role hit_big) in a breath before the reveal, with a negative dt." % (pid, pid),
         "metadata": c + "TASK: follow skill shorts-publish style rules. Write pilots/%s/metadata.json {title (max 70 chars, emoji-formatted), description (emoji sections, the numbers, assumptions, a SOURCES list of real URLs from facts.py, "
                         "synthetic-voice note, original-animation note, hashtags), tags, categoryId:'27', ai_disclosure:true, thumbnail:{big:'the key number or one word, max 10 chars, e.g. 109x', small:'3-5 words, max 34 chars, adds to the big text, never repeats it'}} in the style of pilots/paper42/metadata.json. No < or > characters. Open each source URL with WebFetch first." % (pid,),
     }
@@ -485,17 +550,26 @@ def history_text(done):
 def save_ideas(path, category, done):
     data = catalog.read(path); ideas = data.get("ideas", data) if isinstance(data, dict) else data
     if not isinstance(ideas, list) or not ideas: sys.exit(f"{path}: expected {{\"ideas\": [...]}}")
-    need = ("title", "hook", "key_number", "why_viral", "trend_evidence", "visual_plan", "difficulty"); clean = []
+    need = ("kind", "title", "hook", "key_number", "why_viral", "trend_evidence", "novelty_evidence", "visual_plan", "difficulty", "runtime_s", "runtime_why"); clean = []
     for i in ideas:
         miss = [k for k in need if k not in i]
         if miss: sys.exit(f"idea {i.get('title', '?')!r} lacks {miss}")
+        if i["kind"] not in ("trending", "gem"): sys.exit(f"idea {i['title']!r}: kind must be 'trending' or 'gem'")
+        if not (isinstance(i["runtime_s"], int) and 20 <= i["runtime_s"] <= 180): sys.exit(f"idea {i['title']!r}: runtime_s must be a whole number of seconds from 20 to 180")
+        if i["kind"] == "gem" and len(str(i["novelty_evidence"]).split()) < 6: sys.exit(f"gem {i['title']!r}: novelty_evidence must say what a search found (why it is under-covered)")
+        if streamers.is_streamer_category(category):
+            bad = streamers.problems(i)
+            if bad: say(f"  dropped streamer idea '{i['title']}': " + "; ".join(bad)); continue
         dup = catalog.too_similar(i["title"], done)
         if dup: say(f"  dropped idea '{i['title']}': too close to '{dup}'")
         else: clean.append(i)
+    if streamers.is_streamer_category(category):
+        if not clean: sys.exit("no streamer idea passed the checks (listed streamer, 2 sources from different sites, no sensitive topic)")
+    elif len(ideas) >= 8 and sum(1 for i in ideas if i["kind"] == "gem") < min(3, gem_count()): sys.exit("the list needs its unknown-gems section: kind 'gem' ideas (see the brief: python -m pipeline.studio --brief)")
     (ROOT / ".studio").mkdir(exist_ok=True)
     (ROOT / ".studio" / "ideas.json").write_text(json.dumps({"category": category, "ideas": clean}, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"Ideas for '{category}' (pick one with --pick N):")
-    for n, i in enumerate(clean, 1): print(f"{n:>2}. {i['title']} [{i['difficulty']}]\n      hook: {i['hook']}\n      number: {i['key_number']}\n      viral: {i['why_viral']}")
+    for n, i in enumerate(clean, 1): print(f"{n:>2}. {'GEM' if i['kind'] == 'gem' else 'TREND'} | {i['title']} [{i['difficulty']}, about {i['runtime_s']}s]\n      hook: {i['hook']}\n      number: {i['key_number']}\n      viral: {i['why_viral']}")
 
 
 def start(idea, n, a, done, mode):
@@ -514,7 +588,7 @@ def main():
     ap.add_argument("--iterations", type=int, choices=ITERATIONS); ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--plan-only", action="store_true"); ap.add_argument("--mode", choices=["cli", "claude-code"])
     ap.add_argument("--jobs", type=int, default=None, help="scenes rendered at the same time (default: half the CPU cores, at most 4)")
-    ap.add_argument("--history", action="store_true"); ap.add_argument("--save-ideas"); ap.add_argument("--save-categories")
+    ap.add_argument("--brief", action="store_true", help="print the instructions for the 10 ideas (trending + unknown gems) and stop"); ap.add_argument("--history", action="store_true"); ap.add_argument("--save-ideas"); ap.add_argument("--save-categories")
     a = ap.parse_args()
     os.chdir(ROOT); progress.to_file(ROOT / ".studio" / "studio.log")
     mode = detect_mode(a.mode); done = catalog.done_videos()
@@ -522,6 +596,9 @@ def main():
     if a.save_categories:
         data = catalog.read(a.save_categories); cats = data.get("categories", data)
         save_categories(cats); print(f"saved {len(cats)} categories for {CACHE_DAYS} days"); return
+    if a.brief:
+        try: print(ideas_brief(a.category)); return
+        except StageError as e: sys.exit(str(e))
     if a.save_ideas: save_ideas(a.save_ideas, a.category or "unspecified", done); return
     if a.resume:
         pilot = ROOT / "pilots" / a.resume

@@ -46,11 +46,12 @@ def features(pilot):
         "emotions_used": sorted({b.get("emotion") or "neutral" for b in beats}),
         "voice_tone": w.get("tone"), "voice_speaker": w.get("speaker"), "pace_wpm": w.get("pace_wpm"),
         "music_style": music, "scenes": len(scenes), "has_3d": three_d,
+        "idea_kind": rj(pilot / "idea.json").get("kind", "trending"), "runtime_planned_s": (s.get("runtime") or {}).get("seconds"),
         "thumbnail_big": (m.get("thumbnail") or {}).get("big"),
     }
 
 
-CHOICES = ("hook_emotion", "hook_type", "voice_tone", "voice_speaker", "music_style", "has_3d")
+CHOICES = ("idea_kind", "hook_emotion", "hook_type", "voice_tone", "voice_speaker", "music_style", "has_3d")
 
 
 def cmd_log(a):

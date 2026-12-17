@@ -94,6 +94,7 @@ def test_a_long_script_is_fine_but_a_too_long_or_unstyled_one_is_not(pilot):
     s = json.loads((pilot / "script.json").read_text(encoding="utf-8"))
     base = s["beats"][:]
     s["beats"] = [dict(base[i % len(base)], id=f"b{i}") for i in range(14)]                    # ~14 beats, ~200+ words: allowed
+    s["runtime"] = {"seconds": 62, "why": "a longer concept: fourteen steps a first-time viewer must follow"}
     (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8"); studio.check_script(pilot, "paper42")
     s["voice"] = {"tone": "shouty"}; (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8")
     with pytest.raises(studio.StageError, match="voice.tone"): studio.check_script(pilot, "paper42")
@@ -254,3 +255,59 @@ def test_opening_sound_rule_and_music_blocklist(monkeypatch, tmp_path):
     (tmp_path / "docs").mkdir(); (tmp_path / "docs" / "music_blocklist.json").write_text('{"styles": ["drift"]}')
     monkeypatch.setattr(music.pathlib.Path, "resolve", lambda self: tmp_path / "pipeline" / "music.py" if self.name == "music.py" else self)
     assert music.blocked() == {"drift"}
+
+
+def test_runtime_is_planned_by_claude_and_must_match_the_script(pilot):
+    s = json.loads((pilot / "script.json").read_text(encoding="utf-8"))
+    def run(rt):
+        s["runtime"] = rt; (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8"); studio.check_script(pilot, "paper42")
+    with pytest.raises(studio.StageError, match="runtime.seconds"): run({"seconds": 300, "why": "far too long for the platform limit"})
+    with pytest.raises(studio.StageError, match="runtime.why"): run({"seconds": 44, "why": "x"})
+    with pytest.raises(studio.StageError, match="agree within 20%"): run({"seconds": 90, "why": "a plan that does not match the written script"})
+    run({"seconds": 44, "why": "the doubling rule, three milestones and the payoff"})
+
+
+def test_idea_sections_runtime_and_perfection_floor(tmp_path, monkeypatch):
+    from pipeline import loop
+    base = dict(kind="trending", title="T", hook="h", key_number="n", why_viral="w", trend_evidence="e", novelty_evidence="n/a", visual_plan="v", difficulty="easy", runtime_s=45, runtime_why="three steps")
+    ideas = [dict(base, title=f"Trend {k}") for k in range(5)] + [dict(base, kind="gem", title=f"Gem {k}", novelty_evidence="a search found two text articles and no Short about it") for k in range(5)]
+    f = tmp_path / "ideas.json"; f.write_text(json.dumps({"ideas": ideas}), encoding="utf-8"); monkeypatch.setattr(studio, "ROOT", tmp_path)
+    studio.save_ideas(str(f), "cat", [])
+    assert [i["kind"] for i in json.loads((tmp_path / ".studio" / "ideas.json").read_text(encoding="utf-8"))["ideas"]].count("gem") == 5
+    f.write_text(json.dumps({"ideas": [dict(i, kind="trending") for i in ideas]}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="gems"): studio.save_ideas(str(f), "cat", [])
+    assert "GEM |" in studio.show_ideas([ideas[7]])[0] and "needs about 45s" in studio.show_ideas([ideas[0]])[0]
+    ok = {"score": 90, "blockers": 0, "majors": 0, "floor": 82}; assert loop.stop_reason([ok])[0] == loop.READY
+    assert loop.stop_reason([dict(ok, floor=70)]) is None and loop.stop_reason([dict(ok, floor=70)] * 4)[0] == loop.OPEN
+
+
+def test_streamer_category_guardrails(pilot, tmp_path, monkeypatch):
+    from pipeline import streamers
+    lst = tmp_path / "streamers.json"; lst.write_text(json.dumps({"streamers": [{"name": "Alex Example"}]}), encoding="utf-8"); monkeypatch.setattr(streamers, "FILE", lst)
+    monkeypatch.setattr(studio, "ROOT", tmp_path)
+    good = dict(kind="trending", title="The tuna bet", hook="He bet his chair on a fish.", key_number="3 million", why_viral="w", trend_evidence="e", novelty_evidence="n/a", visual_plan="v", difficulty="easy",
+                streamer="Alex Example", incident_date="2026-11-02", sources=["https://a.example.com/x", "https://news.example.org/y"], runtime_s=40, runtime_why="setup, escalation, twist, punchline")
+    assert streamers.problems(good) == []
+    assert any("not on" in p for p in streamers.problems(dict(good, streamer="Someone Else")))
+    assert any("2 different sites" in p for p in streamers.problems(dict(good, sources=["https://a.example.com/x", "https://a.example.com/y"])))
+    assert any("never retell" in p for p in streamers.problems(dict(good, hook="He was arrested after the stream")))
+    cats = studio.with_streamers([{"name": "Space"}]); assert [c["name"] for c in cats].count(streamers.CATEGORY) == 1 and studio.with_streamers(cats) == cats
+    assert "Alex Example" in studio.ideas_brief(streamers.CATEGORY) and "at least TWO URLs" in studio.ideas_brief(streamers.CATEGORY)
+    lst.write_text(json.dumps({"streamers": []}), encoding="utf-8")
+    with pytest.raises(studio.StageError, match="streamer list is empty"): studio.ideas_brief(streamers.CATEGORY)
+    lst.write_text(json.dumps({"streamers": [{"name": "Alex Example"}]}), encoding="utf-8")
+    f = tmp_path / "i.json"; f.write_text(json.dumps({"ideas": [good, dict(good, title="Bad", hook="a lawsuit followed")]}), encoding="utf-8"); studio.save_ideas(str(f), streamers.CATEGORY, [])
+    saved = json.loads((tmp_path / ".studio" / "ideas.json").read_text(encoding="utf-8"))["ideas"]; assert [i["title"] for i in saved] == ["The tuna bet"]
+    # script and description guardrails on a pilot whose idea is a streamer incident
+    (pilot / "research.json").write_text("{}"); (pilot / "idea.json").write_text(json.dumps(good), encoding="utf-8")
+    s = json.loads((pilot / "script.json").read_text(encoding="utf-8")); s["voice"] = {"engine": "kokoro", "name": "am_michael", "tone": "energetic", "why": "a lively narrator suits a funny story"}
+    s["runtime"] = {"seconds": 44, "why": "setup, escalation, twist and punchline"}; (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8")
+    with pytest.raises(studio.StageError, match="guardrails"): studio.check_script(pilot, "paper42")
+    s["incident"] = {"streamer": "Alex Example", "date": "2026-11-02", "sources": good["sources"], "dramatized": True}; s["beats"][1]["voice_name"] = "nobody"
+    (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8")
+    with pytest.raises(studio.StageError, match="voice_name"): studio.check_script(pilot, "paper42")
+    del s["beats"][1]["voice_name"]; (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8"); studio.check_script(pilot, "paper42")
+    m = json.loads((pilot / "metadata.json").read_text(encoding="utf-8")); m["thumbnail"] = {"big": "3M", "small": "the fish that cost a chair"}
+    (pilot / "metadata.json").write_text(json.dumps(m), encoding="utf-8")
+    with pytest.raises(studio.StageError, match="animated dramatization"): studio.check_metadata(pilot, "paper42")
+    m["description"] += "\nThis is an animated dramatization with original characters, not real footage."; (pilot / "metadata.json").write_text(json.dumps(m), encoding="utf-8"); studio.check_metadata(pilot, "paper42")

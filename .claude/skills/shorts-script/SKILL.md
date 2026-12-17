@@ -13,6 +13,8 @@ Input: `out/<id>/research.json`. Output: `out/<id>/script.json`:
 
 Every beat gets an `emotion` (hook, wonder, awe, excited, urgent, warm, serious, playful, hush, neutral) - at least 3 different ones; the studio check refuses a script without them. Read `shorts-visual-design` first: the hook, the visual variety and which beat is the 3D hero scene shape the script.
 
+Plan the runtime first: `"runtime":{"seconds":N,"why":"the steps a first-time viewer must understand"}` (whole seconds, at most 180). The idea's `runtime_s` is the starting estimate; change it if the script needs more or less. The spoken narration (words / 2.5) must land within 20% of it; the studio check refuses a mismatch.
+
 Rules:
 - Length follows the content: explain every step the viewer needs, one idea per beat, and stop when the idea is complete. Typically 8-16 beats and 110-260 words (about 45-100 s); never cut an explanation short to hit a time, never pad. NEVER speed the voice up or slow it down to fit a length - the pipeline keeps one natural pace. Hook in the first 3 seconds, ideally a surprising number or a "what if".
 - One escalating idea and ONE original insight the viewer will not get from a plain retelling. If you cannot name it, pick another topic.

@@ -41,6 +41,8 @@
    "music_style": null,
    "scenes": 6,
    "has_3d": false,
+   "idea_kind": "trending",
+   "runtime_planned_s": 44,
    "thumbnail_big": null
   }
  }

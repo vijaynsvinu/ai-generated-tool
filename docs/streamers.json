@@ -1,0 +1,53 @@
+{
+ "streamers": [
+  {
+   "name": "Kai Cenat",
+   "chosen_by": "user"
+  },
+  {
+   "name": "IShowSpeed",
+   "chosen_by": "user"
+  },
+  {
+   "name": "David Goggins",
+   "chosen_by": "user"
+  },
+  {
+   "name": "Togi",
+   "chosen_by": "user"
+  },
+  {
+   "name": "MrBeast",
+   "chosen_by": "user"
+  },
+  {
+   "name": "Fanum",
+   "chosen_by": "user"
+  },
+  {
+   "name": "Ray",
+   "chosen_by": "user"
+  },
+  {
+   "name": "Carry Minati",
+   "chosen_by": "user"
+  },
+  {
+   "name": "Samay Raina",
+   "chosen_by": "user"
+  },
+  {
+   "name": "xQc",
+   "chosen_by": "claude"
+  },
+  {
+   "name": "Ludwig",
+   "chosen_by": "claude"
+  },
+  {
+   "name": "Pokimane",
+   "chosen_by": "claude"
+  }
+ ],
+ "note": "The limited list of streamers whose public incidents we may retell (at most 12). The user chose the first nine; Claude added three (known for many light-hearted, widely reported moments). Edit freely. Never add private individuals, minors, or anyone who asked not to be covered. Being on this list does not make a topic safe: every incident still needs 2+ independent sources and must pass the sensitive-topic rules in skill shorts-streamer-stories (a few listed people have had public controversies: those are never retold)."
+}

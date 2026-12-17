@@ -19,7 +19,8 @@ def render(scene, film, fps, pilot=None):
     setup()
     if pilot:
         from pipeline.render_huashu import facts
-        scene = {**scene, "folds": int(facts(pilot)["moon_fold"])}
+        try: scene = {**scene, "folds": int(facts(pilot)["moon_fold"])}
+        except (KeyError, ValueError, TypeError): pass                      # only the paper-folding films need it
     core = PROJ / "src" / "canvas-core"
     for f in FILMS.glob("*.ts"): shutil.copy(f, core / f.name)
     data = {"fps": fps, "frames": round(scene["end"] * fps) - round(scene["start"] * fps), "folds": scene.get("folds", 42), "marks": scene["params"].get("marks", {})}

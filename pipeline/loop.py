@@ -14,6 +14,7 @@ from pipeline import review, progress
 from pipeline.progress import say
 
 MAX_ROUNDS, MAX_FIXES, TARGET = 4, 3, 85
+FLOOR = 80                      # "perfect in all aspects": READY also needs EVERY judged score at or above this, not just a good average
 TIMING_KEYS = {"marks", "keys", "run_time", "hold"}      # written by pipeline.timing; editing them would be overwritten
 LOCK_OF = {"sfx_cue": "sfx", "sfx_add": "sfx", "music_arc": "music", "music_style": "music", "caption_style": "captions", "voice_speed": "voice"}
 READY, OPEN = "ready for human review", "stopped with open issues - needs human review"
@@ -111,8 +112,10 @@ def _not_a_revert(state, key, old, new):
 def stop_reason(rounds, max_rounds=MAX_ROUNDS):
     """rounds: [{score, blockers, majors}] so far. Returns (status, why) or None to continue."""
     r = rounds[-1]
-    if r["blockers"] == 0 and r["majors"] == 0 and r["score"] >= TARGET:
-        return READY, f"no blockers or majors, score {r['score']} >= {TARGET}"
+    low = r.get("floor") is not None and r["floor"] < FLOOR
+    if r["blockers"] == 0 and r["majors"] == 0 and r["score"] >= TARGET and not low:
+        return READY, f"no blockers or majors, score {r['score']} >= {TARGET}, lowest single score {r.get('floor')} >= {FLOOR}"
+    if low and len(rounds) >= max_rounds: return OPEN, f"{max_rounds} rounds reached and one score is still below {FLOOR} ({r.get('worst')}: {r['floor']})"
     if len(rounds) >= max_rounds:
         return OPEN, f"{max_rounds} rounds reached"
     if len(rounds) > 1:
@@ -205,8 +208,11 @@ def step(pilot, video=None, fps=60, look="enhanced", caption_style="bold", gemin
     if gemini:
         from pipeline import gemini_review
         gemini_review.add_to_review(rdir)
+    try: sc = {k: v for k, v in json.loads((rdir / "judged.json").read_text(encoding="utf-8")).get("scores", {}).items() if isinstance(v, (int, float))}
+    except (OSError, ValueError): sc = {}
+    worst = min(sc, key=sc.get) if sc else None
     row = {"round": n, "score": r["score"], "blockers": r["counts"]["blocker"], "majors": r["counts"]["major"],
-           "minors": r["counts"]["minor"], "changes": []}
+           "minors": r["counts"]["minor"], "changes": [], "floor": sc[worst] if worst else None, "worst": worst}
     state["rounds"].append(row)
     log(p, f"Score {row['score']}, {row['blockers']} blocker / {row['majors']} major / {row['minors']} minor.")
     say(f"round {n}: score {row['score']}, {row['blockers']} blocker / {row['majors']} major / {row['minors']} minor (round {n} of at most {state.get('max_rounds', MAX_ROUNDS)})")

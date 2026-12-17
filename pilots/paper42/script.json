@@ -89,5 +89,9 @@
  ],
  "voice": {
   "engine": "piper"
+ },
+ "runtime": {
+  "seconds": 44,
+  "why": "each fold doubles the thickness, so the viewer needs the doubling rule, three milestones and the payoff"
  }
 }
