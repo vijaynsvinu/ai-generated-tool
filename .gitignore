@@ -31,3 +31,4 @@ pilots/*/metadata.txt
 .claude/skills/*/.last-update-check
 .studio/
 pilots/*/handoff/
+.venv-kokoro/

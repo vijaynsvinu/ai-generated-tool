@@ -59,8 +59,13 @@ def test_script_check_rejects_unsourced_claims_and_wrong_length(pilot):
 
 def test_scene_and_sound_checks_pass_on_the_pilot_and_catch_bad_marks(pilot):
     studio.check_scenes(pilot, "paper42")
+    cues = json.loads((pilot / "sfx_cues.json").read_text(encoding="utf-8"))
+    with pytest.raises(studio.StageError, match="opening"): studio.check_sound(pilot, "paper42")       # paper42 predates the opening-sound rule
+    cues = [{"at": "s1.start", "dt": 0.0, "sound": "whoosh_fast/crisp", "role": "riser", "weight": 0.4, "why": "opening sweep"},
+            {"at": "s1.start", "dt": 0.9, "sound": "cut_hit/sub", "role": "hit_sub", "weight": 0.5, "why": "opening hit"}] + cues
+    (pilot / "sfx_cues.json").write_text(json.dumps(cues), encoding="utf-8")
     studio.check_sound(pilot, "paper42")
-    cues = json.loads((pilot / "sfx_cues.json").read_text(encoding="utf-8")); cues[0]["at"] = "s1.nonexistent"
+    cues[2]["at"] = "s1.nonexistent"
     (pilot / "sfx_cues.json").write_text(json.dumps(cues), encoding="utf-8")
     with pytest.raises(studio.StageError, match="not a scene mark"):
         studio.check_sound(pilot, "paper42")

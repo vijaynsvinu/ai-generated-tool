@@ -24,4 +24,4 @@ Token honesty: the session path avoids repeated ~8k-token headless start-ups but
 
 Resume after a stop: `python -m pipeline.studio --resume <id>` (finished stages are skipped). Menu-free: `--category N --idea N --iterations N`. Menus only: `--plan-only`.
 
-Claude calls cost usage (research/ideas each ~1-3 min; generation is dozens of calls). Say so before a long run. Claude cannot watch or hear: the human gate questions stay with the user.
+Claude calls cost usage (research/ideas each ~1-3 min; generation is dozens of calls). Say so before a long run. Claude cannot watch or hear: the human gate questions stay with the user. After every render the kit writes `listening.md` (exact times; headphones then phone speaker): hand it over with the candidate.

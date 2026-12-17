@@ -301,7 +301,27 @@ def music_reuse(p, m, locked_music=False):
                   fix={"op": "music_style", "style": free[0], "seed": (abs(hash(p.name)) % 900) + 2}, check="music_reuse")]
 
 
-def audio_checks(pilot):
+def mix_format(p, m, video=None):
+    """Format and variety of the delivered audio: stereo, a normal sample rate, and effects that are not the same sound again and again."""
+    out = []; aud = p / "video_out" / "audio"
+    if video:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=channels,sample_rate", "-of", "json", str(video)], capture_output=True, text=True)
+        try: st = json.loads(r.stdout)["streams"][0]; ch, sr = int(st["channels"]), int(st["sample_rate"])
+        except (ValueError, KeyError, IndexError): ch = sr = None
+        m["audio_format"] = {"channels": ch, "sample_rate": sr}
+        if ch == 1: out.append(issue(0, "minor", "the audio is mono: headphones get no width or movement (the mix should be stereo)", "final mix (pipeline.mixprep / compose)", check="mix_format"))
+        if sr and sr not in (44100, 48000): out.append(issue(0, "minor", f"audio sample rate is {sr} Hz (use 48000)", "final mix (compose aresample)", check="mix_format"))
+    try: log = json.loads((aud / "sfx_log.json").read_text(encoding="utf-8"))["cues"]
+    except (OSError, ValueError, KeyError): log = []
+    seen = {}
+    for c in log: key = (c["sound"], c.get("pitch_semitones", 0)); seen[key] = seen.get(key, 0) + 1
+    worst = max(seen.items(), key=lambda kv: kv[1], default=(None, 0))
+    m["sfx_variety"] = {"cues": len(log), "distinct_sounds_with_pitch": len(seen), "most_repeated": [worst[0][0], worst[1]] if worst[0] else None}
+    if worst[1] >= 3: out.append(issue(0, "minor", f"the same effect '{worst[0][0]}' (same pitch) plays {worst[1]} times: vary the sound or pitch so it does not feel pasted on", "sfx cue sound / sfx.py variants", check="sfx_variety"))
+    return out
+
+
+def audio_checks(pilot, video=None):
     p = pathlib.Path(pilot); aud = p / "video_out" / "audio"; out, m = [], {}
     if (p / "sfx_cues.json").exists() and (aud / "sfx.wav").exists():
         found, m["sfx"] = sfx_check.check(p)
@@ -312,6 +332,12 @@ def audio_checks(pilot):
                 fix = {"op": "sfx_cue", "index": f["cue"], "set": {"weight": round(cues[f["cue"]].get("weight", 0.5) * 0.7, 3)}}
             out.append(issue(f["time"], f["severity"], f["what"], "sfx cue", fix=fix, check="sfx"))
         out += sfx_density(p, m)
+        try:
+            from pipeline import sfx as sfx_mod
+            bad = sfx_mod.opening_problems(json.loads((p / "sfx_cues.json").read_text(encoding="utf-8")), json.loads((p / "scenes.json").read_text(encoding="utf-8")))
+        except (OSError, ValueError): bad = []
+        m["opening_sound"] = "ok" if not bad else bad
+        for b in bad: out.append(issue(0, "minor", f"opening sound hook missing: {b}", "sfx cue (riser from 0 s into hit_sub at about 0.9 s)", check="opening_sound"))
     else:
         out.append(issue(0, "blocker", "no sound-effects track (every Short needs one)", "sfx cue", check="sfx"))
     music = aud / "bed.wav" if (aud / "bed.wav").exists() else aud / "music.wav"
@@ -331,6 +357,7 @@ def audio_checks(pilot):
     else:
         m["music_cue_check"] = "n/a: approved bed path, no cue plan to check"
     out += music_reuse(p, m)
+    out += mix_format(p, m, video)
     return out, m
 
 
@@ -402,7 +429,7 @@ def measure(pilot, video, n, style="bold", settings=None):
     metrics["qa_technical"] = tech or "pass"
     issues += [issue(0, "blocker", t, "code", check="qa") for t in tech]
     for k, (name, label, fn) in enumerate((("speech", "speech: transcript vs script, pace, pauses, clipping", lambda: speech_checks(p, kept)),
-                                          ("audio", "sound: effects vs cue sheet and voice, music level", lambda: audio_checks(p)),
+                                          ("audio", "sound: effects vs cue sheet and voice, music level", lambda: audio_checks(p, kept)),
                                           ("picture", "picture: static stretches in each scene", lambda: frozen_checks(p))), 2):
         say(f"[{k}/6] {label}")
         found, metrics[name] = fn(); issues += found

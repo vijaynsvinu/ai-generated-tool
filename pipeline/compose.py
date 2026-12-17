@@ -6,6 +6,31 @@ def run(cmd):
     if r.returncode:
         raise RuntimeError(f"ffmpeg failed ({r.returncode}): {r.stderr[-800:]}")
 
+VOICE_CHAIN = "anull"      # the approved narration is left exactly as synthesised: no EQ or compression
+MUSIC_CARVE = "equalizer=f=2500:t=q:w=0.9:g=-3"      # leave the speech band to the voice so the music can stay audible without fighting it
+
+
+def audio_parts(vi, mi, si):
+    """ffmpeg filter-graph parts for the audio: voice input index vi, music mi (or None), sfx si (or None). Ends with label [a]: stereo, 48 kHz, -14 LUFS, TP -1.5."""
+    parts = [f"[{vi}:a]{VOICE_CHAIN},asplit=2[v0][vs]", "[v0]pan=stereo|c0=c0|c1=c0[v]"]
+    mix = ["[v]"]
+    if mi is not None:    # music ~18 dB under the voice, carved in the speech band, ducking further while the voice speaks (sidechain)
+        parts += [f"[{mi}:a]aformat=channel_layouts=stereo,volume=0.45,{MUSIC_CARVE}[m0]", "[m0][vs]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[m]"]; mix.append("[m]")
+    else: parts += ["[vs]anullsink"]
+    if si is not None: parts += [f"[{si}:a]aformat=channel_layouts=stereo,volume=1.0[fx]"]; mix.append("[fx]")
+    parts += ["".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=14,aresample=48000[a]"]
+    return parts
+
+
+def mix_audio(voice, out, music=None, sfx=None):
+    """Audio-only mix with exactly the chain the video uses (for measuring a mix without rendering any picture)."""
+    cmd = ["ffmpeg", "-y", "-i", str(voice)]; mi = si = None
+    if music: cmd += ["-stream_loop", "-1", "-i", str(music)]; mi = 1
+    if sfx: cmd += ["-i", str(sfx)]; si = 2 if music else 1
+    run(cmd + ["-filter_complex", ";".join(audio_parts(0, mi, si)), "-map", "[a]", "-t", "999", "-shortest", str(out)])
+    return out
+
+
 def compose(clips, voice, out, music=None, captions_ass=None, fps=30, sfx=None, captions_video=None, captions_y=0):
     out = pathlib.Path(out); out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
@@ -27,14 +52,7 @@ def compose(clips, voice, out, music=None, captions_ass=None, fps=30, sfx=None, 
         if captions_video:   # transparent word-animation band (pipeline/captions.py)
             ci = 2 + bool(music) + bool(sfx); cmd += ["-i", str(captions_video)]
             parts += [f"[0:v][{ci}:v]overlay=0:{captions_y}:eof_action=pass[vout]"]
-        if music:   # music ~18 dB under the voice and ducks further while the voice speaks (sidechain)
-            parts += ["[1:a]asplit=2[v][vs]", f"[{mi}:a]volume=0.45[m0]",
-                      "[m0][vs]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[m]"]
-        else:
-            parts += ["[1:a]anull[v]"]
-        mix = ["[v]"] + (["[m]"] if music else [])
-        if sfx: parts += [f"[{si}:a]volume=1.0[fx]"]; mix += ["[fx]"]
-        parts += ["".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-14:TP=-1.5[a]"]
+        parts += audio_parts(1, mi, si)
         cmd += ["-filter_complex", ";".join(parts), *([] if captions_video else ["-vf", vf]), "-map", "[vout]" if captions_video else "0:v", "-map", "[a]",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "20",
                 "-c:a", "aac", "-b:a", "160k", "-shortest", str(out)]

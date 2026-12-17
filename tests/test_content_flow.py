@@ -97,7 +97,7 @@ def test_a_long_script_is_fine_but_a_too_long_or_unstyled_one_is_not(pilot):
     (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8"); studio.check_script(pilot, "paper42")
     s["voice"] = {"tone": "shouty"}; (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8")
     with pytest.raises(studio.StageError, match="voice.tone"): studio.check_script(pilot, "paper42")
-    s["voice"] = {"tone": "calm"}; s["music"] = {"style": "nonsense"}; (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8")
+    s["voice"] = {"engine": "piper", "tone": "calm"}; s["music"] = {"style": "nonsense"}; (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8")
     with pytest.raises(studio.StageError, match="music.style"): studio.check_script(pilot, "paper42")
 
 
@@ -216,3 +216,41 @@ def test_metadata_must_carry_thumbnail_text_and_the_thumbnail_and_ab_log_work(pi
     abtest.cmd_log(type("A", (), {"pilot": str(pilot), "video_id": None})())
     abtest.cmd_stats(type("A", (), {"topic": str(pilot), "views": 10, "retention": 70.0, "swipe_away": None, "likes": None, "subs": None})())
     assert abtest.load()["paper42"]["stats"]["retention"] == 70.0
+
+
+def test_script_needs_an_engine_and_a_reasoned_kokoro_narrator(pilot):
+    s = json.loads((pilot / "script.json").read_text(encoding="utf-8"))
+    def run(v):
+        s["voice"] = v; (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8"); studio.check_script(pilot, "paper42")
+    with pytest.raises(studio.StageError, match="engine"): run({"tone": "calm"})
+    with pytest.raises(studio.StageError, match="voice.name"): run({"engine": "kokoro", "name": "am_santa", "why": "a long enough reason here"})
+    with pytest.raises(studio.StageError, match="why"): run({"engine": "kokoro", "name": "am_michael"})
+    run({"engine": "kokoro", "name": "am_michael", "tone": "energetic", "why": "big numbers and a lively hook suit this narrator"})
+
+
+def test_stereo_bed_is_mono_safe_and_dips_before_an_impact_and_sfx_vary(tmp_path):
+    import numpy as np
+    from pipeline import mixprep, sfx
+    sr = 44100; x = np.random.default_rng(1).standard_normal(sr * 3) * 0.1
+    st = mixprep.widen(x, sr); assert np.allclose(st.sum(axis=1) / 2, x, atol=1e-9)          # left+right = the original: nothing cancels on a phone speaker
+    g = mixprep.dip_curve(sr * 3, sr, [2.0]); assert g[int(1.9 * sr)] < 0.35 and g[0] == 1.0 and g[-1] == 1.0
+    assert [sfx.PITCH_STEPS[k % len(sfx.PITCH_STEPS)] for k in range(3)] == [0, 2, -2]
+    assert len(sfx.repitch(np.ones(1000), 12)) < 600 and sfx.repitch(np.ones(10), 0).shape == (10,)
+    l, r = sfx.pan_curve("sweep", 100, 0); assert l[0] > r[0] and l[-1] < r[-1] and np.allclose(l ** 2 + r ** 2, 1)
+
+
+def test_the_approved_voice_is_not_processed_in_the_mix():
+    from pipeline import compose
+    assert compose.VOICE_CHAIN == "anull" and "loudnorm" in " ".join(compose.audio_parts(1, 2, 3)) and "aresample=48000" in " ".join(compose.audio_parts(1, 2, 3))
+
+
+def test_opening_sound_rule_and_music_blocklist(monkeypatch, tmp_path):
+    from pipeline import sfx, music
+    scenes = [{"id": "s1", "start": 0.0, "params": {"marks": {}}}]
+    good = [{"at": "s1.start", "dt": 0.0, "role": "riser"}, {"at": "s1.start", "dt": 0.9, "role": "hit_sub"}]
+    assert sfx.opening_problems(good, scenes) == []
+    assert len(sfx.opening_problems([{"at": "s1.start", "dt": 1.0, "role": "riser"}], scenes)) == 2                  # sweep too late, no hit
+    assert sfx.opening_problems(good[:1], scenes) == ["no impact (role hit_sub or hit_big) between 0.5 s and 1.6 s"]
+    (tmp_path / "docs").mkdir(); (tmp_path / "docs" / "music_blocklist.json").write_text('{"styles": ["drift"]}')
+    monkeypatch.setattr(music.pathlib.Path, "resolve", lambda self: tmp_path / "pipeline" / "music.py" if self.name == "music.py" else self)
+    assert music.blocked() == {"drift"}

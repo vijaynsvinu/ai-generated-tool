@@ -20,6 +20,23 @@ version had worse effects and an inaudible bed. So:
    drone (`pipeline.bed --layer`). A pure real-recording bed is an alternative to offer, never the silent default.
 3. Never use AI-generated sound, YouTube rips, NC/ND/SA licences, or the reference track the user names.
 
+## Opening sound (standing rule, every Short)
+The first second has a designed sound hook tied to the first picture: a **rising sweep that starts with the first frame** and an **impact at about 0.9 s** where the first visual event lands (the number appears, the object hits, the title word pops). Template cues (first scene id `s1`; adjust `dt` to the first visual event, 0.5-1.6 s):
+```json
+{"at":"s1.start","dt":0.0,"role":"riser","sound":"riser/build","dur":0.9,"align":"peak","weight":0.4,"why":"opening sweep into the first visual"},
+{"at":"s1.start","dt":0.9,"role":"hit_sub","sound":"cut_hit/sub","weight":0.5,"why":"opening impact: first number lands"}
+```
+(`align: peak` on a riser puts its loudest moment on the cue time, so give the riser `dt` = the hit's time and `dur` = that time; it then starts at 0.) Enforced: the studio sound check refuses a cue sheet without a sweep in the first 0.35 s and an impact between 0.5 and 1.6 s; the review reports `opening_sound`. Keep it short and dry (no tail longer than 0.5 s) so it never masks the first word. Not verified by ear: ask for it in the listening round.
+
+## Mix v2 (automatic; measured 2026-12-17 on the earths stems, not heard)
+- **Stereo, 48 kHz.** The old mix was mono at 96 kHz (a loudnorm side effect). `pipeline.mixprep` widens the bed (mid/side, mono-safe: left+right equals the original); `pipeline.sfx` writes stereo with whooshes sweeping left/right, ticks and dings alternating slightly left/right, hits centred, and a short room tail on dings and impacts; `compose.audio_parts` ends with `aresample=48000`.
+- **Variety.** The same sound is re-pitched (0, +2, -2, +1, -1 ... semitones) each time it repeats; ticks, dings, whooshes and paper only (never hits or risers). The review flags a sound that plays 3+ times at one pitch.
+- **Breath before the reveal.** The bed drops 10 dB from 0.55 s to 0.08 s before every `hit_big` cue (or any cue with `"dip": true`) and swells back over 0.9 s, so the impact lands out of near-silence.
+- **The approved voice is never processed** (no EQ/compression: `VOICE_CHAIN = "anull"`). The bed gets a -3 dB carve at 2.5 kHz, the speech band.
+- Measured on the earths stems (old mix vs new): 1 ch / 96 kHz / -15.4 LUFS -> 2 ch / 48 kHz / -14.3 LUFS; word match by Whisper 90.4 % -> 89.4 % (one word: intelligibility unchanged); L/R correlation 0.991 (subtle width).
+- **Finding: a hit does not stand out while the narrator speaks over it.** Raising a hit's weight from 0.45 to 0.8 changed the reveal's loudness by 0 LU when it landed on spoken words; moving it 0.5 s earlier into the 0.6 s pause before the phrase made the reveal 1.7-2.3 LU louder than the typical moment. So: put `hit_big` / `hit_sub` in a breath of the narration (before an `awe` or `hush` beat, `dt` negative), and use weight 0.6-0.8 only there. LRA is a poor yardstick for a 40 s clip; do not tune to it.
+- Not verified by ear: whether the stereo width, panning or tails sound good. Ask the user to listen with headphones and a phone speaker once.
+
 ## LEVEL RULE (the bug that made music vanish)
 Every bed must pass through `python -m pipeline.bed SRC OUT --start N --dur D` (measures LUFS, applies gain to
 **-18 LUFS**, limits). ffmpeg single-pass `loudnorm` cannot lift quiet tracks and left real beds 7-10 dB too quiet,
@@ -59,6 +76,9 @@ Aim for 3-5 effects per 10 s: one at EVERY scene change (whoosh or tick), one on
    music + sfx, loudnorm -14 LUFS, TP <= -1.5. Build one mix per music candidate; the user picks by ear.
 5. **Licences** write `pilots/<topic>/licenses.json` (music creator/licence/URL, every real sfx from the manifest,
    voice model). CC0 = no credit needed; any CC BY item -> credit line in the video description.
+
+## Listening round (human gate, every Short)
+`python -m pipeline.listening pilots/<topic>` (runs in the publish kit) writes `video_out/final/listening.md`: the exact times to jump to (opening, the biggest hit, the longest narration pause, first whoosh, the ending) and the questions. The user listens twice: headphones (stereo, panning, tails, the breath before the reveal), then a phone speaker (is the music still there, is every word clear, anything thin or harsh). Never report the sound as good: report the measurements and hand over listening.md. Verdicts are recorded, not forgotten: a music style that sounds bad goes into `docs/music_blocklist.json` (the picker never chooses it again and the script check rejects it); a bad effect gets a different `sound`/`role` in the cue sheet and a note in this file.
 
 ## Verify (measurement only - we cannot hear)
 Duration = voice length; LUFS/true peak; `pipeline.qa`; cue log times vs marks; sfx peaks not masking speech (weights

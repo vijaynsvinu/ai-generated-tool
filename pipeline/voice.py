@@ -6,7 +6,7 @@ Piper (GPL-3 engine, CC BY 4.0 libritts_r voice) renders each beat separately, s
 faster-whisper (MIT) then times the words of each beat (Piper gives no word timings for this voice).
 Writes words.json next to the script and voice.wav into <out>/video_out/audio/ (gitignored: audio is never committed).
 """
-import argparse, json, re, wave
+import argparse, json, re, subprocess, sys, tempfile, wave
 from pathlib import Path
 import numpy as np
 
@@ -39,6 +39,63 @@ EMOTIONS = {
     "playful": dict(pace=1.04, noise=0.95,  noise_w=1.05, pause=0.05),
     "hush":    dict(pace=0.85, noise=0.50,  noise_w=0.80, pause=0.35),   # slow, low variation: the quiet line before the payoff
 }
+# --- Kokoro engine (script.json voice.engine = "kokoro"): the narrator is chosen by Claude from the script's content, with a stated reason.
+# Only voices the user auditioned and approved are listed. Pitch range = measured spread of the audition sample (semitones; Piper's was 5.3):
+# a wider range moves more. The "good for" column is Claude's guidance, not a measurement: the user judges by ear.
+KOKORO_VOICES = {
+    "af_heart":  dict(lang="en-us", who="female, American, warm and friendly", range=7.2, good="wonder, nature, human stories, curiosity, gentle science"),
+    "af_bella":  dict(lang="en-us", who="female, American, smooth and clear", range=6.3, good="general explainers, technology, everyday how-it-works"),
+    "af_nicole": dict(lang="en-us", who="female, American, soft and low", range=4.9, good="calm or reflective topics, night sky, sleep, quiet awe; weakest for fast hooks"),
+    "bf_emma":   dict(lang="en-gb", who="female, British, polished", range=5.0, good="history, culture, language, science with a bookish feel"),
+    "am_michael":dict(lang="en-us", who="male, American, steady and lively", range=8.4, good="big numbers, scale comparisons, engineering, adventure, energetic hooks"),
+    "am_adam":   dict(lang="en-us", who="male, American, deep", range=6.5, good="serious or powerful subjects, disasters, deep time, danger, heavy machines"),
+    "bm_george": dict(lang="en-gb", who="male, British, documentary tone", range=8.6, good="space, nature documentary feel, history, grand reveals"),
+}
+KOKORO_PY = Path(__file__).resolve().parents[1] / ".venv-kokoro" / "Scripts" / "python.exe"
+KOKORO_SPEED = (0.75, 1.25)      # outside this range Kokoro sounds slurred or chipmunk-like; pauses carry the rest of the pace
+ENGINES = ("piper", "kokoro")
+
+
+class Kokoro:
+    """A running kokoro_tts.py worker (one process for the whole narration, so the model loads once)."""
+    def __init__(self):
+        if not KOKORO_PY.exists(): sys.exit("Kokoro is not installed: see docs/voices.md (python -m venv .venv-kokoro; pip install kokoro-onnx; download the two model files)")
+        self.p = subprocess.Popen([str(KOKORO_PY), "-W", "ignore", "-m", "pipeline.kokoro_tts"], cwd=str(KOKORO_PY.parents[2]), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
+        ready = json.loads(self.p.stdout.readline() or "{}")
+        if not ready.get("ready"): sys.exit("the Kokoro worker did not start (check models/kokoro/ and .venv-kokoro)")
+        self.voices = set(ready["voices"]); self.tmp = tempfile.TemporaryDirectory()
+
+    def say(self, text, voice, speed, lang):
+        out = Path(self.tmp.name) / "beat.wav"
+        self.p.stdin.write(json.dumps({"text": text, "voice": voice, "speed": speed, "lang": lang, "out": str(out)}) + "\n"); self.p.stdin.flush()
+        r = json.loads(self.p.stdout.readline() or '{"ok": false, "error": "worker exited"}')
+        if not r.get("ok"): raise RuntimeError(f"Kokoro failed on '{text[:40]}': {r.get('error')}")
+        with wave.open(str(out), "rb") as w: return w.getframerate(), np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+
+    def close(self):
+        try: self.p.stdin.close(); self.p.wait(timeout=10)
+        except Exception: self.p.kill()
+        self.tmp.cleanup()
+
+
+def synth_all_kokoro(k, beats, name, prof, fit=None):
+    """-> [(sr, pcm)] like synth_all. The speed of each beat is searched so it lands near the tone's wpm times its emotion's pace."""
+    lang = KOKORO_VOICES.get(name, {}).get("lang") or ("en-gb" if name[:1] == "b" else "en-us"); out = []
+    for b in beats:
+        n = len(b["text"].replace("-", " ").split()); emo = EMOTIONS[b.get("emotion") or "neutral"]; nm = b.get("voice_name", name)
+        goal = fit * emo["pace"] if fit else None; speed = min(KOKORO_SPEED[1], max(KOKORO_SPEED[0], emo["pace"]))
+        for attempt in range(2):
+            sr, pcm = k.say(b["text"].replace("-", " "), nm, round(speed, 3), lang)
+            pcm = tidy(pcm, sr, max(0.3, prof["sentence"] + 0.08))
+            if not goal or attempt == 1: break
+            wpm = n / (len(pcm) / sr) * 60
+            if goal * 0.92 <= wpm <= goal * 1.08: break
+            speed = min(KOKORO_SPEED[1], max(KOKORO_SPEED[0], speed * goal / wpm))
+        out.append((sr, pcm))
+    return out
+
+
 AUDITION_SPEAKERS = (0, 130, 310, 520, 780)
 AUDITION_TEXT = "A light year is the distance light travels in one year. That is nearly ten trillion kilometres, and it is still only a small step across space."
 
@@ -208,12 +265,12 @@ def main():
     ap.add_argument("--length-scale", type=float, default=None, help="fixed phoneme speed (1.0 fast ... 1.5 slow). Default: chosen so the narration lands near the tone's target pace")
     ap.add_argument("--target-wpm", type=float, default=None); ap.add_argument("--whisper", default="base.en")
     ap.add_argument("--audition", metavar="DIR", help="write a short sample for several speakers into DIR and stop")
+    ap.add_argument("--engine", choices=ENGINES, default=None, help="piper or kokoro (default: script.json voice.engine, else piper)")
     ap.add_argument("--force", action="store_true", help="re-synthesise even if approved.json locks the voice")
     a = ap.parse_args()
     if a.audition: return audition(a)
     if not a.script: ap.error("script.json is required")
 
-    from piper_tts import PiperVoice
     from faster_whisper import WhisperModel
     script = json.loads(Path(a.script).read_text(encoding="utf-8"))
     out = Path(a.out or Path(a.script).parent)
@@ -226,13 +283,22 @@ def main():
     except (OSError, ValueError): pass
     speaker = a.speaker if a.speaker is not None else sv.get("speaker", prefs.get("speaker", 0))
     prof = dict(PROFILES[tone]); target = a.target_wpm or prof["target_wpm"]
-    voice = PiperVoice.load(str(MODEL_DIR / f"{VOICE}.onnx"))
+    engine = a.engine or sv.get("engine") or "piper"
     asr = WhisperModel(a.whisper, device="cpu", compute_type="int8")
-
     scale = a.length_scale or prof["length_scale"]
-    parts = synth_all(voice, script["beats"], speaker, prof, scale, fit=None if (a.length_scale or not target) else target)
+    if engine == "kokoro":
+        name = sv.get("name") or "af_heart"
+        if name not in KOKORO_VOICES: sys.exit(f"voice.name '{name}' is not an approved Kokoro voice {sorted(KOKORO_VOICES)}")
+        k = Kokoro()
+        try: parts = synth_all_kokoro(k, script["beats"], name, prof, fit=target)
+        finally: k.close()
+        speaker, scale = name, None
+    else:
+        from piper_tts import PiperVoice
+        voice = PiperVoice.load(str(MODEL_DIR / f"{VOICE}.onnx"))
+        parts = synth_all(voice, script["beats"], speaker, prof, scale, fit=None if (a.length_scale or not target) else target)
     wpm = wpm_of(parts, script["beats"], prof["gap"])
-    print(f"voice: tone={tone} speaker={speaker} base length_scale={scale} (each beat fitted to about {target or 'n/a'} wpm), overall pace about {wpm:.0f} wpm, {prof['gap']:.2f}s between beats, {prof['tail']:.1f}s of silence after the last word")
+    print(f"voice: engine={engine} tone={tone} speaker={speaker} base length_scale={scale} (each beat fitted to about {target or 'n/a'} wpm), overall pace about {wpm:.0f} wpm, {prof['gap']:.2f}s between beats, {prof['tail']:.1f}s of silence after the last word")
 
     chunks, words, beats, t0 = [], [], [], 0.0
     for bi, (b, (sr, pcm)) in enumerate(zip(script["beats"], parts)):
@@ -266,7 +332,7 @@ def main():
     with wave.open(str(audio_dir / "voice.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(audio.tobytes())
     total = len(audio) / sr
-    (out / "words.json").write_text(json.dumps({"voice": VOICE, "speaker": speaker, "tone": tone, "length_scale": scale, "fitted_to_wpm": target, "pace_wpm": round(wpm),
+    (out / "words.json").write_text(json.dumps({"voice": "kokoro-82m-int8" if engine == "kokoro" else VOICE, "engine": engine, "speaker": speaker, "tone": tone, "length_scale": scale, "fitted_to_wpm": target, "pace_wpm": round(wpm),
                                                "sample_rate": sr, "speech_end": round(speech_end, 3), "tail": prof["tail"],
                                                "duration": round(total, 3), "beats": beats, "words": words}, indent=1), encoding="utf-8")
     print(f"wrote {audio_dir/'voice.wav'} ({total:.1f}s, speech ends at {speech_end:.1f}s) and words.json ({len(words)} words, {len(beats)} beats)")

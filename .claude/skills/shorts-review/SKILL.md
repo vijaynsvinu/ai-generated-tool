@@ -81,6 +81,7 @@ Every round is kept (`round_N/final.mp4`, review.json, snapshots of scenes/cues/
 3. Do the effects feel right?
 4. Are the captions easy to read?
 5. Would you stop scrolling?
+6. Do the first second of sound (sweep into a hit) and the stereo movement feel right? Hand over `video_out/final/listening.md` and ask for two passes: headphones, then phone speaker. Record struck music styles in `docs/music_blocklist.json`.
 
 ## Optional second reviewer (Gemini), OFF by default
 Only if the user has set `GEMINI_API_KEY` themselves and asks for it. First warn: **the whole video is sent to Google**

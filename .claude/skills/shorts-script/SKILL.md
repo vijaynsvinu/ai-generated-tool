@@ -7,6 +7,10 @@ description: Write a Shorts script, as long as the idea needs (never squeezed to
 Input: `out/<id>/research.json`. Output: `out/<id>/script.json`:
 `{"beats":[{"id","text","claims":["c1"],"visual_hint","emotion"}],"voice":{"tone"},"music":{"style"}}`
 
+**Choose the narrator from the content** (you decide; the user approved these 7 voices by ear): `"voice":{"engine":"kokoro","name":<id>,"tone":<calm|curious|energetic|serious>,"why":"one sentence on why this voice fits this topic"}`. Catalogue with measured pitch range and what each is good for: `pipeline/voice.py` `KOKORO_VOICES` (e.g. am_michael for big numbers and energetic hooks, bm_george for space and documentary reveals, am_adam for serious or heavy topics, af_heart for wonder and human stories, af_bella for everyday explainers, af_nicole for calm or reflective, bf_emma for history/culture). Match the voice to the script's mood AND to the visuals planned (a vast cosmic reveal wants a different narrator than a playful kitchen experiment); vary the narrator across consecutive videos unless the content clearly calls for the same one. `tone` sets pace and pauses. Piper (`"engine":"piper"`) remains only as a fallback. The studio check refuses a script without engine, a valid name and a `why`.
+
+**Choose the music the same way**: `"music":{"style":<id>,"why":"..."}` (see skill `shorts-music`; the check requires the reason). Put the biggest impact cue in a breath of the narration (an `awe` or `hush` beat creates one).
+
 Every beat gets an `emotion` (hook, wonder, awe, excited, urgent, warm, serious, playful, hush, neutral) - at least 3 different ones; the studio check refuses a script without them. Read `shorts-visual-design` first: the hook, the visual variety and which beat is the 3D hero scene shape the script.
 
 Rules:

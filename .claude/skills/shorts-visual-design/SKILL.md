@@ -31,7 +31,7 @@ Why this exists: the first earths video was the same flat orange disc on navy fo
 ## 5. Voice emotion (set in script.json, rendered by pipeline.voice)
 Per beat `"emotion"`: `hook` (lively opener), `wonder`, `awe` (slower, a breath before the reveal), `excited`, `urgent`, `warm`, `serious`, `playful`, `hush` (quiet line just before the payoff), `neutral`.
 - Use at least 3 different emotions; opener `hook`; the single biggest number or insight `awe` or `excited`; the line before it `hush`; the closing line `warm` or `serious`.
-- Honest limit: Piper libritts_r changes pace, intonation variation and breath only. It is a change of delivery, not acting. Listen with `python -m pipeline.voice --audition DIR` (also writes one sample per emotion). A more expressive engine (see below) needs the user's decision.
+- Kokoro (default engine) takes only a speed, so emotion = pace + breath before the beat; the narrator itself is chosen per topic (shorts-script). Honest limit for Piper libritts_r: it changes pace, intonation variation and breath only. It is a change of delivery, not acting. Listen with `python -m pipeline.voice --audition DIR` (also writes one sample per emotion). A more expressive engine (see below) needs the user's decision.
 - A beat may set `"speaker": N` ONLY for a quoted voice; do not change the narrator mid-video.
 
 ## 6. Thumbnail

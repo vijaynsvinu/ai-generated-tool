@@ -86,5 +86,8 @@
    "visual_hint": "doodle close",
    "emotion": "warm"
   }
- ]
+ ],
+ "voice": {
+  "engine": "piper"
+ }
 }

@@ -216,20 +216,26 @@ FIT = {"wonder": ["glass", "drift", "curious"], "scale": ["drift", "glass", "sur
        "everyday": ["warm", "calm", "glass"], "mystery": ["tense", "surreal", "drift"], "energy": ["pulse", "epic", "tense"]}
 
 
+def blocked():
+    """Styles the user struck after a listening round (docs/music_blocklist.json)."""
+    try: return set(json.loads((pathlib.Path(__file__).resolve().parents[1] / "docs" / "music_blocklist.json").read_text(encoding="utf-8")).get("styles", []))
+    except (OSError, ValueError): return set()
+
+
 def pick_style(pilot_dir, mood=None):
     """Style for this video: the script's music.style if set, else the least-used fitting style (so the channel does not repeat one bed)."""
     pilot_dir = pathlib.Path(pilot_dir)
     try: want = json.loads((pilot_dir / "script.json").read_text(encoding="utf-8")).get("music", {}).get("style")
     except (OSError, ValueError): want = None
-    if want in STYLES: return want
+    if want in STYLES and want not in blocked(): return want
     used = {}
     for f in pilot_dir.parent.glob("*/video_out/audio/music.json"):
         if f.parent.parent.parent == pilot_dir: continue
         try: k = json.loads(f.read_text(encoding="utf-8")); k = k.get("style") or k.get("mood")
         except ValueError: continue
         used[k] = used.get(k, 0) + 1
-    pool = FIT.get(mood) or list(STYLES)
-    return min(pool + [x for x in STYLES if x not in pool], key=lambda x: (used.get(x, 0), (pool + list(STYLES)).index(x)))
+    pool = [x for x in (FIT.get(mood) or list(STYLES)) if x not in blocked()]
+    return min(pool + [x for x in STYLES if x not in pool and x not in blocked()], key=lambda x: (used.get(x, 0), (pool + list(STYLES)).index(x)))
 
 
 if __name__ == "__main__":

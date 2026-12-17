@@ -194,12 +194,19 @@ def check_script(pilot, pid):
     if s.get("topic_id") != pid: raise StageError(f"topic_id must be '{pid}'")
     tone = (s.get("voice") or {}).get("tone")
     if tone is not None and tone not in voice.PROFILES: raise StageError(f"voice.tone '{tone}' is not one of {sorted(voice.PROFILES)}")
+    sv = s.get("voice") or {}
+    if sv.get("engine") not in voice.ENGINES: raise StageError(f"voice.engine must be one of {list(voice.ENGINES)} (kokoro is the default for new videos); choose the narrator from the content")
+    if sv["engine"] == "kokoro":
+        if sv.get("name") not in voice.KOKORO_VOICES: raise StageError(f"voice.name must be one of {sorted(voice.KOKORO_VOICES)}")
+        if len((sv.get("why") or "").split()) < 5: raise StageError("voice.why: one sentence on why this narrator fits THIS topic and script (mood, subject, hook)")
     emos = [b.get("emotion") for b in beats]
     badE = sorted({e for e in emos if e and e not in voice.EMOTIONS})
     if badE: raise StageError(f"beat emotion {badE} is not one of {sorted(voice.EMOTIONS)}")
     if len({e for e in emos if e}) < 3: raise StageError("give each beat an emotion (hook, awe, wonder, warm, serious, hush, excited...): a narration needs at least 3 different deliveries, with the opening beat 'hook' and the reveal 'awe' or 'excited'")
     style = (s.get("music") or {}).get("style")
     if style is not None and style not in music.STYLES: raise StageError(f"music.style '{style}' is not one of {sorted(music.STYLES)}")
+    if style and len(((s.get("music") or {}).get("why") or "").split()) < 5: raise StageError("music.why: one sentence on why this bed fits the topic, the narrator and the visuals")
+    if style in music.blocked(): raise StageError(f"music.style '{style}' was struck by the user after listening (docs/music_blocklist.json): pick another")
     used = used_music_styles(pilot.parent.parent) if pilot.parent.name == "pilots" else []
     if style and used and style == used[-1]: raise StageError(f"music.style '{style}' was the last video's background music: pick a different style")
     text = " ".join(b["text"] for b in beats)
@@ -243,6 +250,8 @@ def check_sound(pilot, pid):
     want = max(8, int(total / 3.2))                      # about one effect every 3 s, more is fine
     if len(cues) < want: raise StageError(f"only {len(cues)} sound-effect cues for {total:.0f}s of video (want at least {want}: one at every scene change, every label or number, the build-up and the payoff)")
     if len(cues) > int(total / 1.2): raise StageError(f"{len(cues)} cues in {total:.0f}s is too busy (at most {int(total / 1.2)})")
+    bad = sfx.opening_problems(cues, scenes)
+    if bad: raise StageError("the opening needs a designed sound hook (skill shorts-sound-design, 'Opening sound'): " + "; ".join(bad))
     for c in cues:
         try: sfx.resolve(scenes, c["at"])
         except (KeyError, StopIteration, ValueError): raise StageError(f"cue at '{c.get('at')}' is not a scene mark in scenes.json")
@@ -383,6 +392,7 @@ def publish_kit(pilot, pid, idea, done, best_video, cost, ask=claude_cli.ask, mo
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, dur - 3.0):.2f}", "-i", str(best_video), "-frames:v", "1", str(thumb)], check=True)
         say(f"  designed thumbnail failed ({tail[-200:]}), used a plain frame: {thumb}")
     else: say(f"  designed thumbnail (look at it before upload): {thumb}")
+    run_cmd(py("pipeline.listening", str(pilot), "--video", str(best_video)), "listening kit")     # exact times for the human headphones + phone-speaker pass
     rc, tail = run_cmd(py("pipeline.abtest", "log", str(pilot)), "ab log")      # remember the creative choices; Studio numbers are added later by hand
     if rc: say(f"  note: A/B log skipped ({tail[-120:]})")
 
@@ -451,7 +461,7 @@ def generate(pid, idea, iterations, fps=60, ask=claude_cli.ask, mode="cli", jobs
         return False
     rows = rs["rounds"]; last = rows[-1]
     print("\n" + "=" * 64 + f"\nSUCCESS: '{idea['title']}' is ready for HUMAN REVIEW (not approved)\n" + "=" * 64)
-    print(f"Video     : {cand}\nThumbnail : {pilot / 'video_out' / 'final' / 'thumbnail.png'}\nMetadata  : {pilot / 'metadata.txt'}")
+    print(f"Video     : {cand}\nThumbnail : {pilot / 'video_out' / 'final' / 'thumbnail.png'}\nMetadata  : {pilot / 'metadata.txt'}\nListen    : {pilot / 'video_out' / 'final' / 'listening.md'}  (headphones, then phone speaker)")
     print(f"Review    : {len(rows)} round(s), best round {rs['best_round']}, last score {last['score']}  ->  {rs['done']}")
     print(f"Compare   : every round kept in {pilot / 'video_out' / 'review'}  (log.md has the change log)")
     if mode == "cli": print(f"Claude use: about ${cost[0]:.2f} of API-equivalent usage")

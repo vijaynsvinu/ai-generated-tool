@@ -1,7 +1,7 @@
 """Assemble a pilot's final video: scene clips + voice + captions.
 python -m pipeline.final pilots/paper42 [--fps 60]"""
 import argparse, json, pathlib
-from pipeline import captions
+from pipeline import captions, mixprep
 from pipeline.compose import compose
 
 def main():
@@ -19,6 +19,8 @@ def main():
     out = vo/"final"/a.name
     music = pathlib.Path(a.music) if a.music else vo/"audio"/"music.wav"
     sfx = vo/"audio"/"sfx.wav"
+    if music.exists() and (p/"sfx_cues.json").exists():      # stereo bed with a breath before each big impact (pipeline.mixprep)
+        wide = music.with_name(music.stem + "_stereo.wav"); mixprep.prepare(p, music, wide); music = wide
     compose(clips, vo/"audio"/"voice.wav", out, sfx=sfx if sfx.exists() else None, music=music if music.exists() else None, captions_video=cap, captions_y=cap_y, fps=a.fps)
     print(out)
 main()
