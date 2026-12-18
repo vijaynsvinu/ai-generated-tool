@@ -12,7 +12,7 @@ description: Visual type 3d-comparison (EXPERIMENTAL) - objects at true relative
 
 ## Engine
 `renderers/three_comparison/` registers `3d-comparison` and calls the three-scene engine with kind `scale_compare` (`renderers/three_scene/page/grammar_scale_compare.js`) and look `daylight-lab` (a light palette, so it does not look like the dark `scale_ladder`). All objects sit in ONE plane at the same distance from the camera: perspective never distorts the comparison. The view height grows exponentially (a steady pull-back). Pure function of the frame; seeded rng only.
-Scene: `{"renderer":"3d-comparison","params":{"seed":5,"objects":[{"name","kind":"earth|jupiter|sun","radius":<in the SAME unit for all>,"x","y","label":["Name","11.0x Earth"],"label_side":"right"|"label_inside":true,"spin"}],"view_start":46,"view_end":..,"center_start_y":..,"center_end_y":..}}` plus `start/end/duration`. Radii and ratio labels come from `facts.py`, never typed: the proof used `topics/how_many_earths_fit_across_t/facts.py` (Earth 1, Jupiter 10.97, Sun 109.2 Earth radii, volumetric mean radii).
+Scene (only `objects` is required; layout, labels like "11.0× Earth" and the camera range are COMPUTED from the radii by `renderers/three_comparison`, explicit values win): `{"renderer":"3d-comparison","params":{"objects":[{"name":"Earth","kind":"earth","radius":"fact:earth_radius_km"},{"name":"Jupiter","kind":"jupiter","radius":"fact:jupiter_radius_km"},{"name":"Sun","kind":"sun","radius":"fact:sun_radius_km"}]}}`. Full form with explicit values: `{"renderer":"3d-comparison","params":{"seed":5,"objects":[{"name","kind":"earth|jupiter|sun","radius":<in the SAME unit for all>,"x","y","label":["Name","11.0x Earth"],"label_side":"right"|"label_inside":true,"spin"}],"view_start":46,"view_end":..,"center_start_y":..,"center_end_y":..}}` plus `start/end/duration`. Radii and ratio labels come from `facts.py`, never typed: the proof used `topics/how_many_earths_fit_across_t/facts.py` (Earth 1, Jupiter 10.97, Sun 109.2 Earth radii, volumetric mean radii).
 Rule: at 9:16 the frame WIDTH is 0.5625 x the view height, so `view_end` must be at least `2 x biggest radius / 0.5625` (x 1.1) or the biggest object is cropped (the first proof cropped the Sun).
 
 ## Objects today
@@ -22,10 +22,12 @@ Procedural textures only (no images): `earth`, `jupiter`, `sun` (+ a glow sprite
 `daylight-lab` only (add more before using the type twice). Full frame is rendered, subject lifted by `subject_lift` 0.10; objects at the bottom bleed behind the captions: keep the small object's label clear of y=1270 or use `label_side`.
 
 ## Render and check
-`from renderers import three_comparison; three_comparison.render(scene, topic_dir, 30, frames=1, stills={0: "x.png"})` then LOOK at stills at start, middle and end (cropping, overlapping labels), then the full scene. `pipeline.render_scene` does not route this type through `clips.normalize` in a tested way: normalise yourself and test.
+`from renderers import three_comparison; three_comparison.render(scene, topic_dir, 30, frames=1, stills={0: "x.png"})` then LOOK at stills at start, middle and end (cropping, overlapping labels), then the full scene.
 
 ## Speed (measured, 8-core CPU, no GPU, 1080x1920, five proof runs of 90 frames / 3 s)
 About 0.42-0.48 s per frame (42-50 s for 3 s at 30 fps); first frame about 1.3 s.
+
+Routing: `python -m pipeline.render_scene topics/<id> <scene id> --fps 60` and `pipeline.make` render this type like any other (registry -> `clips.normalize` -> exact frame count; tested on tiny scenes and one real 3 s scene on 2026-12-19). Numbers in `scenes.json` params may be `"fact:<key>"` strings: they are replaced by `facts()[key]` from the topic's `facts.py`; never type a number. Browser-based types render one at a time (not in the manim worker pool). Not yet run inside a full `pipeline.make` with voice and mix.
 
 ## Licence
 three.js MIT (vendored in `renderers/three_scene/vendor/`). Everything is generated in code: no downloaded textures or models.

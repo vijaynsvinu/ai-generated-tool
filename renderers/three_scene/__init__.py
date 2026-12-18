@@ -39,7 +39,9 @@ class _Handler(http.server.BaseHTTPRequestHandler):
 def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None, timings=None, page=PAGE, looks=None, **_):
     """-> mp4 path. frames: render only the first N frames (proofs). stills: {frame_index: png path} extra PNGs. timings: list that receives seconds per frame."""
     from playwright.sync_api import sync_playwright
+    from renderers.base import resolve_facts
     topic = pathlib.Path(topic_dir).resolve(); W, H = size
+    scene = {**scene, "params": resolve_facts(scene["params"], topic)}
     n_all = frames_of(scene, fps); n = min(n_all, frames) if frames else n_all
     p = scene["params"]; look = (looks or LOOKS)[p.get("look", "blueprint-dark")]
     payload = {**scene, "fps": fps, "width": W, "height": H, "duration_s": n_all / fps, "look": look}

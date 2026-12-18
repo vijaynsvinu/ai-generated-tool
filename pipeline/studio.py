@@ -20,6 +20,7 @@ Never uploads. Ends at "ready for human review", not "approved". Everything is l
 """
 import argparse, json, os, pathlib, re, shutil, subprocess, sys, time
 
+from renderers import canonical as canonical_renderer
 from pipeline import brief as brief_mod, catalog, claude_cli, loop, music, progress, review, state, streamers, tui, voice
 from pipeline.claude_cli import ClaudeError, READ_ONLY, WRITE
 from pipeline.progress import say
@@ -281,7 +282,7 @@ def check_scenes(pilot, pid):
     if not (pilot / "manim_scenes.py").exists(): raise StageError("manim_scenes.py missing")
     src = (pilot / "manim_scenes.py").read_text(encoding="utf-8")
     for s in sc:
-        if s.get("renderer") != "manim": raise StageError(f"{s.get('id')}: use renderer 'manim' for generated videos")
+        if canonical_renderer(s.get("renderer")) != "data-motion": raise StageError(f"{s.get('id')}: use renderer 'manim' for generated videos")
         if f"class {s['params'].get('scene')}" not in src: raise StageError(f"{s['id']}: class {s['params'].get('scene')} not in manim_scenes.py")
     try: _, _, built, problems = timing.build(pilot)
     except SystemExit as e: raise StageError(f"timing: {e}")

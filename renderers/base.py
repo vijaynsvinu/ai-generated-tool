@@ -17,3 +17,20 @@ def write_scene_json(scene, topic_dir, fps):
     path = out / f"scene_{scene['id']}.json"
     path.write_text(json.dumps({**scene, "fps": fps}, indent=1, ensure_ascii=False), encoding="utf-8")
     return path
+
+
+def resolve_facts(obj, topic_dir):
+    """Replace every string "fact:<key>" anywhere in obj with facts()[key] from <topic>/facts.py (numbers are never typed into scenes.json)."""
+    state = {}
+    def get(key):
+        if "f" not in state:
+            from pipeline.render_huashu import facts
+            state["f"] = facts(topic_dir)
+        if key not in state["f"]: raise KeyError(f"fact:{key} is not in {topic_dir}/facts.py facts()")
+        return state["f"][key]
+    def walk(x):
+        if isinstance(x, str) and x.startswith("fact:"): return get(x[5:])
+        if isinstance(x, list): return [walk(i) for i in x]
+        if isinstance(x, dict): return {k: walk(v) for k, v in x.items()}
+        return x
+    return walk(obj)

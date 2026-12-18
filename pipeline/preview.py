@@ -6,6 +6,7 @@ For every manim scene whose mp4 exists in <pilot>/video_out/videos/**, writes <p
 the scene video plus voice.wav cut from the scene's start time for the scene's duration. Re-encodes audio only.
 """
 import argparse, json, subprocess
+from renderers import canonical
 from pathlib import Path
 
 
@@ -15,7 +16,7 @@ def main():
     voice = pilot / "video_out" / "audio" / "voice.wav"
     out = pilot / "video_out" / "preview"; out.mkdir(parents=True, exist_ok=True)
     for s in json.loads((pilot / "scenes.json").read_text(encoding="utf-8")):
-        if s["renderer"] != "manim": continue
+        if canonical(s["renderer"]) != "data-motion": continue
         name = f"{s['id']}_{s['params']['scene']}" + (f"_{a.fps}fps" if a.fps != 30 else "")
         mp4 = next((pilot / "video_out" / "videos").rglob(f"{name}.mp4"), None)
         if mp4 is None: print(f"skip {name}: not rendered"); continue

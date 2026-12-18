@@ -19,6 +19,7 @@ import argparse, json, re
 from pathlib import Path
 
 from renderers import canonical
+CAMERA_TYPES = ("three-scene", "3d-comparison", "depth-parallax")      # a camera move runs for the whole scene, so a long scene is not static
 from renderers.data_motion import HOLD       # seconds a data-motion scene stays still after its animation ends
 LONG = 8.0                                       # flag scenes longer than this with no visual change
 
@@ -125,7 +126,9 @@ def build(pilot: Path):
             motion = None
             if canonical(s["renderer"]) == "data-motion":
                 motion = p.get("run_time")
-            if canonical(s["renderer"]) != "data-motion":
+            if canonical(s["renderer"]) in CAMERA_TYPES:
+                pass                                            # the camera moves for the whole scene (3D / parallax types)
+            elif canonical(s["renderer"]) != "data-motion":
                 problems.append(f"{s['id']} ({s['renderer']}) runs {s['duration']:.1f}s - cannot tell if it changes visually; check the render")
             elif motion is not None and motion < s["duration"] - LONG:
                 problems.append(f"{s['id']} ({p.get('scene')}) runs {s['duration']:.1f}s but only ~{motion:.0f}s of it moves: "

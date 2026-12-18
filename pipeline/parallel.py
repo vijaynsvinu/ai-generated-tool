@@ -32,7 +32,8 @@ def _one(pilot, s, fps, isolated):
 def render_scenes(pilot, scenes, fps=60, jobs=None):
     """Render the given scene dicts. Raises SystemExit naming every scene that failed (not just the first)."""
     jobs = jobs or default_jobs(); t0 = time.time()
-    manim = [s for s in scenes if s["renderer"] == "manim"]; other = [s for s in scenes if s["renderer"] != "manim"]
+    from renderers import canonical                      # "manim" and "data-motion" are the same renderer: those run in parallel, browser-based ones (anidoodle, three.js types) one at a time
+    manim = [s for s in scenes if canonical(s["renderer"]) == "data-motion"]; other = [s for s in scenes if canonical(s["renderer"]) != "data-motion"]
     n = max(1, min(jobs, len(manim)))
     say(f"rendering {len(scenes)} scene(s): {len(manim)} manim on {n} worker(s) at once, {len(other)} browser-based one at a time")
     failed = {}

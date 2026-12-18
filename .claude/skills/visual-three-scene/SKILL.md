@@ -31,10 +31,12 @@ python - <<'PY'   # one still first: frames=1 with stills={0: "x.png"}
 from renderers import three_scene; three_scene.render(scene, topic_dir, 30, frames=1, stills={0: "x.png"})
 PY
 ```
-Then LOOK at the still (start, middle, end), then the full scene. `python -m pipeline.render_scene` does not yet route three-scene through the normal `clips.normalize` path in a tested way: render with `three_scene.render` and normalise with `pipeline.clips.normalize` yourself, and test before relying on it.
+Then LOOK at the still (start, middle, end), then the full scene.
 
 ## Speed (measured on this 8-core CPU, no GPU, 1080x1920, three runs of a 90-frame / 3 s clip)
 About 0.5 s per frame (mean 0.49-0.54 s; the first frame about 2 s): 49-69 s for 3 s of video at 30 fps. A 10 s scene at 60 fps is about 5 min. Keep 3D scenes short (hook or payoff, 4-10 s). More workers did not help on the Anidoodle path (software WebGL is CPU-bound); not re-measured here.
+
+Routing: `python -m pipeline.render_scene topics/<id> <scene id> --fps 60` and `pipeline.make` render this type like any other (registry -> `clips.normalize` -> exact frame count; tested on tiny scenes and one real 3 s scene on 2026-12-19). Numbers in `scenes.json` params may be `"fact:<key>"` strings: they are replaced by `facts()[key]` from the topic's `facts.py`; never type a number. Browser-based types render one at a time (not in the manim worker pool). Not yet run inside a full `pipeline.make` with voice and mix.
 
 ## Licence
 three.js is MIT (`renderers/three_scene/vendor/LICENSE-three`). No downloaded models or textures: everything is generated in code.
@@ -44,4 +46,4 @@ three.js is MIT (`renderers/three_scene/vendor/LICENSE-three`). No downloaded mo
 - The pillars are plain boxes: it reads as 3D but not as polished as the data-motion look.
 - The first framing attempt cropped pillars and labels (camera too close); the path now pulls back as it climbs. Any new scene needs a still check at start, middle and end.
 - Only the first frame is slow (about 2 s: shader compile).
-- `pipeline.make` has not rendered a three-scene scene end to end.
+- `pipeline.make` has not rendered a three-scene scene end to end with voice and mix.
