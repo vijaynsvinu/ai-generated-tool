@@ -12,6 +12,7 @@ REGISTRY = {
     "data-motion": "renderers.data_motion",
     "doodle-sketch": "renderers.doodle_sketch",
     "kinetic-cards": "renderers.kinetic_cards",
+    "depth-parallax": "renderers.depth_parallax",    # experimental (phase 6)
     "three-scene": "renderers.three_scene",          # experimental: not chosen by shorts-visual-select until docs/visual-types.md says ready
 }
 ALIASES = {"manim": "data-motion", "anidoodle": "doodle-sketch", "huashu": "kinetic-cards"}

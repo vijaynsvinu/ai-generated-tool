@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
+<script type="module">
+import { build as diorama } from "/grammar_diorama.js";
+const GRAMMARS = { diorama };
+const scene = await (await fetch("/scene.json")).json();
+const g = GRAMMARS[scene.params.kind];
+if (!g) throw new Error("unknown depth-parallax kind " + scene.params.kind);
+const api = g(scene);
+window.renderFrame = (i) => { const t = i / scene.fps; api.update(t, scene.duration_s); api.render(); return t; };
+window.__ready = true;
+</script>

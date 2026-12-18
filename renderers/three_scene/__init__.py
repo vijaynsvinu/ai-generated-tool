@@ -21,26 +21,26 @@ def frames_of(scene, fps):
 
 
 class _Handler(http.server.BaseHTTPRequestHandler):
-    scene_bytes = b"{}"
+    scene_bytes = b"{}"; page = PAGE                      # page: folder served at / (depth_parallax reuses this server with its own page)
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/scene.json": body, ctype = self.scene_bytes, "application/json"
         else:
-            f = (VENDOR / path[len("/vendor/"):]) if path.startswith("/vendor/") else (PAGE / ("index.html" if path == "/" else path.lstrip("/")))
+            f = (VENDOR / path[len("/vendor/"):]) if path.startswith("/vendor/") else (self.page / ("index.html" if path == "/" else path.lstrip("/")))
             if not f.is_file(): self.send_error(404); return
             body, ctype = f.read_bytes(), "text/html" if f.suffix == ".html" else "text/javascript"
         self.send_response(200); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
     def log_message(self, *a): pass
 
 
-def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None, timings=None, **_):
+def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None, timings=None, page=PAGE, looks=None, **_):
     """-> mp4 path. frames: render only the first N frames (proofs). stills: {frame_index: png path} extra PNGs. timings: list that receives seconds per frame."""
     from playwright.sync_api import sync_playwright
     topic = pathlib.Path(topic_dir).resolve(); W, H = size
     n_all = frames_of(scene, fps); n = min(n_all, frames) if frames else n_all
-    p = scene["params"]; look = LOOKS[p.get("look", "blueprint-dark")]
+    p = scene["params"]; look = (looks or LOOKS)[p.get("look", "blueprint-dark")]
     payload = {**scene, "fps": fps, "width": W, "height": H, "duration_s": n_all / fps, "look": look}
-    _Handler.scene_bytes = json.dumps(payload).encode()
+    _Handler.scene_bytes = json.dumps(payload).encode(); _Handler.page = pathlib.Path(page)
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Handler); threading.Thread(target=srv.serve_forever, daemon=True).start()
     out = pathlib.Path(out) if out else topic / "video_out" / "three_scene" / f"{scene['id']}.mp4"; out.parent.mkdir(parents=True, exist_ok=True)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "16",
