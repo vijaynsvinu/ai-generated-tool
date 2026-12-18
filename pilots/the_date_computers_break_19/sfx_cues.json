@@ -1,0 +1,578 @@
+[
+ {
+  "at": "s1.start",
+  "dt": 0.0,
+  "role": "riser",
+  "sound": "riser/build",
+  "dur": 0.9,
+  "align": "peak",
+  "weight": 0.4,
+  "why": "opening sweep into the first visual"
+ },
+ {
+  "at": "s1.start",
+  "dt": 0.9,
+  "role": "hit_sub",
+  "sound": "cut_hit/sub",
+  "weight": 0.35,
+  "why": "opening impact: the clock face lands"
+ },
+ {
+  "at": "s1.s",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "seconds digits 07 appear",
+  "role": "tick"
+ },
+ {
+  "at": "s1.utc",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.21,
+  "why": "UTC label appears",
+  "role": "ding"
+ },
+ {
+  "at": "s1.day",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "day 19 appears",
+  "role": "tick"
+ },
+ {
+  "at": "s1.mon",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "January label appears",
+  "role": "tick"
+ },
+ {
+  "at": "s1.yr",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.35,
+  "why": "year 2038 appears",
+  "role": "ding"
+ },
+ {
+  "at": "s1.pc",
+  "sound": "shimmer/m4",
+  "dur": 1.5,
+  "weight": 0.25,
+  "why": "old computers appear",
+  "role": "ding"
+ },
+ {
+  "at": "s1.think",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "'think' - the clock starts to wobble",
+  "role": "tick"
+ },
+ {
+  "at": "s1.flip",
+  "dt": -0.05,
+  "sound": "riser/tension",
+  "dur": 1.2,
+  "align": "peak",
+  "weight": 0.245,
+  "why": "rush toward the 1901 flip",
+  "role": "riser"
+ },
+ {
+  "at": "s1.flip",
+  "sound": "sub_drop/punch",
+  "weight": 0.45,
+  "why": "clock flips to 1901 - hook payoff",
+  "role": "hit_sub"
+ },
+ {
+  "at": "s2.start",
+  "dt": -0.05,
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to the seconds counter",
+  "role": "whoosh"
+ },
+ {
+  "at": "s2.keep",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "counter appears",
+  "role": "tick"
+ },
+ {
+  "at": "s2.one",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "'one number' highlighted",
+  "role": "tick"
+ },
+ {
+  "at": "s2.seconds",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.3,
+  "why": "seconds label appears",
+  "role": "ding"
+ },
+ {
+  "at": "s2.jan",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "1 Jan label appears",
+  "role": "tick"
+ },
+ {
+  "at": "s2.epoch",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.35,
+  "why": "1970 start point appears",
+  "role": "ding"
+ },
+ {
+  "at": "s2.every",
+  "sound": "drip/plink",
+  "weight": 0.4,
+  "why": "counter begins ticking up",
+  "role": "ding"
+ },
+ {
+  "at": "s2.car",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "car comparison appears",
+  "role": "tick"
+ },
+ {
+  "at": "s2.odo",
+  "sound": "shimmer/m4",
+  "dur": 1.5,
+  "weight": 0.25,
+  "why": "odometer appears",
+  "role": "ding"
+ },
+ {
+  "at": "s3.start",
+  "dt": -0.05,
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "scene change to the bit switches",
+  "role": "whoosh"
+ },
+ {
+  "at": "s3.c0",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.3,
+  "why": "32 switches appear",
+  "role": "ding"
+ },
+ {
+  "at": "s3.c1",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "'32' label",
+  "role": "tick"
+ },
+ {
+  "at": "s3.bitis",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "one switch highlighted",
+  "role": "tick"
+ },
+ {
+  "at": "s3.on",
+  "sound": "drip/plink",
+  "weight": 0.4,
+  "why": "switch flips on",
+  "role": "ding"
+ },
+ {
+  "at": "s3.off",
+  "sound": "drip/plink",
+  "weight": 0.4,
+  "why": "switch flips off",
+  "role": "ding"
+ },
+ {
+  "at": "s3.sgn0",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.35,
+  "why": "sign bit highlighted",
+  "role": "ding"
+ },
+ {
+  "at": "s3.minus",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "minus label",
+  "role": "tick"
+ },
+ {
+  "at": "s3.lv0",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "31 value bits sweep in",
+  "role": "whoosh"
+ },
+ {
+  "at": "s3.lv1",
+  "sound": "shimmer/m4",
+  "dur": 1.5,
+  "weight": 0.25,
+  "why": "value bits settle",
+  "role": "ding"
+ },
+ {
+  "at": "s4.start",
+  "dt": -0.05,
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to the biggest number",
+  "role": "whoosh"
+ },
+ {
+  "at": "s4.num",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "number frame appears",
+  "role": "tick"
+ },
+ {
+  "at": "s4.hold",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "'hold' highlight",
+  "role": "tick"
+ },
+ {
+  "at": "s4.bs",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.3,
+  "why": "2 billion group lands",
+  "role": "ding"
+ },
+ {
+  "at": "s4.ms",
+  "sound": "drip/plink",
+  "weight": 0.4,
+  "why": "147 million group lands",
+  "role": "ding"
+ },
+ {
+  "at": "s4.ts",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.35,
+  "why": "483 thousand group lands",
+  "role": "ding"
+ },
+ {
+  "at": "s4.us",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "647 group lands",
+  "role": "tick"
+ },
+ {
+  "at": "s4.ue",
+  "sound": "riser/build",
+  "dur": 1.2,
+  "align": "peak",
+  "weight": 0.35,
+  "why": "full number 2,147,483,647 completes",
+  "role": "riser"
+ },
+ {
+  "at": "s4.ue",
+  "sound": "cut_hit/punch",
+  "weight": 0.4,
+  "why": "largest 32-bit number shown",
+  "role": "hit_sub"
+ },
+ {
+  "at": "s5.start",
+  "dt": -0.05,
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "scene change to 68 years",
+  "role": "whoosh"
+ },
+ {
+  "at": "s5.y70",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "1970 marker",
+  "role": "tick"
+ },
+ {
+  "at": "s5.takes",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "timeline starts to run",
+  "role": "tick"
+ },
+ {
+  "at": "s5.yrs",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.3,
+  "why": "68 years label",
+  "role": "ding"
+ },
+ {
+  "at": "s6.start",
+  "dt": -0.05,
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to the rollover",
+  "role": "whoosh"
+ },
+ {
+  "at": "s6.add",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "+1 second added",
+  "role": "tick"
+ },
+ {
+  "at": "s6.rip0",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "ripple starts at the lowest bit",
+  "role": "tick"
+ },
+ {
+  "at": "s6.rip1",
+  "sound": "drip/plink",
+  "weight": 0.4,
+  "why": "sign bit turns on",
+  "role": "ding"
+ },
+ {
+  "at": "s6.neg0",
+  "dt": -0.15,
+  "sound": "riser/tension",
+  "dur": 2.0,
+  "align": "peak",
+  "weight": 0.35,
+  "why": "tension before the negative flip",
+  "role": "riser"
+ },
+ {
+  "at": "s6.neg0",
+  "dt": -0.15,
+  "sound": "impact/deep",
+  "dur": 2.5,
+  "weight": 0.5,
+  "why": "biggest impact in the breath before the number turns negative",
+  "role": "hit_big"
+ },
+ {
+  "at": "s6.neg1",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "negative number shown",
+  "role": "tick"
+ },
+ {
+  "at": "s6.ann",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "'negative means before 1970' annotation",
+  "role": "whoosh"
+ },
+ {
+  "at": "s6.clock",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "calendar appears",
+  "role": "tick"
+ },
+ {
+  "at": "s6.dec",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.35,
+  "why": "December label appears",
+  "role": "ding"
+ },
+ {
+  "at": "s6.yr1",
+  "sound": "sub_drop/punch",
+  "weight": 0.45,
+  "why": "calendar lands on 1901",
+  "role": "hit_sub"
+ },
+ {
+  "at": "s7.start",
+  "dt": -0.05,
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "scene change to the jump back",
+  "role": "whoosh"
+ },
+ {
+  "at": "s7.hund",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.3,
+  "why": "136 years label",
+  "role": "ding"
+ },
+ {
+  "at": "s7.date",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "'date did not break' label",
+  "role": "tick"
+ },
+ {
+  "at": "s7.counter",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "counter label",
+  "role": "tick"
+ },
+ {
+  "at": "s7.out",
+  "sound": "sub_drop/long",
+  "weight": 0.4,
+  "why": "counter ran out of room",
+  "role": "hit_sub"
+ },
+ {
+  "at": "s8.start",
+  "dt": -0.05,
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to the web server",
+  "role": "whoosh"
+ },
+ {
+  "at": "s8.web",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "web server appears",
+  "role": "tick"
+ },
+ {
+  "at": "s8.timeout",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.35,
+  "why": "timeout label appears",
+  "role": "ding"
+ },
+ {
+  "at": "s8.bill0",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "1 billion seconds label",
+  "role": "tick"
+ },
+ {
+  "at": "s8.hop0",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "hop forward 31.7 years",
+  "role": "whoosh"
+ },
+ {
+  "at": "s8.fail",
+  "sound": "sub_drop/punch",
+  "weight": 0.45,
+  "why": "it failed",
+  "role": "hit_sub"
+ },
+ {
+  "at": "s9.start",
+  "dt": -0.05,
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to 64 bits",
+  "role": "whoosh"
+ },
+ {
+  "at": "s9.b64",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.3,
+  "why": "64 bits appear",
+  "role": "ding"
+ },
+ {
+  "at": "s9.sign",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "one sign bit",
+  "role": "tick"
+ },
+ {
+  "at": "s9.sv",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.35,
+  "why": "63 value bits",
+  "role": "ding"
+ },
+ {
+  "at": "s9.sve",
+  "sound": "shimmer/m4",
+  "dur": 1.5,
+  "weight": 0.25,
+  "why": "all bits filled with room",
+  "role": "ding"
+ },
+ {
+  "at": "s10.start",
+  "dt": -0.05,
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "scene change to the universe comparison",
+  "role": "whoosh"
+ },
+ {
+  "at": "s10.tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "bar starts",
+  "role": "tick"
+ },
+ {
+  "at": "s10.cnt0",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "292 billion counter starts",
+  "role": "tick"
+ },
+ {
+  "at": "s10.cnt1",
+  "sound": "riser/swell",
+  "dur": 1.6,
+  "align": "peak",
+  "weight": 0.35,
+  "why": "292 billion years lands",
+  "role": "riser"
+ },
+ {
+  "at": "s10.cnt1",
+  "sound": "cut_hit/sub",
+  "weight": 0.45,
+  "why": "payoff: 292 billion years",
+  "role": "hit_sub"
+ },
+ {
+  "at": "s10.tile0",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.3,
+  "why": "21 times label",
+  "role": "ding"
+ },
+ {
+  "at": "s10.age",
+  "sound": "shimmer/m4",
+  "dur": 2.0,
+  "weight": 0.25,
+  "why": "age of the universe",
+  "role": "ding"
+ },
+ {
+  "at": "s10.age_e",
+  "sound": "sub_drop/long",
+  "weight": 0.4,
+  "why": "closing hit",
+  "role": "hit_sub"
+ }
+]

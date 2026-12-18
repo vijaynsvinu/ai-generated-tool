@@ -11,7 +11,7 @@ Input: `out/<id>/research.json`. Output: `out/<id>/script.json`:
 
 **Choose the music the same way**: `"music":{"style":<id>,"why":"..."}` (see skill `shorts-music`; the check requires the reason). Put the biggest impact cue in a breath of the narration (an `awe` or `hush` beat creates one).
 
-Every beat gets an `emotion` (hook, wonder, awe, excited, urgent, warm, serious, playful, hush, neutral) - at least 3 different ones; the studio check refuses a script without them. Read `shorts-visual-design` first: the hook, the visual variety and which beat is the 3D hero scene shape the script.
+Every beat gets an `emotion` (hook, wonder, awe, excited, urgent, warm, serious, playful, hush, neutral) - at least 3 different ones; the studio check refuses a script without them. Add `"stress": ["word", ...]` (1-2 words that appear in the beat) to the beats that carry a key number or term, about every second or third beat: the narrator says those words louder; the pace of the voice never changes. Read `shorts-visual-design` first: the hook, the visual variety and which beat is the 3D hero scene shape the script.
 
 Plan the runtime first: `"runtime":{"seconds":N,"why":"the steps a first-time viewer must understand"}` (whole seconds, at most 180). The idea's `runtime_s` is the starting estimate; change it if the script needs more or less. The spoken narration (words / 2.5) must land within 20% of it; the studio check refuses a mismatch.
 

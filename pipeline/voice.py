@@ -24,7 +24,8 @@ PROFILES = {
     "legacy":    dict(length_scale=1.20, gap=0.30, sentence=0.25, noise_w=0.90, clause=0.0, target_wpm=None, tail=0.0),
 }
 DEFAULT_TONE = "curious"
-# Per-beat emotion (script.json beat "emotion"). libritts_r has no emotion control, so emotion is made from what Piper does expose:
+# Per-beat emotion (script.json beat "emotion"). With Kokoro only the breath before the beat is used; its speed is one steady wpm goal for every beat.
+# (Piper/legacy path below still uses pace.) libritts_r has no emotion control, so emotion is made from what Piper does expose:
 # pace (pace < 1 = slower, more weight), noise (variation in intonation: higher = livelier, lower = flatter/graver), noise_w (rhythm
 # variation) and a breath before the beat. Honest limit: this is a change of delivery, not acting; a human has to listen.
 EMOTIONS = {
@@ -80,20 +81,50 @@ class Kokoro:
 
 
 def synth_all_kokoro(k, beats, name, prof, fit=None):
-    """-> [(sr, pcm)] like synth_all. The speed of each beat is searched so it lands near the tone's wpm times its emotion's pace."""
-    lang = KOKORO_VOICES.get(name, {}).get("lang") or ("en-gb" if name[:1] == "b" else "en-us"); out = []
-    for b in beats:
-        n = len(b["text"].replace("-", " ").split()); emo = EMOTIONS[b.get("emotion") or "neutral"]; nm = b.get("voice_name", name)
-        goal = fit * emo["pace"] if fit else None; speed = min(KOKORO_SPEED[1], max(KOKORO_SPEED[0], emo["pace"]))
-        for attempt in range(2):
+    """-> [(sr, pcm)] like synth_all. ONE Kokoro speed for the whole narration: the speed of the words never changes from beat to beat (a per-beat
+    speed search made beats with few pauses sound slowed down and beats with many pauses sound rushed). The first pass runs at speed 1.0; if the
+    overall pace misses the tone's wpm goal by more than 6% everything is synthesised once more at one corrected speed. Pauses carry the rest."""
+    lang = KOKORO_VOICES.get(name, {}).get("lang") or ("en-gb" if name[:1] == "b" else "en-us")
+    n_words = sum(len(b["text"].replace("-", " ").split()) for b in beats)
+
+    def run(speed):
+        out = []
+        for b in beats:
+            nm = b.get("voice_name", name)
             sr, pcm = k.say(b["text"].replace("-", " "), nm, round(speed, 3), lang)
-            pcm = tidy(pcm, sr, max(0.3, prof["sentence"] + 0.08))
-            if not goal or attempt == 1: break
-            wpm = n / (len(pcm) / sr) * 60
-            if goal * 0.92 <= wpm <= goal * 1.08: break
-            speed = min(KOKORO_SPEED[1], max(KOKORO_SPEED[0], speed * goal / wpm))
-        out.append((sr, pcm))
-    return out
+            out.append((sr, tidy(pcm, sr, max(0.3, prof["sentence"] + 0.08))))
+        return out
+
+    speed = 1.0; parts = run(speed)
+    total = lambda ps: sum(len(p) / sr for sr, p in ps)
+    wpm = n_words / total(parts) * 60
+    if fit and abs(wpm - fit) > 0.06 * fit:
+        speed = min(KOKORO_SPEED[1], max(KOKORO_SPEED[0], fit / wpm)); parts = run(speed)
+        wpm = n_words / total(parts) * 60
+        if abs(wpm - fit) > 0.10 * fit: print(f"PACE_NOTE: overall {wpm:.0f} wpm against a goal of {fit:.0f} at the limit of Kokoro's safe speed range; the speed stays one value for every beat")
+    synth_all_kokoro.speed = round(speed, 3)
+    return parts
+
+
+STRESS_DB = 3.0      # extra loudness on a stressed word: intensity is the one emphasis cue that changes neither the pace nor the timing of the words
+
+
+def emphasize(pcm, sr, beat_words, stress, db=STRESS_DB):
+    """Raise the loudness of the words named in a beat's "stress" list (max 2). beat_words = [(word, start_s, end_s)] inside this beat. Gain only: no stretch,
+    no pitch change, no shift of any timestamp. -> (pcm, [words that were found])."""
+    if not stress: return pcm, []
+    x = pcm.astype(np.float32); done = []
+    want = [w.lower().strip(".,?!;:\"'()") for w in stress[:2]]
+    for w, st, en in beat_words:
+        if w.lower().strip(".,?!;:\"'()") not in want: continue
+        i0, i1 = max(0, int((st - 0.015) * sr)), min(len(x), int((en + 0.015) * sr))
+        if i1 - i0 < 64: continue
+        g = 10 ** (db / 20); peak = float(np.max(np.abs(x[i0:i1]))) or 1.0
+        g = min(g, 30000.0 / peak) if peak * g > 30000 else g            # never clip
+        n = i1 - i0; e = min(int(0.02 * sr), n // 2)
+        env = np.full(n, g, dtype=np.float32); ramp = 1 + (g - 1) * (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, e))); env[:e] = ramp; env[n - e:] = ramp[::-1]
+        x[i0:i1] *= env; done.append(w)
+    return np.clip(x, -32768, 32767).astype(np.int16), done
 
 
 AUDITION_SPEAKERS = (0, 130, 310, 520, 780)
@@ -298,7 +329,7 @@ def main():
         voice = PiperVoice.load(str(MODEL_DIR / f"{VOICE}.onnx"))
         parts = synth_all(voice, script["beats"], speaker, prof, scale, fit=None if (a.length_scale or not target) else target)
     wpm = wpm_of(parts, script["beats"], prof["gap"])
-    print(f"voice: engine={engine} tone={tone} speaker={speaker} base length_scale={scale} (each beat fitted to about {target or 'n/a'} wpm), overall pace about {wpm:.0f} wpm, {prof['gap']:.2f}s between beats, {prof['tail']:.1f}s of silence after the last word")
+    print(f"voice: engine={engine} tone={tone} speaker={speaker} base length_scale={scale} (one steady speed {getattr(synth_all_kokoro, 'speed', 'n/a') if engine == 'kokoro' else 'n/a'}, overall goal about {target or 'n/a'} wpm), overall pace about {wpm:.0f} wpm, {prof['gap']:.2f}s between beats, {prof['tail']:.1f}s of silence after the last word")
 
     chunks, words, beats, t0 = [], [], [], 0.0
     for bi, (b, (sr, pcm)) in enumerate(zip(script["beats"], parts)):
@@ -314,6 +345,10 @@ def main():
                                  initial_prompt=b["text"])   # prompt biases Whisper to the script's spelling
         heard = [(w.word.strip(), max(0.0, float(w.start) - 0.4), max(0.0, float(w.end) - 0.4)) for s in segs for w in s.words]
         beat_words, ok = align_words(b["text"], heard, dur)
+        if b.get("stress") and engine == "kokoro":
+            pcm, hit = emphasize(pcm, sr, beat_words, b["stress"])
+            if hit: print(f"  emphasis: {b['id']}: louder on {hit}")
+            else: print(f"  note: {b['id']}: stress words {b['stress']} were not found in the aligned beat, nothing emphasised")
         beat_words = [{"beat": b["id"], "word": w, "start": round(t0 + st, 3), "end": round(t0 + en, 3), "matched": m}
                       for (w, st, en), m in zip(beat_words, ok)]
         if not all(ok):
@@ -332,7 +367,7 @@ def main():
     with wave.open(str(audio_dir / "voice.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(audio.tobytes())
     total = len(audio) / sr
-    (out / "words.json").write_text(json.dumps({"voice": "kokoro-82m-int8" if engine == "kokoro" else VOICE, "engine": engine, "speaker": speaker, "tone": tone, "length_scale": scale, "fitted_to_wpm": target, "pace_wpm": round(wpm),
+    (out / "words.json").write_text(json.dumps({"voice": "kokoro-82m-int8" if engine == "kokoro" else VOICE, "engine": engine, "speaker": speaker, "tone": tone, "length_scale": scale, "fitted_to_wpm": target, "pace_wpm": round(wpm), "kokoro_speed": getattr(synth_all_kokoro, "speed", None) if engine == "kokoro" else None,
                                                "sample_rate": sr, "speech_end": round(speech_end, 3), "tail": prof["tail"],
                                                "duration": round(total, 3), "beats": beats, "words": words}, indent=1), encoding="utf-8")
     print(f"wrote {audio_dir/'voice.wav'} ({total:.1f}s, speech ends at {speech_end:.1f}s) and words.json ({len(words)} words, {len(beats)} beats)")

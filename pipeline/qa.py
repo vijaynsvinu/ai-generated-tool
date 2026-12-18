@@ -50,6 +50,10 @@ if __name__ == "__main__":
     if sys.argv[1] == "check":
         issues = technical(sys.argv[2])
         words = len(script_text(sys.argv[3]).split()) if len(sys.argv) > 3 else None
-        if words and not 90 <= words <= 135: issues.append(f"script has {words} words (target 110-125)")
+        if words:   # no fixed word target: length follows the content (Claude's planned runtime), hard cap 3 min
+            rt = (json.loads(pathlib.Path(sys.argv[3]).read_text()).get("runtime") or {}).get("seconds")
+            spoken = words / 2.5
+            if spoken > 180: issues.append(f"script has {words} words (about {spoken:.0f}s spoken), over the 3 minute cap")
+            elif rt and abs(spoken - rt) > 0.3 * rt: issues.append(f"script has {words} words (about {spoken:.0f}s spoken) but its planned runtime is {rt}s")
         print("PASS (technical)" if not issues else "FAIL:\n- " + "\n- ".join(issues))
         sys.exit(1 if issues else 0)

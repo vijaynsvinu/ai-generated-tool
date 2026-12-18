@@ -1,0 +1,17 @@
+{
+ "title": "🕒 The Date Computers Break: 19 January 2038 💥",
+ "description": "🕒 One second after 03:14:07 UTC on 19 January 2038, many old computers will think it is 1901. Why? 🤯\n\nMost computers keep time as one number: the seconds counted since midnight, 1 January 1970. Older systems store that number in 32 bits, and one bit is used as the plus or minus sign. When the counter runs out of room, it wraps to a negative number, and negative means before 1970.\n\n🔢 THE NUMBERS\n🔹 32 bits = 1 sign bit + 31 bits for the number\n🔹 Biggest value: 2,147,483,647 seconds = 03:14:07 UTC, 19 January 2038\n🔹 Counting up from 1970 takes about 68 years\n🔹 One second later it wraps to -2,147,483,648 = 20:45:52 UTC, 13 December 1901 ⏪\n🔹 That is a jump back of about 136 years\n🔹 A web server timeout of 1 billion seconds (about 31.7 years) hit the limit in 2006 🖥️\n🔹 64 bits = 1 sign bit + 63 bits, safe for about 292 billion years, roughly 21 times the age of the universe 🌌\n\n💡 The date did not break. The counter ran out of room, and the fix is a bigger counter.\n\n📌 Assumptions: years use the mean Gregorian year (31,556,952 s); the universe is about 13.8 billion years old; only systems that still use a signed 32-bit time counter are affected.\n\n📚 SOURCES\n• Year 2038 problem (limit, wrap date, 2006 server timeout, 64-bit range):\nhttps://en.wikipedia.org/wiki/Year_2038_problem\n• Unix time (counts seconds since 1 Jan 1970, 86,400 s per day):\nhttps://en.wikipedia.org/wiki/Unix_time\n• 2,147,483,647 (largest signed 32-bit integer):\nhttps://en.wikipedia.org/wiki/2,147,483,647\n• POSIX definition of seconds since the Epoch:\nhttps://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html\n• Age of the universe (about 13.8 billion years):\nhttps://science.nasa.gov/universe/overview/\n\n🎙️ Narration is a synthetic voice (Kokoro).\n🎨 Original animation and music, made with code.\n\n#Shorts #computerscience #year2038 #technology",
+ "tags": [
+  "year 2038 problem",
+  "unix time",
+  "32-bit",
+  "computer science",
+  "how computers work"
+ ],
+ "categoryId": "27",
+ "ai_disclosure": true,
+ "thumbnail": {
+  "big": "2038",
+  "small": "The clock jumps to 1901"
+ }
+}

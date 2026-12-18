@@ -252,6 +252,13 @@ def check_script(pilot, pid):
     badE = sorted({e for e in emos if e and e not in voice.EMOTIONS})
     if badE: raise StageError(f"beat emotion {badE} is not one of {sorted(voice.EMOTIONS)}")
     if len({e for e in emos if e}) < 3: raise StageError("give each beat an emotion (hook, awe, wonder, warm, serious, hush, excited...): a narration needs at least 3 different deliveries, with the opening beat 'hook' and the reveal 'awe' or 'excited'")
+    for b in beats:                                                   # "stress": the 1-2 key words of a beat that the narrator says louder (never slower)
+        st = b.get("stress")
+        if st is None: continue
+        if not (isinstance(st, list) and 1 <= len(st) <= 2 and all(isinstance(w, str) and w.strip() for w in st)): raise StageError(f"beat {b.get('id')}: stress must be a list of 1 or 2 words from that beat")
+        low = [w.lower().strip(".,?!;:'\"()") for w in b["text"].replace("-", " ").split()]
+        miss = [w for w in st if w.lower().strip(".,?!;:'\"()") not in low]
+        if miss: raise StageError(f"beat {b.get('id')}: stress word(s) {miss} are not in the beat text")
     style = (s.get("music") or {}).get("style")
     if style is not None and style not in music.STYLES: raise StageError(f"music.style '{style}' is not one of {sorted(music.STYLES)}")
     if style and len(((s.get("music") or {}).get("why") or "").split()) < 5: raise StageError("music.why: one sentence on why this bed fits the topic, the narrator and the visuals")
@@ -351,6 +358,7 @@ def prompts(pid, idea, done):
                       "the spoken narration (words / 2.5 per second) must land within 20%% of it. Perfect means: every term defined before use, every step shown, the payoff stated, nothing padded, nothing rushed.\n"
                       "voice.engine 'kokoro' and voice.name chosen BY YOU from the content and the planned visuals, one of %s (catalogue with what each suits: pipeline/voice.py KOKORO_VOICES), voice.why = one sentence; vary the narrator from the last videos. "
                       "Every beat has an emotion, one of %s (at least 3 different: first beat 'hook', the reveal 'awe' or 'excited', the line before it 'hush'). music.why = one sentence on why this bed fits the topic, narrator and visuals.\n"
+                      "Emphasis lives on WORDS, never on whole beats: the narration keeps one steady speed. Give the beats that carry the key number or term (about every second or third beat) \"stress\": [one or two words from that beat], for example the big number or the surprising word; the narrator says those words louder. Do not ask for slower or faster beats.\n"
                       "LENGTH FOLLOWS THE CONTENT: explain every step a first-time viewer needs, one idea per beat; typically 8-16 beats and 110-260 words (about 45-100 s); hard limits 80-360 words and 3 minutes. "
                       "Never squeeze an explanation to hit a time and never pad: the pipeline never speeds the voice up or slows it down to fit a length, so do not write for a target time. Be thorough but not long-winded: each beat earns its place.\n"
                       "Hook in the first beat; define each term before using it; numbers spelled as words and only numbers that facts.py produces; short spoken sentences with commas where a person would breathe; one original insight; "
@@ -410,6 +418,10 @@ def render_stage(pilot, pid, idea, done, fps, cost, ask=claude_cli.ask, mode="cl
         if attempt == 3: raise StageError("render kept failing; last output:\n" + tail[-800:])
         say(f"  asking Claude to repair the render failure (attempt {attempt})")
         cost[0] += ask(task, tools=WRITE, label="render repair", timeout=1800)["cost"]
+        final = pilot / "video_out" / "final" / name
+        if "step failed: pipeline.qa" in tail and final.exists():   # only the QA check failed: the video is rendered, so re-check it instead of rendering everything again (about 30 min)
+            rc2, _ = run_cmd(py("pipeline.qa", "check", str(final), str(pilot / "script.json")), "qa re-check")
+            if rc2 == 0: return final
 
 
 def judge_prompt(pid, pilot, n):
@@ -587,7 +599,7 @@ def main():
     ap.add_argument("--resume"); ap.add_argument("--category"); ap.add_argument("--idea", type=int); ap.add_argument("--pick", type=int)
     ap.add_argument("--iterations", type=int, choices=ITERATIONS); ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--plan-only", action="store_true"); ap.add_argument("--mode", choices=["cli", "claude-code"])
-    ap.add_argument("--jobs", type=int, default=None, help="scenes rendered at the same time (default: half the CPU cores, at most 4)")
+    ap.add_argument("--jobs", type=int, default=None, help="scenes rendered at the same time (default: CPU cores minus 2, at most 6)")
     ap.add_argument("--brief", action="store_true", help="print the instructions for the 10 ideas (trending + unknown gems) and stop"); ap.add_argument("--history", action="store_true"); ap.add_argument("--save-ideas"); ap.add_argument("--save-categories")
     a = ap.parse_args()
     os.chdir(ROOT); progress.to_file(ROOT / ".studio" / "studio.log")

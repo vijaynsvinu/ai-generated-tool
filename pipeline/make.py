@@ -20,7 +20,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("pilot"); ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--mood", default="auto", help="music style: auto (the script's music.style, else rotates so videos do not share a bed) or one of pipeline.music.STYLES"); ap.add_argument("--skip-voice", action="store_true")
     ap.add_argument("--score", default="bed", choices=["bed", "arc"])
-    ap.add_argument("--jobs", type=int, default=None, help="scenes rendered at the same time (default: half the CPU cores, at most 4)"); ap.add_argument("--name", default="final.mp4"); ap.add_argument("--music-file", default=None); ap.add_argument("--caption-style", default="bold", choices=["bold", "pill", "editorial"]); ap.add_argument("--look", default="classic", choices=["classic", "enhanced"]); a = ap.parse_args()
+    ap.add_argument("--jobs", type=int, default=None, help="scenes rendered at the same time (default: CPU cores minus 2, at most 6)"); ap.add_argument("--name", default="final.mp4"); ap.add_argument("--music-file", default=None); ap.add_argument("--caption-style", default="bold", choices=["bold", "pill", "editorial"]); ap.add_argument("--look", default="classic", choices=["classic", "enhanced"]); a = ap.parse_args()
     p = pathlib.Path(a.pilot); vo = p / "video_out"; progress.to_file(vo / "progress.log")
     if not a.skip_voice: sh("pipeline.voice", str(p / "script.json"))
     sh("pipeline.timing", str(p))

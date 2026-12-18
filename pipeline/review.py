@@ -23,6 +23,7 @@ SAFE_TOP, SAFE_BOTTOM = 0.12 * 1920, 0.78 * 1920
 PACE_WPM = (120, 160)      # above 160 = minor, above 170 = major (explainer narration sits near 140-160; the first two videos ran 166 and 186)
 PACE_MAJOR = 170
 BEAT_SPREAD = 1.25        # a beat reading 25% faster than the median beat sounds rushed
+BEAT_SLOW = 0.85          # a beat reading 15% slower than the median beat sounds like the voice slows down
 MAX_PAUSE = 0.8
 HUMAN_GATE = ["Is every word clear?", "Does the music help or fight the voice?", "Do the effects feel right?",
               "Are the captions easy to read?", "Would you stop scrolling?"]
@@ -144,6 +145,9 @@ def speech_checks(pilot, video):
             if w > med * BEAT_SPREAD and w > PACE_WPM[1]:
                 out.append(issue(t, "major" if w > med * 1.5 else "minor", f"beat {i} is read at {w:.0f} wpm while the typical beat is {med:.0f}: it will sound rushed next to the others",
                                  "voice tone/pace (suggest-only)", check="beat_pace"))
+            elif w < med * BEAT_SLOW and len(per) >= 4 and not words.get("kokoro_speed"):      # the narration must keep ONE steady pace: a beat that drags next to the others is the "audio slows down" bug
+                out.append(issue(t, "major" if w < med * 0.75 else "minor", f"beat {i} is read at {w:.0f} wpm while the typical beat is {med:.0f}: the voice will sound like it slows down here",
+                                 "voice (re-record the beat toward the steady pace; pipeline.voice searches every beat to one wpm goal)", check="beat_pace"))
     emos = [x.get("emotion") or "neutral" for x in words["beats"]]; m["emotions"] = emos
     if len(emos) >= 6 and len(set(emos)) < 3:
         out.append(issue(0, "minor", f"the narration is delivered in {len(set(emos))} manner(s) ({', '.join(sorted(set(emos)))}): give each beat an emotion (hook / wonder / awe / hush / excited ...) so it does not sound monotone",

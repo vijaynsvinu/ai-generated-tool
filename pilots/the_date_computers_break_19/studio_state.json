@@ -1,0 +1,14 @@
+{
+ "done": [
+  "research",
+  "script",
+  "voice",
+  "scenes",
+  "sound",
+  "render",
+  "review",
+  "publish_kit"
+ ],
+ "cost": 5.0506400000000005,
+ "iterations": 5
+}

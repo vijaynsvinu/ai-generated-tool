@@ -311,3 +311,20 @@ def test_streamer_category_guardrails(pilot, tmp_path, monkeypatch):
     (pilot / "metadata.json").write_text(json.dumps(m), encoding="utf-8")
     with pytest.raises(studio.StageError, match="animated dramatization"): studio.check_metadata(pilot, "paper42")
     m["description"] += "\nThis is an animated dramatization with original characters, not real footage."; (pilot / "metadata.json").write_text(json.dumps(m), encoding="utf-8"); studio.check_metadata(pilot, "paper42")
+
+
+def test_kokoro_one_speed_for_every_beat_and_word_emphasis():
+    """The narration uses ONE speed (per-beat speeds made scenes sound slowed down); stress words get louder, nothing else changes."""
+    import numpy as np
+    from pipeline import voice
+    speeds = []
+
+    class Fake:
+        def say(self, text, nm, speed, lang):
+            speeds.append(speed); n = int(24000 * len(text.split()) / (2.6 * speed)); return 24000, (np.ones(n) * 8000).astype(np.int16)
+    beats = [{"id": f"b{i}", "text": " ".join(["word"] * 12), "emotion": "hush" if i % 2 else "neutral"} for i in range(6)]
+    voice.synth_all_kokoro(Fake(), beats, "af_bella", voice.PROFILES["curious"], fit=155)
+    assert len(set(speeds[-6:])) == 1, speeds                      # the last pass used a single speed for all six beats
+    pcm = (np.ones(24000) * 4000).astype(np.int16)
+    out, hit = voice.emphasize(pcm, 24000, [("one", 0.1, 0.3), ("two", 0.4, 0.6)], ["Two"])
+    assert hit == ["two"] and out[int(0.5 * 24000)] > 4000 and out[int(0.2 * 24000)] == 4000 and len(out) == len(pcm)

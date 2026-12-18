@@ -1,0 +1,111 @@
+{
+ "topic_id": "the_date_computers_break_19",
+ "title": "The Date Computers Break: 19 January 2038",
+ "runtime": {
+  "seconds": 88,
+  "why": "a first-time viewer must understand five steps: time is one counter of seconds since 1970, the old counter has thirty-two bits with one sign bit, the biggest value it can hold, the rollover to a negative number and 1901, and the sixty-four-bit fix"
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "af_bella",
+  "tone": "curious",
+  "why": "A smooth, clear female voice suits a how-it-works technology explainer with counting visuals, and differs from the earlier male-led number videos."
+ },
+ "music": {
+  "style": "pulse",
+  "why": "A steady ticking pulse mirrors the counter adding one every second, builds toward the rollover, and stays light enough for a clear, curious narrator."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "One tick after three fourteen and seven seconds UTC, on the nineteenth of January, twenty thirty-eight, many computers will think it is nineteen oh one.",
+   "claims": ["last_second_utc", "max_year", "wrap_year"],
+   "visual_hint": "calendar showing 19 Jan 2038 flips to 1901 with glitch; clock 03:14:07",
+   "emotion": "hook"
+  },
+  {
+   "id": "b2",
+   "text": "Why? Most computers keep time as one number: the seconds counted since midnight, January first, nineteen seventy.",
+   "claims": [],
+   "visual_hint": "single big number labelled seconds since 1 Jan 1970, starting at 0",
+   "emotion": "wonder"
+  },
+  {
+   "id": "b3",
+   "text": "Every second, that number grows by one, like a car's odometer.",
+   "claims": [],
+   "visual_hint": "odometer wheels ticking up from 0",
+   "emotion": "warm"
+  },
+  {
+   "id": "b4",
+   "text": "Older systems store it in thirty-two bits. A bit is one switch, on or off.",
+   "claims": ["bits_32"],
+   "visual_hint": "row of 32 toggle switches, 3D, lighting up",
+   "emotion": "neutral"
+  },
+  {
+   "id": "b5",
+   "text": "One bit is the sign, plus or minus. That leaves thirty-one for the number itself.",
+   "claims": ["sign_bits", "value_bits_32"],
+   "visual_hint": "first switch highlighted as sign bit, 31 value bits grouped",
+   "emotion": "neutral"
+  },
+  {
+   "id": "b6",
+   "text": "The biggest number they can hold is two billion, one hundred forty-seven million, four hundred eighty-three thousand, six hundred forty-seven.",
+   "claims": ["max_s32"],
+   "visual_hint": "all 31 value bits on, number 2,147,483,647 shown large",
+   "emotion": "serious"
+  },
+  {
+   "id": "b7",
+   "text": "Counting up from nineteen seventy, that takes about sixty-eight years.",
+   "claims": ["years_to_overflow_from_1970"],
+   "visual_hint": "timeline bar 1970 to 2038 filling, odometer racing",
+   "emotion": "neutral"
+  },
+  {
+   "id": "b8",
+   "text": "Now, add one more second.",
+   "claims": [],
+   "visual_hint": "dark beat, finger over last tick, odometer at maximum, silence",
+   "emotion": "hush"
+  },
+  {
+   "id": "b9",
+   "text": "The sign bit turns on, the number turns negative, and negative means before nineteen seventy. The clock jumps back to December, nineteen oh one.",
+   "claims": ["min_s32", "wrap_to_utc", "wrap_year"],
+   "visual_hint": "sign bit flips, number goes negative, calendar slams back to Dec 1901",
+   "emotion": "awe"
+  },
+  {
+   "id": "b10",
+   "text": "A jump back of a hundred thirty-six years. The date did not break; the counter ran out of room.",
+   "claims": ["jump_back_years"],
+   "visual_hint": "arrow sweeping back along timeline, full odometer with no space left",
+   "emotion": "serious"
+  },
+  {
+   "id": "b11",
+   "text": "This has happened before. A web server added a timeout of one billion seconds, about thirty-one point seven years, and it failed.",
+   "claims": ["billion_s_in_years"],
+   "visual_hint": "server icon, +1,000,000,000 s hops across timeline past the limit",
+   "emotion": "urgent"
+  },
+  {
+   "id": "b12",
+   "text": "The fix is sixty-four bits: one sign bit, and sixty-three for the number.",
+   "claims": ["bits_64", "bits_64_value"],
+   "visual_hint": "64-bit counter slides in, 63 value bits plus sign bit",
+   "emotion": "warm"
+  },
+  {
+   "id": "b13",
+   "text": "That counter will not overflow for about two hundred ninety-two billion years, twenty-one times the age of the universe.",
+   "claims": ["years_s64_billion", "s64_vs_universe_x"],
+   "visual_hint": "tiny 2038 mark on a huge timeline stretching to 292 billion years, universe-age marker",
+   "emotion": "excited"
+  }
+ ]
+}

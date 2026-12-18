@@ -12,7 +12,7 @@ from pipeline.progress import say
 
 
 def default_jobs():
-    return max(1, min(4, (os.cpu_count() or 2) // 2))
+    return max(1, min(6, (os.cpu_count() or 2) - 2))     # manim scenes use one core each: leave two cores for the system, the encoder and the browser scenes (was half the cores, at most 4)
 
 
 def _one(pilot, s, fps, look, isolated):

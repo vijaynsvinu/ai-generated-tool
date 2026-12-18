@@ -1,0 +1,905 @@
+[
+ {
+  "id": "s1",
+  "renderer": "manim",
+  "beats": [
+   "b1"
+  ],
+  "params": {
+   "scene": "HookClock",
+   "sync": [
+    {
+     "name": "tick",
+     "beat": "b1",
+     "phrase": "tick",
+     "edge": "start"
+    },
+    {
+     "name": "h",
+     "beat": "b1",
+     "phrase": "three",
+     "edge": "start"
+    },
+    {
+     "name": "m",
+     "beat": "b1",
+     "phrase": "fourteen",
+     "edge": "start"
+    },
+    {
+     "name": "s",
+     "beat": "b1",
+     "phrase": "seven",
+     "edge": "start"
+    },
+    {
+     "name": "utc",
+     "beat": "b1",
+     "phrase": "UTC",
+     "edge": "start"
+    },
+    {
+     "name": "day",
+     "beat": "b1",
+     "phrase": "nineteenth",
+     "edge": "start"
+    },
+    {
+     "name": "mon",
+     "beat": "b1",
+     "phrase": "January",
+     "edge": "start"
+    },
+    {
+     "name": "yr",
+     "beat": "b1",
+     "phrase": "twenty thirty eight",
+     "edge": "start"
+    },
+    {
+     "name": "pc",
+     "beat": "b1",
+     "phrase": "computers",
+     "edge": "start"
+    },
+    {
+     "name": "think",
+     "beat": "b1",
+     "phrase": "think",
+     "edge": "start"
+    },
+    {
+     "name": "flip",
+     "beat": "b1",
+     "phrase": "nineteen oh one",
+     "edge": "start"
+    },
+    {
+     "name": "flip_end",
+     "beat": "b1",
+     "phrase": "nineteen oh one",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "tick": 0.22,
+    "h": 0.78,
+    "m": 1.16,
+    "s": 1.98,
+    "utc": 2.8,
+    "day": 4.16,
+    "mon": 4.74,
+    "yr": 5.8,
+    "pc": 7.26,
+    "think": 8.18,
+    "flip": 8.72,
+    "flip_end": 9.7
+   },
+   "run_time": 10.51,
+   "hold": 0.0
+  },
+  "start": 0.0,
+  "end": 10.51,
+  "duration": 10.51,
+  "overlay": false
+ },
+ {
+  "id": "s2",
+  "renderer": "manim",
+  "beats": [
+   "b2",
+   "b3"
+  ],
+  "params": {
+   "scene": "SecondsCounter",
+   "sync": [
+    {
+     "name": "keep",
+     "beat": "b2",
+     "phrase": "keep time",
+     "edge": "start"
+    },
+    {
+     "name": "one",
+     "beat": "b2",
+     "phrase": "one number",
+     "edge": "start"
+    },
+    {
+     "name": "seconds",
+     "beat": "b2",
+     "phrase": "seconds counted",
+     "edge": "start"
+    },
+    {
+     "name": "since",
+     "beat": "b2",
+     "phrase": "since midnight",
+     "edge": "start"
+    },
+    {
+     "name": "jan",
+     "beat": "b2",
+     "phrase": "January first",
+     "edge": "start"
+    },
+    {
+     "name": "epoch",
+     "beat": "b2",
+     "phrase": "nineteen seventy",
+     "edge": "start"
+    },
+    {
+     "name": "epoch_end",
+     "beat": "b2",
+     "phrase": "nineteen seventy",
+     "edge": "end"
+    },
+    {
+     "name": "every",
+     "beat": "b3",
+     "phrase": "every second",
+     "edge": "start"
+    },
+    {
+     "name": "grows",
+     "beat": "b3",
+     "phrase": "grows by one",
+     "edge": "start"
+    },
+    {
+     "name": "car",
+     "beat": "b3",
+     "phrase": "car's",
+     "edge": "start"
+    },
+    {
+     "name": "odo",
+     "beat": "b3",
+     "phrase": "odometer",
+     "edge": "start"
+    }
+   ],
+   "marks": {
+    "keep": 0.98,
+    "one": 1.96,
+    "seconds": 2.96,
+    "since": 3.7,
+    "jan": 4.78,
+    "epoch": 5.96,
+    "epoch_end": 6.62,
+    "every": 7.42,
+    "grows": 9.0,
+    "car": 10.6,
+    "odo": 11.06
+   },
+   "run_time": 12.1,
+   "hold": 0.0
+  },
+  "start": 10.51,
+  "end": 22.61,
+  "duration": 12.1,
+  "overlay": false
+ },
+ {
+  "id": "s3",
+  "renderer": "manim",
+  "beats": [
+   "b4",
+   "b5"
+  ],
+  "params": {
+   "scene": "BitSwitches",
+   "sync": [
+    {
+     "name": "g0",
+     "beat": "b4",
+     "phrase": "systems",
+     "edge": "start"
+    },
+    {
+     "name": "c0",
+     "beat": "b4",
+     "phrase": "thirty two bits",
+     "edge": "start"
+    },
+    {
+     "name": "c1",
+     "beat": "b4",
+     "phrase": "thirty two bits",
+     "edge": "end"
+    },
+    {
+     "name": "bitis",
+     "beat": "b4",
+     "phrase": "a bit is one switch",
+     "edge": "start"
+    },
+    {
+     "name": "swend",
+     "beat": "b4",
+     "phrase": "switch",
+     "edge": "end"
+    },
+    {
+     "name": "on",
+     "beat": "b4",
+     "phrase": "on or off",
+     "edge": "start"
+    },
+    {
+     "name": "off",
+     "beat": "b4",
+     "phrase": "off",
+     "edge": "start"
+    },
+    {
+     "name": "off_end",
+     "beat": "b4",
+     "phrase": "off",
+     "edge": "end"
+    },
+    {
+     "name": "sgn0",
+     "beat": "b5",
+     "phrase": "one bit is the sign",
+     "edge": "start"
+    },
+    {
+     "name": "sgn1",
+     "beat": "b5",
+     "phrase": "sign",
+     "edge": "end"
+    },
+    {
+     "name": "plus",
+     "beat": "b5",
+     "phrase": "plus",
+     "edge": "start"
+    },
+    {
+     "name": "minus",
+     "beat": "b5",
+     "phrase": "minus",
+     "edge": "start"
+    },
+    {
+     "name": "lv0",
+     "beat": "b5",
+     "phrase": "thirty one",
+     "edge": "start"
+    },
+    {
+     "name": "lv1",
+     "beat": "b5",
+     "phrase": "number itself",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "g0": 0.22,
+    "c0": 1.94,
+    "c1": 2.94,
+    "bitis": 3.78,
+    "swend": 4.8,
+    "on": 5.36,
+    "off": 5.78,
+    "off_end": 6.04,
+    "sgn0": 6.65,
+    "sgn1": 8.11,
+    "plus": 8.53,
+    "minus": 9.41,
+    "lv0": 11.07,
+    "lv1": 12.87
+   },
+   "run_time": 13.85,
+   "hold": 0.0
+  },
+  "start": 22.61,
+  "end": 36.46,
+  "duration": 13.85,
+  "overlay": false
+ },
+ {
+  "id": "s4",
+  "renderer": "manim",
+  "beats": [
+   "b6"
+  ],
+  "params": {
+   "scene": "MaxNumber",
+   "sync": [
+    {
+     "name": "big",
+     "beat": "b6",
+     "phrase": "biggest",
+     "edge": "start"
+    },
+    {
+     "name": "num",
+     "beat": "b6",
+     "phrase": "number",
+     "edge": "start"
+    },
+    {
+     "name": "hold",
+     "beat": "b6",
+     "phrase": "hold",
+     "edge": "start"
+    },
+    {
+     "name": "bs",
+     "beat": "b6",
+     "phrase": "two billion",
+     "edge": "start"
+    },
+    {
+     "name": "be",
+     "beat": "b6",
+     "phrase": "two billion",
+     "edge": "end"
+    },
+    {
+     "name": "ms",
+     "beat": "b6",
+     "phrase": "one hundred forty seven million",
+     "edge": "start"
+    },
+    {
+     "name": "me",
+     "beat": "b6",
+     "phrase": "one hundred forty seven million",
+     "edge": "end"
+    },
+    {
+     "name": "ts",
+     "beat": "b6",
+     "phrase": "four hundred eighty three thousand",
+     "edge": "start"
+    },
+    {
+     "name": "te",
+     "beat": "b6",
+     "phrase": "four hundred eighty three thousand",
+     "edge": "end"
+    },
+    {
+     "name": "us",
+     "beat": "b6",
+     "phrase": "six hundred forty seven",
+     "edge": "start"
+    },
+    {
+     "name": "ue",
+     "beat": "b6",
+     "phrase": "six hundred forty seven",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "big": 0.1,
+    "num": 0.34,
+    "hold": 1.16,
+    "bs": 1.86,
+    "be": 2.46,
+    "ms": 3.34,
+    "me": 4.78,
+    "ts": 5.4,
+    "te": 7.08,
+    "us": 7.64,
+    "ue": 8.82
+   },
+   "run_time": 9.39,
+   "hold": 0.0
+  },
+  "start": 36.46,
+  "end": 45.85,
+  "duration": 9.39,
+  "overlay": false
+ },
+ {
+  "id": "s5",
+  "renderer": "manim",
+  "beats": [
+   "b7"
+  ],
+  "params": {
+   "scene": "SixtyEightYears",
+   "sync": [
+    {
+     "name": "y70",
+     "beat": "b7",
+     "phrase": "nineteen seventy",
+     "edge": "start"
+    },
+    {
+     "name": "takes",
+     "beat": "b7",
+     "phrase": "takes",
+     "edge": "start"
+    },
+    {
+     "name": "yrs",
+     "beat": "b7",
+     "phrase": "years",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "y70": 0.68,
+    "takes": 2.32,
+    "yrs": 3.9
+   },
+   "run_time": 5.08,
+   "hold": 0.0
+  },
+  "start": 45.85,
+  "end": 50.93,
+  "duration": 5.08,
+  "overlay": false
+ },
+ {
+  "id": "s6",
+  "renderer": "manim",
+  "beats": [
+   "b8",
+   "b9"
+  ],
+  "params": {
+   "scene": "Rollover",
+   "sync": [
+    {
+     "name": "add",
+     "beat": "b8",
+     "phrase": "add one more second",
+     "edge": "start"
+    },
+    {
+     "name": "sec",
+     "beat": "b8",
+     "phrase": "second",
+     "edge": "end"
+    },
+    {
+     "name": "rip0",
+     "beat": "b9",
+     "phrase": "sign bit",
+     "edge": "start"
+    },
+    {
+     "name": "rip1",
+     "beat": "b9",
+     "phrase": "on",
+     "edge": "start"
+    },
+    {
+     "name": "son",
+     "beat": "b9",
+     "phrase": "on",
+     "edge": "end"
+    },
+    {
+     "name": "neg0",
+     "beat": "b9",
+     "phrase": "turns negative",
+     "edge": "start"
+    },
+    {
+     "name": "neg1",
+     "beat": "b9",
+     "phrase": "turns negative",
+     "edge": "end"
+    },
+    {
+     "name": "ann",
+     "beat": "b9",
+     "phrase": "negative means before",
+     "edge": "start"
+    },
+    {
+     "name": "ann_end",
+     "beat": "b9",
+     "phrase": "before nineteen seventy",
+     "edge": "end"
+    },
+    {
+     "name": "clock",
+     "beat": "b9",
+     "phrase": "clock jumps",
+     "edge": "start"
+    },
+    {
+     "name": "jumps",
+     "beat": "b9",
+     "phrase": "jumps back",
+     "edge": "start"
+    },
+    {
+     "name": "dec",
+     "beat": "b9",
+     "phrase": "December",
+     "edge": "start"
+    },
+    {
+     "name": "yr1",
+     "beat": "b9",
+     "phrase": "nineteen oh one",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "add": 0.7,
+    "sec": 1.72,
+    "rip0": 2.89,
+    "rip1": 3.71,
+    "son": 3.99,
+    "neg0": 4.83,
+    "neg1": 5.59,
+    "ann": 6.33,
+    "ann_end": 8.39,
+    "clock": 9.07,
+    "jumps": 9.27,
+    "dec": 10.21,
+    "yr1": 11.81
+   },
+   "run_time": 12.58,
+   "hold": 0.0
+  },
+  "start": 50.93,
+  "end": 63.51,
+  "duration": 12.58,
+  "overlay": false
+ },
+ {
+  "id": "s7",
+  "renderer": "manim",
+  "beats": [
+   "b10"
+  ],
+  "params": {
+   "scene": "JumpBack",
+   "sync": [
+    {
+     "name": "back",
+     "beat": "b10",
+     "phrase": "jump back",
+     "edge": "start"
+    },
+    {
+     "name": "hund",
+     "beat": "b10",
+     "phrase": "hundred thirty six",
+     "edge": "start"
+    },
+    {
+     "name": "hund_e",
+     "beat": "b10",
+     "phrase": "hundred thirty six",
+     "edge": "end"
+    },
+    {
+     "name": "yrs",
+     "beat": "b10",
+     "phrase": "years",
+     "edge": "end"
+    },
+    {
+     "name": "date",
+     "beat": "b10",
+     "phrase": "date did not break",
+     "edge": "start"
+    },
+    {
+     "name": "date_e",
+     "beat": "b10",
+     "phrase": "date did not break",
+     "edge": "end"
+    },
+    {
+     "name": "counter",
+     "beat": "b10",
+     "phrase": "counter",
+     "edge": "start"
+    },
+    {
+     "name": "ran",
+     "beat": "b10",
+     "phrase": "ran out",
+     "edge": "start"
+    },
+    {
+     "name": "out",
+     "beat": "b10",
+     "phrase": "out",
+     "edge": "start"
+    },
+    {
+     "name": "room",
+     "beat": "b10",
+     "phrase": "room",
+     "edge": "start"
+    },
+    {
+     "name": "room_e",
+     "beat": "b10",
+     "phrase": "room",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "back": 0.12,
+    "hund": 1.22,
+    "hund_e": 2.5,
+    "yrs": 2.88,
+    "date": 3.78,
+    "date_e": 5.02,
+    "counter": 5.88,
+    "ran": 6.2,
+    "out": 6.7,
+    "room": 7.12,
+    "room_e": 7.4
+   },
+   "run_time": 8.23,
+   "hold": 0.0
+  },
+  "start": 63.51,
+  "end": 71.74,
+  "duration": 8.23,
+  "overlay": false
+ },
+ {
+  "id": "s8",
+  "renderer": "manim",
+  "beats": [
+   "b11"
+  ],
+  "params": {
+   "scene": "TimeoutHop",
+   "sync": [
+    {
+     "name": "web",
+     "beat": "b11",
+     "phrase": "web server",
+     "edge": "start"
+    },
+    {
+     "name": "timeout",
+     "beat": "b11",
+     "phrase": "timeout",
+     "edge": "start"
+    },
+    {
+     "name": "bill0",
+     "beat": "b11",
+     "phrase": "one billion",
+     "edge": "start"
+    },
+    {
+     "name": "bill1",
+     "beat": "b11",
+     "phrase": "billion seconds",
+     "edge": "end"
+    },
+    {
+     "name": "hop0",
+     "beat": "b11",
+     "phrase": "thirty one point seven years",
+     "edge": "start"
+    },
+    {
+     "name": "hop1",
+     "beat": "b11",
+     "phrase": "thirty one point seven years",
+     "edge": "end"
+    },
+    {
+     "name": "fail0",
+     "beat": "b11",
+     "phrase": "and it",
+     "edge": "start"
+    },
+    {
+     "name": "fail",
+     "beat": "b11",
+     "phrase": "failed",
+     "edge": "start"
+    },
+    {
+     "name": "fail_e",
+     "beat": "b11",
+     "phrase": "failed",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "web": 1.68,
+    "timeout": 2.74,
+    "bill0": 3.48,
+    "bill1": 4.62,
+    "hop0": 5.36,
+    "hop1": 7.3,
+    "fail0": 7.92,
+    "fail": 8.12,
+    "fail_e": 8.42
+   },
+   "run_time": 9.44,
+   "hold": 0.0
+  },
+  "start": 71.74,
+  "end": 81.18,
+  "duration": 9.44,
+  "overlay": false
+ },
+ {
+  "id": "s9",
+  "renderer": "manim",
+  "beats": [
+   "b12"
+  ],
+  "params": {
+   "scene": "SixtyFour",
+   "sync": [
+    {
+     "name": "fix",
+     "beat": "b12",
+     "phrase": "fix",
+     "edge": "start"
+    },
+    {
+     "name": "b64",
+     "beat": "b12",
+     "phrase": "sixty four bits",
+     "edge": "start"
+    },
+    {
+     "name": "b64e",
+     "beat": "b12",
+     "phrase": "sixty four bits",
+     "edge": "end"
+    },
+    {
+     "name": "sign",
+     "beat": "b12",
+     "phrase": "one sign bit",
+     "edge": "start"
+    },
+    {
+     "name": "sign_e",
+     "beat": "b12",
+     "phrase": "one sign bit",
+     "edge": "end"
+    },
+    {
+     "name": "sv",
+     "beat": "b12",
+     "phrase": "sixty three",
+     "edge": "start"
+    },
+    {
+     "name": "sve",
+     "beat": "b12",
+     "phrase": "for the number",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "fix": 0.16,
+    "b64": 0.72,
+    "b64e": 1.82,
+    "sign": 2.48,
+    "sign_e": 3.56,
+    "sv": 3.98,
+    "sve": 5.54
+   },
+   "run_time": 6.22,
+   "hold": 0.0
+  },
+  "start": 81.18,
+  "end": 87.4,
+  "duration": 6.22,
+  "overlay": false
+ },
+ {
+  "id": "s10",
+  "renderer": "manim",
+  "beats": [
+   "b13"
+  ],
+  "params": {
+   "scene": "UniverseAges",
+   "sync": [
+    {
+     "name": "tick",
+     "beat": "b13",
+     "phrase": "will not overflow",
+     "edge": "start"
+    },
+    {
+     "name": "bar0",
+     "beat": "b13",
+     "phrase": "for about",
+     "edge": "start"
+    },
+    {
+     "name": "cnt0",
+     "beat": "b13",
+     "phrase": "two hundred ninety two billion",
+     "edge": "start"
+    },
+    {
+     "name": "cnt1",
+     "beat": "b13",
+     "phrase": "two hundred ninety two billion",
+     "edge": "end"
+    },
+    {
+     "name": "bar1",
+     "beat": "b13",
+     "phrase": "years",
+     "edge": "end"
+    },
+    {
+     "name": "tile0",
+     "beat": "b13",
+     "phrase": "twenty one times",
+     "edge": "start"
+    },
+    {
+     "name": "tile1",
+     "beat": "b13",
+     "phrase": "twenty one times",
+     "edge": "end"
+    },
+    {
+     "name": "age",
+     "beat": "b13",
+     "phrase": "age of the universe",
+     "edge": "start"
+    },
+    {
+     "name": "age_e",
+     "beat": "b13",
+     "phrase": "universe",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "tick": 0.46,
+    "bar0": 1.62,
+    "cnt0": 2.34,
+    "cnt1": 4.14,
+    "bar1": 4.72,
+    "tile0": 5.24,
+    "tile1": 6.28,
+    "age": 6.64,
+    "age_e": 7.76
+   },
+   "run_time": 8.12,
+   "hold": 1.6
+  },
+  "start": 87.4,
+  "end": 97.12,
+  "duration": 9.72,
+  "overlay": false
+ }
+]

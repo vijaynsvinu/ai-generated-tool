@@ -45,5 +45,34 @@
    "runtime_planned_s": 44,
    "thumbnail_big": null
   }
+ },
+ "the_date_computers_break_19": {
+  "features": {
+   "title": "🕒 The Date Computers Break: 19 January 2038 💥",
+   "length_s": 96.8,
+   "words": 215,
+   "hook_emotion": "hook",
+   "hook_type": "statement",
+   "emotions_used": [
+    "awe",
+    "excited",
+    "hook",
+    "hush",
+    "neutral",
+    "serious",
+    "urgent",
+    "warm",
+    "wonder"
+   ],
+   "voice_tone": "curious",
+   "voice_speaker": "af_bella",
+   "pace_wpm": 144,
+   "music_style": "pulse",
+   "scenes": 10,
+   "has_3d": false,
+   "idea_kind": "trending",
+   "runtime_planned_s": 88,
+   "thumbnail_big": "2038"
+  }
  }
 }
