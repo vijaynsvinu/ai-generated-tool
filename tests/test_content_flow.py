@@ -328,3 +328,27 @@ def test_kokoro_one_speed_for_every_beat_and_word_emphasis():
     pcm = (np.ones(24000) * 4000).astype(np.int16)
     out, hit = voice.emphasize(pcm, 24000, [("one", 0.1, 0.3), ("two", 0.4, 0.6)], ["Two"])
     assert hit == ["two"] and out[int(0.5 * 24000)] > 4000 and out[int(0.2 * 24000)] == 4000 and len(out) == len(pcm)
+
+
+def test_state_brief_columns_and_rotation_rule(tmp_path, monkeypatch):
+    import sqlite3
+    db = tmp_path / "old.sqlite"
+    c = sqlite3.connect(db)                                     # a database from before the new columns existed
+    c.execute("CREATE TABLE videos(topic_id TEXT PRIMARY KEY, title TEXT, script_hash TEXT UNIQUE, status TEXT DEFAULT 'draft', youtube_id TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP)")
+    c.execute("INSERT INTO videos(topic_id,title,script_hash) VALUES('old','Old video','h1')"); c.commit(); c.close()
+    monkeypatch.setattr(state, "DB", db)
+    doc = tmp_path / "vt.md"
+    doc.write_text("| id | Engine | Best for | Status |\n|---|---|---|---|\n| a | x | y | ready (as renderer) |\n| b | x | y | ready |\n"
+                   "| c | x | y | ready |\n| d | x | y | ready |\n| e | x | y | experimental, untested |\n", encoding="utf-8")
+    assert state.ready_types(doc) == ["a", "b", "c", "d"]
+    assert state.allowed_types(doc) == (["a", "b", "c", "d"], [], [])           # nothing recorded yet, old row survives
+    assert state.recent(5, ("topic_id", "title"))[0]["title"] == "Old video"
+    for i, (t, look) in enumerate([("a", "l1"), ("b", "l2"), ("c", "l3")]):
+        state.set_brief(f"v{i}", visual_type=t, look=look, category="x", hook_type="what-if")
+        sqlite3.connect(db).execute("UPDATE videos SET created=? WHERE topic_id=?", (f"2026-12-1{i} 10:00:00", f"v{i}")).connection.commit()
+    ok, blocked_types, looks = state.allowed_types(doc)
+    assert ok == ["d"] and blocked_types == ["c", "b", "a"] and looks == ["l3", "l2"]   # last 3 types and last 2 looks are blocked
+    state.set_brief("v1", visual_type="d")
+    assert "d" not in state.allowed_types(doc)[0]                                      # using it blocks it for the next video
+    with pytest.raises(ValueError): state.set_brief("v1", colour="red")
+    assert state.ready_types()[:3] == ["data-motion", "doodle-sketch", "kinetic-cards"]   # the real catalogue
