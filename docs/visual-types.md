@@ -7,7 +7,7 @@ Status: PLAN ONLY. Nothing here is built or tested except `data-motion`, `doodle
 | data-motion | Manim CE (2D) | numbers, growth, graphs, geometry | ready (as renderer `manim`) |
 | doodle-sketch | Anidoodle | hooks, metaphors, hand-drawn objects | ready (as renderer `anidoodle`) |
 | kinetic-cards | huashu-art-motion | milestone cards, kinetic type; accents only (sits still between cues) | ready (as renderer `huashu`) |
-| three-scene | Three.js + Playwright (Blender optional) | scale ladders, towers, orbit reveals, fly-throughs | experimental, untested |
+| three-scene | Three.js + Playwright (Blender optional) | scale ladders, towers, orbit reveals, fly-throughs | experimental: proof still + 3 s clip rendered 2026-12-19 (0.5 s per frame, no GPU); not used in a real video yet |
 | depth-parallax | layered 2.5D (Three.js) | diorama, history | experimental, untested |
 
 Extended and trending types (simulation, kinetic-type, whiteboard, code-terminal, map-timeline, cutout-collage, pixel-retro, stickman-25d, 3d-cutaway, 3d-comparison, satisfying-loop, ranking-race, isometric-lowpoly) are listed in `RESTRUCTURE.md` section 3; none is built.

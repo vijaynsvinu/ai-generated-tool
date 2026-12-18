@@ -1,0 +1,68 @@
+"""three-scene: Three.js scenes rendered frame by frame in headless Chromium (software WebGL, no GPU) and encoded by ffmpeg.
+
+STATUS: experimental (RESTRUCTURE.md phase 5). Pure function of the frame: the page sets everything from t = frame / fps.
+Scene kinds ("params.kind"): scale_ladder. Contract: renderers/base.py. Look presets: LOOKS below (params.look names one).
+"""
+import http.server, json, pathlib, shutil, subprocess, threading, time
+
+PAGE = pathlib.Path(__file__).resolve().parent / "page"
+VENDOR = pathlib.Path(__file__).resolve().parent / "vendor"
+LOOKS = {
+    "blueprint-dark": dict(bg="#0a1020", fog="#0a1020", fog_density=0.022, sky="#8fb4ff", ground_light="#1a2238", key="#fff1d6", rim="#6fa8ff",
+                           floor="#10182c", pillar="#2c4a86", accent="#f2c14e", landmark="#ff7a59", dust="#9fb7ff", occluder="#05070d",
+                           fov=52, subject_lift=0.12),
+}
+SIZE = (1080, 1920)
+
+
+def frames_of(scene, fps):
+    if "start" in scene and "end" in scene: return round(scene["end"] * fps) - round(scene["start"] * fps)
+    return round(scene["duration"] * fps)
+
+
+class _Handler(http.server.BaseHTTPRequestHandler):
+    scene_bytes = b"{}"
+    def do_GET(self):
+        path = self.path.split("?")[0]
+        if path == "/scene.json": body, ctype = self.scene_bytes, "application/json"
+        else:
+            f = (VENDOR / path[len("/vendor/"):]) if path.startswith("/vendor/") else (PAGE / ("index.html" if path == "/" else path.lstrip("/")))
+            if not f.is_file(): self.send_error(404); return
+            body, ctype = f.read_bytes(), "text/html" if f.suffix == ".html" else "text/javascript"
+        self.send_response(200); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+    def log_message(self, *a): pass
+
+
+def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None, timings=None, **_):
+    """-> mp4 path. frames: render only the first N frames (proofs). stills: {frame_index: png path} extra PNGs. timings: list that receives seconds per frame."""
+    from playwright.sync_api import sync_playwright
+    topic = pathlib.Path(topic_dir).resolve(); W, H = size
+    n_all = frames_of(scene, fps); n = min(n_all, frames) if frames else n_all
+    p = scene["params"]; look = LOOKS[p.get("look", "blueprint-dark")]
+    payload = {**scene, "fps": fps, "width": W, "height": H, "duration_s": n_all / fps, "look": look}
+    _Handler.scene_bytes = json.dumps(payload).encode()
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Handler); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    out = pathlib.Path(out) if out else topic / "video_out" / "three_scene" / f"{scene['id']}.mp4"; out.parent.mkdir(parents=True, exist_ok=True)
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "16",
+                           "-pix_fmt", "yuv420p", "-r", str(fps), str(out)], stdin=subprocess.PIPE)
+    try:
+        with sync_playwright() as pw:
+            b = pw.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+            pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+            errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/")
+            try: pg.wait_for_function("window.__ready === true", timeout=60000)
+            except Exception as e: raise RuntimeError(f"three-scene page did not start (WebGL?): {errs[-3:]}") from e
+            for i in range(n):
+                t0 = time.time(); pg.evaluate("(i) => window.renderFrame(i)", i)
+                png = pg.screenshot(type="png"); ff.stdin.write(png)
+                if stills and i in stills: pathlib.Path(stills[i]).write_bytes(png)
+                if timings is not None: timings.append(time.time() - t0)
+            b.close()
+    finally:
+        srv.shutdown()
+        try: ff.stdin.close()
+        except Exception: pass
+        ff.wait()
+    if ff.returncode or not out.exists(): raise RuntimeError("ffmpeg failed to encode the three-scene frames")
+    return out

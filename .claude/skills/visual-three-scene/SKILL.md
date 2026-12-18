@@ -1,0 +1,47 @@
+---
+name: visual-three-scene
+description: Visual type three-scene (EXPERIMENTAL) - real 3D scenes in Three.js rendered frame by frame in headless Chromium, for scale ladders, perspective dollies and depth. Use only when brief.json says three-scene (needs the user's explicit "allow experimental" until the status is ready), or to extend renderers/three_scene.
+---
+# visual-three-scene (status: experimental, proof done 2026-12-19, not yet used in a real video)
+
+**First:** read `topics/<id>/brief.json`. If neither `visual_type` nor `accent_type` is `three-scene`, stop and say so. `shorts-visual-select` may not choose it until `docs/visual-types.md` lists it as `ready`.
+
+## When to use / not
+- Use: `quantity-growth` and `true-scale-comparison` where depth and a travelling camera show the idea (scale ladders, towers, fly-throughs).
+- Not: dense text, hand-drawn metaphors (doodle-sketch), anything needing many scenes in a few minutes (see speed).
+
+## Engine
+`renderers/three_scene/` (registry id `three-scene`): a Three.js page (`page/`, vendored three 0.170.0 in `vendor/`, MIT) stepped by frame: `window.renderFrame(i)` sets everything from `t = i / fps`; Playwright Chromium with software WebGL (`--use-gl=angle --use-angle=swiftshader`) screenshots every frame; ffmpeg encodes. Pure function of the frame: seeded `rng` only, no clock. Scene: `{"renderer":"three-scene","params":{"kind":"scale_ladder","look":"blueprint-dark","min_value":..,"unit_per_decade":1.5,"spacing":5,"levels":[{"label":["Fold 10","10 cm"],"value":0.1024}],"landmark":{"label":[..],"value":8849}}}` plus the usual `start/end/duration`. Numbers come from `facts.py`, never typed. The pillar heights are LOG scale (decades above the smallest value): say so on screen or in the narration.
+
+## Scene kinds today
+`scale_ladder` only. Planned (not built): `orbit_reveal`, `fly_through`, `exploded_view`, `number_towers`. A new kind = one `page/grammar_<kind>.js` exporting `build(stage, scene) -> {update(t, dur)}` plus an entry in `index.html` GRAMMARS.
+
+## Depth checklist (what makes it read as 3D on a phone)
+Perspective camera (fov 52 here) that DOLLIES along the depth axis, never a plain zoom; a foreground occluder passing the lens (`occ`, first 0.9 s); fog (`FogExp2`) so far objects lose contrast; soft shadows (PCFSoft); rim light; layers moving at different speeds (dust particles); labels as sprites. Not done: depth of field.
+
+## Safe zone
+Renders the full 1080x1920 frame. `look.subject_lift` (0.12) shifts the view so the subject sits in the upper part (above y=1270); background and ground bleed behind the captions.
+
+## Look presets
+`blueprint-dark` only (`LOOKS` in `renderers/three_scene/__init__.py`). Add at least two more (a light one, a warm one) before using this type twice, since the rotation rule blocks a repeated look.
+
+## Render and check
+```
+python - <<'PY'   # one still first: frames=1 with stills={0: "x.png"}
+from renderers import three_scene; three_scene.render(scene, topic_dir, 30, frames=1, stills={0: "x.png"})
+PY
+```
+Then LOOK at the still (start, middle, end), then the full scene. `python -m pipeline.render_scene` does not yet route three-scene through the normal `clips.normalize` path in a tested way: render with `three_scene.render` and normalise with `pipeline.clips.normalize` yourself, and test before relying on it.
+
+## Speed (measured on this 8-core CPU, no GPU, 1080x1920, three runs of a 90-frame / 3 s clip)
+About 0.5 s per frame (mean 0.49-0.54 s; the first frame about 2 s): 49-69 s for 3 s of video at 30 fps. A 10 s scene at 60 fps is about 5 min. Keep 3D scenes short (hook or payoff, 4-10 s). More workers did not help on the Anidoodle path (software WebGL is CPU-bound); not re-measured here.
+
+## Licence
+three.js is MIT (`renderers/three_scene/vendor/LICENSE-three`). No downloaded models or textures: everything is generated in code.
+
+## Known weak spots (proof, 2026-12-19)
+- Labels are small by the end of the climb; the landmark is a thin outline and reads weakly; the palette is muddy.
+- The pillars are plain boxes: it reads as 3D but not as polished as the data-motion look.
+- The first framing attempt cropped pillars and labels (camera too close); the path now pulls back as it climbs. Any new scene needs a still check at start, middle and end.
+- Only the first frame is slow (about 2 s: shader compile).
+- `pipeline.make` has not rendered a three-scene scene end to end.
