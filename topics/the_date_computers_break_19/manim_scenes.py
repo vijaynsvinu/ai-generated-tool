@@ -1,9 +1,9 @@
 """Manim scenes for the_date_computers_break_19 (Manim Community). Run: `python -m pipeline.render_scene topics/the_date_computers_break_19 <scene id>`.
 
-Same contract as topics/paper42/manim_scenes.py (the PAPER42_* names are kept for every pilot):
-  PAPER42_MARKS     {name: seconds}   word-anchored milestones from words.json via pipeline.timing (seconds from scene start)
-  PAPER42_DURATION  scene length in seconds
-  PAPER42_FPS       frames per second (default 30)
+Same contract as topics/paper42/manim_scenes.py:
+  params.marks     {name: seconds}   word-anchored milestones from words.json via pipeline.timing (seconds from scene start)
+  duration         scene length in seconds
+  fps                   frames per second (default 30)
 Every scene here is "marks only": build(t) draws the whole picture as a pure function of the clock t, so each object
 appears exactly when its word is spoken and the last scene is static after its last mark (the silent tail just holds).
 All numbers shown come from facts.py. Text is cached by (string, size, colour) and copied, so rendering stays fast.
@@ -15,7 +15,14 @@ from facts import facts, EPOCH, MAX_S32, MIN_S32, AOL_BILLION_S, AOL_DATE, UNIVE
 
 config.pixel_width, config.pixel_height = 1080, 1920
 config.frame_width, config.frame_height = 9, 16
-config.frame_rate = int(os.environ.get("PAPER42_FPS", 30))   # 60 for smoother motion; the -q flag does NOT change this
+_SCENE = json.load(open(os.environ["SCENE_JSON"], encoding="utf-8")) if os.environ.get("SCENE_JSON") else {}   # written by pipeline.render_scene (the resolved scene from scenes.json)
+
+def scene_value(name, default=None):
+    """'duration' / 'fps' of the scene, or one of its params (keys, marks, hold, run_time, upto, start, at)."""
+    v = _SCENE.get(name) if name in ("duration", "fps") else _SCENE.get("params", {}).get(name)
+    return default if v is None else v
+
+config.frame_rate = int(scene_value("fps", 30))   # 60 for smoother motion; the -q flag does NOT change this
 # LAYOUT: captions own the band below y=1270 px, so scenes are zoomed out to 0.84 and lifted 125 px.
 _S, _LIFT = 0.84, 125
 config.frame_width, config.frame_height = 9 / _S, 16 / _S
@@ -26,16 +33,12 @@ BG = "#0b0f1a"
 SAFE_TOP = 8 - 0.12 * 16     # +6.08
 SAFE_BOT = 8 - 0.78 * 16     # -4.48
 
-def env_json(name, default=None):
-    v = os.environ.get(name)
-    return json.loads(v) if v else default
-
 def snap(t):
     """Nearest whole frame, so marks and the clock live on the same grid."""
     return round(t * config.frame_rate) / config.frame_rate
 
 def load_marks():
-    return {k: snap(v) for k, v in (env_json("PAPER42_MARKS") or {}).items()}
+    return {k: snap(v) for k, v in (scene_value("marks") or {}).items()}
 
 def drive(scene, tt, times, hold=0.0, check=None, total=None):
     """Run the time tracker `tt` linearly through each time in `times`, then stay still for `hold`.
@@ -184,7 +187,7 @@ class Timed(Scene):
     def construct(self):
         self.camera.background_color = BG
         m = {**self.DEFAULTS, **load_marks()}
-        dur = float(os.environ.get("PAPER42_DURATION", self.DUR))
+        dur = float(scene_value("duration", self.DUR))
         self._texts = []
         tt = ValueTracker(0)
         def frame():

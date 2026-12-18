@@ -1,12 +1,12 @@
 """Pilot Manim scenes (Manim Community). Run them with `python -m pipeline.render_scene topics/paper42 <scene id>`.
 
-Scenes take no constructor args, so scenes.json params reach them through environment variables:
-  PAPER42_KEYS      [[seconds, fold], ...]  milestone keyframes (from words.json via pipeline.timing)
-  PAPER42_MARKS     {name: seconds}         named word times (DoublingBars)
-  PAPER42_HOLD      seconds to stay still after the last milestone
-  PAPER42_DURATION  scene length in seconds
-  PAPER42_FPS       frames per second (default 30)
-  (ZoomRuler also: PAPER42_UPTO, PAPER42_START, PAPER42_AT)
+Scenes take no constructor args, so scenes.json params reach them through the resolved scene file named in SCENE_JSON (`scene_value()` below):
+  params.keys      [[seconds, fold], ...]  milestone keyframes (from words.json via pipeline.timing)
+  params.marks     {name: seconds}         named word times (DoublingBars)
+  params.hold      seconds to stay still after the last milestone
+  duration         scene length in seconds
+  fps                   frames per second (default 30)
+  (ZoomRuler also: params.upto, params.start, params.at)
 All times are seconds from the start of the scene.
 """
 import json, math, os
@@ -17,7 +17,14 @@ from facts import height_m, facts, EVEREST_M, KARMAN_KM, MOON_KM
 
 config.pixel_width, config.pixel_height = 1080, 1920
 config.frame_width, config.frame_height = 9, 16
-config.frame_rate = int(os.environ.get("PAPER42_FPS", 30))   # 60 for smoother motion; the -q flag does NOT change this
+_SCENE = json.load(open(os.environ["SCENE_JSON"], encoding="utf-8")) if os.environ.get("SCENE_JSON") else {}   # written by pipeline.render_scene (the resolved scene from scenes.json)
+
+def scene_value(name, default=None):
+    """'duration' / 'fps' of the scene, or one of its params (keys, marks, hold, run_time, upto, start, at)."""
+    v = _SCENE.get(name) if name in ("duration", "fps") else _SCENE.get("params", {}).get(name)
+    return default if v is None else v
+
+config.frame_rate = int(scene_value("fps", 30))   # 60 for smoother motion; the -q flag does NOT change this
 # LAYOUT: captions own the band below y=1270 px, so scenes are zoomed out to 0.84 and lifted 125 px.
 _S, _LIFT = 0.84, 125
 config.frame_width, config.frame_height = 9 / _S, 16 / _S
@@ -34,21 +41,17 @@ def fmt(m: float) -> str:
     if m < 1000: return f"{m:,.0f} m"
     return f"{m/1000:,.0f} km"
 
-def env_json(name, default=None):
-    v = os.environ.get(name)
-    return json.loads(v) if v else default
-
 def snap(t):
     """Nearest whole frame. Keys, marks and the clock all live on the frame grid so a fold key can never be
     missed by a rounding hair (fold 42 stuck at 41.99)."""
     return round(t * config.frame_rate) / config.frame_rate
 
 def load_keys(default):
-    keys = env_json("PAPER42_KEYS") or default
+    keys = scene_value("keys") or default
     return [[snap(t), f] for t, f in keys]
 
 def load_marks():
-    return {k: snap(v) for k, v in (env_json("PAPER42_MARKS") or {}).items()}
+    return {k: snap(v) for k, v in (scene_value("marks") or {}).items()}
 
 def fold_fn(keys):
     """Piecewise-linear fold(t) through [[t, fold], ...]; flat before the first and after the last key."""
@@ -85,42 +88,42 @@ def check_safe(mobs):
 class FoldCounter(Scene):
     def construct(self):
         self.camera.background_color = BG
-        keys = load_keys([[0, 0], [float(os.environ.get("PAPER42_RUN", 6)), int(os.environ.get("PAPER42_UPTO", 10))]])
+        keys = load_keys([[0, 0], [float(scene_value("run_time", 6)), int(scene_value("upto", 10))]])
         fold = fold_fn(keys)
         tt = ValueTracker(0)
         n = lambda: int(fold(tt.get_value()))
         count = always_redraw(lambda: Text(f"Fold {n()}", font_size=72).move_to(UP * 4))
         read = always_redraw(lambda: Text(fmt(height_m(n())), font_size=96, color=YELLOW).move_to(UP * 1.5))
         self.add(count, read)
-        drive(self, tt, [k[0] for k in keys], hold=float(os.environ.get("PAPER42_HOLD", 0.5)), check=lambda: check_safe([count, read]))
+        drive(self, tt, [k[0] for k in keys], hold=float(scene_value("hold", 0.5)), check=lambda: check_safe([count, read]))
 
 class ZoomRuler(Scene):
     """Log-scaled height ruler. The last fold is a parameter (scenes.json params["upto"]: s3=30, s6=42).
 
-    Manim scenes take no constructor args, so it is read from the environment:
-      PAPER42_UPTO  last fold animated (default 30)
-      PAPER42_START fold the animation starts from (default 0); the scale always spans fold 0..upto,
+    Manim scenes take no constructor args, so it is read from SCENE_JSON:
+      params.upto  last fold animated (default 30)
+      params.start fold the animation starts from (default 0); the scale always spans fold 0..upto,
                     so a 30->42 run matches the 0->42 ruler
-      PAPER42_KEYS  milestone keyframes [[t, fold], ...] (from words.json); without them it climbs START->UPTO
-                    linearly over PAPER42_RUN seconds (default 8 from fold 0, 5 when START is set)
-      PAPER42_MARKS {name: seconds}; reveal_<landmark> hides a ruler landmark until its word, `callout` times the Moon callout
-      PAPER42_AT    optional: freeze at this fold and draw one frame (for `manim -s` stills)
+      params.keys  milestone keyframes [[t, fold], ...] (from words.json); without them it climbs START->UPTO
+                    linearly over params.run_time seconds (default 8 from fold 0, 5 when START is set)
+      params.marks {name: seconds}; reveal_<landmark> hides a ruler landmark until its word, `callout` times the Moon callout
+      params.at    optional: freeze at this fold and draw one frame (for `manim -s` stills)
     """
     AXIS_X, BAR_X, BAR_W = -0.4, -1.6, 1.2
     Y_BOT, Y_TOP = -4.1, 4.5     # axis span; leaves room above for the readout
 
     def construct(self):
         self.camera.background_color = BG
-        upto = int(os.environ.get("PAPER42_UPTO", 30))
-        at = os.environ.get("PAPER42_AT")
-        start = int(os.environ.get("PAPER42_START", 0))
-        run_time = float(os.environ.get("PAPER42_RUN", 5 if start else 8))
+        upto = int(scene_value("upto", 30))
+        at = scene_value("at")
+        start = int(scene_value("start", 0))
+        run_time = float(scene_value("run_time", 5 if start else 8))
         lo = math.log10(height_m(0))
         hi = math.log10(height_m(upto)) + 0.25      # headroom so the bar can overshoot the last line
         def y(m): return self.Y_BOT + (self.Y_TOP - self.Y_BOT) * (math.log10(m) - lo) / (hi - lo)
 
         # landmarks, all values from facts.py
-        # (id, metres, label). `id` links to a reveal mark in scenes.json: PAPER42_MARKS["reveal_<id>"] is the second
+        # (id, metres, label). `id` links to a reveal mark in scenes.json: params.marks["reveal_<id>"] is the second
         # its word is spoken; before that the line and label stay hidden
         landmarks = [
             ("10cm", height_m(10), fmt(height_m(10))),                 # 10 cm
@@ -189,7 +192,7 @@ class ZoomRuler(Scene):
             self.update_mobjects(0)
             check_safe(texts)
         else:
-            hold = float(os.environ.get("PAPER42_HOLD", 2))
+            hold = float(scene_value("hold", 2))
             drive(self, tt, [k[0] for k in keys] + list(marks.values()), hold=hold, total=keys[-1][0] + hold,
                   check=lambda: check_safe(texts))
 
@@ -201,7 +204,7 @@ def ramp(t, a, b):
     return u * u * (3 - 2 * u)
 
 class DoublingBars(Scene):
-    """Two ideas, each timed to its beat (word times arrive in PAPER42_MARKS, seconds from scene start):
+    """Two ideas, each timed to its beat (word times arrive in params.marks, seconds from scene start):
     b7  'Every fold adds as much height as the whole stack already has': a stack bar grows, a second bar grows
         to the SAME height, then slides on top, doubling the stack.
     b8  'fold forty-two alone adds 220,000 km, as much as the first forty-one combined': the first-41-folds bar
@@ -214,7 +217,7 @@ class DoublingBars(Scene):
     def construct(self):
         self.camera.background_color = BG
         m = load_marks() or {"trick": 0.72, "height": 2.9, "has": 4.52, "b8": 5.2, "alone": 6.86, "km": 8.86, "combined": 11.56}
-        dur = float(os.environ.get("PAPER42_DURATION", 12.2))
+        dur = float(scene_value("duration", 12.2))
         f = facts()
         h41_km, add_km = f["h41_km"], f["fold42_adds_km"]            # equal by construction (see tests)
         BASE, X1, X2, W, H0, H = self.BASE, self.X1, self.X2, self.W, self.H0, self.H
@@ -287,7 +290,7 @@ class PaperToMoon(Scene):
     def construct(self):
         self.camera.background_color = BG
         m = load_marks() or {"fold": 0.9, "times": 2.4, "moon": 3.7}
-        dur = float(os.environ.get("PAPER42_DURATION", 4.76))
+        dur = float(scene_value("duration", 4.76))
         W0, H0, WMIN = 2.6, 3.4, 0.28
         self.add(_stars())
         self.add(_moon(0, 3.9, 0.95))
@@ -319,7 +322,7 @@ class DoublingBoom(Scene):
     def construct(self):
         self.camera.background_color = BG
         m = load_marks() or {"slow": 1.2, "enormous": 1.9}
-        dur = float(os.environ.get("PAPER42_DURATION", 2.94))
+        dur = float(scene_value("duration", 2.94))
         self.add(_stars(3))
         self.add(_moon(1.7, 1.3, 1.9))
         self.add(Rectangle(width=1.2, height=0.03, fill_color="#f4efe2", fill_opacity=1, stroke_width=0).move_to([-1.6, self.BASE, 0]))  # ground line

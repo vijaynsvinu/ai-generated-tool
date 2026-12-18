@@ -1,0 +1,27 @@
+"""Renderer registry: one renderer per visual type. See renderers/base.py for the contract.
+
+    from renderers import get
+    get("data-motion").render(scene, topic_dir, fps)      # -> path of the rendered mp4
+
+A scene's "renderer" in scenes.json may be a visual-type id or one of the old names (ALIASES).
+"""
+import importlib
+
+# visual-type id -> module. Imported on demand so a missing optional engine never breaks the others.
+REGISTRY = {
+    "data-motion": "renderers.data_motion",
+    "doodle-sketch": "renderers.doodle_sketch",
+    "kinetic-cards": "renderers.kinetic_cards",
+}
+ALIASES = {"manim": "data-motion", "anidoodle": "doodle-sketch", "huashu": "kinetic-cards"}
+
+
+def canonical(name):
+    return ALIASES.get(name, name)
+
+
+def get(name):
+    key = canonical(name)
+    if key not in REGISTRY:
+        raise KeyError(f"unknown renderer {name!r}; known: {sorted(REGISTRY)} (old names: {sorted(ALIASES)})")
+    return importlib.import_module(REGISTRY[key])

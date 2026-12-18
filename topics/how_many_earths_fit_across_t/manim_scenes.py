@@ -1,10 +1,9 @@
 """Manim scenes for 'How Many Earths Fit Across the Sun?'. Run with `python -m pipeline.render_scene topics/how_many_earths_fit_across_t <scene id>`.
 
-Scenes take no constructor args, so scenes.json params reach them through environment variables (the PAPER42_ prefix is
-kept for every pilot):
-  PAPER42_MARKS     {name: seconds}   word-anchored milestones (from words.json via pipeline.timing), from scene start
-  PAPER42_DURATION  scene length in seconds
-  PAPER42_FPS       frames per second (default 30)
+Scenes take no constructor args, so scenes.json params reach them through the resolved scene file named in SCENE_JSON (`scene_value()` below):
+  params.marks     {name: seconds}   word-anchored milestones (from words.json via pipeline.timing), from scene start
+  duration         scene length in seconds
+  fps                   frames per second (default 30)
 Every number comes from facts.py (all radii are volumetric mean radii, so diameter ratios equal radius ratios).
 Unless stated, sizes are to true scale; where a thing would be sub-pixel it is drawn as a marked speck and labelled.
 """
@@ -16,7 +15,14 @@ from facts import (facts, NASA_SUN_EARTH_VOLUME_RATIO, ARCTURUS_RADIUS_SOLAR, BE
 
 config.pixel_width, config.pixel_height = 1080, 1920
 config.frame_width, config.frame_height = 9, 16
-config.frame_rate = int(os.environ.get("PAPER42_FPS", 30))   # 60 for smoother motion; the -q flag does NOT change this
+_SCENE = json.load(open(os.environ["SCENE_JSON"], encoding="utf-8")) if os.environ.get("SCENE_JSON") else {}   # written by pipeline.render_scene (the resolved scene from scenes.json)
+
+def scene_value(name, default=None):
+    """'duration' / 'fps' of the scene, or one of its params (keys, marks, hold, run_time, upto, start, at)."""
+    v = _SCENE.get(name) if name in ("duration", "fps") else _SCENE.get("params", {}).get(name)
+    return default if v is None else v
+
+config.frame_rate = int(scene_value("fps", 30))   # 60 for smoother motion; the -q flag does NOT change this
 # LAYOUT: captions own the band below y=1270 px, so scenes are zoomed out to 0.84 and lifted 125 px.
 _S, _LIFT = 0.84, 125
 config.frame_width, config.frame_height = 9 / _S, 16 / _S
@@ -36,16 +42,12 @@ WHOLE = F["earths_across_sun_whole"]           # 109
 JUP_ACROSS = F["jupiters_across_sun"]          # 9.95
 BET_EARTHS = F["betelgeuse_in_earths"]         # ~83,400
 
-def env_json(name, default=None):
-    v = os.environ.get(name)
-    return json.loads(v) if v else default
-
 def snap(t):
     """Nearest whole frame, so marks and the clock live on the frame grid."""
     return round(t * config.frame_rate) / config.frame_rate
 
 def load_marks():
-    return {k: snap(v) for k, v in (env_json("PAPER42_MARKS") or {}).items()}
+    return {k: snap(v) for k, v in (scene_value("marks") or {}).items()}
 
 def drive(scene, tt, times, hold=0.0, check=None, total=None):
     """Run the time tracker `tt` linearly through each time in `times`, then stay still for `hold`.
@@ -103,7 +105,7 @@ class EarthsAcrossSun(Scene):
     def construct(self):
         self.camera.background_color = BG
         m = load_marks() or {"line": 0.0, "earths": 0.28, "nine": 2.6, "edge": 3.39, "sliver": 5.35, "spare": 6.2}
-        dur = float(os.environ.get("PAPER42_DURATION", 6.42))
+        dur = float(scene_value("duration", 6.42))
         cx, cy, R = self.CX, self.CY, self.R
         e = 2 * R / RATIO                         # Earth diameter on screen (true scale vs the Sun disc)
         xl, xr = cx - R, cx + R
@@ -145,7 +147,7 @@ class SunFlood(Scene):
     def construct(self):
         self.camera.background_color = BG
         m = load_marks() or {"row": 0.32, "size": 1.85, "fill": 2.15, "earths": 2.83, "million": 5.7}
-        dur = float(os.environ.get("PAPER42_DURATION", 6.43))
+        dur = float(scene_value("duration", 6.43))
         cx, cy, R = self.CX, self.CY, self.R
         e = 2 * R / RATIO
         xl = cx - R
@@ -185,7 +187,7 @@ class WidthToVolume(Scene):
     def construct(self):
         self.camera.background_color = BG
         m = load_marks() or {"width": 0.3, "volume": 1.4, "cubed": 2.25, "cubed_end": 2.78}
-        dur = float(os.environ.get("PAPER42_DURATION", 3.15))
+        dur = float(scene_value("duration", 3.15))
         x0, y0, s, d = self.X0, self.Y0, self.S, self.D
         bn = NASA_SUN_EARTH_VOLUME_RATIO / 1e6
         def build(t):
@@ -219,7 +221,7 @@ class JupiterRow(Scene):
     def construct(self):
         self.camera.background_color = BG
         m = load_marks() or {"zoom": 0.3, "out": 0.92, "jupiter": 1.22, "fits": 3.2, "ten": 4.64, "times": 5.0}
-        dur = float(os.environ.get("PAPER42_DURATION", 5.6))
+        dur = float(scene_value("duration", 5.6))
         cx, cy, R = self.CX, self.CY, self.R
         dj = 2 * R / JUP_ACROSS                       # Jupiter diameter on screen
         def jupiter(x, y, r, op):
@@ -253,7 +255,7 @@ class ArcturusRung(Scene):
     def construct(self):
         self.camera.background_color = BG
         m = load_marks() or {"then": 0.3, "arcturus": 1.25, "about": 2.9, "suns": 4.1, "wide": 4.5}
-        dur = float(os.environ.get("PAPER42_DURATION", 4.52))
+        dur = float(scene_value("duration", 4.52))
         cx, cy, R = self.CX, self.CY, self.R
         ds = 2 * R / ARCTURUS_RADIUS_SOLAR            # one Sun diameter on screen (0.28)
         r_end = ds / 2
@@ -291,7 +293,7 @@ class BetelgeuseRung(Scene):
         self.camera.background_color = BG
         m = load_marks() or {"betelgeuse": 0.8, "seven": 1.6, "four": 3.1, "pulses": 4.45, "estimate": 5.75,
                              "b9": 6.33, "earths": 6.45, "across": 9.0}
-        dur = float(os.environ.get("PAPER42_DURATION", 9.4))
+        dur = float(scene_value("duration", 9.4))
         cx, cy, R = self.CX, self.CY, self.R
         lo = R * BETELGEUSE_RADIUS_LOW_SOLAR / BETELGEUSE_RADIUS_SOLAR
         hi = R * BETELGEUSE_RADIUS_HIGH_SOLAR / BETELGEUSE_RADIUS_SOLAR
@@ -342,7 +344,7 @@ class SizeLadder(Scene):
     def construct(self):
         self.camera.background_color = BG
         m = load_marks() or {"sun": 0.4, "huge": 1.34, "small": 2.0, "tall": 2.9, "ladder": 3.4}
-        dur = float(os.environ.get("PAPER42_DURATION", 3.7))
+        dur = float(scene_value("duration", 3.7))
         rows = [  # (name, diameter in Earths, colour, label)
             ("Earth", 1.0, EARTH, "1 Earth"),
             ("Jupiter", F["jupiter_in_earths"], JUP, f"≈ {F['jupiter_in_earths']:.0f} Earths"),

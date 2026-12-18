@@ -368,8 +368,8 @@ def prompts(pid, idea, done):
                       "Recently used styles to avoid: %s." % (pid, pid, ", ".join(voice.KOKORO_VOICES), ", ".join(voice.EMOTIONS), styles, recent),
         "scenes": c + "TASK: follow skills shorts-scenes and shorts-render-manim. words.json (exact word timings) and script.json are in topics/%s/. Write topics/%s/scenes.json (renderer 'manim' for EVERY scene; "
                       "params.scene = a class name; params.sync = word-anchored milestones exactly like topics/paper42/scenes.json; never write start/end/marks/keys/run_time/hold, pipeline.timing derives them) and "
-                      "topics/%s/manim_scenes.py. Copy the contract and the LAYOUT block from topics/paper42/manim_scenes.py: scenes read PAPER42_* environment variables (that name is kept for every pilot), "
-                      "config.frame_rate from PAPER42_FPS, scene zoomed to 0.84 and lifted so artwork ends above y=1270 and stays inside 12%%-78%% of the height (captions own the band below), dark background, large type, "
+                      "topics/%s/manim_scenes.py. Copy the contract and the LAYOUT block from topics/paper42/manim_scenes.py: scenes read the resolved scene through scene_value() from the file named in SCENE_JSON (never from environment variables per field), "
+                      "config.frame_rate from scene_value(\"fps\", 30), scene zoomed to 0.84 and lifted so artwork ends above y=1270 and stays inside 12%%-78%% of the height (captions own the band below), dark background, large type, "
                       "numbers imported from facts.py, scenes differ visually from the other topics, cover every beat exactly once.\n"
                       "ELABORATE, DO NOT RUSH: every scene must SHOW the idea step by step in sync with the words (an object appears when it is named, a comparison is drawn, a number counts up, an arrow shows how one thing leads to the next): "
                       "a synced event about every 3 s, build the picture up rather than swapping whole pictures, label only what the viewer must read (at most 6 text items on screen), no scene static for more than ~4 s, "

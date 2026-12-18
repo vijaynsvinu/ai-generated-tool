@@ -1,4 +1,4 @@
-"""Render one scene of a pilot (renderer: manim | anidoodle | huashu) with its params from scenes.json.
+"""Render one scene of a topic through the renderer registry (renderers/: data-motion | doodle-sketch | kinetic-cards; old names manim | anidoodle | huashu still work) with its params from scenes.json.
 Every renderer ends in <pilot>/video_out/clips/<id>.mp4 (pipeline/clips.py).
 
     python -m pipeline.render_scene topics/paper42 s3 [--stills] [-q l]
@@ -9,16 +9,6 @@ import argparse, json, os, subprocess, sys
 from pathlib import Path
 
 from pipeline import clips
-
-
-def scene_env(s):
-    p = s["params"]
-    env = {"PAPER42_DURATION": str(s["duration"])}
-    for k, name in (("upto", "PAPER42_UPTO"), ("start", "PAPER42_START"), ("run_time", "PAPER42_RUN"), ("hold", "PAPER42_HOLD")):
-        if k in p: env[name] = str(p[k])
-    if "keys" in p: env["PAPER42_KEYS"] = json.dumps(p["keys"])
-    if "marks" in p: env["PAPER42_MARKS"] = json.dumps(p["marks"])
-    return env
 
 
 def main():
@@ -33,17 +23,14 @@ def main():
     pilot = Path(a.pilot).resolve()
     scenes = json.loads((pilot / "scenes.json").read_text(encoding="utf-8"))
     s = next(x for x in scenes if x["id"] == a.scene_id)
-    if s["renderer"] != "manim":
-        if s["renderer"] == "anidoodle": from pipeline.render_anidoodle import render; src = render(s, s["film"], a.fps, pilot)
-        elif s["renderer"] == "huashu": from pipeline.render_huashu import render; src = render(s, pilot, s["spec"], a.fps)
-        else: sys.exit(f"{a.scene_id}: unknown renderer {s['renderer']}")
-        print(f"rendered {clips.normalize(src, pilot, s['id'], clips.frames_of(s, a.fps), a.fps)} ({s['renderer']})"); return
-    name = f"{s['id']}_{s['params']['scene']}" + (f"_{a.fps}fps" if a.fps != 30 else "")
-    env = {**os.environ, **scene_env(s), "PAPER42_FPS": str(a.fps)}
-    cmd = [sys.executable, "-m", "manim", "render", f"-q{a.q}", "--media_dir", a.media_dir, "--progress_bar", "none", "-o", name, "manim_scenes.py", s["params"]["scene"]]
-    if not a.stills_only:
-        subprocess.run(cmd, cwd=pilot, env=env, check=True, stdout=subprocess.DEVNULL)
-    mp4 = next((pilot / a.media_dir / "videos").rglob(f"{name}.mp4"))
+    from renderers import get, canonical
+    kind = canonical(s["renderer"])
+    try: renderer = get(s["renderer"])
+    except KeyError as e: sys.exit(f"{a.scene_id}: {e}")
+    if kind != "data-motion":
+        src = renderer.render(s, pilot, a.fps)
+        print(f"rendered {clips.normalize(src, pilot, s['id'], clips.frames_of(s, a.fps), a.fps)} ({kind})"); return
+    mp4 = renderer.render(s, pilot, a.fps, q=a.q, media_dir=a.media_dir, reuse=a.stills_only)
     print(f"rendered {mp4} (scene duration {s['duration']}s)")
     clips.normalize(mp4, pilot, s["id"], clips.frames_of(s, a.fps), a.fps)
     if a.media_dir != "video_out":                       # isolated parallel render: the partial movie pieces are not needed any more

@@ -18,7 +18,8 @@ Rules
 import argparse, json, re
 from pathlib import Path
 
-HOLD = {"FoldCounter": 0.5, "ZoomRuler": 2.0}   # seconds the scene stays still after its animation ends
+from renderers import canonical
+from renderers.data_motion import HOLD       # seconds a data-motion scene stays still after its animation ends
 LONG = 8.0                                       # flag scenes longer than this with no visual change
 
 
@@ -116,15 +117,15 @@ def build(pilot: Path):
                 tail = words.get("tail", 0.0) if s["end"] >= total - 1e-6 else 0.0   # ...except the closing silence: the finished picture is held there
                 p["run_time"] = round(s["duration"] - tail, 3); p["hold"] = round(tail, 3)
             if p["hold"] < 0: problems.append(f"{s['id']}: last milestone is after the scene ends")
-        elif s["renderer"] == "manim" and p.get("scene") in HOLD:
+        elif canonical(s["renderer"]) == "data-motion" and p.get("scene") in HOLD:
             p["hold"] = HOLD[p["scene"]]
             p["run_time"] = round(s["duration"] - p["hold"], 3)
 
         if s["duration"] > LONG:
             motion = None
-            if s["renderer"] == "manim":
+            if canonical(s["renderer"]) == "data-motion":
                 motion = p.get("run_time")
-            if s["renderer"] != "manim":
+            if canonical(s["renderer"]) != "data-motion":
                 problems.append(f"{s['id']} ({s['renderer']}) runs {s['duration']:.1f}s - cannot tell if it changes visually; check the render")
             elif motion is not None and motion < s["duration"] - LONG:
                 problems.append(f"{s['id']} ({p.get('scene')}) runs {s['duration']:.1f}s but only ~{motion:.0f}s of it moves: "
