@@ -84,17 +84,17 @@ Rules: one primary visual type (about 70% or more of the runtime) plus at most o
 
 | Dominant visual need | Candidate types |
 |---|---|
-| quantity-growth | `data-motion`, `three-scene` |
-| true-scale-comparison | `3d-comparison`, `three-scene` |
+| quantity-growth | `data-motion`, `three-scene`, `reveal-countdown`, `math-geometry` |
+| true-scale-comparison | `3d-comparison`, `three-scene`, `split-compare`, `skeleton-3d` |
 | inner-structure | `3d-cutaway` |
-| process-over-time | `whiteboard`, `simulation` |
-| emergent-behaviour | `simulation` |
+| process-over-time | `whiteboard`, `simulation`, `timelapse-build` |
+| emergent-behaviour | `simulation`, `physics-race`, `audio-reactive` |
 | ranking-or-geography | `ranking-race`, `map-timeline` |
-| hypothetical-with-characters | `stickman-25d` |
+| hypothetical-with-characters | `stickman-25d`, `skeleton-3d`, `flat-character-skit` |
 | concept-metaphor | `doodle-sketch`, `whiteboard` |
 | history-place-time | `depth-parallax`, `map-timeline` |
 | code-or-network | `code-terminal`, `data-motion` |
-| text-led | `kinetic-type`, `kinetic-cards` |
+| text-led | `kinetic-type`, `kinetic-cards`, `text-story` |
 
 3. **Score:** for each allowed type, rate 0-3 how well it shows each beat's `visual_need`; the highest total wins; the category table in section 3 is only a tie-breaker.
 4. **Allowed set comes from code, not memory:** `python -m pipeline.state allowed-types` returns only types that are (a) `status: ready` in `docs/visual-types.md` (has a proof still + clip), and (b) not blocked by the rotation rule below. Claude may not pick outside that list. Experimental types need an explicit "allow experimental" from the user.
@@ -156,6 +156,33 @@ Hold or skip (not code-only, or policy risk):
 
 Policy reminder: YouTube's July 2026 clarification targets material easily made with AI, CGI or templates with little variation from video to video. The more templated a type is (loops, ranking races), the more the rotation rule and per-video originality matter.
 
+### Round 2 additions (research of 2026-12-18, second pass; all untested)
+
+Sources are again mostly tool-vendor and trend blogs. I give the claim as the page makes it and do not treat any as proof. Only formats a code-only pipeline can make are listed; ones that need camera footage, a person or a video generator are in the skip list below.
+
+| # | id | Engine | What it is | Best `visual_need` | Evidence and caveat |
+|---|---|---|---|---|---|
+| 19 | `skeleton-3d` | `three-scene` engine with a procedural low-poly skeleton you build yourself (no AI-generated or downloaded character) | A skeleton "presenter" next to props and charts: facts, size comparisons, "what would happen if" | `hypothetical-with-characters`, `true-scale-comparison` | One marketing post names a channel with 44M+ views and calls it the top Shorts trend of 2026; none of that is sourced or verified. Many channels likely use the same look, so keep your own skeleton design and vary the sets |
+| 20 | `text-story` | HTML/CSS (Playwright) text reveal + a procedurally generated background (flowing gradients, particles, shader). Never reuse stock "satisfying" footage | Sentences appear line by line over a calm moving background; the voiceover reads them | `text-led`, `concept-metaphor` | Listed first among eight faceless formats by one dev blog; air.io lists the "silent hook" (visuals and text carry it with no voice) as faceless-friendly. Low effort means a high templating risk, so use it sparingly |
+| 21 | `split-compare` | HTML/CSS or `data-motion`; wipe and slider transitions | Two panels, before/after wipes, a pros-and-cons scorecard filling in | `true-scale-comparison`, `process-over-time` | Comparison and before/after both appear in FlowShorts' list of ten formats. A split-screen guide says a second moving panel keeps people watching. Do not use gameplay or other people's footage as the second panel; draw your own |
+| 22 | `timelapse-build` | `three-scene` or `doodle-sketch` stepped faster and faster | A thing is built or assembled in seconds (a city, a circuit, a cell, an argument) | `process-over-time`, `inner-structure` | "Process speedrun" is on air.io's 13 formats and marked faceless-friendly |
+| 23 | `reveal-countdown` | `kinetic-cards` + shader blur/unmask or a hidden-object reveal | A slow build with the payoff in the last seconds: a blurred object sharpens, a number counts down, a "wait for it" | `quantity-growth`, `concept-metaphor` | "Wait for it" reveal and countdown tension appear on air.io and virvid lists. It is a pacing device as much as a look, so it also works as an accent on any type |
+| 24 | `flat-character-skit` | SVG or canvas rig with original characters; Anidoodle for motion | Simple flat characters acting out a short scene with speech bubbles; humour or "relatable pain" | `hypothetical-with-characters` | air.io lists humorous animation and animated pain-point videos as faceless; the anijam trends page lists meme animation. Highest effort and hardest to keep consistent; original characters only |
+| 25 | `audio-reactive` | `three-scene` or a GLSL shader driven by the audio waveform | Shapes pulse with the voice or music; waveforms, frequencies, resonance | `emergent-behaviour`, `concept-metaphor` | Opus lists audio-reactive visuals among 2026 aesthetics (the page describes AI-generated ones). Our version is generated by code, so it fits sound, wave and music topics best |
+| 26 | `physics-race` | 2D physics (for example matter.js) or `three-scene` + a physics library | Marbles or shapes race through tracks with labels and a scoreboard; each result illustrates a rule (rolling, probability, friction) | `emergent-behaviour`, `ranking-or-geography` | Marble runs and races are a long-running spectator genre (a Dutch channel built a league around them; a chain-reaction channel reports 25M+ views). Not Shorts-specific evidence |
+| 27 | `math-geometry` | Manim (already installed) | Proofs without words, fractal zooms, number patterns, shape transformations | `quantity-growth`, `concept-metaphor` | No trend source found; this is my addition because Manim is already in the repo, so it is the cheapest new look. Treat it as a test |
+
+Merged rather than added: the "Vox / video essay" style is covered by `map-timeline` plus `kinetic-cards` (the archival footage part is not code-only); "screen recording of an AI tool" is `code-terminal` with a fake window; "silent hook" is a mode of `kinetic-type` or `text-story`; "looping Short" is a technique (end on the opening frame) that any type can use and `satisfying-loop` depends on.
+
+Skip list additions (not code-only, or policy risk): hands-only ASMR and flat-lay (need real footage); talking-head, UGC review and POV skits (need a person); Reddit-story or split-screen over gameplay (relies on other people's footage and sits in the reused-content bucket); AI avatar "experts"; fandom animatics; "AI music-video morphs" that need an image or video generator.
+
+### Variety budget (how many types you actually need)
+
+- With the rule "no same type in the last 3 videos", you need at least 5 `ready` types to publish at all and about 8 to keep real variety. All 27 are not needed at once.
+- Count distinct looks, not distinct ids. Types sharing the `three-scene` engine (13-16, 18, 19, 22, 25, 26) can look alike to a viewer if their palettes and cameras match. Give each its own `look` presets, and the rotation rule should also avoid the same engine twice in a row.
+- Suggested first eight to get `ready`, one per engine family so the feed really changes: `data-motion` (Manim), `doodle-sketch` (Anidoodle), `kinetic-cards` (huashu), `three-scene` (Three.js), `depth-parallax`, `3d-comparison`, `whiteboard`, `text-story`. Then add `simulation`, `split-compare`, `ranking-race`, `stickman-25d` as you prove them.
+- Test each new type with 3-5 private uploads and compare retention before putting it in regular rotation. Drop types that retain worse than your median.
+
 ### Category x visual type (tie-breaker priors only; the script's `visual_need` decides, see section 2)
 
 | Category | First choice | Second | Accent |
@@ -195,6 +222,13 @@ Policy reminder: YouTube's July 2026 clarification targets material easily made 
 | `pixel-retro` | https://creativebloq.com/illustration/examples-pixel-art-2132036 and https://itch.io/misc/tag-animation/tag-pixel-art |
 | `stickman-25d` | https://youmind.com/landing/x-viral-articles/viral-25d-stickman-claude-kit (pipeline write-up) |
 | trend data | https://virlo.ai/agents/cinematic-stick-figure-ugthb9 and https://vidiq.com/youtube-stats/channel/@satisfyingshortly/videos/index.md |
+| `skeleton-3d` | https://vibeeffect-eil.pages.dev/blog/skull-video-viral-trend-2026 (marketing post; claims unverified) |
+| `text-story` | https://dev.to/wedgemethoddev/how-to-make-viral-short-form-videos-without-showing-your-face-37hl |
+| `split-compare`, `timelapse-build`, `reveal-countdown`, `flat-character-skit` | https://air.io/en/youtube-hacks/13-types-of-shorts-that-always-go-viral-with-examples and https://www.flowshorts.app/blog/best-video-ideas and https://virvid.ai/blog/viral-shorts-structures-faceless-2026 |
+| `split-compare` (why it holds attention) | https://ghostshorts.com/guides/split-screen |
+| `audio-reactive` | https://www.opus.pro/blog/editing-aesthetics-dominating-short-form-2026 |
+| `physics-race` | https://nerdbot.com/2026/09/08/why-the-internet-cannot-stop-watching-marble-runs-and-falling-balls/ and https://wepresent.wetransfer.com/story/kaplamino-olivia-solon/ |
+| `math-geometry` | https://docs.manim.community/en/stable/examples.html |
 
 ## 4. Skills: keep, merge, remove, add
 
@@ -238,7 +272,7 @@ Policy reminder: YouTube's July 2026 clarification targets material easily made 
 
 If a third-party skill must stay, put it outside `.claude/skills/` (for example `vendor/`) so its description is not in Claude's skill list, or, if your Claude Code version supports it, set `disable-model-invocation: true` in its frontmatter (check the current Claude Code docs; I did not verify the option).
 
-Result for v1: 19 skill folders become 16 (11 shared pipeline skills, including `shorts-brief` and `shorts-visual-select`, + 5 visual types), all with non-overlapping triggers, and every one is yours. Each extended or trending type adds one more `visual-*` skill: 23 in total at 12 types, up to 29 at all 18 code-only types (11 shared + 18 visual).
+Result for v1: 19 skill folders become 16 (11 shared pipeline skills, including `shorts-brief` and `shorts-visual-select`, + 5 visual types), all with non-overlapping triggers, and every one is yours. Each extended or trending type adds one more `visual-*` skill: 23 in total at 12 types, up to 38 at all 27 code-only types (11 shared + 27 visual). You do not need all of them: see the variety budget in section 3 (aim for about 8 ready types first).
 
 ## 5. Target repo structure
 
@@ -339,6 +373,7 @@ Re-do the paper42 hook as a `three-scene` `scale-ladder`: a stack of sheets, cam
 - The 1 Feb 2027 monetisation threshold change noted in the old strategy doc is still unconfirmed on YouTube's own pages.
 - Trend evidence (section 3) comes mostly from tool-vendor blogs and trend trackers; YouTube publishes nothing on visual styles. View counts are as listed on those pages (the 32M claim is from the pipeline article's author). The only channel-level data is one vidIQ sample. Treat all of it as signals, and test each type with a few private uploads before committing.
 - Some outlets report that YouTube's algorithm now favours on-camera hosts, which would hurt faceless channels regardless of AI use. This is a report, not confirmed by YouTube.
+- Round 2 types (19-27): the 44M-view skeleton-channel claim is unsourced marketing copy; `math-geometry` has no trend source at all; `physics-race` evidence is about marble channels in general, not Shorts. Fetches showed page text only; I did not watch any example video, and `anijam`, `FlowShorts`, `virvid` and `revid` are tool vendors who sell the formats they list.
 - The reference links above were found by search; the author did not open them or play their videos.
 
 ---
