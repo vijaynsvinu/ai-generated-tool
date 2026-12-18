@@ -1,5 +1,5 @@
 """metadata.json -> metadata.txt: a copy-paste sheet with real line breaks, checked against YouTube's limits.
-python -m pipeline.metadata pilots/<topic>"""
+python -m pipeline.metadata topics/<topic>"""
 import json, pathlib, sys
 
 def main(pilot):

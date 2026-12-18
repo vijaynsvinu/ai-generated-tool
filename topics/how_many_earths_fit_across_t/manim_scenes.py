@@ -1,4 +1,4 @@
-"""Manim scenes for 'How Many Earths Fit Across the Sun?'. Run with `python -m pipeline.render_scene pilots/how_many_earths_fit_across_t <scene id>`.
+"""Manim scenes for 'How Many Earths Fit Across the Sun?'. Run with `python -m pipeline.render_scene topics/how_many_earths_fit_across_t <scene id>`.
 
 Scenes take no constructor args, so scenes.json params reach them through environment variables (the PAPER42_ prefix is
 kept for every pilot):

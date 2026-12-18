@@ -1,7 +1,7 @@
 """Render one scene of a pilot (renderer: manim | anidoodle | huashu) with its params from scenes.json.
 Every renderer ends in <pilot>/video_out/clips/<id>.mp4 (pipeline/clips.py). --look enhanced applies a scene's "enhanced" override.
 
-    python -m pipeline.render_scene pilots/paper42 s3 [--stills] [-q l]
+    python -m pipeline.render_scene topics/paper42 s3 [--stills] [-q l]
 
 --stills also writes a PNG at every milestone (keys/marks) into <pilot>/stills/, cut from the rendered mp4.
 """

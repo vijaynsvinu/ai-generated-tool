@@ -1,6 +1,6 @@
 """OPTIONAL second opinion on the picture and sound from Google's Gemini API. OFF by default. NEVER RUN OR TESTED.
 
-    python -m pipeline.loop pilots/<topic> --gemini        (needs GEMINI_API_KEY set in your own environment)
+    python -m pipeline.loop topics/<topic> --gemini        (needs GEMINI_API_KEY set in your own environment)
 
 WARNING: this SENDS THE WHOLE VIDEO TO GOOGLE. On the free tier Google may use it to improve its products and human
 reviewers may see it (Gemini API Additional Terms); on the paid tier it is not used for improvement. Read the terms.

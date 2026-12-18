@@ -1,5 +1,5 @@
 """One command: everything after the script + scene spec exist.
-   python -m pipeline.make pilots/<topic> [--fps 60] [--score bed|arc] [--mood surreal] [--skip-voice] [--name final.mp4]
+   python -m pipeline.make topics/<topic> [--fps 60] [--score bed|arc] [--mood surreal] [--skip-voice] [--name final.mp4]
 Steps (sound design = skill shorts-sound-design; sfx_cues.json must exist): voice+word timestamps -> scene timings -> render every scene (manim / anidoodle / huashu; --look enhanced) -> music -> captions+mix -> QA.
 --score bed (default) is the approved surreal bed; --score arc is the planned energetic score of the shorts-music skill, measured by music_check.
 Not automated (done by Claude beforehand): research, script.json, writing the topic's manim scenes + sync specs."""

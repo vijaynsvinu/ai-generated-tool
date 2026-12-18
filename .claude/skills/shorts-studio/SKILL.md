@@ -9,7 +9,7 @@ description: The one-command "pick the idea, get the video" flow - categories, 1
 | | cli (user's own terminal) | claude-code (inside a Claude Code session, env `CLAUDECODE`) |
 |---|---|---|
 | choosing | arrow-key menus (up/down + Enter, colours, details under the list; `r` new list, `q` quit) | the session asks the user (AskUserQuestion: max 4 options, so list 10 ideas as text and take a number) |
-| thinking steps | `claude -p` headless, own login, no API key | Python NEVER starts a second Claude: it writes `pilots/<id>/handoff/<stage>.md`, exits with **code 10**; the session does the task, then runs `--resume <id> --mode claude-code` |
+| thinking steps | `claude -p` headless, own login, no API key | Python NEVER starts a second Claude: it writes `topics/<id>/handoff/<stage>.md`, exits with **code 10**; the session does the task, then runs `--resume <id> --mode claude-code` |
 | checks | same validators in code, error sent back | same validators; a failed check rewrites the task file with the error |
 
 The permanent category **Streamer incidents (animated)** (skill `shorts-streamer-stories`, list in `docs/streamers.json`) is added to every category menu; it uses its own idea brief and guardrails.
@@ -22,7 +22,7 @@ Token honesty: the session path avoids repeated ~8k-token headless start-ups but
 3. **Iterations** 1 / 5 / 10 / 15 = improvement passes of the review loop (`--max-rounds = passes + 1`). It stops earlier when the video passes the PERFECTION GATE: no blocker or major issue, score 85 or more, and EVERY judged score (clarity, readability, motion, hierarchy, consistency, safe zones, explanation, ending, hook, variety, depth) at 80 or more. If the rounds run out first it says "stopped with open issues" and names the lowest score: it never calls a video ready that is not.
 4. **Generation** (each stage logged live; each Claude stage is checked by code and gets one retry with the error):
    research (`facts.py`, sources) -> script (runtime chosen by Claude for the concept, per-beat emotion, hook, 3D hero scene: skill `shorts-visual-design`; narrator and music chosen per video with a stated reason) -> voice (Piper+Whisper, even pace, closing silence) -> scenes (manim for every scene) -> sound cues -> render+mix (`pipeline.make`: scenes render in parallel, `--jobs`; up to 2 Claude repairs) -> review loop (Claude scores frames, see shorts-review) -> metadata + thumbnail.
-5. **Ends at "ready for human review"**, never "approved". The studio script itself never uploads, but the session then runs skill `shorts-publish` (standing instruction): upload the candidate to the Dreamloom channel as PRIVATE through Chrome, every time, and report it. Output: `pilots/<id>/video_out/final/<id>_CANDIDATE.mp4`, every round in `video_out/review/`.
+5. **Ends at "ready for human review"**, never "approved". The studio script itself never uploads, but the session then runs skill `shorts-publish` (standing instruction): upload the candidate to the Dreamloom channel as PRIVATE through Chrome, every time, and report it. Output: `topics/<id>/video_out/final/<id>_CANDIDATE.mp4`, every round in `video_out/review/`.
 
 Resume after a stop: `python -m pipeline.studio --resume <id>` (finished stages are skipped). Menu-free: `--category N --idea N --iterations N`. Menus only: `--plan-only`.
 

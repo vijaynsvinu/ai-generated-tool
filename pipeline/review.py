@@ -1,7 +1,7 @@
 """One review round of a rendered Short: measure, extract frames for review, write round_N/review.json.
 
-    python -m pipeline.review pilots/paper42 --video path.mp4 [--round 1] [--caption-style bold]
-    python -m pipeline.review pilots/paper42 --merge 1        # after the frame scores are written to round_1/judged.json
+    python -m pipeline.review topics/paper42 --video path.mp4 [--round 1] [--caption-style bold]
+    python -m pipeline.review topics/paper42 --merge 1        # after the frame scores are written to round_1/judged.json
 
 A script cannot look at pictures. This writes the measurements, the contact sheets and the key frames; Claude reads the
 images and writes judged.json (rubric scores + issues); --merge joins both into review.json. Nobody here can watch the
@@ -285,7 +285,7 @@ def sfx_density(p, m):
 
 
 def music_reuse(p, m, locked_music=False):
-    """Same synthesised bed (style + seed) as another video in pilots/? Viewers notice a repeated bed."""
+    """Same synthesised bed (style + seed) as another video in topics/? Viewers notice a repeated bed."""
     from pipeline import music
     mine = (json.loads((p / "video_out" / "audio" / "music.json").read_text(encoding="utf-8"))
             if (p / "video_out" / "audio" / "music.json").exists() else None)

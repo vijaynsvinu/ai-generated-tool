@@ -3,14 +3,14 @@ ROOT = pathlib.Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 from pipeline.timing import build
 
-PILOT = ROOT / "pilots" / "paper42"
+PILOT = ROOT / "topics" / "paper42"
 
 
 def test_scenes_json_is_current_and_consistent():
     script, words, scenes, problems = build(PILOT)       # re-derives from words.json
     assert problems == [], problems
     on_disk = json.loads((PILOT / "scenes.json").read_text(encoding="utf-8"))
-    assert on_disk == scenes, "scenes.json is stale: run python -m pipeline.timing pilots/paper42"
+    assert on_disk == scenes, "scenes.json is stale: run python -m pipeline.timing topics/paper42"
     for s in scenes:
         p = s["params"]
         if "run_time" in p:

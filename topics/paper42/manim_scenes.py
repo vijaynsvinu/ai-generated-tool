@@ -1,4 +1,4 @@
-"""Pilot Manim scenes (Manim Community). Run them with `python -m pipeline.render_scene pilots/paper42 <scene id>`.
+"""Pilot Manim scenes (Manim Community). Run them with `python -m pipeline.render_scene topics/paper42 <scene id>`.
 
 Scenes take no constructor args, so scenes.json params reach them through environment variables:
   PAPER42_KEYS      [[seconds, fold], ...]  milestone keyframes (from words.json via pipeline.timing)

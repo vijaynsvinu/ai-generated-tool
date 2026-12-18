@@ -35,7 +35,7 @@ Per beat `"emotion"`: `hook` (lively opener), `wonder`, `awe` (a breath before t
 - A beat may set `"speaker": N` ONLY for a quoted voice; do not change the narrator mid-video.
 
 ## 6. Thumbnail
-Designed by `python -m pipeline.thumbnail pilots/<topic> --video <mp4>` (runs in the publish kit): picks the most colourful/contrasty frame, a big number in the frame's own accent colour, a short phrase, the caption band and Shorts UI zone darkened. Writes `thumbnail.png` (1080x1920) and `thumbnail_169.png`. `metadata.json` must carry `thumbnail: {big (max 10 chars), small (max 34, never repeats big)}`. LOOK at the result before upload; known flaw: a faint ghost of the video's own caption can remain in the dark band.
+Designed by `python -m pipeline.thumbnail topics/<topic> --video <mp4>` (runs in the publish kit): picks the most colourful/contrasty frame, a big number in the frame's own accent colour, a short phrase, the caption band and Shorts UI zone darkened. Writes `thumbnail.png` (1080x1920) and `thumbnail_169.png`. `metadata.json` must carry `thumbnail: {big (max 10 chars), small (max 34, never repeats big)}`. LOOK at the result before upload; known flaw: a faint ghost of the video's own caption can remain in the dark band.
 
 ## 8. Learn from our own numbers
 `python -m pipeline.abtest log` runs automatically; after a few days enter Studio's "average percentage viewed" with `python -m pipeline.abtest stats <topic> --retention N --views N`; `python -m pipeline.abtest report` compares hook, voice, music and 3D choices once 6 videos have numbers. Between videos change ONE thing so the comparison means something.

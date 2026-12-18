@@ -12,8 +12,8 @@ state.sqlite
 .claude/skills/brag*
 
 # generated render output
-pilots/*/stills/
-pilots/*/video_out/
+topics/*/stills/
+topics/*/video_out/
 media/
 .pytest_cache/
 *.mp4
@@ -26,10 +26,10 @@ node_modules/
 video_out
 
 # generated copy-paste sheet (python -m pipeline.metadata), logs, local settings
-pilots/*/metadata.txt
+topics/*/metadata.txt
 *.log
 .claude/settings.local.json
 .claude/skills/*/.last-update-check
 .studio/
-pilots/*/handoff/
+topics/*/handoff/
 .venv-kokoro/

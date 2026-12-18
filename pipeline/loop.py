@@ -1,8 +1,8 @@
 """Improve-and-retry loop around pipeline.review.
 
-    python -m pipeline.loop pilots/paper42 --video pilots/paper42/video_out/final/x.mp4   # round 1: measure + frames
+    python -m pipeline.loop topics/paper42 --video topics/paper42/video_out/final/x.mp4   # round 1: measure + frames
     # read the frames, write round_1/judged.json (see skill shorts-review), then:
-    python -m pipeline.loop pilots/paper42        # score it, apply up to 3 fixes, re-run only those stages, measure round 2
+    python -m pipeline.loop topics/paper42        # score it, apply up to 3 fixes, re-run only those stages, measure round 2
     ... repeat until it stops.
 
 Stops when: no blockers or majors and score >= 85 ("ready for human review") | 4 rounds | no improvement | nothing left it

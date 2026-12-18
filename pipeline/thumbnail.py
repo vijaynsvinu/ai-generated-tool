@@ -1,6 +1,6 @@
 """A designed thumbnail for a finished Short: the most striking frame, a big number or word, a short phrase.
 
-    python -m pipeline.thumbnail pilots/<topic> --video video_out/final/<x>_CANDIDATE.mp4 [--time T]
+    python -m pipeline.thumbnail topics/<topic> --video video_out/final/<x>_CANDIDATE.mp4 [--time T]
 
 Text comes from metadata.json  "thumbnail": {"big": "109x", "small": "EARTHS FIT ACROSS THE SUN"}  (big <= 10 chars, small <= 34).
 Writes video_out/final/thumbnail.png (1080x1920, the Shorts shape) and thumbnail_169.png (1280x720, for search and sharing).

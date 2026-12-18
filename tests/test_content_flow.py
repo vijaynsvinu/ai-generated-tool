@@ -6,12 +6,12 @@ ROOT = pathlib.Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 from pipeline import catalog, loop, music, parallel, qa, review, state, studio, tui, voice
 
-PILOT = ROOT / "pilots" / "paper42"
+PILOT = ROOT / "topics" / "paper42"
 
 
 @pytest.fixture
 def pilot(tmp_path, monkeypatch):
-    root = tmp_path / "pilots"; root.mkdir()
+    root = tmp_path / "topics"; root.mkdir()
     p = root / "paper42"; shutil.copytree(PILOT, p, ignore=shutil.ignore_patterns("video_out", "stills", "approved.json", "studio_state.json"))
     monkeypatch.setattr(state, "DB", tmp_path / "state.sqlite")
     return p
@@ -150,17 +150,17 @@ def test_every_style_makes_finite_normalised_audio_and_styles_differ():
 def test_the_seed_changes_the_music_and_the_pick_avoids_styles_already_used(tmp_path):
     assert not np.allclose(music.make_glass(5.0, 1), music.make_glass(5.0, 2))
     for name, style in (("a", "glass"), ("b", "glass"), ("c", "pulse")):
-        d = tmp_path / "pilots" / name / "video_out" / "audio"; d.mkdir(parents=True); (d / "music.json").write_text(json.dumps({"style": style, "seed": 1}))
-    new = tmp_path / "pilots" / "new"; new.mkdir()
+        d = tmp_path / "topics" / name / "video_out" / "audio"; d.mkdir(parents=True); (d / "music.json").write_text(json.dumps({"style": style, "seed": 1}))
+    new = tmp_path / "topics" / "new"; new.mkdir()
     assert music.pick_style(new, "wonder") == "drift"                           # glass is used twice: next fitting style
     (new / "script.json").write_text(json.dumps({"music": {"style": "warm"}})); assert music.pick_style(new) == "warm"
 
 
 def test_reused_music_is_flagged_with_a_fix_and_loop_applies_it_unless_locked(tmp_path):
     for name in ("a", "b"):
-        d = tmp_path / "pilots" / name / "video_out" / "audio"; d.mkdir(parents=True)
+        d = tmp_path / "topics" / name / "video_out" / "audio"; d.mkdir(parents=True)
         (d / "music.json").write_text(json.dumps({"style": "surreal", "seed": 1}))
-    p = tmp_path / "pilots" / "b"; m = {}
+    p = tmp_path / "topics" / "b"; m = {}
     found = review.music_reuse(p, m)
     assert found[0]["severity"] == "major" and found[0]["fix"]["op"] == "music_style" and m["music_style"]["same_as"] == ["a"]
     state_ = {"settings": {"fps": 30, "look": "enhanced", "caption_style": "bold", "score": "bed"}}

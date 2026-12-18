@@ -4,7 +4,7 @@ ROOT = pathlib.Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 from pipeline import catalog, claude_cli, state, studio
 
-PILOT = ROOT / "pilots" / "paper42"
+PILOT = ROOT / "topics" / "paper42"
 
 
 def test_catalog_knows_what_we_made_and_spots_repeats():

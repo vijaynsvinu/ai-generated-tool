@@ -1,5 +1,5 @@
 """Assemble a pilot's final video: scene clips + voice + captions.
-python -m pipeline.final pilots/paper42 [--fps 60]"""
+python -m pipeline.final topics/paper42 [--fps 60]"""
 import argparse, json, pathlib
 from pipeline import captions, mixprep
 from pipeline.compose import compose

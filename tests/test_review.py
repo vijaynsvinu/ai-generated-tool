@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 from pipeline import gemini_review, loop, review, sfx_check
 
-PILOT = ROOT / "pilots" / "paper42"
+PILOT = ROOT / "topics" / "paper42"
 
 
 @pytest.fixture

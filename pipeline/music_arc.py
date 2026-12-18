@@ -1,6 +1,6 @@
 """Energetic, original score synthesised from code (numpy), shaped by music_plan.json so it follows the video.
 
-    python -m pipeline.music_arc pilots/paper42     # reads video_out/audio/music_plan.json, writes music.wav + music.json
+    python -m pipeline.music_arc topics/paper42     # reads video_out/audio/music_plan.json, writes music.wav + music.json
 
 What follows the plan: drums/bass/arpeggio density follow the energy arc; a riser builds into the drop, the last beat
 before it goes silent, then an impact lands exactly on the cue time; soft accents land exactly on scene cuts.

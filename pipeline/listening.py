@@ -1,7 +1,7 @@
 """Listening kit: what a person must hear before a Short ships, with the exact times to jump to. Claude cannot hear; this makes the
 human check short and specific.
 
-    python -m pipeline.listening pilots/<topic> [--video FILE]      # writes video_out/final/listening.md
+    python -m pipeline.listening topics/<topic> [--video FILE]      # writes video_out/final/listening.md
 
 Two passes are always asked for: headphones (stereo, panning, the tails, the breath before the reveal) and a phone speaker
 (is the music still there, can every word be understood, is anything thin or harsh)."""

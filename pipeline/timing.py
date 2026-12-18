@@ -1,7 +1,7 @@
 """Derive scene timings from word timestamps.
 
-    python -m pipeline.timing pilots/paper42            # prints the table + flags, rewrites scenes.json
-    python -m pipeline.timing pilots/paper42 --dry-run  # print only
+    python -m pipeline.timing topics/paper42            # prints the table + flags, rewrites scenes.json
+    python -m pipeline.timing topics/paper42 --dry-run  # print only
 
 Rules
 - A beat's start/end = its first/last word in words.json.

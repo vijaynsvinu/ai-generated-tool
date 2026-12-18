@@ -17,13 +17,13 @@ Flow: shorts-research -> shorts-script -> (voice + timestamps) -> shorts-scenes 
 
 Automation (user wants "pick the idea, get the video"):
 - Claude is the only brain: ideas, research, script.json, scenes + sync specs (manim, plus anidoodle/huashu art scenes via skill `shorts-render-art`), sfx cues. Then ONE command does the rest:
-  `. .venv/Scripts/activate && python -m pipeline.make pilots/<topic> --fps 60 --look enhanced` (voice+timestamps, timing, render, original music, captions, mix, QA).
+  `. .venv/Scripts/activate && python -m pipeline.make topics/<topic> --fps 60 --look enhanced` (voice+timestamps, timing, render, original music, captions, mix, QA).
 - Music is synthesised in code (`pipeline/music.py`), original, no download; record provenance via the music.json beside it.
 - Archived mythology style guides (prompts only, not skills) are in `docs/archive/style-library/`.
 - Output goes to `video_out/final/` (gitignored). Upload stays private and only after explicit approval.
 - Music order of preference: pipeline/music.py synthesised bed (varies per video) unless the user asks for a CC0 Openverse track. Log every track and effect in `licenses.json`. `pipeline.final --music FILE` mixes a chosen track.
 - SOUND IS ALWAYS PART OF A SHORT (standing user request): run skill `shorts-sound-design` after scenes.json. SFX default is the approved earshot bank (`pipeline.sfx`); real CC0 Openverse recordings (`pipeline.sfxlib`, `pipeline.sfx --real`) only when the user asks. Deep surreal music bed (never a named reference track), `sfx_cues.json` tied to marks, `pipeline.final --music`, `licenses.json`. `pipeline.make` refuses to run without `sfx_cues.json`.
-- Generated files are disposable: after approval keep only the final video (`python -m pipeline.clean pilots/<topic> --keep <final>.mp4 --yes`).
+- Generated files are disposable: after approval keep only the final video (`python -m pipeline.clean topics/<topic> --keep <final>.mp4 --yes`).
 - Every finished video ships with a title, description with sources (`metadata.json`) and a thumbnail; generate them without being asked.
 - Titles/descriptions: formatted with emojis (style in skill `shorts-publish`); deliver them as `metadata.txt` via `python -m pipeline.metadata`.
 - Captions: skill `shorts-captions` (animated, centre y=1345, clear of the Shorts UI; visuals must end above y=1270).

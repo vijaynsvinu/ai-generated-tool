@@ -1,6 +1,6 @@
 """Attach each rendered scene's slice of the narration, for checking sync by ear.
 
-    python -m pipeline.preview pilots/paper42
+    python -m pipeline.preview topics/paper42
 
 For every manim scene whose mp4 exists in <pilot>/video_out/videos/**, writes <pilot>/video_out/preview/<id>_<scene>_with_voice.mp4:
 the scene video plus voice.wav cut from the scene's start time for the scene's duration. Re-encodes audio only.

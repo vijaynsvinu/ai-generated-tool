@@ -1,6 +1,6 @@
 """Measure the sound-effects track against the cue sheet and the voice. A human still has to hear whether they feel right.
 
-    python -m pipeline.sfx_check pilots/paper42
+    python -m pipeline.sfx_check topics/paper42
 
 1. in sync    : every cue in sfx_log.json sits where sfx_cues.json + scenes.json say it should now (catches a stale track).
 2. audible    : something is actually there around each cue (peak above -40 dBFS).

@@ -2,7 +2,7 @@
 
   cli          you run it in your own terminal: arrow-key menus, and Claude is run headless (`claude -p`, your own login).
   claude-code  it runs inside a Claude Code session (env CLAUDECODE): Python never starts a second Claude. It does the mechanical
-               steps, writes each thinking step as a task file pilots/<id>/handoff/<stage>.md, and exits with code 10; the Claude Code
+               steps, writes each thinking step as a task file topics/<id>/handoff/<stage>.md, and exits with code 10; the Claude Code
                session does that task and runs --resume. Same validators in both. Force one with --mode cli|claude-code.
 
     python -m pipeline.studio                       # cli: menus category -> 10 ideas -> iterations -> generation
@@ -215,7 +215,7 @@ def check_research(pilot, pid):
 
 def used_music_styles(root=ROOT):
     out = []
-    for f in sorted((root / "pilots").glob("*/video_out/audio/music.json"), key=lambda p: p.stat().st_mtime):
+    for f in sorted((root / "topics").glob("*/video_out/audio/music.json"), key=lambda p: p.stat().st_mtime):
         k = catalog.read(f); out.append(k.get("style") or k.get("mood"))
     return [x for x in out if x]
 
@@ -263,7 +263,7 @@ def check_script(pilot, pid):
     if style is not None and style not in music.STYLES: raise StageError(f"music.style '{style}' is not one of {sorted(music.STYLES)}")
     if style and len(((s.get("music") or {}).get("why") or "").split()) < 5: raise StageError("music.why: one sentence on why this bed fits the topic, the narrator and the visuals")
     if style in music.blocked(): raise StageError(f"music.style '{style}' was struck by the user after listening (docs/music_blocklist.json): pick another")
-    used = used_music_styles(pilot.parent.parent) if pilot.parent.name == "pilots" else []
+    used = used_music_styles(pilot.parent.parent) if pilot.parent.name == "topics" else []
     if style and used and style == used[-1]: raise StageError(f"music.style '{style}' was the last video's background music: pick a different style")
     text = " ".join(b["text"] for b in beats)
     try: state.register(pid, s.get("title", pid), text)
@@ -338,10 +338,10 @@ STREAMER_RULES = ("STREAMER-INCIDENT VIDEO (skill shorts-streamer-stories, read 
 
 def ctx(pid, idea, done):
     extra = STREAMER_RULES.format(s=idea["streamer"], src=", ".join(idea.get("sources", []))) + "\n" if idea.get("streamer") else ""
-    return (f"{RULES}{extra and chr(10) + extra}\n\nTopic id: {pid}. Working folder: pilots/{pid}/ (create it if needed; never touch other pilots).\n"
+    return (f"{RULES}{extra and chr(10) + extra}\n\nTopic id: {pid}. Working folder: topics/{pid}/ (create it if needed; never touch other topics).\n"
             f"Chosen idea: {idea['title']} ({'UNKNOWN GEM: under-covered, so sources must be primary or institutional and every claim double-checked' if idea.get('kind') == 'gem' else 'trending'}). Hook: {idea['hook']}. Key number: {idea['key_number']}. Visual plan: {idea['visual_plan']}. "
             f"Runtime the idea was estimated to need: {idea.get('runtime_s', 'decide it')} s ({idea.get('runtime_why', '')}).\n"
-            f"Already made (do not repeat): {[v['title'] for v in done]}\nFormat reference: pilots/paper42/ (read only the file you are told to copy). "
+            f"Already made (do not repeat): {[v['title'] for v in done]}\nFormat reference: topics/paper42/ (read only the file you are told to copy). "
             f"The pipeline code validates your files and sends you its error if one is wrong.\n")
 
 
@@ -349,11 +349,11 @@ def prompts(pid, idea, done):
     c = ctx(pid, idea, done)
     styles = ", ".join(music.STYLES); recent = ", ".join(dict.fromkeys(used_music_styles()[-3:])) or "none yet"
     return {
-        "research": c + "TASK: follow skill shorts-research (steps 3-6) for this topic. Write pilots/%s/facts.py in the style of pilots/paper42/facts.py: every constant has a source URL in its comment "
+        "research": c + "TASK: follow skill shorts-research (steps 3-6) for this topic. Write topics/%s/facts.py in the style of topics/paper42/facts.py: every constant has a source URL in its comment "
                     "(primary sources first; use WebSearch/WebFetch to verify each), computed values live in def facts() -> dict, every number the narration will use is a key. Gather enough verified facts and "
                     "comparisons that the idea can be EXPLAINED completely (define each quantity, give each big number something to compare with). Try to refute each claim and fix "
-                    "or drop shaky ones. Also write pilots/%s/research.json {topic, angle, claims:[{id,text,value,unit,source_url,how_computed}]}." % (pid, pid),
-        "script": c + "TASK: follow skill shorts-script. Write pilots/%s/script.json like pilots/paper42/script.json: {topic_id:'%s', title, runtime:{seconds,why}, voice:{engine:'kokoro',name,tone,why}, music:{style,why}, beats:[{id:'b1',text,claims:[keys of facts()],visual_hint,emotion}]}.\n"
+                    "or drop shaky ones. Also write topics/%s/research.json {topic, angle, claims:[{id,text,value,unit,source_url,how_computed}]}." % (pid, pid),
+        "script": c + "TASK: follow skill shorts-script. Write topics/%s/script.json like topics/paper42/script.json: {topic_id:'%s', title, runtime:{seconds,why}, voice:{engine:'kokoro',name,tone,why}, music:{style,why}, beats:[{id:'b1',text,claims:[keys of facts()],visual_hint,emotion}]}.\n"
                       "RUNTIME IS YOURS TO DECIDE: runtime.seconds = how long THIS concept needs to be explained completely and perfectly (whole seconds, at most 180, the platform limit), runtime.why = the steps a first-time viewer must understand; "
                       "the spoken narration (words / 2.5 per second) must land within 20%% of it. Perfect means: every term defined before use, every step shown, the payoff stated, nothing padded, nothing rushed.\n"
                       "voice.engine 'kokoro' and voice.name chosen BY YOU from the content and the planned visuals, one of %s (catalogue with what each suits: pipeline/voice.py KOKORO_VOICES), voice.why = one sentence; vary the narrator from the last videos. "
@@ -366,23 +366,23 @@ def prompts(pid, idea, done):
                       "voice.tone, one of calm|curious|energetic|serious, chosen to suit the content (calm for awe and scale, curious for puzzles, energetic for fast surprising facts, serious for risk or history). "
                       "music.style, one of %s, chosen to suit the content (wonder/scale: glass or drift, tech/counting: pulse, everyday: warm, mystery/risk: tense, otherwise surreal/curious/calm/epic). "
                       "Recently used styles to avoid: %s." % (pid, pid, ", ".join(voice.KOKORO_VOICES), ", ".join(voice.EMOTIONS), styles, recent),
-        "scenes": c + "TASK: follow skills shorts-scenes and shorts-render-manim. words.json (exact word timings) and script.json are in pilots/%s/. Write pilots/%s/scenes.json (renderer 'manim' for EVERY scene; "
-                      "params.scene = a class name; params.sync = word-anchored milestones exactly like pilots/paper42/scenes.json; never write start/end/marks/keys/run_time/hold, pipeline.timing derives them) and "
-                      "pilots/%s/manim_scenes.py. Copy the contract and the LAYOUT block from pilots/paper42/manim_scenes.py: scenes read PAPER42_* environment variables (that name is kept for every pilot), "
+        "scenes": c + "TASK: follow skills shorts-scenes and shorts-render-manim. words.json (exact word timings) and script.json are in topics/%s/. Write topics/%s/scenes.json (renderer 'manim' for EVERY scene; "
+                      "params.scene = a class name; params.sync = word-anchored milestones exactly like topics/paper42/scenes.json; never write start/end/marks/keys/run_time/hold, pipeline.timing derives them) and "
+                      "topics/%s/manim_scenes.py. Copy the contract and the LAYOUT block from topics/paper42/manim_scenes.py: scenes read PAPER42_* environment variables (that name is kept for every pilot), "
                       "config.frame_rate from PAPER42_FPS, scene zoomed to 0.84 and lifted so artwork ends above y=1270 and stays inside 12%%-78%% of the height (captions own the band below), dark background, large type, "
-                      "numbers imported from facts.py, scenes differ visually from the other pilots, cover every beat exactly once.\n"
+                      "numbers imported from facts.py, scenes differ visually from the other topics, cover every beat exactly once.\n"
                       "ELABORATE, DO NOT RUSH: every scene must SHOW the idea step by step in sync with the words (an object appears when it is named, a comparison is drawn, a number counts up, an arrow shows how one thing leads to the next): "
                       "a synced event about every 3 s, build the picture up rather than swapping whole pictures, label only what the viewer must read (at most 6 text items on screen), no scene static for more than ~4 s, "
                       "a different composition from the scene before. Keep animations smooth (ease in/out, no jumps). The LAST scene must finish its animation by the last spoken word and then simply hold: the video continues 1.6 s "
                       "in silence after the last word so the ending can land. Do not make a scene longer than the narration needs." % (pid, pid, pid),
-        "sound": c + "TASK: follow skill shorts-sound-design (default path: the approved earshot-bank effects, 'sound' ids as in pilots/paper42/sfx_cues.json; reuse sound ids that appear there). Write pilots/%s/sfx_cues.json: "
-                     "like pilots/paper42/sfx_cues.json, each 'at' = '<scene id>.<mark name>' or '<scene id>.start' using marks that exist in pilots/%s/scenes.json (after pipeline.timing), with role/weight/why. "
+        "sound": c + "TASK: follow skill shorts-sound-design (default path: the approved earshot-bank effects, 'sound' ids as in topics/paper42/sfx_cues.json; reuse sound ids that appear there). Write topics/%s/sfx_cues.json: "
+                     "like topics/paper42/sfx_cues.json, each 'at' = '<scene id>.<mark name>' or '<scene id>.start' using marks that exist in topics/%s/scenes.json (after pipeline.timing), with role/weight/why. "
                      "MORE EFFECTS (standing user request): about one cue every 2-3 s of video - one at EVERY scene change, one on every label or number that appears, a build-up riser and a hit on the payoff, soft ticks on reveals. "
                      "Vary the sounds (the same id no more than 3 times in a row), nothing louder than the voice (weight <= 0.5; only a hit placed in a pause of the narration may use 0.6-0.8), no cue closer than 0.4 s to another. "
                      "OPENING SOUND (required, the check refuses without it): a rising sweep (role riser, dur about 0.9) starting at the first frame and an impact (role hit_sub) at about 0.9 s where the first visual lands (see 'Opening sound' in skill shorts-sound-design). "
                      "Put the biggest impact (role hit_big) in a breath before the reveal, with a negative dt." % (pid, pid),
-        "metadata": c + "TASK: follow skill shorts-publish style rules. Write pilots/%s/metadata.json {title (max 70 chars, emoji-formatted), description (emoji sections, the numbers, assumptions, a SOURCES list of real URLs from facts.py, "
-                        "synthetic-voice note, original-animation note, hashtags), tags, categoryId:'27', ai_disclosure:true, thumbnail:{big:'the key number or one word, max 10 chars, e.g. 109x', small:'3-5 words, max 34 chars, adds to the big text, never repeats it'}} in the style of pilots/paper42/metadata.json. No < or > characters. Open each source URL with WebFetch first." % (pid,),
+        "metadata": c + "TASK: follow skill shorts-publish style rules. Write topics/%s/metadata.json {title (max 70 chars, emoji-formatted), description (emoji sections, the numbers, assumptions, a SOURCES list of real URLs from facts.py, "
+                        "synthetic-voice note, original-animation note, hashtags), tags, categoryId:'27', ai_disclosure:true, thumbnail:{big:'the key number or one word, max 10 chars, e.g. 109x', small:'3-5 words, max 34 chars, adds to the big text, never repeats it'}} in the style of topics/paper42/metadata.json. No < or > characters. Open each source URL with WebFetch first." % (pid,),
     }
 
 
@@ -395,7 +395,7 @@ def claude_stage(name, pilot, pid, idea, done, validate, cost, ask=claude_cli.as
         try: validate(pilot, pid)
         except StageError as e:
             say(f"  CHECK FAILED ({name}): {e}")
-            raise Handoff(name, write_handoff(pilot, pid, name, prompt + f"\n\nYour previous files failed this check: {e}\nFix the files in pilots/{pid}/ and make sure they pass."), str(e))
+            raise Handoff(name, write_handoff(pilot, pid, name, prompt + f"\n\nYour previous files failed this check: {e}\nFix the files in topics/{pid}/ and make sure they pass."), str(e))
         say(f"  checked: {name} files are valid"); os.replace(req, req.with_suffix(".done.md")); return
     for attempt in (1, 2):
         cost[0] += ask(prompt, tools=WRITE, label=name if attempt == 1 else f"{name} (fix)", timeout=1800, model=model)["cost"]
@@ -404,7 +404,7 @@ def claude_stage(name, pilot, pid, idea, done, validate, cost, ask=claude_cli.as
         except StageError as e:
             say(f"  CHECK FAILED ({name}): {e}")
             if attempt == 2: raise
-            prompt = prompts(pid, idea, done)[name] + f"\n\nYour previous files failed this check: {e}\nFix the files in pilots/{pid}/ and make sure they pass."
+            prompt = prompts(pid, idea, done)[name] + f"\n\nYour previous files failed this check: {e}\nFix the files in topics/{pid}/ and make sure they pass."
 
 
 def render_stage(pilot, pid, idea, done, fps, cost, ask=claude_cli.ask, mode="cli", jobs=None):
@@ -412,8 +412,8 @@ def render_stage(pilot, pid, idea, done, fps, cost, ask=claude_cli.ask, mode="cl
     for attempt in (1, 2, 3):
         rc, tail = run_cmd(py("pipeline.make", str(pilot), "--fps", str(fps), "--look", "enhanced", "--skip-voice", "--name", name, *(["--jobs", str(jobs)] if jobs else [])), f"render + mix ({name})")
         if rc == 0: return pilot / "video_out" / "final" / name
-        task = (ctx(pid, idea, done) + f"TASK: `python -m pipeline.make pilots/{pid}` failed. Last output:\n{tail}\n\nFix the cause in pilots/{pid}/ "
-                f"(manim_scenes.py, scenes.json params, sfx_cues.json). Do not edit pipeline/ or other pilots. Keep the layout rules and facts.py numbers.")
+        task = (ctx(pid, idea, done) + f"TASK: `python -m pipeline.make topics/{pid}` failed. Last output:\n{tail}\n\nFix the cause in topics/{pid}/ "
+                f"(manim_scenes.py, scenes.json params, sfx_cues.json). Do not edit pipeline/ or other topics. Keep the layout rules and facts.py numbers.")
         if mode == "claude-code": raise Handoff("render_repair", write_handoff(pilot, pid, "render_repair", task), "render failed")
         if attempt == 3: raise StageError("render kept failing; last output:\n" + tail[-800:])
         say(f"  asking Claude to repair the render failure (attempt {attempt})")
@@ -429,14 +429,14 @@ def judge_prompt(pid, pilot, n):
     m = read_json(rd / "measured.json", "measured.json")
     issues = [f"- [{i['severity']}] {i['time']}s {i['what']} (knob: {i['knob']})" for i in m["measured_issues"]] or ["- none"]
     return (f"{RULES}\n\nYou are the frame reviewer (skills shorts-review, shorts-review-story, shorts-review-audio). You cannot watch video or hear audio: you score still frames and read the script.\n"
-            f"Round {n} of pilots/{pid}. Open and LOOK AT every image: " + ", ".join(str(rd / f) for f in m["frames_to_review"]) + f". Also read pilots/{pid}/script.json and pilots/{pid}/scenes.json.\n"
+            f"Round {n} of topics/{pid}. Open and LOOK AT every image: " + ", ".join(str(rd / f) for f in m["frames_to_review"]) + f". Also read topics/{pid}/script.json and topics/{pid}/scenes.json.\n"
             f"Measured issues already found by code:\n" + "\n".join(issues) + "\n\n"
             f"Write {rd / 'judged.json'} exactly: {{\"video_sha\": \"{m['video_sha']}\", \"scores\": {{{', '.join(chr(34) + k + chr(34) + ': 0-100' for k in review.RUBRIC + review.EXTRA)}}}, "
             f"\"issues\": [{{\"time\": s, \"severity\": \"blocker|major|minor\", \"what\": \"concrete\", \"knob\": \"...\", \"fix\": null or a fix}}]}}.\n"
             f"Be honest and harsh: 90+ only if you would post it. Rubric: visual_clarity, readability, motion, hierarchy, consistency, safe_zones (captions own y>1270; nothing under them); "
             f"explanation (is every term explained before it is used, does each beat show what it says, nothing skipped); ending (the payoff is spoken, its picture is on screen while it is spoken and holds for the closing silence, "
             f"nothing new appears in the last second, the last frame is complete).\n"
-            f"Fix forms the loop can apply (max 3 per round): {{\"op\":\"rerender\",\"scene\":\"s2\",\"note\":\"...\"}} AFTER you edited that scene's class in pilots/{pid}/manim_scenes.py; "
+            f"Fix forms the loop can apply (max 3 per round): {{\"op\":\"rerender\",\"scene\":\"s2\",\"note\":\"...\"}} AFTER you edited that scene's class in topics/{pid}/manim_scenes.py; "
             f"{{\"op\":\"scene_param\",\"scene\":\"s2\",\"key\":\"...\",\"value\":...}}; {{\"op\":\"sfx_cue\",\"index\":N,\"set\":{{\"weight\":0.3}}}}; "
             f"{{\"op\":\"sfx_add\",\"cue\":{{\"at\":\"s3.start\",\"sound\":\"<id used in sfx_cues.json>\",\"weight\":0.3,\"why\":\"...\"}}}}; "
             f"{{\"op\":\"music_style\",\"style\":\"<one of {', '.join(music.STYLES)}>\",\"seed\":N}}; {{\"op\":\"caption_style\",\"style\":\"pill\"}}. "
@@ -492,12 +492,12 @@ def detect_mode(arg=None):
 
 
 def generate(pid, idea, iterations, fps=60, ask=claude_cli.ask, mode="cli", jobs=None):
-    pilot = ROOT / "pilots" / pid; pilot.mkdir(parents=True, exist_ok=True)
+    pilot = ROOT / "topics" / pid; pilot.mkdir(parents=True, exist_ok=True)
     progress.to_file(pilot / "video_out" / "progress.log")
     st = load_state(pilot); cost = [st.get("cost", 0.0)]
     done = [v for v in catalog.done_videos() if v["id"] != pid]
     (pilot / "idea.json").write_text(json.dumps(idea, indent=1, ensure_ascii=False), encoding="utf-8")
-    say(f"=== STUDIO ({mode} mode): making '{idea['title']}' in pilots/{pid}  ({iterations} improvement pass(es) at most, {fps} fps) ===")
+    say(f"=== STUDIO ({mode} mode): making '{idea['title']}' in topics/{pid}  ({iterations} improvement pass(es) at most, {fps} fps) ===")
     say(f"live log: {pilot / 'video_out' / 'progress.log'}")
 
     def stage(name, fn):
@@ -586,11 +586,11 @@ def save_ideas(path, category, done):
 
 def start(idea, n, a, done, mode):
     pid = catalog.slug(idea["title"], {v["id"] for v in done})
-    pilot = ROOT / "pilots" / pid; pilot.mkdir(parents=True, exist_ok=True)
+    pilot = ROOT / "topics" / pid; pilot.mkdir(parents=True, exist_ok=True)
     (pilot / "studio_state.json").write_text(json.dumps({"done": [], "cost": 0.0, "iterations": n}), encoding="utf-8")
     if a.plan_only:
         (pilot / "idea.json").write_text(json.dumps(idea, indent=1, ensure_ascii=False), encoding="utf-8")
-        print(f"\nPlan saved: pilots/{pid}/idea.json ({n} passes). Generate it with: python -m pipeline.studio --resume {pid}"); return 0
+        print(f"\nPlan saved: topics/{pid}/idea.json ({n} passes). Generate it with: python -m pipeline.studio --resume {pid}"); return 0
     return exit_for(generate(pid, idea, n, a.fps, mode=mode, jobs=a.jobs))
 
 
@@ -613,7 +613,7 @@ def main():
         except StageError as e: sys.exit(str(e))
     if a.save_ideas: save_ideas(a.save_ideas, a.category or "unspecified", done); return
     if a.resume:
-        pilot = ROOT / "pilots" / a.resume
+        pilot = ROOT / "topics" / a.resume
         idea = catalog.read(pilot / "idea.json"); st = catalog.read(pilot / "studio_state.json")
         if not idea: sys.exit(f"nothing to resume in {pilot}")
         sys.exit(exit_for(generate(a.resume, idea, a.iterations or st.get("iterations") or 5, a.fps, mode=mode, jobs=a.jobs)))

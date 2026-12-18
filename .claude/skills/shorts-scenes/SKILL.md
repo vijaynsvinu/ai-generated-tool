@@ -17,4 +17,4 @@ Design (read `shorts-visual-design`): a different composition every beat; at lea
 
 Rules: scene `start/end` come from `words.json`, never guessed. No scene over 8 s without a visual change. Rotate the style mix so consecutive videos do not look identical. Keep all content original: no known characters, logos, or third-party footage.
 
-After scenes.json: run `shorts-sound-design` (sfx_cues.json), then `python -m pipeline.make pilots/<topic> --look enhanced`.
+After scenes.json: run `shorts-sound-design` (sfx_cues.json), then `python -m pipeline.make topics/<topic> --look enhanced`.

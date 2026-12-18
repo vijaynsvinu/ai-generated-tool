@@ -55,4 +55,4 @@ YouTube requires disclosure for altered or synthetic content that seems realisti
 
 ## 3. Per-video licence log
 
-Keep `pilots/<topic>/licenses.json` for every video: music, every sound effect, fonts, voice model. Log every track.
+Keep `topics/<topic>/licenses.json` for every video: music, every sound effect, fonts, voice model. Log every track.

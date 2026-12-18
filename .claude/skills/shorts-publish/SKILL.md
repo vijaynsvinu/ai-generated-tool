@@ -19,11 +19,11 @@ The API route (`pipeline.upload`) is NOT used: the user does not want Google Clo
 
 - Always upload as **private**. Never switch to public or schedule publicly unless the user explicitly says so for that video.
 - Check duplicates first: `python -m pipeline.state check <script_hash>`.
-- Every finished Short gets `pilots/<topic>/metadata.json` (title, description, tags, ai_disclosure) and `video_out/final/thumbnail.png` without being asked; check each source URL before writing it into a description.
+- Every finished Short gets `topics/<topic>/metadata.json` (title, description, tags, ai_disclosure) and `video_out/final/thumbnail.png` without being asked; check each source URL before writing it into a description.
 - STYLE (user standing request): title and description are formatted and use emojis.
   - Title: under 70 chars, 1-2 relevant emojis, main hook first; no clickbait the video does not deliver.
   - Description: hook line with emoji -> short explanation -> emoji-headed sections (e.g. key numbers as bullets) -> takeaway -> assumption -> sources (label, URL on its own line) -> voice/music credit -> 3-5 hashtags. Blank lines between sections. Plain text only (YouTube shows no rich formatting; no < >). Emojis support the text, at most one or two per line.
-  - Then run `python -m pipeline.metadata pilots/<topic>` and point the user to `metadata.txt` for copy-paste (never ask them to copy from the JSON).
+  - Then run `python -m pipeline.metadata topics/<topic>` and point the user to `metadata.txt` for copy-paste (never ask them to copy from the JSON).
 - (API route, unused: `python -m pipeline.upload <mp4> <metadata.json>`; the browser route above is the standing method.)
 - Record the video id: `python -m pipeline.state mark <topic_id> uploaded <video_id>`.
 - If the API rejects or locks the video private because the project is unaudited, tell the user; do not retry in a loop.

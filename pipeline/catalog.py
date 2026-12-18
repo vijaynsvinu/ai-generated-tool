@@ -1,7 +1,7 @@
 """What we have already made, so new ideas never repeat it.
 
     python -m pipeline.catalog           # list
-Sources: pilots/*/script.json (+ idea.json for the category, metadata.json for the title) and state.sqlite."""
+Sources: topics/*/script.json (+ idea.json for the category, metadata.json for the title) and state.sqlite."""
 import json, pathlib, re, sqlite3
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -15,7 +15,7 @@ def read(path):
 def done_videos(root=ROOT):
     """[{id, title, category, status}] for every pilot that has a script, then titles only in state.sqlite."""
     root = pathlib.Path(root); out, seen = [], set()
-    for d in sorted((root / "pilots").glob("*/")):
+    for d in sorted((root / "topics").glob("*/")):
         s = read(d / "script.json")
         if not s: continue
         idea, meta = read(d / "idea.json"), read(d / "metadata.json")

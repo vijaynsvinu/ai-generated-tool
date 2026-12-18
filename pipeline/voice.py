@@ -1,6 +1,6 @@
 """Offline voiceover + word timestamps for a script.json.
 
-    python -m pipeline.voice pilots/paper42/script.json [--speaker 0] [--out pilots/paper42]
+    python -m pipeline.voice topics/paper42/script.json [--speaker 0] [--out topics/paper42]
 
 Piper (GPL-3 engine, CC BY 4.0 libritts_r voice) renders each beat separately, so beat boundaries are exact.
 faster-whisper (MIT) then times the words of each beat (Piper gives no word timings for this voice).

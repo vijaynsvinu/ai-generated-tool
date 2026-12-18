@@ -1,5 +1,5 @@
 """Build one sound-effects track from a cue sheet.
-python -m pipeline.sfx pilots/<topic> [--real]   (default = earshot bank, the sound the user approved; --real = Openverse recordings) (reads <topic>/sfx_cues.json + scenes.json; writes video_out/audio/sfx.wav + sfx_log.json)
+python -m pipeline.sfx topics/<topic> [--real]   (default = earshot bank, the sound the user approved; --real = Openverse recordings) (reads <topic>/sfx_cues.json + scenes.json; writes video_out/audio/sfx.wav + sfx_log.json)
 
 sfx_cues.json: [{"at": "s3.reveal_105m", "dt": 0.0, "sound": "hover_tick/ping", "weight": 0.4, "align": "start|peak", "dur": null, "why": "label appears"}]
   at   = "<scene id>.<mark name>" or "<scene id>.start" (times follow scenes.json, so retiming never breaks sync)

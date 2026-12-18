@@ -1,6 +1,6 @@
 """Measure the score against the video. A human still has to listen; these checks only catch what numbers can.
 
-    python -m pipeline.music_check pilots/paper42
+    python -m pipeline.music_check topics/paper42
 
 1. cue alignment : the strongest onset in [cue-30 ms, cue+120 ms] is within 25 ms of the cue (lead-in sounds before it are fine).
 2. under speech  : music power vs voice power while words are spoken (12-24 dB below the voice, same chain as compose.py).

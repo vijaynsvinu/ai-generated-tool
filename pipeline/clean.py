@@ -1,5 +1,5 @@
 """Delete generated files of a pilot, keeping the approved final video(s) and the narration.
-python -m pipeline.clean pilots/<topic> --keep NAME.mp4 [NAME2.mp4 ...] [--yes]
+python -m pipeline.clean topics/<topic> --keep NAME.mp4 [NAME2.mp4 ...] [--yes]
 Without --yes it only lists. Never touches .venv, models/, tracked sources.
 voice.wav is kept: TTS differs every run and words.json timings only match this file."""
 import argparse, pathlib, shutil
@@ -7,7 +7,7 @@ import argparse, pathlib, shutil
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("pilot"); ap.add_argument("--keep", nargs="+", required=True); ap.add_argument("--yes", action="store_true")
     a = ap.parse_args(); root = pathlib.Path(__file__).resolve().parent.parent; p = pathlib.Path(a.pilot).resolve(); vo = p / "video_out"
-    assert p.parent == root / "pilots", f"refusing: {p} is not a pilot folder"
+    assert p.parent == root / "topics", f"refusing: {p} is not a pilot folder"
     keep = {vo / "final" / k for k in a.keep} | {vo / "audio" / "voice.wav"}
     if (vo / "final" / "thumbnail.png").exists(): keep.add(vo / "final" / "thumbnail.png")
     missing = [k for k in keep if not k.exists()]

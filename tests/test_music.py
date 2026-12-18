@@ -4,7 +4,7 @@ ROOT = pathlib.Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 from pipeline import music_plan, music_arc, music_check
 
-PILOT = ROOT / "pilots" / "paper42"
+PILOT = ROOT / "topics" / "paper42"
 SR = 44100
 
 def fake_voice(words, path, rms_db=-18.0):

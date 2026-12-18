@@ -1,6 +1,6 @@
 """Plan the score from the video's own timings: energy arc + cue table + a tempo that puts the big drop on a downbeat.
 
-    python -m pipeline.music_plan pilots/paper42            # prints the plan, writes video_out/audio/music_plan.json
+    python -m pipeline.music_plan topics/paper42            # prints the plan, writes video_out/audio/music_plan.json
 
 Inputs (all already produced by earlier steps): words.json, scenes.json, script.json.
 Optional hand control in script.json:

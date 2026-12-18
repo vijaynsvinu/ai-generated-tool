@@ -1,5 +1,5 @@
 import sys, pathlib
-sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "pilots" / "paper42"))
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "topics" / "paper42"))
 from facts import facts, height_m
 
 def test_numbers_match_script():

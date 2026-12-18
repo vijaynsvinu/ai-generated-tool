@@ -54,7 +54,7 @@ render the mix with and without the bed and compare residual RMS (bed should sit
 Aim for 3-5 effects per 10 s: one at EVERY scene change (whoosh or tick), one on every number or label that appears, build-ups and hits on the payoff, a soft ambience-style tick on each reveal. Keep weights <= 0.5 and under the voice. `pipeline.review` measures density and lists scene cuts with no sound.
 
 ## Flow (all automatic)
-1. **Cue sheet** `pilots/<topic>/sfx_cues.json` from scenes.json marks. Fields: `at "<scene>.<mark>"`, `dt`, `role`,
+1. **Cue sheet** `topics/<topic>/sfx_cues.json` from scenes.json marks. Fields: `at "<scene>.<mark>"`, `dt`, `role`,
    `sound` (fallback id), `weight`, `align start|peak`, `dur`, `why`. Every cue needs a `why` = a visible event.
    | event | role | notes |
    |---|---|---|
@@ -65,19 +65,19 @@ Aim for 3-5 effects per 10 s: one at EVERY scene change (whoosh or tick), one on
    | build-up to a reveal | `riser` | `align: peak` on the reveal mark |
    | reveal / payoff | `hit_sub` (low) or `hit_big` (+`dur`), `align: peak` | 2-3 per Short, w 0.4-0.5 |
    Add roles by editing `ROLES` in `pipeline/sfxlib.py` (query, target length) and run `python -m pipeline.sfxlib --role X`.
-2. `python -m pipeline.sfx pilots/<topic>` (bank; add `--real` only for an A/B variant, after `python -m pipeline.sfxlib --all`) -> `video_out/audio/sfx.wav`
+2. `python -m pipeline.sfx topics/<topic>` (bank; add `--real` only for an A/B variant, after `python -m pipeline.sfxlib --all`) -> `video_out/audio/sfx.wav`
    + `sfx_log.json` (each cue's time, file, `real:`/`bank:`).
 3. **Music**: brief = deep, surreal, slow build, curiosity (style reference: slow organ ostinato over a drone, like
    "Cornfield Chase" - style only). Get 2-3 candidates: `python -m pipeline.sfxlib --music "dark ambient drone" --out
    video_out/music_real/<q>` (and `"space ambient cinematic"`); it ranks by measured low-band share (~0.4-0.6 wanted;
    >0.85 is too bassy for phones) and steadiness. Trim and level with `pipeline.bed` (see LEVEL RULE). Offer the synth bed (`pipeline.music --mood surreal`) as an alternative.
-4. **Mix** `python -m pipeline.final pilots/<topic> --fps 60 --name X.mp4 --music <bed.wav>`: voice + sidechain-ducked
+4. **Mix** `python -m pipeline.final topics/<topic> --fps 60 --name X.mp4 --music <bed.wav>`: voice + sidechain-ducked
    music + sfx, loudnorm -14 LUFS, TP <= -1.5. Build one mix per music candidate; the user picks by ear.
-5. **Licences** write `pilots/<topic>/licenses.json` (music creator/licence/URL, every real sfx from the manifest,
+5. **Licences** write `topics/<topic>/licenses.json` (music creator/licence/URL, every real sfx from the manifest,
    voice model). CC0 = no credit needed; any CC BY item -> credit line in the video description.
 
 ## Listening round (human gate, every Short)
-`python -m pipeline.listening pilots/<topic>` (runs in the publish kit) writes `video_out/final/listening.md`: the exact times to jump to (opening, the biggest hit, the longest narration pause, first whoosh, the ending) and the questions. The user listens twice: headphones (stereo, panning, tails, the breath before the reveal), then a phone speaker (is the music still there, is every word clear, anything thin or harsh). Never report the sound as good: report the measurements and hand over listening.md. Verdicts are recorded, not forgotten: a music style that sounds bad goes into `docs/music_blocklist.json` (the picker never chooses it again and the script check rejects it); a bad effect gets a different `sound`/`role` in the cue sheet and a note in this file.
+`python -m pipeline.listening topics/<topic>` (runs in the publish kit) writes `video_out/final/listening.md`: the exact times to jump to (opening, the biggest hit, the longest narration pause, first whoosh, the ending) and the questions. The user listens twice: headphones (stereo, panning, tails, the breath before the reveal), then a phone speaker (is the music still there, is every word clear, anything thin or harsh). Never report the sound as good: report the measurements and hand over listening.md. Verdicts are recorded, not forgotten: a music style that sounds bad goes into `docs/music_blocklist.json` (the picker never chooses it again and the script check rejects it); a bad effect gets a different `sound`/`role` in the cue sheet and a note in this file.
 
 ## Verify (measurement only - we cannot hear)
 Duration = voice length; LUFS/true peak; `pipeline.qa`; cue log times vs marks; sfx peaks not masking speech (weights

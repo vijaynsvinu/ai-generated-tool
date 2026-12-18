@@ -1,6 +1,6 @@
-"""Manim scenes for the_date_computers_break_19 (Manim Community). Run: `python -m pipeline.render_scene pilots/the_date_computers_break_19 <scene id>`.
+"""Manim scenes for the_date_computers_break_19 (Manim Community). Run: `python -m pipeline.render_scene topics/the_date_computers_break_19 <scene id>`.
 
-Same contract as pilots/paper42/manim_scenes.py (the PAPER42_* names are kept for every pilot):
+Same contract as topics/paper42/manim_scenes.py (the PAPER42_* names are kept for every pilot):
   PAPER42_MARKS     {name: seconds}   word-anchored milestones from words.json via pipeline.timing (seconds from scene start)
   PAPER42_DURATION  scene length in seconds
   PAPER42_FPS       frames per second (default 30)

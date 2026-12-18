@@ -1,6 +1,6 @@
 """Learn what works on OUR channel: log the creative choices of every video, add its YouTube Studio numbers later, compare.
 
-    python -m pipeline.abtest log pilots/<topic> [--video-id ID]      # features of the video (runs automatically after the publish kit)
+    python -m pipeline.abtest log topics/<topic> [--video-id ID]      # features of the video (runs automatically after the publish kit)
     python -m pipeline.abtest stats <topic> --views N --retention PCT [--swipe-away PCT] [--likes N] [--subs N]   # numbers from Studio (Analytics > Content > the video)
     python -m pipeline.abtest report                                    # what differs between the better and worse videos
 
@@ -62,7 +62,7 @@ def cmd_log(a):
 
 def cmd_stats(a):
     d = load(); name = Path(a.topic).name
-    if name not in d: sys.exit(f"{name} is not logged yet: run  python -m pipeline.abtest log pilots/{name}")
+    if name not in d: sys.exit(f"{name} is not logged yet: run  python -m pipeline.abtest log topics/{name}")
     d[name]["stats"] = {k: v for k, v in dict(views=a.views, retention=a.retention, swipe_away=a.swipe_away, likes=a.likes, subs=a.subs).items() if v is not None}
     save(d); print(f"saved numbers for {name}: {d[name]['stats']}")
 

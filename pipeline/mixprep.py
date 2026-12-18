@@ -1,6 +1,6 @@
 """Mix preparation: turn the mono music bed into a stereo bed that breathes with the story.
 
-    python -m pipeline.mixprep pilots/<topic> --music video_out/audio/bed.wav --out video_out/audio/bed_stereo.wav
+    python -m pipeline.mixprep topics/<topic> --music video_out/audio/bed.wav --out video_out/audio/bed_stereo.wav
 
 1. Width: mid/side widening. The side signal is the high-passed bed delayed 17 ms, so the left+right sum equals the original
    (mono-safe: on a phone speaker nothing cancels).

@@ -37,10 +37,10 @@ Third-party, not committed: `huashu-art-motion` (linked from `vendor/` by `scrip
 
 Easiest: `python -m pipeline.studio` (see "One command" below). Step by step, each step maps to a skill:
 
-1. **Research**: "Use shorts-research to find 10 topics and rank them", then build the fact table (`pilots/<topic>/research.json`, `facts.py`).
+1. **Research**: "Use shorts-research to find 10 topics and rank them", then build the fact table (`topics/<topic>/research.json`, `facts.py`).
 2. **Script**: "Use shorts-script." You approve or edit `script.json`.
 3. **Scenes**: "Use shorts-scenes" (and `shorts-render-art` for art scenes) writes `scenes.json`; `shorts-sound-design` writes `sfx_cues.json`.
-4. **Build**: `. .venv/Scripts/activate && python -m pipeline.make pilots/<topic> --fps 60 --look enhanced` does voice + word timestamps (Piper or Kokoro + Whisper), timing, render, music, captions, mix and QA. The video lands in `video_out/final/`.
+4. **Build**: `. .venv/Scripts/activate && python -m pipeline.make topics/<topic> --fps 60 --look enhanced` does voice + word timestamps (Piper or Kokoro + Whisper), timing, render, music, captions, mix and QA. The video lands in `video_out/final/`.
 5. **QA / review**: `shorts-qa`, and the review loop below.
 6. **Publish (private)**: `shorts-publish` uploads as Private to the Dreamloom channel; making it public is your decision per video.
 
@@ -48,19 +48,19 @@ Review the first ~30 videos by hand. The point is original insight and visible v
 
 ## Pilots
 
-`pilots/paper42/` is the "fold paper 42 times" Short; `pilots/the_date_computers_break_19/` is a later one. `python -m pytest -q tests` checks the facts, compose/QA/voice logic and the studio flow (57 tests at the last run; they do not render video or call YouTube).
+`topics/paper42/` is the "fold paper 42 times" Short; `topics/the_date_computers_break_19/` is a later one. `python -m pytest -q tests` checks the facts, compose/QA/voice logic and the studio flow (57 tests at the last run; they do not render video or call YouTube).
 
 ## Status (honest)
 
 Run end to end on real topics: voice, render, mix, QA, Chrome upload (Date Computers, private). Not yet heard or proven: the one-steady-speed voice fix and word emphasis (unit-tested only), the QA-only recheck after a repair, `pipeline.upload` (API route, unused). The visual-type restructure is a plan, see `RESTRUCTURE.md`.
 
 ## Music (shorts-music)
-`python -m pipeline.music_plan pilots/<topic>` -> approve the cue table -> `python -m pipeline.music_arc pilots/<topic>` -> `python -m pipeline.music_check pilots/<topic>` -> listen to the final mix. `pipeline.make` keeps the approved surreal bed by default; `--score arc` runs this planned score instead. Measured, not heard: a person must listen.
+`python -m pipeline.music_plan topics/<topic>` -> approve the cue table -> `python -m pipeline.music_arc topics/<topic>` -> `python -m pipeline.music_check topics/<topic>` -> listen to the final mix. `pipeline.make` keeps the approved surreal bed by default; `--score arc` runs this planned score instead. Measured, not heard: a person must listen.
 
 ## Review loop (shorts-review)
-`python -m pipeline.loop pilots/<topic> --video <rendered mp4>` measures the video and writes contact sheets; Claude reads them, scores them in `judged.json`, and each further `python -m pipeline.loop pilots/<topic>` applies at most 3 fixes and re-reviews. It ends at "ready for human review", never "approved". Locks: `pilots/<topic>/approved.json` and `"approved": true` on a scene. Details: skill `shorts-review`.
+`python -m pipeline.loop topics/<topic> --video <rendered mp4>` measures the video and writes contact sheets; Claude reads them, scores them in `judged.json`, and each further `python -m pipeline.loop topics/<topic>` applies at most 3 fixes and re-reviews. It ends at "ready for human review", never "approved". Locks: `topics/<topic>/approved.json` and `"approved": true` on a scene. Details: skill `shorts-review`.
 
 ## One command (shorts-studio)
 `python -m pipeline.studio` -> arrow-key menu: category -> 1 of 10 researched ideas -> improvement passes (1/5/10/15) -> the video is generated with live logs and ends at "ready for human review". Resume with `--resume <id>`.
-Two paths, chosen automatically: **cli** (your terminal; headless `claude -p`, found on PATH, `CLAUDE_BIN` or the VS Code extension) and **claude-code** (run from inside a Claude Code session: no second Claude is started; thinking steps become task files in `pilots/<id>/handoff/`, exit code 10, the session does them and runs `--resume`). `--mode cli|claude-code` forces one.
+Two paths, chosen automatically: **cli** (your terminal; headless `claude -p`, found on PATH, `CLAUDE_BIN` or the VS Code extension) and **claude-code** (run from inside a Claude Code session: no second Claude is started; thinking steps become task files in `topics/<id>/handoff/`, exit code 10, the session does them and runs `--resume`). `--mode cli|claude-code` forces one.
 Length follows the content (no time target, hard cap 3 min), the voice keeps one natural pace and ends with a closing silence, scenes render in parallel (`--jobs`), the music style varies per video (`pipeline/music.py` STYLES), and the review checks pace, ending, effects density and repeated music (skills `shorts-review-audio`, `shorts-review-story`).
