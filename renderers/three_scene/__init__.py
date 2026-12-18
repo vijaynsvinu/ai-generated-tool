@@ -1,7 +1,7 @@
 """three-scene: Three.js scenes rendered frame by frame in headless Chromium (software WebGL, no GPU) and encoded by ffmpeg.
 
 STATUS: experimental (RESTRUCTURE.md phase 5). Pure function of the frame: the page sets everything from t = frame / fps.
-Scene kinds ("params.kind"): scale_ladder. Contract: renderers/base.py. Look presets: LOOKS below (params.look names one).
+Scene kinds ("params.kind"): scale_ladder, scale_compare. Contract: renderers/base.py. Look presets: LOOKS below (params.look names one).
 """
 import http.server, json, pathlib, shutil, subprocess, threading, time
 
@@ -11,6 +11,9 @@ LOOKS = {
     "blueprint-dark": dict(bg="#0a1020", fog="#0a1020", fog_density=0.022, sky="#8fb4ff", ground_light="#1a2238", key="#fff1d6", rim="#6fa8ff",
                            floor="#10182c", pillar="#2c4a86", accent="#f2c14e", landmark="#ff7a59", dust="#9fb7ff", occluder="#05070d",
                            fov=52, subject_lift=0.12),
+    "daylight-lab": dict(bg="#dde5ee", fog="#dde5ee", fog_density=0.0, sky="#ffffff", ground_light="#9fb0c4", key="#ffffff", rim="#9ec5ff",
+                         floor="#c9d3df", pillar="#5b7aa8", accent="#c2410c", landmark="#c2410c", dust="#ffffff", occluder="#111111", text="#1c2635",
+                         fov=40, subject_lift=0.10),
 }
 SIZE = (1080, 1920)
 

@@ -4,7 +4,8 @@
 <script type="module">
 import { createStage } from "/engine.js";
 import { build as scaleLadder } from "/grammar_scale_ladder.js";
-const GRAMMARS = { scale_ladder: scaleLadder };
+import { build as scaleCompare } from "/grammar_scale_compare.js";
+const GRAMMARS = { scale_ladder: scaleLadder, scale_compare: scaleCompare };
 const scene = await (await fetch("/scene.json")).json();
 const stage = createStage(scene);
 const grammar = GRAMMARS[scene.params.kind];
