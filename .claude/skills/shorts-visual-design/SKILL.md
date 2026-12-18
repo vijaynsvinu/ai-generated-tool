@@ -20,7 +20,7 @@ Why this exists: the first earths video was the same flat orange disc on navy fo
 - Colour: one palette per video with one accent colour for the key subject. No blue-purple gradients or neon-on-dark "AI" look (huashu rule).
 
 ## 3. 3D hero scene (use when the topic is size, distance, scale, space, objects, machines)
-- Every video gets at least one scene whose renderer is a lit 3D scene (anidoodle three.js path, see `shorts-render-art` section 3D): the hook or the payoff, whichever shows scale or depth.
+- Every video gets at least one scene whose renderer is a lit 3D scene (anidoodle three.js path, see `visual-doodle-sketch` section 3D): the hook or the payoff, whichever shows scale or depth.
 - A "how big / how far" topic should be a CAMERA PULL-BACK through real depth (template: `renderers/anidoodle_films/sizeLadder3d.ts`), not flat circles beside each other.
 - Keep one medium per scene; do not paste a 3D object onto a 2D drawn background. Manim scenes remain right for graphs and equations.
 
