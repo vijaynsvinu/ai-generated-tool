@@ -15,7 +15,7 @@ Streamer incidents (category "Streamer incidents (animated)", skill `shorts-stre
 
 Every skill after shorts-visual-select starts by reading `topics/<id>/brief.json`; if it is not for that skill's `visual_type`, stop and say so.
 
-Flow: shorts-brief (brief.json stage 1) -> shorts-research -> shorts-script -> shorts-visual-select (stage 2: Claude picks the visual type from the script, only from `python -m pipeline.state allowed-types`) -> (voice + timestamps) -> shorts-scenes (renderer skills `visual-*`) -> shorts-sound-design -> pipeline.make -> shorts-qa -> shorts-publish.
+Flow: shorts-brief (brief.json stage 1) -> shorts-research -> shorts-script -> shorts-visual-select (stage 2: Claude picks the visual type from the script, only from `python -m pipeline.state allowed-types`) -> (voice + timestamps) -> shorts-scenes (renderer skills `visual-*`) -> shorts-sound-design -> pipeline.make -> shorts-qa (contact sheet: LOOK at it) -> shorts-thumbnail -> shorts-publish (weekly: shorts-analytics).
 
 Automation (user wants "pick the idea, get the video"):
 - Claude is the only brain: ideas, research, script.json, scenes + sync specs (renderers data-motion / doodle-sketch / kinetic-cards via skills `visual-*`), sfx cues. Then ONE command does the rest:

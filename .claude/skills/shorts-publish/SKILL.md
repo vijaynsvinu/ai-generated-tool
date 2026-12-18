@@ -27,4 +27,4 @@ The API route (`pipeline.upload`) is NOT used: the user does not want Google Clo
 - (API route, unused: `python -m pipeline.upload <mp4> <metadata.json>`; the browser route above is the standing method.)
 - Record the video id: `python -m pipeline.state mark <topic_id> uploaded <video_id>`.
 - If the API rejects or locks the video private because the project is unaudited, tell the user; do not retry in a loop.
-- Weekly: pull analytics (views, average view duration, swipe-away rate) and write learnings to `docs/learnings.md`.
+- Weekly analytics: skill `shorts-analytics` (writes `docs/learnings.md`). Thumbnail: skill `shorts-thumbnail`.

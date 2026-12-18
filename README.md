@@ -31,7 +31,9 @@ You need `ffmpeg`, Python 3.11+, Node 20+.
 | `shorts-captions` | animated word-synced captions |
 | `shorts-review`, `shorts-review-audio`, `shorts-review-story` | the improve-and-retry review loop |
 | `shorts-qa` | fact, policy, copyright, audio/video gate |
+| `shorts-thumbnail` | the thumbnail in the video's own look |
 | `shorts-publish` | private upload through Chrome + logging |
+| `shorts-analytics` | weekly read-only Studio numbers -> `docs/learnings.md` (untested) |
 | `shorts-streamer-stories` | animated streamer-incident category |
 
 Third-party, not committed: `huashu-art-motion` (linked from `vendor/` by `scripts/install_skills.sh`) and the `anidoodle` plugin. Licence notes: `docs/guardrails.md`.

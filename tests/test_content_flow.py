@@ -387,3 +387,23 @@ def test_brief_dry_run_picks_from_allowed_types_and_rotation_fires(tmp_path, mon
     t3 = topic("t3", ["quantity-growth", "bad-need"]); brief.init(t3, "Math", "paradox", 30)
     with pytest.raises(brief.BriefError, match="visual_need"): brief.select(t3, "kinetic-cards", "l3", why, "data-motion")
     assert brief.main(["check", str(t3)]) == 1
+
+
+def test_contact_sheet_frame_warnings_and_brief_sameness(tmp_path, monkeypatch):
+    import subprocess
+    from PIL import Image
+    flat = tmp_path / "flat.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x0b0f1a:s=1080x1920:r=10:d=6", "-pix_fmt", "yuv420p", str(flat)], check=True)
+    sheet = qa.contact_sheet(flat, tmp_path / "sheet.png", every=2.0, cols=3)
+    im = Image.open(sheet); assert im.size[0] > 3 * 270 and im.size[1] > 400                       # 3 frames in a row, a real picture
+    w = qa.frame_warnings(flat); assert any("flat colour" in x for x in w)                         # 6 s of one colour is flagged
+    busy = tmp_path / "busy.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=1080x1920:r=10:d=4", "-pix_fmt", "yuv420p", str(busy)], check=True)
+    assert not any("flat colour" in x for x in qa.frame_warnings(busy))
+    monkeypatch.setattr(state, "DB", tmp_path / "s.sqlite")
+    t = tmp_path / "topics" / "new"; t.mkdir(parents=True)
+    assert "no brief.json" in qa.brief_sameness(t)[0]
+    state.set_brief("old1", visual_type="data-motion", look="l1", hook_type="what-if", category="Math")
+    (t / "brief.json").write_text(json.dumps({"visual_type": "data-motion", "look": "l2", "hook_type": "paradox", "category": "Math"}), encoding="utf-8")
+    msgs = qa.brief_sameness(t)
+    assert any(m.startswith("visual_type") for m in msgs) and any(m.startswith("category") for m in msgs) and not any(m.startswith("look") for m in msgs)
