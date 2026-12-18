@@ -20,8 +20,11 @@ You need `ffmpeg`, Python 3.11+, Node 20+.
 | `shorts-research` | find and score topics, build the sourced fact table |
 | `shorts-script` | write the beat script (length follows the content) |
 | `shorts-scenes` | map beats to renderers and timings |
-| `shorts-render-manim` | write/render 1080x1920 Manim scenes |
-| `shorts-render-art` | hand-drawn (Anidoodle) and animated-chart (huashu) scenes |
+| `shorts-brief` | step 1: category, hook type, duration (`brief.json` stage 1) |
+| `shorts-visual-select` | step 4: Claude picks the visual type from the script (`brief.json` stage 2) |
+| `visual-data-motion` | Manim 2D scenes (numbers, growth, geometry) |
+| `visual-doodle-sketch` | hand-drawn Anidoodle and 3D films |
+| `visual-kinetic-cards` | huashu charts / kinetic type (accents) |
 | `shorts-visual-design` | hook, scene variety, 3D hero scenes, camera, emotion per beat |
 | `shorts-sound-design` | music bed, sound effects, levels, licence log |
 | `shorts-music` | planned score that follows the voice (optional, `--score arc`) |
@@ -37,9 +40,10 @@ Third-party, not committed: `huashu-art-motion` (linked from `vendor/` by `scrip
 
 Easiest: `python -m pipeline.studio` (see "One command" below). Step by step, each step maps to a skill:
 
+0. **Brief**: `shorts-brief` writes `brief.json` (category, hook type, duration). After the script, `shorts-visual-select` picks the visual type (`python -m pipeline.state allowed-types` lists what is allowed).
 1. **Research**: "Use shorts-research to find 10 topics and rank them", then build the fact table (`topics/<topic>/research.json`, `facts.py`).
 2. **Script**: "Use shorts-script." You approve or edit `script.json`.
-3. **Scenes**: "Use shorts-scenes" (and `shorts-render-art` for art scenes) writes `scenes.json`; `shorts-sound-design` writes `sfx_cues.json`.
+3. **Scenes**: "Use shorts-scenes" (renderer skills `visual-*`) writes `scenes.json`; `shorts-sound-design` writes `sfx_cues.json`.
 4. **Build**: `. .venv/Scripts/activate && python -m pipeline.make topics/<topic> --fps 60` does voice + word timestamps (Piper or Kokoro + Whisper), timing, render, music, captions, mix and QA. The video lands in `video_out/final/`.
 5. **QA / review**: `shorts-qa`, and the review loop below.
 6. **Publish (private)**: `shorts-publish` uploads as Private to the Dreamloom channel; making it public is your decision per video.

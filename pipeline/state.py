@@ -60,9 +60,9 @@ def ready_types(doc=None):
             out.append(cells[0])
     return out
 
-def allowed_types(doc=None):
+def allowed_types(doc=None, exclude=None):
     """-> (allowed, blocked_types, blocked_looks). Rotation rule from RESTRUCTURE.md section 2, enforced here, not by memory."""
-    rows = [r for r in recent(20) if r["visual_type"]]
+    rows = [r for r in recent(20) if r["visual_type"] and r["topic_id"] != exclude]   # exclude = the topic being (re)selected
     blocked = []
     for r in rows[:LAST_TYPES]:
         if r["visual_type"] not in blocked: blocked.append(r["visual_type"])

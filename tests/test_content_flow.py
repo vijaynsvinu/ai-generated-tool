@@ -352,3 +352,38 @@ def test_state_brief_columns_and_rotation_rule(tmp_path, monkeypatch):
     assert "d" not in state.allowed_types(doc)[0]                                      # using it blocks it for the next video
     with pytest.raises(ValueError): state.set_brief("v1", colour="red")
     assert state.ready_types()[:3] == ["data-motion", "doodle-sketch", "kinetic-cards"]   # the real catalogue
+
+
+def test_brief_dry_run_picks_from_allowed_types_and_rotation_fires(tmp_path, monkeypatch):
+    from pipeline import brief
+    monkeypatch.setattr(state, "DB", tmp_path / "s.sqlite")
+    doc = tmp_path / "vt.md"
+    doc.write_text("| id | Engine | Best for | Status |\n|---|---|---|---|\n| data-motion | m | n | ready |\n| doodle-sketch | m | n | ready |\n"
+                   "| kinetic-cards | m | n | ready |\n| three-scene | m | n | experimental |\n", encoding="utf-8")
+    monkeypatch.setattr(state, "VISUAL_DOC", doc)
+
+    def topic(name, needs):
+        d = tmp_path / name; d.mkdir()
+        (d / "script.json").write_text(json.dumps({"beats": [{"id": f"b{i}", "visual_need": n} for i, n in enumerate(needs)]}), encoding="utf-8")
+        return d
+    why = "seven of nine beats are quantity growth so the chart-driven type shows it best"
+    t1 = topic("t1", ["quantity-growth"] * 3)
+    with pytest.raises(brief.BriefError, match="stage 1"): brief.select(t1, "data-motion", "l1", why, "doodle-sketch")
+    with pytest.raises(brief.BriefError, match="hook_type"): brief.init(t1, "Math", "nonsense", 45)
+    brief.init(t1, "Math", "number-shock", 45)
+    with pytest.raises(brief.BriefError, match="not allowed"): brief.select(t1, "three-scene", "l1", why, "data-motion")      # experimental
+    with pytest.raises(brief.BriefError, match="rationale"): brief.select(t1, "data-motion", "l1", "short", "doodle-sketch")
+    d = brief.select(t1, "data-motion", "l1", why, "doodle-sketch", accent_type="kinetic-cards")
+    assert d["chosen_by"] == "claude" and d["rotation_blocked"] == [] and brief.check(t1)["visual_type"] == "data-motion"
+    assert json.loads((t1 / "brief.json").read_text(encoding="utf-8"))["visual_rationale"] == why                              # audit trail on disk
+    brief.select(t1, "data-motion", "l1", why, "doodle-sketch")                                                                  # re-selecting its own topic is not a repeat
+
+    t2 = topic("t2", ["concept-metaphor"] * 2)
+    with pytest.raises(brief.BriefError, match="used in the last"): brief.init(t2, "Mind", "number-shock", 40)                    # hook memory
+    brief.init(t2, "Mind", "what-if", 40)
+    with pytest.raises(brief.BriefError, match="not allowed"): brief.select(t2, "data-motion", "l2", why, "doodle-sketch")        # rotation fires on a repeat
+    with pytest.raises(brief.BriefError, match="look"): brief.select(t2, "doodle-sketch", "l1", why, "data-motion")               # look repeat
+    brief.select(t2, "doodle-sketch", "l2", why, "data-motion", chosen_by="user")
+    t3 = topic("t3", ["quantity-growth", "bad-need"]); brief.init(t3, "Math", "paradox", 30)
+    with pytest.raises(brief.BriefError, match="visual_need"): brief.select(t3, "kinetic-cards", "l3", why, "data-motion")
+    assert brief.main(["check", str(t3)]) == 1

@@ -12,7 +12,24 @@ Status: PLAN ONLY. Nothing here is built or tested except `data-motion`, `doodle
 
 Extended and trending types (simulation, kinetic-type, whiteboard, code-terminal, map-timeline, cutout-collage, pixel-retro, stickman-25d, 3d-cutaway, 3d-comparison, satisfying-loop, ranking-race, isometric-lowpoly) are listed in `RESTRUCTURE.md` section 3; none is built.
 
-Rotation rule, enforced by `python -m pipeline.state allowed-types` (records come from `python -m pipeline.state brief <topic> visual_type=... look=...`): no `visual_type` used in the last 3 videos, no `look` used in the last 2. Only types whose status above starts with "ready" are ever offered. Nothing calls `brief` automatically yet; that arrives with the `shorts-brief` / `shorts-visual-select` skills in Phase 4.
+## `visual_need` (written per beat by `shorts-script`, read by `shorts-visual-select`)
+`quantity-growth, true-scale-comparison, inner-structure, process-over-time, emergent-behaviour, ranking-or-geography, hypothetical-with-characters, concept-metaphor, history-place-time, code-or-network, text-led` (also in `pipeline/brief.py` `VISUAL_NEEDS`).
+
+| Dominant need | Candidate types (only `ready` ones can be chosen) |
+|---|---|
+| quantity-growth | data-motion, three-scene, reveal-countdown, math-geometry |
+| true-scale-comparison | 3d-comparison, three-scene, split-compare, skeleton-3d |
+| inner-structure | 3d-cutaway |
+| process-over-time | whiteboard, simulation, timelapse-build |
+| emergent-behaviour | simulation, physics-race, audio-reactive |
+| ranking-or-geography | ranking-race, map-timeline |
+| hypothetical-with-characters | stickman-25d, skeleton-3d, flat-character-skit |
+| concept-metaphor | doodle-sketch, whiteboard |
+| history-place-time | depth-parallax, map-timeline |
+| code-or-network | code-terminal, data-motion |
+| text-led | kinetic-type, kinetic-cards, text-story |
+
+Rotation rule, enforced by `python -m pipeline.state allowed-types` (records come from `python -m pipeline.state brief <topic> visual_type=... look=...`): no `visual_type` used in the last 3 videos, no `look` used in the last 2. Only types whose status above starts with "ready" are ever offered. `python -m pipeline.brief init|select|check topics/<id>` (skills `shorts-brief`, `shorts-visual-select`) writes `brief.json` and records the choice; the one-command studio does not call it yet.
 
 Category priors (tie-breakers only; the script's `visual_need` decides):
 | Category | First | Second | Accent |

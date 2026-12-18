@@ -20,7 +20,7 @@ Never uploads. Ends at "ready for human review", not "approved". Everything is l
 """
 import argparse, json, os, pathlib, re, shutil, subprocess, sys, time
 
-from pipeline import catalog, claude_cli, loop, music, progress, review, state, streamers, tui, voice
+from pipeline import brief as brief_mod, catalog, claude_cli, loop, music, progress, review, state, streamers, tui, voice
 from pipeline.claude_cli import ClaudeError, READ_ONLY, WRITE
 from pipeline.progress import say
 
@@ -252,6 +252,9 @@ def check_script(pilot, pid):
     badE = sorted({e for e in emos if e and e not in voice.EMOTIONS})
     if badE: raise StageError(f"beat emotion {badE} is not one of {sorted(voice.EMOTIONS)}")
     if len({e for e in emos if e}) < 3: raise StageError("give each beat an emotion (hook, awe, wonder, warm, serious, hush, excited...): a narration needs at least 3 different deliveries, with the opening beat 'hook' and the reveal 'awe' or 'excited'")
+    for b in beats:                                                   # "visual_need": tool-neutral, from a fixed list (optional here so older scripts still pass; shorts-visual-select requires it)
+        if b.get("visual_need") is not None and b["visual_need"] not in brief_mod.VISUAL_NEEDS:
+            raise StageError(f"beat {b.get('id')}: visual_need must be one of {brief_mod.VISUAL_NEEDS}")
     for b in beats:                                                   # "stress": the 1-2 key words of a beat that the narrator says louder (never slower)
         st = b.get("stress")
         if st is None: continue
@@ -366,7 +369,7 @@ def prompts(pid, idea, done):
                       "voice.tone, one of calm|curious|energetic|serious, chosen to suit the content (calm for awe and scale, curious for puzzles, energetic for fast surprising facts, serious for risk or history). "
                       "music.style, one of %s, chosen to suit the content (wonder/scale: glass or drift, tech/counting: pulse, everyday: warm, mystery/risk: tense, otherwise surreal/curious/calm/epic). "
                       "Recently used styles to avoid: %s." % (pid, pid, ", ".join(voice.KOKORO_VOICES), ", ".join(voice.EMOTIONS), styles, recent),
-        "scenes": c + "TASK: follow skills shorts-scenes and shorts-render-manim. words.json (exact word timings) and script.json are in topics/%s/. Write topics/%s/scenes.json (renderer 'manim' for EVERY scene; "
+        "scenes": c + "TASK: follow skills shorts-scenes and visual-data-motion. words.json (exact word timings) and script.json are in topics/%s/. Write topics/%s/scenes.json (renderer 'manim' for EVERY scene; "
                       "params.scene = a class name; params.sync = word-anchored milestones exactly like topics/paper42/scenes.json; never write start/end/marks/keys/run_time/hold, pipeline.timing derives them) and "
                       "topics/%s/manim_scenes.py. Copy the contract and the LAYOUT block from topics/paper42/manim_scenes.py: scenes read the resolved scene through scene_value() from the file named in SCENE_JSON (never from environment variables per field), "
                       "config.frame_rate from scene_value(\"fps\", 30), scene zoomed to 0.84 and lifted so artwork ends above y=1270 and stays inside 12%%-78%% of the height (captions own the band below), dark background, large type, "

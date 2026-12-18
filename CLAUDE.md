@@ -13,10 +13,12 @@ Rules (always):
 
 Streamer incidents (category "Streamer incidents (animated)", skill `shorts-streamer-stories`): original animated dramatizations of documented public incidents of the streamers listed in `docs/streamers.json` (at most 12, chosen by the user); 2+ independent sources, no sensitive topics, no real footage/likeness/clips/licensed music, labelled "animated dramatization".
 
-Flow: shorts-research -> shorts-script -> (voice + timestamps) -> shorts-scenes (art scenes: shorts-render-art) -> shorts-sound-design -> pipeline.make -> shorts-qa -> shorts-publish.
+Every skill after shorts-visual-select starts by reading `topics/<id>/brief.json`; if it is not for that skill's `visual_type`, stop and say so.
+
+Flow: shorts-brief (brief.json stage 1) -> shorts-research -> shorts-script -> shorts-visual-select (stage 2: Claude picks the visual type from the script, only from `python -m pipeline.state allowed-types`) -> (voice + timestamps) -> shorts-scenes (renderer skills `visual-*`) -> shorts-sound-design -> pipeline.make -> shorts-qa -> shorts-publish.
 
 Automation (user wants "pick the idea, get the video"):
-- Claude is the only brain: ideas, research, script.json, scenes + sync specs (manim, plus anidoodle/huashu art scenes via skill `shorts-render-art`), sfx cues. Then ONE command does the rest:
+- Claude is the only brain: ideas, research, script.json, scenes + sync specs (renderers data-motion / doodle-sketch / kinetic-cards via skills `visual-*`), sfx cues. Then ONE command does the rest:
   `. .venv/Scripts/activate && python -m pipeline.make topics/<topic> --fps 60` (voice+timestamps, timing, render, original music, captions, mix, QA).
 - Music is synthesised in code (`pipeline/music.py`), original, no download; record provenance via the music.json beside it.
 - Archived mythology style guides (prompts only, not skills) are in `docs/archive/style-library/`.
