@@ -51,7 +51,7 @@ video, record them in `music.json`, and do not reuse a (mood, seed, bpm) combina
 Default is the original synthesised score: no licence risk. Use anything else only when the user asks, and read the licence
 first, quoting the clause: open-weight models (check the revenue/commercial terms of the exact version), CC0 libraries (keep
 a link and date), never "free plan" cloud generators or tracks registered with Content ID. Log every non-synth source in
-`out/<id>/licenses.json`.
+`pilots/<topic>/licenses.json`.
 
 ## Don'ts
 No copying a known song, melody or artist style by name. No loud music over speech to "add energy": energy comes from the

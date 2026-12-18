@@ -24,7 +24,6 @@ The API route (`pipeline.upload`) is NOT used: the user does not want Google Clo
   - Title: under 70 chars, 1-2 relevant emojis, main hook first; no clickbait the video does not deliver.
   - Description: hook line with emoji -> short explanation -> emoji-headed sections (e.g. key numbers as bullets) -> takeaway -> assumption -> sources (label, URL on its own line) -> voice/music credit -> 3-5 hashtags. Blank lines between sections. Plain text only (YouTube shows no rich formatting; no < >). Emojis support the text, at most one or two per line.
   - Then run `python -m pipeline.metadata pilots/<topic>` and point the user to `metadata.txt` for copy-paste (never ask them to copy from the JSON).
-- Metadata: title (under 70 chars, no clickbait that the video does not deliver), description with a one-line summary, sources, and `#Shorts`; 3-5 tags.
 - (API route, unused: `python -m pipeline.upload <mp4> <metadata.json>`; the browser route above is the standing method.)
 - Record the video id: `python -m pipeline.state mark <topic_id> uploaded <video_id>`.
 - If the API rejects or locks the video private because the project is unaudited, tell the user; do not retry in a loop.

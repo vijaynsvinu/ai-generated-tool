@@ -9,7 +9,7 @@ Rules (always):
 - STANDING: after every finished render, upload the candidate as PRIVATE to the Dreamloom channel (UCyZbC0A-XvK5r1UDBLuWfvw) through the user's Chrome (skill `shorts-publish`; no Google Cloud API). Do it without being asked, then report. Stop and ask if Chrome is not connected, the channel differs, the file is over 10 MB, or Google asks for any sign-in step.
 - Never claim a tool works until it has been run. Say what was and was not tested.
 - Keep Claude usage low: Claude does research/script/scene spec/QA; scripts in `pipeline/` do rendering, mixing, upload.
-- Read `docs/strategy.md` and `docs/licenses.md` before choosing assets.
+- Read `docs/guardrails.md` (policy, licences, disclosure) before choosing assets.
 
 Streamer incidents (category "Streamer incidents (animated)", skill `shorts-streamer-stories`): original animated dramatizations of documented public incidents of the streamers listed in `docs/streamers.json` (at most 12, chosen by the user); 2+ independent sources, no sensitive topics, no real footage/likeness/clips/licensed music, labelled "animated dramatization".
 
@@ -19,10 +19,10 @@ Automation (user wants "pick the idea, get the video"):
 - Claude is the only brain: ideas, research, script.json, scenes + sync specs (manim, plus anidoodle/huashu art scenes via skill `shorts-render-art`), sfx cues. Then ONE command does the rest:
   `. .venv/Scripts/activate && python -m pipeline.make pilots/<topic> --fps 60 --look enhanced` (voice+timestamps, timing, render, original music, captions, mix, QA).
 - Music is synthesised in code (`pipeline/music.py`), original, no download; record provenance via the music.json beside it.
-- Imported Drive style guides live in `.claude/skills/mythology-*` (only for Indian mythology reels; prompts, no tools).
+- Archived mythology style guides (prompts only, not skills) are in `docs/archive/style-library/`.
 - Output goes to `video_out/final/` (gitignored). Upload stays private and only after explicit approval.
-- Music/SFX skills (installed from skills.sh, reviewed): `.claude/skills/openverse-sfx` (Openverse CC0/CC-BY/PDM search+fetch; prefer CC0; credits.txt mandatory for CC-BY; budget ~200 searches/day) and `.claude/skills/earshot` (`earshot` CLI in .venv: make SFX/foley, no models). Music order of preference: CC0 from Openverse > pipeline/music.py synthesised. Log every track in `licenses.json`. `pipeline.final --music FILE` mixes a chosen track.
-- SOUND IS ALWAYS PART OF A SHORT (standing user request): run skill `shorts-sound-design` after scenes.json: real CC0 recordings first (`pipeline.sfxlib` via openverse-sfx; earshot bank only as fallback), deep surreal music (Cornfield-Chase-like style, never the track itself), `sfx_cues.json` tied to marks, `pipeline.sfx`, `pipeline.final --music`, `licenses.json`. `pipeline.make` refuses to run without `sfx_cues.json`.
+- Music order of preference: pipeline/music.py synthesised bed (varies per video) unless the user asks for a CC0 Openverse track. Log every track and effect in `licenses.json`. `pipeline.final --music FILE` mixes a chosen track.
+- SOUND IS ALWAYS PART OF A SHORT (standing user request): run skill `shorts-sound-design` after scenes.json. SFX default is the approved earshot bank (`pipeline.sfx`); real CC0 Openverse recordings (`pipeline.sfxlib`, `pipeline.sfx --real`) only when the user asks. Deep surreal music bed (never a named reference track), `sfx_cues.json` tied to marks, `pipeline.final --music`, `licenses.json`. `pipeline.make` refuses to run without `sfx_cues.json`.
 - Generated files are disposable: after approval keep only the final video (`python -m pipeline.clean pilots/<topic> --keep <final>.mp4 --yes`).
 - Every finished video ships with a title, description with sources (`metadata.json`) and a thumbnail; generate them without being asked.
 - Titles/descriptions: formatted with emojis (style in skill `shorts-publish`); deliver them as `metadata.txt` via `python -m pipeline.metadata`.

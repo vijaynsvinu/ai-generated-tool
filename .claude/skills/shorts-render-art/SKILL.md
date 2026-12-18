@@ -35,4 +35,4 @@ Run: `python -m pipeline.make pilots/<topic> --look enhanced`. A scene in `scene
 
 ## Other skills
 `dataviz` for chart form/colour decisions. `vox-director` needs the paid Atlas Cloud API - ask before any use.
-`mythology-*` only for mythology reels. Lemo-Opuscar NC assets are not allowed on a monetised channel.
+Mythology style notes are archived in `docs/archive/style-library/` (prompts only). Non-commercial assets are not allowed on a monetised channel (see `docs/guardrails.md`).

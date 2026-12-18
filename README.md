@@ -1,7 +1,7 @@
 # Faceless Shorts Studio
 
 Claude Code project for an automated, faceless, educational YouTube Shorts channel.
-Strategy and policy notes: `docs/strategy.md`. Licence notes: `docs/licenses.md`.
+Rules and licences: `CLAUDE.md` and `docs/guardrails.md`. Old strategy notes: `docs/archive/strategy.md`. Restructure plan (in progress): `RESTRUCTURE.md`.
 
 ## Setup (once, on your machine)
 
@@ -10,49 +10,49 @@ git clone <this repo> && cd faceless-shorts-studio
 bash scripts/setup.sh          # venv, Manim, and pulls the third-party skills into vendor/
 claude                         # start Claude Code in this folder
 ```
-Inside Claude Code run the four `/plugin ...` lines that `install_skills.sh` prints (Anidoodle and Lemo-Opuscar).
-You need `ffmpeg` (7+ if you will use Lemo), Python 3.11+, Node 20+.
+Inside Claude Code run the `/plugin ...` lines that `install_skills.sh` prints (Anidoodle).
+You need `ffmpeg`, Python 3.11+, Node 20+.
 
-## What is in the skills section
-
-`.claude/skills/` (committed, ours):
+## Skills (`.claude/skills/`, committed, ours)
 | Skill | Use it to |
 |---|---|
+| `shorts-studio` | the one-command flow: category -> idea -> finished video |
 | `shorts-research` | find and score topics, build the sourced fact table |
-| `shorts-script` | write the 45 s beat script |
+| `shorts-script` | write the beat script (length follows the content) |
 | `shorts-scenes` | map beats to renderers and timings |
 | `shorts-render-manim` | write/render 1080x1920 Manim scenes |
-| `shorts-qa` | fact, policy, copyright, audio/video gate |
-| `shorts-publish` | private upload + logging |
 | `shorts-render-art` | hand-drawn (Anidoodle) and animated-chart (huashu) scenes |
+| `shorts-visual-design` | hook, scene variety, 3D hero scenes, camera, emotion per beat |
 | `shorts-sound-design` | music bed, sound effects, levels, licence log |
+| `shorts-music` | planned score that follows the voice (optional, `--score arc`) |
+| `shorts-captions` | animated word-synced captions |
+| `shorts-review`, `shorts-review-audio`, `shorts-review-story` | the improve-and-retry review loop |
+| `shorts-qa` | fact, policy, copyright, audio/video gate |
+| `shorts-publish` | private upload through Chrome + logging |
+| `shorts-streamer-stories` | animated streamer-incident category |
 
-Third-party skills (linked from `vendor/`, not committed): `huashu-art-motion`, `vox-director` (paid API, off unless asked). Plugin installs: `anidoodle`, `lemo-opuscar` (heavy, use sparingly). `brag` is not used. Check `docs/licenses.md`: Lemo ships some non-commercial assets.
+Third-party, not committed: `huashu-art-motion` (linked from `vendor/` by `scripts/install_skills.sh`) and the `anidoodle` plugin. Licence notes: `docs/guardrails.md`.
 
 ## How to work with it
 
-Talk to Claude in plain language; each step maps to a skill.
+Easiest: `python -m pipeline.studio` (see "One command" below). Step by step, each step maps to a skill:
 
-1. **Fill the queue**: "Use shorts-research to find 10 topics for visual science Shorts and rank them."
-2. **Pick one**: "Take topic 3. Build the fact table and try to refute it."
-3. **Script**: "Use shorts-script. Show me the script before anything else." You approve or edit.
-4. **Voice**: generate narration with your chosen TTS and save `voice.wav` and `words.json` (word timestamps). Not wired yet: pick a TTS and ask Claude to add `pipeline/voice.py`.
-5. **Scenes + render**: "Use shorts-scenes, then render each scene." Claude runs Manim / Anidoodle / Huashu per scene into `out/<id>/clips/`.
-6. **Compose**: `python -m pipeline.compose spec.json` (clips, voice, music, captions to `final.mp4`).
-7. **QA**: "Run shorts-qa on out/<id>/final.mp4." Fix anything it flags.
-8. **Publish (private)**: "Use shorts-publish." Review it in YouTube Studio, then make it public yourself.
-9. **Weekly**: "Pull last week's analytics and update docs/learnings.md, then adjust the topic scoring."
+1. **Research**: "Use shorts-research to find 10 topics and rank them", then build the fact table (`pilots/<topic>/research.json`, `facts.py`).
+2. **Script**: "Use shorts-script." You approve or edit `script.json`.
+3. **Scenes**: "Use shorts-scenes" (and `shorts-render-art` for art scenes) writes `scenes.json`; `shorts-sound-design` writes `sfx_cues.json`.
+4. **Build**: `. .venv/Scripts/activate && python -m pipeline.make pilots/<topic> --fps 60 --look enhanced` does voice + word timestamps (Piper or Kokoro + Whisper), timing, render, music, captions, mix and QA. The video lands in `video_out/final/`.
+5. **QA / review**: `shorts-qa`, and the review loop below.
+6. **Publish (private)**: `shorts-publish` uploads as Private to the Dreamloom channel; making it public is your decision per video.
 
-Review every one of the first ~30 videos by hand. The point is original insight and visible variety, not volume (see strategy doc, inauthentic-content section).
+Review the first ~30 videos by hand. The point is original insight and visible variety, not volume (see `docs/guardrails.md`, inauthentic-content section).
 
-## Pilot
+## Pilots
 
-`pilots/paper42/` holds the "fold paper 42 times" Short: facts, script, scene map, Manim scenes. `pytest -q tests` checks that the numbers in the script match `facts.py` and that compose/QA work on synthetic clips.
+`pilots/paper42/` is the "fold paper 42 times" Short; `pilots/the_date_computers_break_19/` is a later one. `python -m pytest -q tests` checks the facts, compose/QA/voice logic and the studio flow (57 tests at the last run; they do not render video or call YouTube).
 
 ## Status (honest)
 
-Tested: pilot facts, `pipeline/compose.py`, `pipeline/qa.py` (synthetic clips). NOT tested: Manim scenes, Anidoodle/Huashu renders, `upload.py`, plugin install commands, TTS (not chosen yet). YouTube API: unaudited projects may be locked private and have quota limits.
-
+Run end to end on real topics: voice, render, mix, QA, Chrome upload (Date Computers, private). Not yet heard or proven: the one-steady-speed voice fix and word emphasis (unit-tested only), the QA-only recheck after a repair, `pipeline.upload` (API route, unused). The visual-type restructure is a plan, see `RESTRUCTURE.md`.
 
 ## Music (shorts-music)
 `python -m pipeline.music_plan pilots/<topic>` -> approve the cue table -> `python -m pipeline.music_arc pilots/<topic>` -> `python -m pipeline.music_check pilots/<topic>` -> listen to the final mix. `pipeline.make` keeps the approved surreal bed by default; `--score arc` runs this planned score instead. Measured, not heard: a person must listen.

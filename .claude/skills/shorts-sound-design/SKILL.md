@@ -1,6 +1,6 @@
 ---
 name: shorts-sound-design
-description: Music bed and sound effects for every faceless Short - decides which real sound goes where, when and why from the scene marks, sources real CC0 recordings (Openverse via pipeline.sfxlib, openverse-sfx skill), falls back to the earshot bank, builds the cue track and mixes it under the voice with ducking, loudness and a licence log. Use for EVERY Short after scenes.json exists and before the final mix; also whenever the user mentions music, sound effects, SFX, foley, whoosh, riser, impact, soundtrack or "the video feels silent". The user has asked for this once and must never have to ask again.
+description: Music bed and sound effects for every faceless Short - decides which real sound goes where, when and why from the scene marks, sources real CC0 recordings (Openverse via pipeline.sfxlib), falls back to the earshot bank, builds the cue track and mixes it under the voice with ducking, loudness and a licence log. Use for EVERY Short after scenes.json exists and before the final mix; also whenever the user mentions music, sound effects, SFX, foley, whoosh, riser, impact, soundtrack or "the video feels silent". The user has asked for this once and must never have to ask again.
 ---
 
 # shorts-sound-design
@@ -44,12 +44,11 @@ which after the mix's ~-7 dB bed fader and ducking made them inaudible. After mi
 render the mix with and without the bed and compare residual RMS (bed should sit ~9-12 dB under the voice,
 `20*log10(rms_bed_residual/rms_voice)` between about -14 and -8 dB). Report that number.
 
-## Skills used and for what
-| skill | use it for |
-|---|---|
-| `openverse-sfx` | search/fetch policy, CC0/CC-BY filter, `credits.txt`, ~200 searches/day (search a kind once), `-3 dBTP` SFX / `-20 LUFS` bed normalisation rules, `verify_mix.py` |
-| `real-sound` | principles: sound only where something on screen happens; one material palette; music drop on the hero reveal; no sound for cursor/scroll/hard cuts; real recordings only; licence audit + credits; ~5 effects per 10 s ceiling. Its full multi-agent pipeline is for premium films - for Shorts apply its rules via the lite flow below |
-| `earshot` | `earshot sfx list/render` (fallback bank). Listening tools (`realness`, `timeline`, `critique`) need ~2 GB of models + torch: NOT installed. Do not claim earshot listened to anything unless `earshot doctor` shows the models loaded |
+## Rules carried over from the retired sound skills (their folders are in `_to_delete/`)
+- **Openverse search/fetch** (`pipeline.sfxlib`): CC0 / PDM first; CC-BY only with a line in `credits.txt`; never NC/ND/SA; budget about 200 searches a day, so search a kind once and cache it. Normalise: SFX one-shots peak -3 dBFS, bed -18 LUFS (see LEVEL RULE).
+- **Where sound goes:** only where something on screen happens; one material palette per video; the music drop lands on the hero reveal; no sound for cursor, scroll or hard cuts; about 5 effects per 10 s at most.
+- **earshot (CLI in `.venv`):** only `earshot sfx list` / `earshot sfx render` (the default bank). Its listening tools (`realness`, `timeline`, `critique`) need about 2 GB of models + torch and are NOT installed: never claim earshot listened to anything unless `earshot doctor` shows the models loaded.
+- The multi-agent premium-film pipeline of the old `real-sound` skill is not for Shorts.
 
 ## More effects (standing user request)
 Aim for 3-5 effects per 10 s: one at EVERY scene change (whoosh or tick), one on every number or label that appears, build-ups and hits on the payoff, a soft ambience-style tick on each reveal. Keep weights <= 0.5 and under the voice. `pipeline.review` measures density and lists scene cuts with no sound.

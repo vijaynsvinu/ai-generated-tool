@@ -23,6 +23,7 @@ models/
 assets/sfx_library/
 renderers/anidoodle/
 node_modules/
+video_out
 
 # generated copy-paste sheet (python -m pipeline.metadata), logs, local settings
 pilots/*/metadata.txt
