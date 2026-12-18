@@ -11,23 +11,17 @@ clone() { # name repo
 }
 
 # Repos whose root IS the skill (SKILL.md at top level)
-for pair in "huashu-art-motion alchaincyf/huashu-art-motion" "vox-director alisa0808/vox-director"; do
+for pair in "huashu-art-motion alchaincyf/huashu-art-motion"; do
   set -- $pair; clone "$1" "$2"
   ln -sfn "../../vendor/$1" ".claude/skills/$1"
 done
-# Optional, off by default:
-#   Brag is for launch videos of software projects, not educational Shorts.
-#   clone brag latent-spaces/brag && ln -sfn ../../vendor/brag/skills/brag-slim .claude/skills/brag-slim
 
 # Repos that ship as Claude Code plugins (use their own installer)
 clone anidoodle alexgreensh/anidoodle
-clone lemo-opuscar lemomo-ai/lemo-opuscar
 cat <<'MSG'
 
-Now run these INSIDE Claude Code (once) for the plugin-style skills:
+Now run these INSIDE Claude Code (once) for the plugin-style skill:
   /plugin marketplace add alexgreensh/anidoodle
   /plugin install anidoodle@alexgreensh-anidoodle
-  /plugin marketplace add lemomo-ai/lemo-opuscar
-  /plugin install lemo-opuscar@lemolab
-(Verify the exact names with /plugin if either command is rejected.)
+(Verify the exact names with /plugin if a command is rejected.)
 MSG
