@@ -1,5 +1,5 @@
 """Render one scene of a pilot (renderer: manim | anidoodle | huashu) with its params from scenes.json.
-Every renderer ends in <pilot>/video_out/clips/<id>.mp4 (pipeline/clips.py). --look enhanced applies a scene's "enhanced" override.
+Every renderer ends in <pilot>/video_out/clips/<id>.mp4 (pipeline/clips.py).
 
     python -m pipeline.render_scene topics/paper42 s3 [--stills] [-q l]
 
@@ -28,13 +28,11 @@ def main():
     ap.add_argument("--fps", type=int, default=30, help="frames per second (60 = smoother). Output gets a _<fps>fps suffix when not 30")
     ap.add_argument("--stills", action="store_true")
     ap.add_argument("--stills-only", action="store_true", help="skip rendering; cut stills from the existing mp4")
-    ap.add_argument("--look", default="classic", choices=["classic", "enhanced"])
     ap.add_argument("--media-dir", default="video_out", help="manim media folder, relative to the pilot (parallel renders give each scene its own)")
     a = ap.parse_args()
     pilot = Path(a.pilot).resolve()
     scenes = json.loads((pilot / "scenes.json").read_text(encoding="utf-8"))
     s = next(x for x in scenes if x["id"] == a.scene_id)
-    if a.look == "enhanced": s = {**s, **s.get("enhanced", {})}
     if s["renderer"] != "manim":
         if s["renderer"] == "anidoodle": from pipeline.render_anidoodle import render; src = render(s, s["film"], a.fps, pilot)
         elif s["renderer"] == "huashu": from pipeline.render_huashu import render; src = render(s, pilot, s["spec"], a.fps)

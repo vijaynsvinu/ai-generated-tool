@@ -58,6 +58,9 @@ def test_script_check_rejects_unsourced_claims_and_wrong_length(pilot):
 
 
 def test_scene_and_sound_checks_pass_on_the_pilot_and_catch_bad_marks(pilot):
+    sc = json.loads((pilot / "scenes.json").read_text(encoding="utf-8"))          # paper42 now names anidoodle hooks itself; studio-made videos are manim-only
+    with pytest.raises(studio.StageError, match="renderer .manim."): studio.check_scenes(pilot, "paper42")
+    (pilot / "scenes.json").write_text(json.dumps([{**x, "renderer": "manim"} for x in sc]), encoding="utf-8")
     studio.check_scenes(pilot, "paper42")
     cues = json.loads((pilot / "sfx_cues.json").read_text(encoding="utf-8"))
     with pytest.raises(studio.StageError, match="opening"): studio.check_sound(pilot, "paper42")       # paper42 predates the opening-sound rule

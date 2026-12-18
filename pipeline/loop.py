@@ -155,7 +155,7 @@ def run_stages(pilot, stages, state, out):
     ids = [st.split(":")[1] for st in stages if st.startswith("render:")]
     if ids:
         from pipeline import parallel
-        parallel.render_scenes(p, [x for x in read(p / "scenes.json") if x["id"] in ids], s["fps"], s["look"])
+        parallel.render_scenes(p, [x for x in read(p / "scenes.json") if x["id"] in ids], s["fps"])
     if "sfx" in stages: sh("pipeline.sfx", str(p))
     if "music_style" in stages:
         dur = read(p / "words.json")["duration"]
@@ -186,7 +186,7 @@ def table(state):
     return "\n".join(lines)
 
 
-def step(pilot, video=None, fps=60, look="enhanced", caption_style="bold", gemini=False, max_rounds=MAX_ROUNDS):
+def step(pilot, video=None, fps=60, caption_style="bold", gemini=False, max_rounds=MAX_ROUNDS):
     p = pathlib.Path(pilot); rv = p / "video_out" / "review"; sf = rv / "state.json"
     progress.to_file(p / "video_out" / "progress.log")
     state = read(sf)
@@ -194,7 +194,7 @@ def step(pilot, video=None, fps=60, look="enhanced", caption_style="bold", gemin
         if not video: raise SystemExit("first run: pass --video <rendered mp4>")
         rv.mkdir(parents=True, exist_ok=True)
         score = "arc" if (p / "video_out" / "audio" / "music_plan.json").exists() else "bed"
-        state = {"settings": {"fps": fps, "look": look, "caption_style": caption_style, "score": score}, "max_rounds": max_rounds, "rounds": [], "current": 1, "done": None}
+        state = {"settings": {"fps": fps, "caption_style": caption_style, "score": score}, "max_rounds": max_rounds, "rounds": [], "current": 1, "done": None}
         review.measure(p, video, 1, caption_style, state["settings"]); write(sf, state)
         log(p, f"\n## Round 1\nBaseline: {video}")
         print(f"AWAITING FRAME REVIEW: read round_1 frames, write {review.round_dir(p, 1) / 'judged.json'}, then run again."); return state
@@ -249,12 +249,11 @@ def step(pilot, video=None, fps=60, look="enhanced", caption_style="bold", gemin
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("pilot"); ap.add_argument("--video"); ap.add_argument("--fps", type=int, default=60)
-    ap.add_argument("--look", default="enhanced", choices=["classic", "enhanced"])
     ap.add_argument("--caption-style", default="bold", choices=["bold", "pill", "editorial"])
     ap.add_argument("--max-rounds", type=int, default=MAX_ROUNDS, help="most review rounds before it stops (first run only; default 4)")
     ap.add_argument("--gemini", action="store_true", help="second opinion from Gemini: SENDS THE VIDEO TO GOOGLE; needs GEMINI_API_KEY")
     a = ap.parse_args()
-    step(a.pilot, a.video, a.fps, a.look, a.caption_style, a.gemini, a.max_rounds)
+    step(a.pilot, a.video, a.fps, a.caption_style, a.gemini, a.max_rounds)
 
 if __name__ == "__main__":
     main()

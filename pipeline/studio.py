@@ -410,7 +410,7 @@ def claude_stage(name, pilot, pid, idea, done, validate, cost, ask=claude_cli.as
 def render_stage(pilot, pid, idea, done, fps, cost, ask=claude_cli.ask, mode="cli", jobs=None):
     name = f"{pid}_v1.mp4"
     for attempt in (1, 2, 3):
-        rc, tail = run_cmd(py("pipeline.make", str(pilot), "--fps", str(fps), "--look", "enhanced", "--skip-voice", "--name", name, *(["--jobs", str(jobs)] if jobs else [])), f"render + mix ({name})")
+        rc, tail = run_cmd(py("pipeline.make", str(pilot), "--fps", str(fps), "--skip-voice", "--name", name, *(["--jobs", str(jobs)] if jobs else [])), f"render + mix ({name})")
         if rc == 0: return pilot / "video_out" / "final" / name
         task = (ctx(pid, idea, done) + f"TASK: `python -m pipeline.make topics/{pid}` failed. Last output:\n{tail}\n\nFix the cause in topics/{pid}/ "
                 f"(manim_scenes.py, scenes.json params, sfx_cues.json). Do not edit pipeline/ or other topics. Keep the layout rules and facts.py numbers.")
@@ -445,7 +445,7 @@ def judge_prompt(pid, pilot, n):
 
 
 def review_stage(pilot, pid, video, iterations, fps, cost, ask=claude_cli.ask, mode="cli"):
-    st = loop.step(pilot, video, fps=fps, look="enhanced", caption_style="bold", max_rounds=iterations + 1)
+    st = loop.step(pilot, video, fps=fps, caption_style="bold", max_rounds=iterations + 1)
     while not st["done"]:
         n = st["current"]; judged = review.round_dir(pilot, n) / "judged.json"
         if mode == "claude-code":
@@ -454,7 +454,7 @@ def review_stage(pilot, pid, video, iterations, fps, cost, ask=claude_cli.ask, m
             say(f"=== review round {n}: Claude is scoring the frames ===")
             cost[0] += ask(judge_prompt(pid, pilot, n), tools=WRITE, label=f"frame review round {n}", timeout=1800)["cost"]
             if not judged.exists(): raise StageError(f"Claude did not write round_{n}/judged.json")
-        st = loop.step(pilot, fps=fps, look="enhanced", caption_style="bold", max_rounds=iterations + 1)
+        st = loop.step(pilot, fps=fps, caption_style="bold", max_rounds=iterations + 1)
     return st
 
 

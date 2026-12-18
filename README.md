@@ -40,7 +40,7 @@ Easiest: `python -m pipeline.studio` (see "One command" below). Step by step, ea
 1. **Research**: "Use shorts-research to find 10 topics and rank them", then build the fact table (`topics/<topic>/research.json`, `facts.py`).
 2. **Script**: "Use shorts-script." You approve or edit `script.json`.
 3. **Scenes**: "Use shorts-scenes" (and `shorts-render-art` for art scenes) writes `scenes.json`; `shorts-sound-design` writes `sfx_cues.json`.
-4. **Build**: `. .venv/Scripts/activate && python -m pipeline.make topics/<topic> --fps 60 --look enhanced` does voice + word timestamps (Piper or Kokoro + Whisper), timing, render, music, captions, mix and QA. The video lands in `video_out/final/`.
+4. **Build**: `. .venv/Scripts/activate && python -m pipeline.make topics/<topic> --fps 60` does voice + word timestamps (Piper or Kokoro + Whisper), timing, render, music, captions, mix and QA. The video lands in `video_out/final/`.
 5. **QA / review**: `shorts-qa`, and the review loop below.
 6. **Publish (private)**: `shorts-publish` uploads as Private to the Dreamloom channel; making it public is your decision per video.
 

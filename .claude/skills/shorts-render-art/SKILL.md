@@ -4,10 +4,10 @@ description: Render the hand-drawn (Anidoodle) and animated-chart / kinetic-type
 ---
 # Art renderers (wired into pipeline.make)
 
-Run: `python -m pipeline.make topics/<topic> --look enhanced`. A scene in `scenes.json` may carry
-`"enhanced": {"renderer": "anidoodle", "film": "name"}` (classic look keeps the Manim version). Every renderer ends in
+Run: `python -m pipeline.make topics/<topic>`. Each scene in `scenes.json` names its own renderer
+(`"renderer": "anidoodle", "film": "name"`; there is no classic/enhanced switch any more). Every renderer ends in
 `video_out/clips/<id>.mp4` with exactly round(duration*fps) frames (`pipeline/clips.py`). Test one scene:
-`python -m pipeline.render_scene topics/<topic> <id> --fps 60 --look enhanced`, then LOOK at frames before shipping.
+`python -m pipeline.render_scene topics/<topic> <id> --fps 60`, then LOOK at frames before shipping.
 
 ## Anidoodle (hooks, metaphors, payoffs)  -  read the `anidoodle:anidoodle` skill for craft rules
 - Sources: `renderers/anidoodle_films/<film>.ts` (committed) export a `Film` with the same name; `paperKit.ts` has the

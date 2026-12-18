@@ -15,7 +15,7 @@ def pilot(tmp_path):
 
 
 def state():
-    return {"settings": {"fps": 60, "look": "classic", "caption_style": "bold", "score": "bed"}, "rounds": []}
+    return {"settings": {"fps": 60, "caption_style": "bold", "score": "bed"}, "rounds": []}
 
 
 def test_numbers_and_digits_count_as_the_same_words():

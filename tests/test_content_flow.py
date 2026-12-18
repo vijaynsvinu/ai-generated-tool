@@ -135,7 +135,7 @@ def test_scenes_render_side_by_side_in_their_own_media_folders_and_all_failures_
         return subprocess.CompletedProcess(cmd, 1 if bad else 0, "", "Traceback\nboom " + cmd[cmd.index("pipeline.render_scene") + 2] if bad else "")
     monkeypatch.setattr(parallel.subprocess, "run", fake_run)
     scenes = [{"id": f"s{i}", "renderer": "manim", "duration": 3.0, "params": {"scene": "X"}} for i in range(1, 6)] + [{"id": "s6", "renderer": "huashu", "duration": 3.0, "params": {}}]
-    with pytest.raises(SystemExit) as e: parallel.render_scenes(tmp_path, scenes, 30, "enhanced", jobs=3)
+    with pytest.raises(SystemExit) as e: parallel.render_scenes(tmp_path, scenes, 30, jobs=3)
     msg = str(e.value); assert "s2" in msg and "s4" in msg and "s1" not in msg
     assert len(calls) == 6 and all("--media-dir" in c for c in calls if "s6" not in c) and all("--media-dir" not in c for c in calls if c[c.index("pipeline.render_scene") + 2] == "s6")
 
@@ -163,7 +163,7 @@ def test_reused_music_is_flagged_with_a_fix_and_loop_applies_it_unless_locked(tm
     p = tmp_path / "topics" / "b"; m = {}
     found = review.music_reuse(p, m)
     assert found[0]["severity"] == "major" and found[0]["fix"]["op"] == "music_style" and m["music_style"]["same_as"] == ["a"]
-    state_ = {"settings": {"fps": 30, "look": "enhanced", "caption_style": "bold", "score": "bed"}}
+    state_ = {"settings": {"fps": 30, "caption_style": "bold", "score": "bed"}}
     stages, said = loop.apply_fix(p, found[0]["fix"], state_)
     assert stages == ["music_style", "final"] and state_["settings"]["music_style"] == found[0]["fix"]["style"]
     (p / "approved.json").write_text(json.dumps({"locked": ["music"]}))

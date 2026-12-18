@@ -1,7 +1,7 @@
 [
  {
   "id": "s1",
-  "renderer": "manim",
+  "renderer": "anidoodle",
   "beats": [
    "b1"
   ],
@@ -40,10 +40,7 @@
   "end": 4.76,
   "duration": 4.76,
   "overlay": false,
-  "enhanced": {
-   "renderer": "anidoodle",
-   "film": "paperFold"
-  }
+  "film": "paperFold"
  },
  {
   "id": "s2",
@@ -333,7 +330,7 @@
  },
  {
   "id": "s7",
-  "renderer": "manim",
+  "renderer": "anidoodle",
   "beats": [
    "b10"
   ],
@@ -365,9 +362,6 @@
   "end": 40.484,
   "duration": 2.943,
   "overlay": false,
-  "enhanced": {
-   "renderer": "anidoodle",
-   "film": "paperBoom"
-  }
+  "film": "paperBoom"
  }
 ]

@@ -13,11 +13,11 @@ Rules (always):
 
 Streamer incidents (category "Streamer incidents (animated)", skill `shorts-streamer-stories`): original animated dramatizations of documented public incidents of the streamers listed in `docs/streamers.json` (at most 12, chosen by the user); 2+ independent sources, no sensitive topics, no real footage/likeness/clips/licensed music, labelled "animated dramatization".
 
-Flow: shorts-research -> shorts-script -> (voice + timestamps) -> shorts-scenes (art scenes: shorts-render-art) -> shorts-sound-design -> pipeline.make --look enhanced -> shorts-qa -> shorts-publish.
+Flow: shorts-research -> shorts-script -> (voice + timestamps) -> shorts-scenes (art scenes: shorts-render-art) -> shorts-sound-design -> pipeline.make -> shorts-qa -> shorts-publish.
 
 Automation (user wants "pick the idea, get the video"):
 - Claude is the only brain: ideas, research, script.json, scenes + sync specs (manim, plus anidoodle/huashu art scenes via skill `shorts-render-art`), sfx cues. Then ONE command does the rest:
-  `. .venv/Scripts/activate && python -m pipeline.make topics/<topic> --fps 60 --look enhanced` (voice+timestamps, timing, render, original music, captions, mix, QA).
+  `. .venv/Scripts/activate && python -m pipeline.make topics/<topic> --fps 60` (voice+timestamps, timing, render, original music, captions, mix, QA).
 - Music is synthesised in code (`pipeline/music.py`), original, no download; record provenance via the music.json beside it.
 - Archived mythology style guides (prompts only, not skills) are in `docs/archive/style-library/`.
 - Output goes to `video_out/final/` (gitignored). Upload stays private and only after explicit approval.

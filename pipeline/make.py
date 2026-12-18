@@ -1,6 +1,6 @@
 """One command: everything after the script + scene spec exist.
    python -m pipeline.make topics/<topic> [--fps 60] [--score bed|arc] [--mood surreal] [--skip-voice] [--name final.mp4]
-Steps (sound design = skill shorts-sound-design; sfx_cues.json must exist): voice+word timestamps -> scene timings -> render every scene (manim / anidoodle / huashu; --look enhanced) -> music -> captions+mix -> QA.
+Steps (sound design = skill shorts-sound-design; sfx_cues.json must exist): voice+word timestamps -> scene timings -> render every scene (manim / anidoodle / huashu) -> music -> captions+mix -> QA.
 --score bed (default) is the approved surreal bed; --score arc is the planned energetic score of the shorts-music skill, measured by music_check.
 Not automated (done by Claude beforehand): research, script.json, writing the topic's manim scenes + sync specs."""
 import argparse, json, pathlib, subprocess, sys, time, zlib
@@ -20,12 +20,12 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("pilot"); ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--mood", default="auto", help="music style: auto (the script's music.style, else rotates so videos do not share a bed) or one of pipeline.music.STYLES"); ap.add_argument("--skip-voice", action="store_true")
     ap.add_argument("--score", default="bed", choices=["bed", "arc"])
-    ap.add_argument("--jobs", type=int, default=None, help="scenes rendered at the same time (default: CPU cores minus 2, at most 6)"); ap.add_argument("--name", default="final.mp4"); ap.add_argument("--music-file", default=None); ap.add_argument("--caption-style", default="bold", choices=["bold", "pill", "editorial"]); ap.add_argument("--look", default="classic", choices=["classic", "enhanced"]); a = ap.parse_args()
+    ap.add_argument("--jobs", type=int, default=None, help="scenes rendered at the same time (default: CPU cores minus 2, at most 6)"); ap.add_argument("--name", default="final.mp4"); ap.add_argument("--music-file", default=None); ap.add_argument("--caption-style", default="bold", choices=["bold", "pill", "editorial"]); a = ap.parse_args()
     p = pathlib.Path(a.pilot); vo = p / "video_out"; progress.to_file(vo / "progress.log")
     if not a.skip_voice: sh("pipeline.voice", str(p / "script.json"))
     sh("pipeline.timing", str(p))
     scenes = json.loads((p / "scenes.json").read_text(encoding="utf-8"))
-    parallel.render_scenes(p, scenes, a.fps, a.look, a.jobs)      # scenes are independent: several render at once; final.py joins them in script order
+    parallel.render_scenes(p, scenes, a.fps, a.jobs)      # scenes are independent: several render at once; final.py joins them in script order
     dur = json.loads((p / "words.json").read_text(encoding="utf-8"))["duration"]
     arc = a.score == "arc" and not a.music_file
     if arc:      # energetic score planned from this video's own timings
