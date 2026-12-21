@@ -19,8 +19,9 @@ Why this exists: the first earths video was the same flat orange disc on navy fo
 - Fill the frame: subject at least half the visible area above y=1270; no large empty background with a small object.
 - Colour: one palette per video with one accent colour for the key subject. No blue-purple gradients or neon-on-dark "AI" look (huashu rule).
 
-## 3. 3D hero scene (use when the topic is size, distance, scale, space, objects, machines)
-- Every video gets at least one scene whose renderer is a lit 3D scene (anidoodle three.js path, see `visual-doodle-sketch` section 3D): the hook or the payoff, whichever shows scale or depth.
+## 3. 3D hero scene (ONLY when a 3D type is `ready`; topics about size, distance, scale, space, objects, machines)
+- This section applies only when `docs/visual-types.md` marks a 3D type (three-scene, depth-parallax, 3d-comparison) `ready` AND brief.json chose it. Today none is ready, so no video has to contain a 3D scene, and the renderer is never changed away from the brief's `visual_type`/`accent_type`.
+- Then give the video one lit 3D scene: the hook or the payoff, whichever shows scale or depth.
 - A "how big / how far" topic should be a CAMERA PULL-BACK through real depth (template: `renderers/anidoodle_films/sizeLadder3d.ts`), not flat circles beside each other.
 - Keep one medium per scene; do not paste a 3D object onto a 2D drawn background. Manim scenes remain right for graphs and equations.
 
@@ -41,4 +42,4 @@ Designed by `python -m pipeline.thumbnail topics/<topic> --video <mp4>` (runs in
 `python -m pipeline.abtest log` runs automatically; after a few days enter Studio's "average percentage viewed" with `python -m pipeline.abtest stats <topic> --retention N --views N`; `python -m pipeline.abtest report` compares hook, voice, music and 3D choices once 6 videos have numbers. Between videos change ONE thing so the comparison means something.
 
 ## 7. Checks before render
-List the beats with: emotion, composition, renderer, camera move. If two neighbours share composition or the video has no 3D scene, change it before rendering.
+List the beats with: emotion, composition, renderer, camera move. If two neighbours share composition (or a `ready` 3D type was chosen and no scene uses it), change it before rendering.

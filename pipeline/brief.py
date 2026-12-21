@@ -37,15 +37,16 @@ def _save(topic, d):
     _path(topic).write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def init(topic, category, hook_type, duration_s):
+def init(topic, category, hook_type, duration_s=None):
     topic = pathlib.Path(topic); tid = topic.name
     if not category.strip(): raise BriefError("category is empty")
     if hook_type not in HOOK_TYPES: raise BriefError(f"hook_type must be one of {HOOK_TYPES}")
-    if not (1 <= duration_s <= 180): raise BriefError("duration_s must be 1-180 (hard platform cap 3 min)")
+    if duration_s is not None and not (1 <= duration_s <= 180): raise BriefError("duration_s must be 1-180 (hard platform cap 3 min)")
     used = [r["hook_type"] for r in state.recent(HOOK_MEMORY) if r["hook_type"] and r["topic_id"] != tid]
     if hook_type in used: raise BriefError(f"hook_type '{hook_type}' was used in the last {HOOK_MEMORY} videos; pick one of {[h for h in HOOK_TYPES if h not in used]}")
     topic.mkdir(parents=True, exist_ok=True)
-    d = {**load(topic), "topic_id": tid, "category": category.strip(), "hook_type": hook_type, "duration_s": duration_s}
+    d = {**load(topic), "topic_id": tid, "category": category.strip(), "hook_type": hook_type}
+    if duration_s is not None: d["duration_s"] = duration_s
     _save(topic, d); state.set_brief(tid, category=d["category"], hook_type=hook_type)
     return d
 
@@ -82,10 +83,18 @@ def select(topic, visual_type, look, rationale, runner_up, accent_type=None, cho
 
 
 def check(topic):
+    """The stored choice must be complete AND still legal: a ready type the rotation rule allowed, a real rationale."""
     d = load(topic)
-    need = ("topic_id", "category", "hook_type", "duration_s", "visual_type", "look", "visual_rationale", "runner_up", "chosen_by")
+    need = ("topic_id", "category", "hook_type", "visual_type", "look", "visual_rationale", "runner_up", "chosen_by")
     missing = [k for k in need if not d.get(k)]
     if missing: raise BriefError(f"brief.json incomplete, missing: {missing}")
+    ready = state.ready_types(); tid = pathlib.Path(topic).name
+    ok, blocked, _ = state.allowed_types(as_of=tid)                     # rotation against the videos made before this one
+    if d["visual_type"] not in ready: raise BriefError(f"visual_type '{d['visual_type']}' is not allowed: it is not status 'ready' in docs/visual-types.md")
+    if d["visual_type"] not in ok: raise BriefError(f"visual_type '{d['visual_type']}' is not allowed: blocked by rotation {blocked}")
+    a = d.get("accent_type")
+    if a and (a == d["visual_type"] or a not in ready): raise BriefError("accent_type must be a ready type different from visual_type")
+    if len(d["visual_rationale"].split()) < 8: raise BriefError("visual_rationale: at least 8 words, from the beats' visual_need")
     return d
 
 

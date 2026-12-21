@@ -13,8 +13,9 @@
     python -m pipeline.studio --save-ideas F.json --category NAME      # claude-code: validate + number the ideas Claude wrote
     python -m pipeline.studio --pick 4 --iterations 5                  # claude-code: start idea 4 from .studio/ideas.json
 
-Flow: categories (Claude: trends + what we already made) -> 10 ideas -> iterations -> research -> script -> voice ->
-scenes -> sound -> render+mix -> review loop (Claude scores the frames) -> metadata + thumbnail -> private-ready candidate.
+Flow: categories (Claude: trends + what we already made) -> 10 ideas -> iterations -> research -> script -> visual_select
+(the visual type, from `pipeline.state allowed-types`, written to brief.json) -> voice -> scenes (only that type's renderer,
+plus at most one accent) -> sound -> render+mix -> review loop (Claude scores the frames) -> metadata + thumbnail -> private-ready candidate.
 Never uploads. Ends at "ready for human review", not "approved". Everything is logged live and to <pilot>/video_out/progress.log.
 "Iterations" = improvement passes of the review loop (review -> fix -> re-check); the loop may stop earlier when the video passes.
 """
@@ -27,10 +28,11 @@ from pipeline.progress import say
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ITERATIONS = (1, 5, 10, 15)
-STAGES = ("research", "script", "voice", "scenes", "sound", "render", "review", "publish_kit")
+STAGES = ("research", "script", "visual_select", "voice", "scenes", "sound", "render", "review", "publish_kit")
 LIGHT_MODEL = os.environ.get("STUDIO_LIGHT_MODEL", "sonnet")     # categories, ideas and metadata do not need the strongest model (set STUDIO_LIGHT_MODEL=default to skip)
 CACHE_DAYS = 7                                                   # categories are cached this long: no web research on every run
 GEMS = 5                                                       # of the 10 ideas, this many are "unknown gems" (the rest trending); override with {"gems": N} in .studio/prefs.json
+PRIMARY_SHARE = 0.6        # with an accent type, the primary visual type still covers at least this share of the runtime
 MAX_NARRATION_S = 170                                            # YouTube Shorts can be up to 3 minutes; this leaves room for the closing silence
 HANDOFF_EXIT = 10                                                # claude-code mode: "a thinking step is waiting for the Claude Code session"
 
@@ -276,17 +278,52 @@ def check_script(pilot, pid):
         if "UNIQUE" not in str(e): raise
 
 
+def check_visual_select(pilot, pid):
+    """Claude only proposes (visual_choice.json); pipeline.brief applies and re-checks the choice, so the rules are enforced by code."""
+    c = read_json(pilot / "visual_choice.json", "visual_choice.json")
+    if not isinstance(c, dict): raise StageError("visual_choice.json must be one JSON object")
+    text = lambda k: str(c.get(k) or "").strip()
+    try:
+        if not brief_mod.load(pilot).get("hook_type"):                  # stage 1 was not written by shorts-brief: write it now
+            idea = catalog.read(pilot / "idea.json") or {}
+            brief_mod.init(pilot, idea.get("category") or "unspecified", text("hook_type"))
+        brief_mod.select(pilot, text("visual_type"), text("look"), text("rationale"), text("runner_up"), text("accent_type") or None, text("chosen_by") or "claude")
+        brief_mod.check(pilot)
+    except brief_mod.BriefError as e:
+        raise StageError(f"pipeline.brief refused the choice: {e}")
+
+
+def scene_types(pilot):
+    """-> (primary, accent) from brief.json; topics without a brief are manim-only, as before."""
+    b = brief_mod.load(pilot)
+    return b.get("visual_type") or "data-motion", b.get("accent_type")
+
+
 def check_scenes(pilot, pid):
     from pipeline import timing
     sc = read_json(pilot / "scenes.json", "scenes.json")
-    if not (pilot / "manim_scenes.py").exists(): raise StageError("manim_scenes.py missing")
-    src = (pilot / "manim_scenes.py").read_text(encoding="utf-8")
+    primary, accent = scene_types(pilot)
+    allowed = {primary, accent} - {None}
     for s in sc:
-        if canonical_renderer(s.get("renderer")) != "data-motion": raise StageError(f"{s.get('id')}: use renderer 'manim' for generated videos")
-        if f"class {s['params'].get('scene')}" not in src: raise StageError(f"{s['id']}: class {s['params'].get('scene')} not in manim_scenes.py")
+        kind = canonical_renderer(s.get("renderer"))
+        if kind not in allowed:
+            want = "use renderer 'manim'" if allowed == {"data-motion"} else f"use only renderer {sorted(allowed)}"
+            raise StageError(f"{s.get('id')}: {want} (brief.json: visual_type {primary}, accent_type {accent})")
+        if kind == "data-motion":
+            if not (pilot / "manim_scenes.py").exists(): raise StageError("manim_scenes.py missing")
+            if f"class {s['params'].get('scene')}" not in (pilot / "manim_scenes.py").read_text(encoding="utf-8"):
+                raise StageError(f"{s['id']}: class {s['params'].get('scene')} not in manim_scenes.py")
+        elif kind == "doodle-sketch" and not (s.get("film") and (ROOT / "renderers" / "anidoodle_films" / f"{s['film']}.ts").exists()):
+            raise StageError(f"{s['id']}: needs \"film\": a film in renderers/anidoodle_films/<film>.ts")
+        elif kind == "kinetic-cards" and not (s.get("spec") and (pilot / s["spec"]).exists()):
+            raise StageError(f"{s['id']}: needs \"spec\": a clip spec file inside the topic folder (huashu/<id>.json)")
     try: _, _, built, problems = timing.build(pilot)
     except SystemExit as e: raise StageError(f"timing: {e}")
     if problems: raise StageError("timing problems: " + "; ".join(problems))
+    total = sum(x["duration"] for x in built)
+    main = sum(x["duration"] for x in built if canonical_renderer(x["renderer"]) == primary)
+    if total and main < PRIMARY_SHARE * total:
+        raise StageError(f"{primary} covers only {main / total:.0%} of the runtime: it is the video's visual type (at least {PRIMARY_SHARE:.0%}); {accent} is an accent")
     thin = [f"{x['id']} runs {x['duration']:.0f}s with only {len(x['params'].get('marks') or {})} synced visual event(s)" for x in built
             if x["duration"] > 8 and len(x["params"].get("marks") or {}) < int(x["duration"] // 3)]
     if thin: raise StageError("scenes are too thin for their length (add a synced event roughly every 3 s: an object appears when it is named, a comparison is drawn, a number counts up): " + "; ".join(thin))
@@ -349,15 +386,51 @@ def ctx(pid, idea, done):
             f"The pipeline code validates your files and sends you its error if one is wrong.\n")
 
 
-def prompts(pid, idea, done):
+SCENE_RULES = {
+    "data-motion": "Renderer 'manim' (= data-motion): params.scene = a class name; write topics/{pid}/manim_scenes.py. Copy the contract and the LAYOUT block from topics/paper42/manim_scenes.py: scenes read the resolved scene "
+                   "through scene_value() from the file named in SCENE_JSON (never from environment variables per field), config.frame_rate from scene_value(\"fps\", 30), scene zoomed to 0.84 and lifted so artwork ends above y=1270 and "
+                   "stays inside 12%-78% of the height (captions own the band below), large type, numbers imported from facts.py.",
+    "doodle-sketch": "Renderer 'doodle-sketch': each scene has \"film\": \"<name>\" and you write renderers/anidoodle_films/<name>.ts (a NEW file for this topic; never edit an existing film). No scene of this type may run over 8 s.",
+    "kinetic-cards": "Renderer 'kinetic-cards': each scene has \"spec\": \"huashu/<scene id>.json\" and you write that clip spec inside topics/{pid}/; numbers are \"fact:<key>\". No scene of this type may run over 8 s.",
+}
+
+
+def scenes_task(pid, pilot):
+    primary, accent = scene_types(pilot)
+    how = " ".join(SCENE_RULES.get(t, f"Renderer '{t}': follow skill visual-{t}.").replace("{pid}", pid) for t in (primary, accent) if t)
+    skills = " and ".join(f"visual-{t}" for t in (primary, accent) if t)
+    only = (f"visual_type '{primary}' for every scene, except that accent_type '{accent}' may be used for the hook or the payoff ('{primary}' covers at least {PRIMARY_SHARE:.0%} of the runtime)"
+            if accent else f"visual_type '{primary}' for EVERY scene (no accent was chosen)")
+    return (f"TASK: follow skills shorts-scenes and {skills}. words.json (exact word timings), script.json and brief.json are in topics/{pid}/. brief.json fixes the look and the renderer: {only}. "
+            f"Write topics/{pid}/scenes.json (params.sync = word-anchored milestones exactly like topics/paper42/scenes.json; never write start/end/marks/keys/run_time/hold, pipeline.timing derives them). {how} "
+            "Scenes differ visually from the other topics and cover every beat exactly once.\n"
+            "ELABORATE, DO NOT RUSH: every scene must SHOW the idea step by step in sync with the words (an object appears when it is named, a comparison is drawn, a number counts up, an arrow shows how one thing leads to the next): "
+            "a synced event about every 3 s, build the picture up rather than swapping whole pictures, label only what the viewer must read (at most 6 text items on screen), no scene static for more than ~4 s, "
+            "a different composition from the scene before. Keep animations smooth (ease in/out, no jumps). The LAST scene must finish its animation by the last spoken word and then simply hold: the video continues 1.6 s "
+            "in silence after the last word so the ending can land. Do not make a scene longer than the narration needs.")
+
+
+def visual_task(pid, pilot):
+    ok, blocked, looks = state.allowed_types(exclude=pid)
+    used = [r["hook_type"] for r in state.recent(brief_mod.HOOK_MEMORY) if r["hook_type"] and r["topic_id"] != pid]
+    have = brief_mod.load(pilot).get("hook_type")
+    hook = f"already set to '{have}' (leave it out)" if have else f"one of {[h for h in brief_mod.HOOK_TYPES if h not in used]}"
+    return (f"TASK: follow skill shorts-visual-select. Read topics/{pid}/script.json. Every beat needs a visual_need from {list(brief_mod.VISUAL_NEEDS)}; add any that are missing (change nothing else in the script). "
+            f"Then write topics/{pid}/visual_choice.json: {{hook_type, visual_type, accent_type (or null), look, rationale, runner_up, chosen_by:'claude'}}. Do NOT write brief.json: code writes it and refuses a bad choice.\n"
+            f"From `python -m pipeline.state allowed-types`, the ONLY types you may use for visual_type and accent_type: {ok}. Blocked by rotation: {blocked or '-'}. Looks not to reuse: {looks or '-'}. "
+            f"hook_type: {hook}. rationale: 8 words or more, citing the beats' visual_need. runner_up: a different visual type.")
+
+
+def prompts(pid, idea, done, pilot=None):
     c = ctx(pid, idea, done)
+    pilot = pilot or ROOT / "topics" / pid
     styles = ", ".join(music.STYLES); recent = ", ".join(dict.fromkeys(used_music_styles()[-3:])) or "none yet"
     return {
         "research": c + "TASK: follow skill shorts-research (steps 3-6) for this topic. Write topics/%s/facts.py in the style of topics/paper42/facts.py: every constant has a source URL in its comment "
                     "(primary sources first; use WebSearch/WebFetch to verify each), computed values live in def facts() -> dict, every number the narration will use is a key. Gather enough verified facts and "
                     "comparisons that the idea can be EXPLAINED completely (define each quantity, give each big number something to compare with). Try to refute each claim and fix "
                     "or drop shaky ones. Also write topics/%s/research.json {topic, angle, claims:[{id,text,value,unit,source_url,how_computed}]}." % (pid, pid),
-        "script": c + "TASK: follow skill shorts-script. Write topics/%s/script.json like topics/paper42/script.json: {topic_id:'%s', title, runtime:{seconds,why}, voice:{engine:'kokoro',name,tone,why}, music:{style,why}, beats:[{id:'b1',text,claims:[keys of facts()],visual_hint,emotion}]}.\n"
+        "script": c + "TASK: follow skill shorts-script. Write topics/%s/script.json like topics/paper42/script.json: {topic_id:'%s', title, runtime:{seconds,why}, voice:{engine:'kokoro',name,tone,why}, music:{style,why}, beats:[{id:'b1',text,claims:[keys of facts()],visual_hint,visual_need,emotion}]}.\n"
                       "RUNTIME IS YOURS TO DECIDE: runtime.seconds = how long THIS concept needs to be explained completely and perfectly (whole seconds, at most 180, the platform limit), runtime.why = the steps a first-time viewer must understand; "
                       "the spoken narration (words / 2.5 per second) must land within 20%% of it. Perfect means: every term defined before use, every step shown, the payoff stated, nothing padded, nothing rushed.\n"
                       "voice.engine 'kokoro' and voice.name chosen BY YOU from the content and the planned visuals, one of %s (catalogue with what each suits: pipeline/voice.py KOKORO_VOICES), voice.why = one sentence; vary the narrator from the last videos. "
@@ -369,16 +442,9 @@ def prompts(pid, idea, done):
                       "the last beat states the payoff plainly and ends the idea (the video already adds 1.6 s of silence after the last word, so no filler outro); a different structure from the videos already made.\n"
                       "voice.tone, one of calm|curious|energetic|serious, chosen to suit the content (calm for awe and scale, curious for puzzles, energetic for fast surprising facts, serious for risk or history). "
                       "music.style, one of %s, chosen to suit the content (wonder/scale: glass or drift, tech/counting: pulse, everyday: warm, mystery/risk: tense, otherwise surreal/curious/calm/epic). "
-                      "Recently used styles to avoid: %s." % (pid, pid, ", ".join(voice.KOKORO_VOICES), ", ".join(voice.EMOTIONS), styles, recent),
-        "scenes": c + "TASK: follow skills shorts-scenes and visual-data-motion. words.json (exact word timings) and script.json are in topics/%s/. Write topics/%s/scenes.json (renderer 'manim' for EVERY scene; "
-                      "params.scene = a class name; params.sync = word-anchored milestones exactly like topics/paper42/scenes.json; never write start/end/marks/keys/run_time/hold, pipeline.timing derives them) and "
-                      "topics/%s/manim_scenes.py. Copy the contract and the LAYOUT block from topics/paper42/manim_scenes.py: scenes read the resolved scene through scene_value() from the file named in SCENE_JSON (never from environment variables per field), "
-                      "config.frame_rate from scene_value(\"fps\", 30), scene zoomed to 0.84 and lifted so artwork ends above y=1270 and stays inside 12%%-78%% of the height (captions own the band below), dark background, large type, "
-                      "numbers imported from facts.py, scenes differ visually from the other topics, cover every beat exactly once.\n"
-                      "ELABORATE, DO NOT RUSH: every scene must SHOW the idea step by step in sync with the words (an object appears when it is named, a comparison is drawn, a number counts up, an arrow shows how one thing leads to the next): "
-                      "a synced event about every 3 s, build the picture up rather than swapping whole pictures, label only what the viewer must read (at most 6 text items on screen), no scene static for more than ~4 s, "
-                      "a different composition from the scene before. Keep animations smooth (ease in/out, no jumps). The LAST scene must finish its animation by the last spoken word and then simply hold: the video continues 1.6 s "
-                      "in silence after the last word so the ending can land. Do not make a scene longer than the narration needs." % (pid, pid, pid),
+                      "Recently used styles to avoid: %s." % (pid, pid, ", ".join(voice.KOKORO_VOICES), ", ".join(voice.EMOTIONS), styles, recent) + "\nEvery beat also has visual_need (what it must show), one of " + ", ".join(brief_mod.VISUAL_NEEDS) + ".",
+        "visual_select": c + visual_task(pid, pilot),
+        "scenes": c + scenes_task(pid, pilot),
         "sound": c + "TASK: follow skill shorts-sound-design (default path: the approved earshot-bank effects, 'sound' ids as in topics/paper42/sfx_cues.json; reuse sound ids that appear there). Write topics/%s/sfx_cues.json: "
                      "like topics/paper42/sfx_cues.json, each 'at' = '<scene id>.<mark name>' or '<scene id>.start' using marks that exist in topics/%s/scenes.json (after pipeline.timing), with role/weight/why. "
                      "MORE EFFECTS (standing user request): about one cue every 2-3 s of video - one at EVERY scene change, one on every label or number that appears, a build-up riser and a hit on the payoff, soft ticks on reveals. "
@@ -392,7 +458,7 @@ def prompts(pid, idea, done):
 
 def claude_stage(name, pilot, pid, idea, done, validate, cost, ask=claude_cli.ask, mode="cli", model=None):
     """Claude writes the files; code validates them. cli: ask headless Claude, resend the error once. claude-code: write the task file and stop for the session."""
-    prompt = prompts(pid, idea, done)[name]
+    prompt = prompts(pid, idea, done, pilot)[name]
     if mode == "claude-code":
         req = pilot / "handoff" / f"{name}.md"
         if not req.exists(): raise Handoff(name, write_handoff(pilot, pid, name, prompt))
@@ -408,7 +474,7 @@ def claude_stage(name, pilot, pid, idea, done, validate, cost, ask=claude_cli.as
         except StageError as e:
             say(f"  CHECK FAILED ({name}): {e}")
             if attempt == 2: raise
-            prompt = prompts(pid, idea, done)[name] + f"\n\nYour previous files failed this check: {e}\nFix the files in topics/{pid}/ and make sure they pass."
+            prompt = prompts(pid, idea, done, pilot)[name] + f"\n\nYour previous files failed this check: {e}\nFix the files in topics/{pid}/ and make sure they pass."
 
 
 def render_stage(pilot, pid, idea, done, fps, cost, ask=claude_cli.ask, mode="cli", jobs=None):
@@ -417,7 +483,7 @@ def render_stage(pilot, pid, idea, done, fps, cost, ask=claude_cli.ask, mode="cl
         rc, tail = run_cmd(py("pipeline.make", str(pilot), "--fps", str(fps), "--skip-voice", "--name", name, *(["--jobs", str(jobs)] if jobs else [])), f"render + mix ({name})")
         if rc == 0: return pilot / "video_out" / "final" / name
         task = (ctx(pid, idea, done) + f"TASK: `python -m pipeline.make topics/{pid}` failed. Last output:\n{tail}\n\nFix the cause in topics/{pid}/ "
-                f"(manim_scenes.py, scenes.json params, sfx_cues.json). Do not edit pipeline/ or other topics. Keep the layout rules and facts.py numbers.")
+                f"(its scene sources, scenes.json params, sfx_cues.json). Do not edit pipeline/ or other topics. Keep the layout rules and facts.py numbers.")
         if mode == "claude-code": raise Handoff("render_repair", write_handoff(pilot, pid, "render_repair", task), "render failed")
         if attempt == 3: raise StageError("render kept failing; last output:\n" + tail[-800:])
         say(f"  asking Claude to repair the render failure (attempt {attempt})")
@@ -482,7 +548,7 @@ def publish_kit(pilot, pid, idea, done, best_video, cost, ask=claude_cli.ask, mo
 
 def load_state(pilot):
     f = pilot / "studio_state.json"
-    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"done": [], "cost": 0.0}
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"done": [], "cost": 0.0, "brief_flow": True}
 
 
 def save_state(pilot, st): (pilot / "studio_state.json").write_text(json.dumps(st, indent=1), encoding="utf-8")
@@ -514,6 +580,19 @@ def generate(pid, idea, iterations, fps=60, ask=claude_cli.ask, mode="cli", jobs
         stage("research", lambda: claude_stage("research", pilot, pid, idea, done, check_research, cost, ask, mode))
         stage("script", lambda: claude_stage("script", pilot, pid, idea, done, check_script, cost, ask, mode))
 
+        def visual_select():
+            b = brief_mod.load(pilot)
+            if b.get("visual_type"):
+                try: brief_mod.check(pilot)
+                except brief_mod.BriefError as e: raise StageError(f"brief.json does not pass pipeline.brief check: {e}")
+                say(f"  brief.json already names visual_type '{b['visual_type']}'"); return
+            if not b and (not st.get("brief_flow") or (pilot / "scenes.json").exists()):     # made before this stage existed
+                say("  SKIPPED: older topic without brief.json; it keeps its manim scenes and no visual type is recorded"); return
+            ok, blocked, _ = state.allowed_types(exclude=pid)
+            if not ok: raise StageError(f"no visual type is allowed for this video (blocked by rotation: {blocked}); another type has to be marked ready in docs/visual-types.md")
+            claude_stage("visual_select", pilot, pid, idea, done, check_visual_select, cost, ask, mode)
+        stage("visual_select", visual_select)
+
         def make_voice():
             rc, tail = run_cmd(py("pipeline.voice", str(pilot / "script.json")), "voice + word timestamps (Piper + Whisper)")
             if rc: raise StageError("voice failed:\n" + tail[-500:])
@@ -526,6 +605,9 @@ def generate(pid, idea, iterations, fps=60, ask=claude_cli.ask, mode="cli", jobs
         run_cmd(py("pipeline.timing", str(pilot)), "scene timings")
         stage("sound", lambda: claude_stage("sound", pilot, pid, idea, done, check_sound, cost, ask, mode))
         video = stage("render", lambda: render_stage(pilot, pid, idea, done, fps, cost, ask, mode, jobs)) or next((pilot / "video_out" / "final").glob(f"{pid}_v1.mp4"))
+        b = brief_mod.load(pilot)
+        if b.get("visual_type"):                                        # the video exists now: make sure the rotation rule sees what it used
+            state.set_brief(pid, visual_type=b["visual_type"], accent_type=b.get("accent_type"), look=b.get("look"))
         stage("review", lambda: review_stage(pilot, pid, video, iterations, fps, cost, ask, mode))
         rs = loop.read(pilot / "video_out" / "review" / "state.json"); best = review.round_dir(pilot, rs["best_round"]) / "final.mp4"
         cand = pilot / "video_out" / "final" / f"{pid}_CANDIDATE.mp4"; shutil.copyfile(best, cand)
@@ -591,7 +673,7 @@ def save_ideas(path, category, done):
 def start(idea, n, a, done, mode):
     pid = catalog.slug(idea["title"], {v["id"] for v in done})
     pilot = ROOT / "topics" / pid; pilot.mkdir(parents=True, exist_ok=True)
-    (pilot / "studio_state.json").write_text(json.dumps({"done": [], "cost": 0.0, "iterations": n}), encoding="utf-8")
+    (pilot / "studio_state.json").write_text(json.dumps({"done": [], "cost": 0.0, "iterations": n, "brief_flow": True}), encoding="utf-8")
     if a.plan_only:
         (pilot / "idea.json").write_text(json.dumps(idea, indent=1, ensure_ascii=False), encoding="utf-8")
         print(f"\nPlan saved: topics/{pid}/idea.json ({n} passes). Generate it with: python -m pipeline.studio --resume {pid}"); return 0

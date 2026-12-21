@@ -11,7 +11,7 @@ Input: `script.json`, `voice.wav`, `words.json` (word timestamps). Output `scene
 
 Renderers (registry `renderers/`; old names still work): `data-motion` (`visual-data-motion`, alias `manim`), `doodle-sketch` (`visual-doodle-sketch`, alias `anidoodle`), `kinetic-cards` (`visual-kinetic-cards`, alias `huashu`). Other types in `docs/visual-types.md` are not built yet and cannot be chosen. `vox-director` only on explicit request (paid).
 
-Design (read `shorts-visual-design`): a different composition every beat; at least one 3D hero scene where the type allows it (hook or payoff; `renderers/anidoodle_films/sizeLadder3d.ts` is the template for size/distance topics); camera moves vary; the key number is big. Check the beat table (composition, renderer, camera) before rendering.
+Design (read `shorts-visual-design`): a different composition every beat; a 3D hero scene only when a 3D type is `ready` in `docs/visual-types.md` and is the chosen `visual_type` or `accent_type`; camera moves vary; the key number is big. Check the beat table (composition, renderer, camera) before rendering.
 
 Rules: scene `start/end` come from `words.json`, never guessed. No scene over 8 s without a visual change. Variety across videos is enforced by code (`python -m pipeline.state allowed-types`), not by remembering. Keep all content original: no known characters, logos, or third-party footage.
 

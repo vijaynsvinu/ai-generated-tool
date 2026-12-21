@@ -12,4 +12,4 @@ Writes stage 1 of `topics/<id>/brief.json`: `category`, `hook_type`, `duration_s
 4. Run `python -m pipeline.brief init topics/<id> --category "..." --hook-type <type> --duration <s>`. It writes `brief.json` and records category + hook in `state.sqlite`.
 5. Then `shorts-research`. If the user names a visual type in their request, note it for step 4 (`chosen_by: user`); do not decide it here.
 
-Not tested end to end with the one-command studio: `pipeline.studio` does not call this yet.
+In the one-command studio, the `visual_select` stage writes stage 1 itself (category from the idea, a hook type not used recently) when brief.json has none. Not tested end to end with a real Claude run.

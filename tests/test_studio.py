@@ -103,3 +103,74 @@ def test_claude_is_run_headless_without_shell_tools(monkeypatch):
     claude_cli.ask("hi", schema={"type": "object"}, label="t")
     c = seen["cmd"]
     assert c[0] == "claude-fake" and "-p" in c and "Bash" in c[c.index("--disallowedTools") + 1:]
+
+
+# ------------------------------------------------------------------ visual_select stage
+
+WHY = "beats need true scale and a concept metaphor drawn by hand, step by step"
+
+
+def choice(pilot, **kw):
+    c = {"hook_type": "comparison", "visual_type": "doodle-sketch", "accent_type": None, "look": "crayon-night", "rationale": WHY, "runner_up": "kinetic-cards", **kw}
+    (pilot / "visual_choice.json").write_text(json.dumps(c), encoding="utf-8")
+
+
+def with_needs(pilot):
+    s = json.loads((pilot / "script.json").read_text(encoding="utf-8"))
+    for b in s["beats"]: b["visual_need"] = "concept-metaphor"
+    (pilot / "script.json").write_text(json.dumps(s), encoding="utf-8")
+
+
+def test_visual_select_runs_between_script_and_voice():
+    assert studio.STAGES[1:4] == ("script", "visual_select", "voice")
+
+
+def test_blocked_unready_and_unexplained_choices_are_refused(pilot):
+    with_needs(pilot)
+    state.set_brief("earlier", visual_type="data-motion", look="cream-lab")
+    for bad, why in (({"visual_type": "data-motion"}, "not allowed"), ({"visual_type": "3d-comparison"}, "not allowed"),
+                     ({"rationale": ""}, "rationale"), ({"look": "cream-lab"}, "look")):
+        choice(pilot, **bad)
+        with pytest.raises(studio.StageError, match=why): studio.check_visual_select(pilot, "paper42")
+    assert not studio.brief_mod.load(pilot).get("visual_type")
+    choice(pilot); studio.check_visual_select(pilot, "paper42")
+    b = studio.brief_mod.load(pilot)
+    assert all(b[k] for k in ("visual_type", "look", "visual_rationale", "runner_up", "chosen_by", "hook_type")) and b["rotation_blocked"] == ["data-motion"]
+    assert state.recent(1, ("topic_id", "visual_type", "look"))[0] == {"topic_id": "paper42", "visual_type": "doodle-sketch", "look": "crayon-night"}
+    state.set_brief("later", visual_type="doodle-sketch", look="x")          # a later video must not make an earlier choice illegal
+    studio.brief_mod.check(pilot)
+    (pilot / "brief.json").write_text(json.dumps({**b, "visual_type": "three-scene"}), encoding="utf-8")
+    with pytest.raises(studio.brief_mod.BriefError, match="not allowed"): studio.brief_mod.check(pilot)
+
+
+def test_scenes_use_only_the_chosen_renderer(pilot):
+    (pilot / "brief.json").write_text(json.dumps({"visual_type": "doodle-sketch", "accent_type": None}), encoding="utf-8")
+    with pytest.raises(studio.StageError, match="doodle-sketch"): studio.check_scenes(pilot, "paper42")
+    p = studio.prompts("paper42", {"title": "t", "hook": "h", "key_number": "n", "visual_plan": "v"}, [], pilot)["scenes"]
+    assert "'doodle-sketch' for EVERY scene" in p and "manim_scenes.py" not in p
+
+
+def old_topic(tmp_path, monkeypatch, state_file):
+    """A copy of a finished older topic (no brief.json), stopped after the script; voice is stubbed to fail so nothing is rendered."""
+    t = tmp_path / "topics" / "old"; src = ROOT / "topics" / "how_many_earths_fit_across_t"
+    shutil.copytree(src, t, ignore=shutil.ignore_patterns("video_out", "stills", "__pycache__", "scenes.json", "brief.json"))
+    (t / "studio_state.json").write_text(json.dumps(state_file), encoding="utf-8")
+    monkeypatch.setattr(studio, "ROOT", tmp_path); monkeypatch.setattr(state, "DB", tmp_path / "state.sqlite")
+    monkeypatch.setattr(studio, "run_cmd", lambda *a, **k: (1, "stub: no voice in tests"))
+    monkeypatch.setattr(studio.progress, "to_file", lambda *a: None)
+    return t
+
+
+def test_resume_of_an_older_topic_skips_the_stage(tmp_path, monkeypatch, capsys):
+    t = old_topic(tmp_path, monkeypatch, {"done": ["research", "script"], "cost": 0.0, "iterations": 1})
+    def ask(*a, **k): raise AssertionError("Claude must not be asked")
+    assert studio.generate("old", {"title": "t"}, 1, ask=ask, mode="cli") is False      # stops at the stubbed voice step
+    assert "SKIPPED: older topic without brief.json" in capsys.readouterr().out
+    assert "visual_select" in studio.load_state(t)["done"] and not (t / "brief.json").exists()
+
+
+def test_new_topic_in_claude_code_mode_waits_for_the_choice(tmp_path, monkeypatch):
+    t = old_topic(tmp_path, monkeypatch, {"done": ["research", "script"], "cost": 0.0, "brief_flow": True})
+    idea = {"title": "t", "hook": "h", "key_number": "n", "visual_plan": "v", "category": "Math and numbers"}
+    assert studio.generate("old", idea, 1, mode="claude-code") is None and studio.exit_for(None) == 10
+    assert "visual_choice.json" in (t / "handoff" / "visual_select.md").read_text(encoding="utf-8")
