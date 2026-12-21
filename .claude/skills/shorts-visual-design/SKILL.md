@@ -43,3 +43,8 @@ Designed by `python -m pipeline.thumbnail topics/<topic> --video <mp4>` (runs in
 
 ## 7. Checks before render
 List the beats with: emotion, composition, renderer, camera move. If two neighbours share composition (or a `ready` 3D type was chosen and no scene uses it), change it before rendering.
+
+## User verdict 2026-12-21: how to show quantities (all categories)
+- Never show a quantity as flat dots, a dot cube, blocks or other infographic shapes inside a cinematic scene. The user called the dot "Earth cube" very bad and unattractive.
+- Show it with lit, textured 3D versions of the thing itself (many small Earths filling a glass Sun; rows of Earths along width, height and depth). Say on screen what each object stands for.
+- Space and scale topics: one continuous 3D world with camera moves on the spoken words (skill visual-three-scene, kind `cosmos`) is the look the user approved. No 2D part followed by a 3D part.

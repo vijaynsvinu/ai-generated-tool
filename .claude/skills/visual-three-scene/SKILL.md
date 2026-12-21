@@ -47,3 +47,13 @@ three.js is MIT (`renderers/three_scene/lib/LICENSE-three`). No downloaded model
 - The first framing attempt cropped pillars and labels (camera too close); the path now pulls back as it climbs. Any new scene needs a still check at start, middle and end.
 - Only the first frame is slow (about 2 s: shader compile).
 - `pipeline.make` has not rendered a three-scene scene end to end with voice and mix.
+
+## Kind `cosmos` (cinematic, word-driven; added 2026-12-21)
+`page/grammar_cosmos.js`, look `cosmos`, GPU (software fallback; the renderer in use is printed). One true-scale world shared by all scenes, so a video has no 2D/3D seam: end each scene's camera where the next one starts, and set `t0` to the scene's start time so stars and rotation continue.
+- `params.cam` `[[at, cx, cy, world_units_per_pixel]]`, `params.anim` `{track: [[at, value]]}`, `params.text`, `params.markers`. `at` = a mark name, `start`, `end`, seconds, or `mark+0.3`. The header of the grammar lists the tracks.
+- **It only knows Sun, Earth, Jupiter, Arcturus, Betelgeuse and the volume dots.** A new subject needs its own objects in a new grammar; reuse its camera, mark, glow and gate code.
+- Render fails if (a) a subject or label rests below y=1270 for more than 0.4 s (bodies wider than 1000 px are treated as background), or (b) a mark that starts an event leaves camera, tracks and text unchanged (state check: it cannot tell whether the change is visible).
+- Speed measured on Intel UHD 620, 1080x1920: about 0.9-1.0 s per frame, about 39 min for a 37 s video at 60 fps. Iterate with half-size stills; re-render single scenes with `pipeline.render_scene`.
+- Upload size: that 37 s render is 30 MB (grain and star field), over the 10 MB upload limit.
+- Craft reference: skill `threejs-cinematic-scenes` (project rules override it, see its PROVENANCE.md).
+- Still experimental: one private test video, not yet approved by the user.

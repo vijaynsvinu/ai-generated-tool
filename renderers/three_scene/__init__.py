@@ -1,9 +1,9 @@
-"""three-scene: Three.js scenes rendered frame by frame in headless Chromium (software WebGL, no GPU) and encoded by ffmpeg.
+"""three-scene: Three.js scenes rendered frame by frame in headless Chromium and encoded by ffmpeg (software WebGL; the cosmos kind uses the GPU when there is one).
 
 STATUS: experimental (RESTRUCTURE.md phase 5). Pure function of the frame: the page sets everything from t = frame / fps.
-Scene kinds ("params.kind"): scale_ladder, scale_compare. Contract: renderers/base.py. Look presets: LOOKS below (params.look names one).
+Scene kinds ("params.kind"): scale_ladder, scale_compare, cosmos. Contract: renderers/base.py. Look presets: LOOKS below (params.look names one).
 """
-import hashlib, http.server, json, pathlib, shutil, subprocess, threading, time
+import hashlib, http.server, json, pathlib, shutil, subprocess, sys, threading, time
 
 PAGE = pathlib.Path(__file__).resolve().parent / "page"
 VENDOR = pathlib.Path(__file__).resolve().parent / "lib"          # committed; served to the pages as /vendor/ (a folder named vendor/ is gitignored)
@@ -16,8 +16,36 @@ LOOKS = {
     "daylight-lab": dict(bg="#dde5ee", fog="#dde5ee", fog_density=0.0, sky="#ffffff", ground_light="#9fb0c4", key="#ffffff", rim="#9ec5ff",
                          floor="#c9d3df", pillar="#5b7aa8", accent="#c2410c", landmark="#c2410c", dust="#ffffff", occluder="#111111", text="#1c2635",
                          fov=40, subject_lift=0.10),
+    "cosmos": dict(bg="#020203", fog="#020203", fog_density=0.0, sky="#ffffff", ground_light="#000000", key="#ffffff", rim="#ffffff",
+                   fov=32, subject_lift=0.0),
 }
 SIZE = (1080, 1920)
+SOFTWARE_GL = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+GPU_GL = ["--use-gl=angle", "--use-angle=d3d11" if sys.platform == "win32" else "--use-angle=default", "--ignore-gpu-blocklist", "--enable-gpu"]
+CAPTION_GRACE_S = 0.4                                   # a subject may cross the caption area this long while the camera moves, never rest there
+
+
+def launch(pw, gpu):
+    """A headless browser with WebGL. gpu=True tries the graphics card first and falls back to software WebGL."""
+    if gpu:
+        try:
+            b = pw.chromium.launch(channel="chromium", args=GPU_GL)
+            probe = b.new_page(); ok = probe.evaluate("() => !!document.createElement('canvas').getContext('webgl2')"); probe.close()
+            if ok: return b
+            b.close()
+        except Exception: pass
+    return pw.chromium.launch(args=SOFTWARE_GL)
+
+
+def resting_in_captions(hits, fps, grace=CAPTION_GRACE_S):
+    """hits: {name: [frame numbers]} -> names that stay in the caption area longer than `grace` seconds in one stretch."""
+    bad = []
+    for what, fr in hits.items():
+        run = 1
+        for a, b in zip(fr, fr[1:]):
+            run = run + 1 if b == a + 1 else 1
+            if run > grace * fps: bad.append(f"{what} (near {b / fps:.1f}s)"); break
+    return bad
 
 
 def check_three(path=None):
@@ -64,14 +92,22 @@ def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None,
                            "-pix_fmt", "yuv420p", "-r", str(fps), str(out)], stdin=subprocess.PIPE)
     try:
         with sync_playwright() as pw:
-            b = pw.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+            b = launch(pw, p.get("kind") == "cosmos"); hits = {}
             pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
-            errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            errs = []; broken = []; pg.on("pageerror", lambda e: (errs.append(str(e)), broken.append(str(e)))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/")
             try: pg.wait_for_function("window.__ready === true", timeout=60000)
             except Exception as e: raise RuntimeError(f"three-scene page did not start (WebGL?): {errs[-3:]}") from e
+            if p.get("kind") == "cosmos":
+                print("webgl:", pg.evaluate("() => { const g = document.createElement('canvas').getContext('webgl2'); const e = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER) }"), flush=True)
+            quiet = pg.evaluate("() => window.quietWords()") if p.get("kind") == "cosmos" else []      # checked before a single frame is rendered
+            if quiet: raise RuntimeError(f"{scene['id']}: nothing changes on the word(s) {', '.join(quiet)}: the camera, animation and text are the same before and after")
             for i in range(n):
-                t0 = time.time(); pg.evaluate("(i) => window.renderFrame(i)", i)
+                t0 = time.time()
+                found = pg.evaluate("(i) => window.renderFrame(i)", i)      # other pages return the time; cosmos returns what sits in the captions
+                for box in found if isinstance(found, list) else []:
+                    hits.setdefault(box["what"].split("\n")[0], []).append(i)
+                if broken: raise RuntimeError(f"three-scene page error at frame {i}: {broken[-1]}")
                 png = pg.screenshot(type="png"); ff.stdin.write(png)
                 if stills and i in stills: pathlib.Path(stills[i]).write_bytes(png)
                 if timings is not None: timings.append(time.time() - t0)
@@ -82,4 +118,8 @@ def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None,
         except Exception: pass
         ff.wait()
     if ff.returncode or not out.exists(): raise RuntimeError("ffmpeg failed to encode the three-scene frames")
+    bad = resting_in_captions(hits, fps)
+    if bad:
+        out.unlink()
+        raise RuntimeError(f"{scene['id']}: sits under the captions (below y=1270): {', '.join(bad)}")
     return out
