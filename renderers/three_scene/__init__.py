@@ -22,6 +22,7 @@ LOOKS = {
 SIZE = (1080, 1920)
 SOFTWARE_GL = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 GPU_GL = ["--use-gl=angle", "--use-angle=d3d11" if sys.platform == "win32" else "--use-angle=default", "--ignore-gpu-blocklist", "--enable-gpu"]
+CINEMATIC = ("cosmos", "film")                          # word-driven kinds: GPU, dead-word check
 CAPTION_GRACE_S = 0.4                                   # a subject may cross the caption area this long while the camera moves, never rest there
 
 
@@ -92,15 +93,15 @@ def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None,
                            "-pix_fmt", "yuv420p", "-r", str(fps), str(out)], stdin=subprocess.PIPE)
     try:
         with sync_playwright() as pw:
-            b = launch(pw, p.get("kind") == "cosmos"); hits = {}
+            b = launch(pw, p.get("kind") in CINEMATIC); hits = {}
             pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
             errs = []; broken = []; pg.on("pageerror", lambda e: (errs.append(str(e)), broken.append(str(e)))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/")
             try: pg.wait_for_function("window.__ready === true", timeout=60000)
             except Exception as e: raise RuntimeError(f"three-scene page did not start (WebGL?): {errs[-3:]}") from e
-            if p.get("kind") == "cosmos":
+            if p.get("kind") in CINEMATIC:
                 print("webgl:", pg.evaluate("() => { const g = document.createElement('canvas').getContext('webgl2'); const e = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER) }"), flush=True)
-            quiet = pg.evaluate("() => window.quietWords()") if p.get("kind") == "cosmos" else []      # checked before a single frame is rendered
+            quiet = pg.evaluate("() => window.quietWords()") if p.get("kind") in CINEMATIC else []      # checked before a single frame is rendered
             if quiet: raise RuntimeError(f"{scene['id']}: nothing changes on the word(s) {', '.join(quiet)}: the camera, animation and text are the same before and after")
             for i in range(n):
                 t0 = time.time()

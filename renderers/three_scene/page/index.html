@@ -9,7 +9,8 @@ import { build as scaleCompare } from "/grammar_scale_compare.js";
 const GRAMMARS = { scale_ladder: scaleLadder, scale_compare: scaleCompare, cosmos };
 const scene = await (await fetch("/scene.json")).json();
 const stage = createStage(scene);
-const grammar = GRAMMARS[scene.params.kind];
+const grammar = scene.params.kind === "film"                       // one film module per topic: page/films/<name>.js
+  ? (await import(`/films/${scene.params.film}.js`)).build : GRAMMARS[scene.params.kind];
 if (!grammar) throw new Error("unknown three-scene kind " + scene.params.kind);
 const api = grammar(stage, scene);          // {update(t, dur)} sets everything from the time only: a pure function of the frame
 window.renderFrame = (i) => { const t = i / scene.fps; api.update(t, scene.duration_s); if (api.render !== false) stage.render();
