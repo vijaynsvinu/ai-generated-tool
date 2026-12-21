@@ -1,6 +1,6 @@
 # Visual types (catalogue)
 
-Status: PLAN ONLY. Nothing here is built or tested except `data-motion`, `doodle-sketch` and `kinetic-cards`, which exist today as the `manim`, `anidoodle` and `huashu` renderers. A type may only be chosen by `shorts-visual-select` when its status is `ready` (proof still + clip exist). Full design: `RESTRUCTURE.md` sections 2, 3 and 7.
+Status: `data-motion`, `doodle-sketch` and `kinetic-cards` are ready (the `manim`, `anidoodle` and `huashu` renderers). `three-scene`, `depth-parallax` and `3d-comparison` are built but `experimental`: a type becomes `ready` only after a real video was made with it and the user approved it. A type may only be chosen by `shorts-visual-select` when its status is `ready` (proof still + clip exist). Full design: `RESTRUCTURE.md` sections 2, 3 and 7.
 
 | id | Engine | Best for | Status |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Extended and trending types (simulation, kinetic-type, whiteboard, code-terminal
 | code-or-network | code-terminal, data-motion |
 | text-led | kinetic-type, kinetic-cards, text-story |
 
-Rotation rule, enforced by `python -m pipeline.state allowed-types` (records come from `python -m pipeline.state brief <topic> visual_type=... look=...`): no `visual_type` used in the last 3 videos, no `look` used in the last 2. Only types whose status above starts with "ready" are ever offered. `python -m pipeline.brief init|select|check topics/<id>` (skills `shorts-brief`, `shorts-visual-select`) writes `brief.json` and records the choice; the one-command studio does not call it yet.
+Rotation rule, enforced by `python -m pipeline.state allowed-types` (records come from `python -m pipeline.state brief <topic> visual_type=... look=...`): no `visual_type` used in the last 3 videos, no `look` used in the last 2. Only types whose status above starts with "ready" are ever offered. `python -m pipeline.brief init|select|check topics/<id>` (skills `shorts-brief`, `shorts-visual-select`) writes `brief.json` and records the choice; the one-command studio does this in its `visual_select` stage.
 
 Category priors (tie-breakers only; the script's `visual_need` decides):
 | Category | First | Second | Accent |
