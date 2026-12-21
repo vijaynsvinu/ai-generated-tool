@@ -17,7 +17,7 @@ export const NOISE = `float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hsh(i),hsh(i+vec2(1,0)),f.x),mix(hsh(i+vec2(0,1)),hsh(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}`;
 
-export function createKit(stage, scene) {
+export function createKit(stage, scene, opts = {}) {
   const P = scene.params, k = scene.width / 1080, dur = scene.duration_s, marks = P.marks || {};
   const renderer = stage.renderer; renderer.toneMappingExposure = 1.0; renderer.shadowMap.enabled = false;
   const at = (a) => {
@@ -36,7 +36,7 @@ export function createKit(stage, scene) {
   };
 
   const world = new THREE.Scene(); world.background = new THREE.Color("#020308");
-  const camera = new THREE.OrthographicCamera(0, 1080, 1920, 0, -4000, 4000);      // films place things with at2(x, y): y grows downward on screen
+  const camera = opts.camera || new THREE.OrthographicCamera(0, 1080, 1920, 0, -4000, 4000);      // films place things with at2(x, y): y grows downward on screen
   const at2 = (obj, x, y, z = 0) => { obj.position.set(x, 1920 - y, z); return obj; };
 
   const composer = new EffectComposer(renderer);
@@ -90,10 +90,10 @@ export function createKit(stage, scene) {
           if (o > 0.5) boxes.push({ what: "text " + e.textContent, bottom: e.getBoundingClientRect().bottom / (scene.width / 1080) });
         }
       };
-      const state = (t) => [...Object.keys(P.anim || {}).map((n) => track(n, t)), ...(P.text || []).map((c) => fade(c, t)),
+      const state = (t) => [...(filmApi.state?.(t) || []), ...Object.keys(P.anim || {}).map((n) => track(n, t)), ...(P.text || []).map((c) => fade(c, t)),
         ...(P.text || []).filter((c) => c.count).map((c) => smooth((t - at(c.count[0])) / Math.max(1e-6, at(c.count[1]) - at(c.count[0]))))];
       const quiet = () => {
-        const refs = [...Object.values(P.anim || {}).flatMap((v) => v.map((x) => x[0])), ...(P.text || []).flatMap((c) => [c.at, c.out])];
+        const refs = [...(filmApi.refs?.() || []), ...Object.values(P.anim || {}).flatMap((v) => v.map((x) => x[0])), ...(P.text || []).flatMap((c) => [c.at, c.out])];
         return Object.keys(marks).filter((m) => refs.includes(m)).filter((m) => { const a = state(marks[m] - 0.2), b = state(marks[m] + 0.5); return a.every((v, i) => Math.abs(v - b[i]) < 0.02); });
       };
       return { update, quiet, render: false, layout: () => boxes.filter((b) => b.bottom > SAFE_Y) };

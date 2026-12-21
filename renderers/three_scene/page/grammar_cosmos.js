@@ -33,7 +33,7 @@ const STARS = {   // dark, mid, hot, convection cells, exposure, corona colour, 
   bet: ["0.10,0.006,0.002", "0.55,0.07,0.010", "1.15,0.34,0.06", 3, 0.92, "1.0,0.17,0.03", 0.72],
 };
 
-function makeStar(world, kind, radius) {
+export function makeStar(world, kind, radius) {
   const [dark, mid, hot, cells, boost, glow, strength] = STARS[kind];
   const uniforms = { t: { value: 0 }, op: { value: 1 }, glass: { value: 0 }, dim: { value: 0 }, halo: { value: 1 } };
   const body = new THREE.Mesh(new THREE.SphereGeometry(1, 192, 128), new THREE.ShaderMaterial({
@@ -62,7 +62,7 @@ function makeStar(world, kind, radius) {
 }
 
 // planets: lit from the upper left, with a thin atmosphere rim so they read against a bright star
-function planetMaterial(kind) {
+export function planetMaterial(kind) {
   const paint = kind === "earth" ? `float h=fbm(p*2.6)*.65+fbm(p*9.)*.35; vec3 c=mix(vec3(.01,.06,.22),vec3(.03,.22,.55),smoothstep(.35,.5,h));
        c=mix(c,vec3(.05,.20,.05),smoothstep(.505,.53,h)); c=mix(c,vec3(.34,.24,.11),smoothstep(.57,.66,h));
        c=mix(c,vec3(.85,.9,.95),smoothstep(.78,.9,abs(p.y))); c=mix(c,vec3(.92),smoothstep(.52,.72,fbm(p*vec3(3.,6.,3.)+fbm(p*5.)))*.75);`
