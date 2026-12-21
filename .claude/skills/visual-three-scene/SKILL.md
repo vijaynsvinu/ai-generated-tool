@@ -11,7 +11,7 @@ description: Visual type three-scene (EXPERIMENTAL) - real 3D scenes in Three.js
 - Not: dense text, hand-drawn metaphors (doodle-sketch), anything needing many scenes in a few minutes (see speed).
 
 ## Engine
-`renderers/three_scene/` (registry id `three-scene`): a Three.js page (`page/`, vendored three 0.170.0 in `vendor/`, MIT) stepped by frame: `window.renderFrame(i)` sets everything from `t = i / fps`; Playwright Chromium with software WebGL (`--use-gl=angle --use-angle=swiftshader`) screenshots every frame; ffmpeg encodes. Pure function of the frame: seeded `rng` only, no clock. Scene: `{"renderer":"three-scene","params":{"kind":"scale_ladder","look":"blueprint-dark","min_value":..,"unit_per_decade":1.5,"spacing":5,"levels":[{"label":["Fold 10","10 cm"],"value":0.1024}],"landmark":{"label":[..],"value":8849}}}` plus the usual `start/end/duration`. Numbers come from `facts.py`, never typed. The pillar heights are LOG scale (decades above the smallest value): say so on screen or in the narration.
+`renderers/three_scene/` (registry id `three-scene`): a Three.js page (`page/`, vendored three 0.170.0 in `lib/`, sha256-checked, MIT) stepped by frame: `window.renderFrame(i)` sets everything from `t = i / fps`; Playwright Chromium with software WebGL (`--use-gl=angle --use-angle=swiftshader`) screenshots every frame; ffmpeg encodes. Pure function of the frame: seeded `rng` only, no clock. Scene: `{"renderer":"three-scene","params":{"kind":"scale_ladder","look":"blueprint-dark","min_value":..,"unit_per_decade":1.5,"spacing":5,"levels":[{"label":["Fold 10","10 cm"],"value":0.1024}],"landmark":{"label":[..],"value":8849}}}` plus the usual `start/end/duration`. Numbers come from `facts.py`, never typed. The pillar heights are LOG scale (decades above the smallest value): say so on screen or in the narration.
 
 ## Scene kinds today
 `scale_ladder` only. Planned (not built): `orbit_reveal`, `fly_through`, `exploded_view`, `number_towers`. A new kind = one `page/grammar_<kind>.js` exporting `build(stage, scene) -> {update(t, dur)}` plus an entry in `index.html` GRAMMARS.
@@ -39,7 +39,7 @@ About 0.5 s per frame (mean 0.49-0.54 s; the first frame about 2 s): 49-69 s for
 Routing: `python -m pipeline.render_scene topics/<id> <scene id> --fps 60` and `pipeline.make` render this type like any other (registry -> `clips.normalize` -> exact frame count; tested on tiny scenes and one real 3 s scene on 2026-12-19). Numbers in `scenes.json` params may be `"fact:<key>"` strings: they are replaced by `facts()[key]` from the topic's `facts.py`; never type a number. Browser-based types render one at a time (not in the manim worker pool). Not yet run inside a full `pipeline.make` with voice and mix.
 
 ## Licence
-three.js is MIT (`renderers/three_scene/vendor/LICENSE-three`). No downloaded models or textures: everything is generated in code.
+three.js is MIT (`renderers/three_scene/lib/LICENSE-three`). No downloaded models or textures: everything is generated in code.
 
 ## Known weak spots (proof, 2026-12-19)
 - Labels are small by the end of the climb; the landmark is a thin outline and reads weakly; the palette is muddy.

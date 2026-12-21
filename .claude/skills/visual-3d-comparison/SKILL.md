@@ -30,7 +30,7 @@ About 0.42-0.48 s per frame (42-50 s for 3 s at 30 fps); first frame about 1.3 s
 Routing: `python -m pipeline.render_scene topics/<id> <scene id> --fps 60` and `pipeline.make` render this type like any other (registry -> `clips.normalize` -> exact frame count; tested on tiny scenes and one real 3 s scene on 2026-12-19). Numbers in `scenes.json` params may be `"fact:<key>"` strings: they are replaced by `facts()[key]` from the topic's `facts.py`; never type a number. Browser-based types render one at a time (not in the manim worker pool). Not yet run inside a full `pipeline.make` with voice and mix.
 
 ## Licence
-three.js MIT (vendored in `renderers/three_scene/vendor/`). Everything is generated in code: no downloaded textures or models.
+three.js MIT (vendored in `renderers/three_scene/lib/`). Everything is generated in code: no downloaded textures or models.
 
 ## Known weak spots (proof)
 - Planets are simple procedural spheres (stripes, blobs), not realistic.

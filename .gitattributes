@@ -1,0 +1,2 @@
+# pinned third-party builds: byte-exact (sha256-checked), no line-ending conversion
+renderers/three_scene/lib/** -text

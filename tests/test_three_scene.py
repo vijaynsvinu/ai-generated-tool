@@ -32,3 +32,14 @@ def test_three_scene_renders_exact_frame_count(tmp_path):
                        capture_output=True, text=True, check=True)
     s = json.loads(r.stdout)["streams"][0]
     assert (s["nb_read_frames"], s["width"], s["height"]) == ("10", 270, 480)
+
+
+def test_threejs_is_present_pinned_and_not_gitignored(tmp_path):
+    import pytest, subprocess
+    from renderers import three_scene
+    f = three_scene.check_three()
+    root = f.parents[3]
+    assert subprocess.run(["git", "check-ignore", "-q", str(f)], cwd=root).returncode == 1     # 1 = not ignored, so it is pushed
+    bad = tmp_path / "three.module.min.js"; bad.write_bytes(f.read_bytes() + b" ")
+    with pytest.raises(RuntimeError, match="not the pinned"): three_scene.check_three(bad)
+    with pytest.raises(RuntimeError, match="missing"): three_scene.check_three(tmp_path / "gone.js")

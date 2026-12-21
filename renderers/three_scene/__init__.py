@@ -3,10 +3,12 @@
 STATUS: experimental (RESTRUCTURE.md phase 5). Pure function of the frame: the page sets everything from t = frame / fps.
 Scene kinds ("params.kind"): scale_ladder, scale_compare. Contract: renderers/base.py. Look presets: LOOKS below (params.look names one).
 """
-import http.server, json, pathlib, shutil, subprocess, threading, time
+import hashlib, http.server, json, pathlib, shutil, subprocess, threading, time
 
 PAGE = pathlib.Path(__file__).resolve().parent / "page"
-VENDOR = pathlib.Path(__file__).resolve().parent / "vendor"
+VENDOR = pathlib.Path(__file__).resolve().parent / "lib"          # committed; served to the pages as /vendor/ (a folder named vendor/ is gitignored)
+THREE_FILE = VENDOR / "three.module.min.js"                        # three.js 0.170.0, build/three.module.min.js from the npm package, MIT
+THREE_SHA256 = "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
 LOOKS = {
     "blueprint-dark": dict(bg="#0a1020", fog="#0a1020", fog_density=0.022, sky="#8fb4ff", ground_light="#1a2238", key="#fff1d6", rim="#6fa8ff",
                            floor="#10182c", pillar="#2c4a86", accent="#f2c14e", landmark="#ff7a59", dust="#9fb7ff", occluder="#05070d",
@@ -16,6 +18,15 @@ LOOKS = {
                          fov=40, subject_lift=0.10),
 }
 SIZE = (1080, 1920)
+
+
+def check_three(path=None):
+    """Raise unless the three.js build is present and is byte-for-byte the pinned one."""
+    f = pathlib.Path(path or THREE_FILE)
+    if not f.is_file(): raise RuntimeError(f"three.js is missing: {f} (npm package three@0.170.0, build/three.module.min.js)")
+    got = hashlib.sha256(f.read_bytes()).hexdigest()
+    if got != THREE_SHA256: raise RuntimeError(f"three.js at {f} is not the pinned 0.170.0 build (sha256 {got})")
+    return f
 
 
 def frames_of(scene, fps):
@@ -40,6 +51,7 @@ def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None,
     """-> mp4 path. frames: render only the first N frames (proofs). stills: {frame_index: png path} extra PNGs. timings: list that receives seconds per frame."""
     from playwright.sync_api import sync_playwright
     from renderers.base import resolve_facts
+    check_three()
     topic = pathlib.Path(topic_dir).resolve(); W, H = size
     scene = {**scene, "params": resolve_facts(scene["params"], topic)}
     n_all = frames_of(scene, fps); n = min(n_all, frames) if frames else n_all
