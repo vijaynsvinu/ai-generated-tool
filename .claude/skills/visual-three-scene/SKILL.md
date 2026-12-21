@@ -34,7 +34,7 @@ PY
 Then LOOK at the still (start, middle, end), then the full scene.
 
 ## Speed (measured on this 8-core CPU, no GPU, 1080x1920, three runs of a 90-frame / 3 s clip)
-About 0.5 s per frame (mean 0.49-0.54 s; the first frame about 2 s): 49-69 s for 3 s of video at 30 fps. A 10 s scene at 60 fps is about 5 min. Keep 3D scenes short (hook or payoff, 4-10 s). More workers did not help on the Anidoodle path (software WebGL is CPU-bound); not re-measured here.
+About 0.5 s per frame (mean 0.49-0.54 s; the first frame about 2 s): 49-69 s for 3 s of video at 30 fps. A 10 s scene at 60 fps is about 5 min. This is render time, not a limit on the video's length. More workers did not help on the Anidoodle path (software WebGL is CPU-bound); not re-measured here.
 
 Routing: `python -m pipeline.render_scene topics/<id> <scene id> --fps 60` and `pipeline.make` render this type like any other (registry -> `clips.normalize` -> exact frame count; tested on tiny scenes and one real 3 s scene on 2026-12-19). Numbers in `scenes.json` params may be `"fact:<key>"` strings: they are replaced by `facts()[key]` from the topic's `facts.py`; never type a number. Browser-based types render one at a time (not in the manim worker pool). Not yet run inside a full `pipeline.make` with voice and mix.
 

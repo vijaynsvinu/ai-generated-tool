@@ -19,7 +19,7 @@ Every beat gets an `emotion` (hook, wonder, awe, excited, urgent, warm, serious,
 Plan the runtime first: `"runtime":{"seconds":N,"why":"the steps a first-time viewer must understand"}` (whole seconds, at most 180). The idea's `runtime_s` is the starting estimate; change it if the script needs more or less. The spoken narration (words / 2.5) must land within 20% of it; the studio check refuses a mismatch.
 
 Rules:
-- Length follows the content: explain every step the viewer needs, one idea per beat, and stop when the idea is complete. Typically 8-16 beats and 110-260 words (about 45-100 s); never cut an explanation short to hit a time, never pad. NEVER speed the voice up or slow it down to fit a length - the pipeline keeps one natural pace. Hook in the first 3 seconds, ideally a surprising number or a "what if".
+- Length is yours to decide from the concept (user rule): explain every step the viewer needs, one idea per beat, and stop when the idea is complete. There is no typical or preferred length and a longer Short is fine when the script and content keep the viewer interested; the only limit is YouTube's 3 minutes. Never cut an explanation short to hit a time, never pad. NEVER speed the voice up or slow it down to fit a length - the pipeline keeps one natural pace. Hook in the first 3 seconds, ideally a surprising number or a "what if".
 - One escalating idea and ONE original insight the viewer will not get from a plain retelling. If you cannot name it, pick another topic.
 - Narration must use only numbers produced by `facts.py`; reference them by claim id.
 - Short sentences, spoken style, no filler, no "like and subscribe" padding. One closing line.

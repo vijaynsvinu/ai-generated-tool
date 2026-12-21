@@ -124,7 +124,7 @@ def gem_count():
 
 STREAMER_FIELDS = ("Every idea needs: kind ('trending'), title (max 60 chars), hook (the first spoken sentence), key_number (the one checkable number in the story and its source), why_viral, trend_evidence (what makes it "
                    "talked about, with a source), novelty_evidence ('n/a'), visual_plan (the original-character scenes, shot by shot in one sentence), difficulty, streamer, incident_date, sources (a list of at least two URLs), "
-                   "runtime_s (how many seconds the story needs; stories like this are usually 30-60) and runtime_why. Do not repeat anything already made.")
+                   "runtime_s (how many seconds the story needs; whatever the story needs, at most 180) and runtime_why. Do not repeat anything already made.")
 
 
 def ideas_brief(category=None):
@@ -235,12 +235,11 @@ def last_narrator(topics, pid):
 def check_script(pilot, pid):
     s = read_json(pilot / "script.json", "script.json")
     beats = s.get("beats") or []
-    if not 6 <= len(beats) <= 20: raise StageError(f"script has {len(beats)} beats (want 6-20, typically 8-16: one idea per beat)")
+    if len(beats) < 3: raise StageError(f"script has {len(beats)} beats: it needs at least a hook, an explanation and a payoff (one idea per beat, as many as the concept needs)")
     n = len(" ".join(b["text"] for b in beats).replace("-", " ").split())
-    if not 80 <= n <= 360: raise StageError(f"script has {n} words (hard limits 80-360; length follows the content, typically 110-260)")
     if n / 155 * 60 > MAX_NARRATION_S: raise StageError(f"script is about {n / 155 * 60:.0f}s spoken: a Short can be at most 3 minutes")
     rt = s.get("runtime") or {}
-    if not (isinstance(rt.get("seconds"), int) and 20 <= rt["seconds"] <= 180): raise StageError("runtime.seconds must be a whole number from 20 to 180: how long this concept needs (the platform limit is 3 minutes)")
+    if not (isinstance(rt.get("seconds"), int) and 0 < rt["seconds"] <= 180): raise StageError("runtime.seconds must be a whole number of at most 180: how long this concept needs (the platform limit is 3 minutes)")
     if len((rt.get("why") or "").split()) < 5: raise StageError("runtime.why: the steps a first-time viewer must understand, which is why the concept needs that long")
     spoken = n / 2.5
     if abs(spoken - rt["seconds"]) > 0.2 * rt["seconds"]: raise StageError(f"the script is about {spoken:.0f}s spoken but runtime.seconds is {rt['seconds']}: change the plan or the script until they agree within 20% (never speed the voice to fit)")
@@ -446,7 +445,7 @@ def prompts(pid, idea, done, pilot=None):
                       "voice.engine 'kokoro' and voice.name chosen BY YOU from the content and the planned visuals, one of %s (catalogue with what each suits: pipeline/voice.py KOKORO_VOICES), voice.why = one sentence; vary the narrator from the last videos. "
                       "Every beat has an emotion, one of %s (at least 3 different: first beat 'hook', the reveal 'awe' or 'excited', the line before it 'hush'). music.why = one sentence on why this bed fits the topic, narrator and visuals.\n"
                       "Emphasis lives on WORDS, never on whole beats: the narration keeps one steady speed. Give the beats that carry the key number or term (about every second or third beat) \"stress\": [one or two words from that beat], for example the big number or the surprising word; the narrator says those words louder. Do not ask for slower or faster beats.\n"
-                      "LENGTH FOLLOWS THE CONTENT: explain every step a first-time viewer needs, one idea per beat; typically 8-16 beats and 110-260 words (about 45-100 s); hard limits 80-360 words and 3 minutes. "
+                      "LENGTH FOLLOWS THE CONTENT: explain every step a first-time viewer needs, one idea per beat; there is no typical or preferred length, and a longer Short is fine when the content earns it; the only limit is YouTube's 3 minutes. "
                       "Never squeeze an explanation to hit a time and never pad: the pipeline never speeds the voice up or slows it down to fit a length, so do not write for a target time. Be thorough but not long-winded: each beat earns its place.\n"
                       "Hook in the first beat; define each term before using it; numbers spelled as words and only numbers that facts.py produces; short spoken sentences with commas where a person would breathe; one original insight; "
                       "the last beat states the payoff plainly and ends the idea (the video already adds 1.6 s of silence after the last word, so no filler outro); a different structure from the videos already made.\n"
@@ -663,7 +662,7 @@ def save_ideas(path, category, done):
         miss = [k for k in need if k not in i]
         if miss: sys.exit(f"idea {i.get('title', '?')!r} lacks {miss}")
         if i["kind"] not in ("trending", "gem"): sys.exit(f"idea {i['title']!r}: kind must be 'trending' or 'gem'")
-        if not (isinstance(i["runtime_s"], int) and 20 <= i["runtime_s"] <= 180): sys.exit(f"idea {i['title']!r}: runtime_s must be a whole number of seconds from 20 to 180")
+        if not (isinstance(i["runtime_s"], int) and 0 < i["runtime_s"] <= 180): sys.exit(f"idea {i['title']!r}: runtime_s must be a whole number of seconds, at most 180")
         if i["kind"] == "gem" and len(str(i["novelty_evidence"]).split()) < 6: sys.exit(f"gem {i['title']!r}: novelty_evidence must say what a search found (why it is under-covered)")
         if streamers.is_streamer_category(category):
             bad = streamers.problems(i)

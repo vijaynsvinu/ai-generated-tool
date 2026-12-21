@@ -31,7 +31,7 @@ def is_streamer_category(cat):
 
 
 def category_entry(done_count=0):
-    return {"name": CATEGORY, "description": "Animated, original-character dramatizations of well-reported public incidents of the streamers on our list (the format of the viral 'toon' retellings), ~30-60 s, a twist and a punchline",
+    return {"name": CATEGORY, "description": "Animated, original-character dramatizations of well-reported public incidents of the streamers on our list (the format of the viral 'toon' retellings), as long as the story needs, a twist and a punchline",
             "why_now": "short animated streamer-story retellings are drawing hundreds of thousands of views per Short (reference: a 34 s toon retelling with 357K views)", "made_so_far": done_count,
             "risk": "real people: only documented public incidents, 2+ independent sources, no sensitive topics, clearly labelled dramatization; wrong or unfair portrayal harms a real person and the channel"}
 
