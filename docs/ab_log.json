@@ -74,5 +74,33 @@
    "runtime_planned_s": 88,
    "thumbnail_big": "2038"
   }
+ },
+ "why_the_sky_is_darker_betwee": {
+  "features": {
+   "title": "🌈 Why It's Darker Between Two Rainbows 👀",
+   "length_s": 116.0,
+   "words": 255,
+   "hook_emotion": "hook",
+   "hook_type": "statement",
+   "emotions_used": [
+    "awe",
+    "hook",
+    "hush",
+    "neutral",
+    "playful",
+    "serious",
+    "warm",
+    "wonder"
+   ],
+   "voice_tone": "curious",
+   "voice_speaker": "af_heart",
+   "pace_wpm": 137,
+   "music_style": "glass",
+   "scenes": 22,
+   "has_3d": false,
+   "idea_kind": "gem",
+   "runtime_planned_s": 106,
+   "thumbnail_big": "9°"
+  }
  }
 }

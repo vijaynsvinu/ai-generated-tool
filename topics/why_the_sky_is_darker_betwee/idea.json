@@ -1,0 +1,14 @@
+{
+ "kind": "gem",
+ "title": "Why the Sky Is Darker Between Two Rainbows",
+ "hook": "Next time you see a double rainbow, look between them: that strip of sky really is darker.",
+ "key_number": "The band from about 42 to 51 degrees from the point opposite the Sun gets no light from one or two reflections inside raindrops (Europhysics News, 2006).",
+ "why_viral": "It is something viewers may have photographed without noticing, so they go back to check their pictures and share them.",
+ "trend_evidence": "Evergreen.",
+ "novelty_evidence": "A YouTube search for Alexander's dark band returned a part-of-a-series video and a few near-identical uploads with cut-off titles; their length and views could not be checked. No popular explainer Short surfaced.",
+ "visual_plan": "One raindrop with one-bounce and two-bounce light paths, fans of exit angles stopping at 42 and starting at 51 degrees, then a sky of many drops in which the dark strip appears.",
+ "difficulty": "easy",
+ "runtime_s": 55,
+ "runtime_why": "Viewer needs light bouncing once in a drop, the 42-degree limit, the second bounce, the 51-degree limit, the gap between them and the flipped colours.",
+ "category": "Everyday physics and engineering"
+}

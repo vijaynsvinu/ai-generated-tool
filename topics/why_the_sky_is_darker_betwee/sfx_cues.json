@@ -1,0 +1,451 @@
+[
+ {
+  "at": "s1.start",
+  "dt": 0.0,
+  "sound": "riser/build",
+  "dur": 0.9,
+  "align": "peak",
+  "weight": 0.4,
+  "role": "riser",
+  "why": "opening sweep from the first frame as the bows draw"
+ },
+ {
+  "at": "s1.start",
+  "dt": 0.9,
+  "sound": "cut_hit/sub",
+  "weight": 0.35,
+  "role": "hit_sub",
+  "why": "opening impact: the first visual lands"
+ },
+ {
+  "at": "s1.strip",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.25,
+  "role": "whoosh",
+  "why": "strip between the bows is outlined"
+ },
+ {
+  "at": "s1.darker",
+  "sound": "sub_drop/punch",
+  "weight": 0.245,
+  "role": "hit_sub",
+  "why": "strip shows darker, end of the hook"
+ },
+ {
+  "at": "s2.start",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the observer"
+ },
+ {
+  "at": "s2.shadow",
+  "sound": "swipe/paper",
+  "weight": 0.35,
+  "role": "paper",
+  "why": "head shadow appears"
+ },
+ {
+  "at": "s2.opposite",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.25,
+  "role": "ding",
+  "why": "point opposite the Sun is marked"
+ },
+ {
+  "at": "s3.start",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the circles"
+ },
+ {
+  "at": "s3.point",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "role": "tick",
+  "why": "centre point lights"
+ },
+ {
+  "at": "s3.degrees",
+  "sound": "drip/plink",
+  "weight": 0.3,
+  "role": "ding",
+  "why": "degrees label appears"
+ },
+ {
+  "at": "s4.start",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the inner bow angle"
+ },
+ {
+  "at": "s4.forty",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.3,
+  "role": "ding",
+  "why": "42 degree number lands"
+ },
+ {
+  "at": "s4b.start",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the degree ruler"
+ },
+ {
+  "at": "s4b.fifty",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.21,
+  "role": "ding",
+  "why": "51 degree number lands"
+ },
+ {
+  "at": "s5.start",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "zoom into the rain"
+ },
+ {
+  "at": "s5.raindrop",
+  "sound": "drip/plink",
+  "weight": 0.315,
+  "role": "ding",
+  "why": "one raindrop fills the view"
+ },
+ {
+  "at": "s5b.start",
+  "sound": "swipe/paper",
+  "weight": 0.3,
+  "role": "paper",
+  "why": "scene change to the drop cross-section"
+ },
+ {
+  "at": "s5b.reflects",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "role": "tick",
+  "why": "ray reflects off the back"
+ },
+ {
+  "at": "s5b.out",
+  "sound": "drip/plink",
+  "weight": 0.21,
+  "role": "ding",
+  "why": "ray leaves the drop"
+ },
+ {
+  "at": "s6.start",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.25,
+  "role": "whoosh",
+  "why": "scene change to the sliding ray"
+ },
+ {
+  "at": "s6.changes",
+  "sound": "swipe/paper",
+  "weight": 0.3,
+  "role": "paper",
+  "why": "exit ray swings"
+ },
+ {
+  "at": "s6b.start",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the angle limit"
+ },
+ {
+  "at": "s6b.degrees",
+  "dt": -0.5,
+  "sound": "riser/swell",
+  "dur": 1.2,
+  "align": "peak",
+  "weight": 0.3,
+  "role": "riser",
+  "why": "curve climbs toward its limit"
+ },
+ {
+  "at": "s6b.forty",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.175,
+  "role": "ding",
+  "why": "42 degree limit label"
+ },
+ {
+  "at": "s6b.degrees",
+  "sound": "sub_drop/punch",
+  "weight": 0.315,
+  "role": "hit_sub",
+  "why": "curve turns back at the limit, in the pause"
+ },
+ {
+  "at": "s7.start",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the fan of rays"
+ },
+ {
+  "at": "s7.crowds",
+  "sound": "shimmer/m4",
+  "dur": 1.5,
+  "weight": 0.25,
+  "role": "ding",
+  "why": "rays bunch near the limit"
+ },
+ {
+  "at": "s7.edge",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "role": "tick",
+  "why": "bright rim appears"
+ },
+ {
+  "at": "s8.start",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the colours"
+ },
+ {
+  "at": "s8.red",
+  "sound": "drip/plink",
+  "weight": 0.35,
+  "role": "ding",
+  "why": "red band is picked out"
+ },
+ {
+  "at": "s8.outside",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "role": "tick",
+  "why": "red settles on the outside"
+ },
+ {
+  "at": "s9.start",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the second bounce"
+ },
+ {
+  "at": "s9.twice",
+  "sound": "drip/plink",
+  "weight": 0.28,
+  "role": "ding",
+  "why": "ray bounces a second time"
+ },
+ {
+  "at": "s9.bow",
+  "sound": "shimmer/m4",
+  "dur": 1.0,
+  "weight": 0.25,
+  "role": "ding",
+  "why": "fainter second bow appears"
+ },
+ {
+  "at": "s10.start",
+  "sound": "swipe/paper",
+  "weight": 0.3,
+  "role": "paper",
+  "why": "scene change to the reversed limit"
+ },
+ {
+  "at": "s10b.start",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the two-bounce fan"
+ },
+ {
+  "at": "s10b.cant",
+  "sound": "hover_tick/ping",
+  "weight": 0.3,
+  "role": "tick",
+  "why": "rays stop short of the centre"
+ },
+ {
+  "at": "s10b.fiftyStart",
+  "sound": "riser/tension",
+  "dur": 1.4,
+  "align": "peak",
+  "weight": 0.3,
+  "role": "riser",
+  "why": "build into the second limit"
+ },
+ {
+  "at": "s10b.degrees",
+  "sound": "cut_hit/punch",
+  "weight": 0.45,
+  "role": "hit_sub",
+  "why": "51 degree limit lands, in the pause"
+ },
+ {
+  "at": "s11.start",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the second bow in the sky"
+ },
+ {
+  "at": "s11.second",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.25,
+  "role": "ding",
+  "why": "second bow lights"
+ },
+ {
+  "at": "s11b.start",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the colour order"
+ },
+ {
+  "at": "s11b.flipped",
+  "sound": "swipe/paper",
+  "weight": 0.4,
+  "role": "paper",
+  "why": "colour strip turns over"
+ },
+ {
+  "at": "s11b.inside",
+  "sound": "drip/plink",
+  "weight": 0.35,
+  "role": "ding",
+  "why": "red label lands on the inside"
+ },
+ {
+  "at": "s12.start",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.25,
+  "role": "whoosh",
+  "why": "scene change to the question"
+ },
+ {
+  "at": "s12.between",
+  "dt": 0.1,
+  "sound": "riser/tension",
+  "dur": 1.2,
+  "align": "peak",
+  "weight": 0.35,
+  "role": "riser",
+  "why": "strip pulses, build into the answer"
+ },
+ {
+  "at": "s13.start",
+  "dt": -0.5,
+  "sound": "impact/deep",
+  "dur": 1.1,
+  "align": "peak",
+  "weight": 0.7,
+  "role": "hit_big",
+  "why": "biggest hit, in the breath before the dark band reveal"
+ },
+ {
+  "at": "s13.start",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.25,
+  "role": "whoosh",
+  "why": "scene change to the sky of drops"
+ },
+ {
+  "at": "s13.alexander",
+  "sound": "shimmer/m4",
+  "dur": 1.5,
+  "weight": 0.3,
+  "role": "ding",
+  "why": "Alexander's dark band is named"
+ },
+ {
+  "at": "s13.band",
+  "sound": "sub_drop/long",
+  "dur": 1.0,
+  "weight": 0.45,
+  "role": "hit_sub",
+  "why": "payoff: the dark strip stands complete"
+ },
+ {
+  "at": "s14.start",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.25,
+  "role": "whoosh",
+  "why": "scene change to the dim band"
+ },
+ {
+  "at": "s14.other",
+  "sound": "drip/plink",
+  "weight": 0.25,
+  "role": "ding",
+  "why": "faint skylight still arrives from the band"
+ },
+ {
+  "at": "s14b.start",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "role": "whoosh",
+  "why": "scene change to the width"
+ },
+ {
+  "at": "s14b.nineStart",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.25,
+  "role": "ding",
+  "why": "nine degrees number appears"
+ },
+ {
+  "at": "s14b.fist",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "role": "tick",
+  "why": "fist appears against the band"
+ },
+ {
+  "at": "s14b.length",
+  "sound": "cut_hit/punch",
+  "weight": 0.45,
+  "role": "hit_sub",
+  "why": "fist spans the band, in the pause"
+ },
+ {
+  "at": "s15.start",
+  "sound": "swipe/paper",
+  "weight": 0.3,
+  "role": "paper",
+  "why": "scene change to the recap"
+ },
+ {
+  "at": "s15.gap",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "role": "tick",
+  "why": "gap is marked"
+ },
+ {
+  "at": "s15b.start",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.25,
+  "role": "whoosh",
+  "why": "scene change to the closing view"
+ },
+ {
+  "at": "s15b.begins",
+  "sound": "shimmer/m4",
+  "dur": 1.2,
+  "weight": 0.25,
+  "role": "ding",
+  "why": "outer glow begins beyond the gap"
+ },
+ {
+  "at": "s15b.begins",
+  "dt": 0.7,
+  "sound": "sub_drop/long",
+  "dur": 1.2,
+  "weight": 0.4,
+  "role": "hit_sub",
+  "why": "closing hit after the last word, on the held picture"
+ }
+]

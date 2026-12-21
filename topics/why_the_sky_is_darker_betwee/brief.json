@@ -1,0 +1,15 @@
+{
+ "topic_id": "why_the_sky_is_darker_betwee",
+ "category": "Everyday physics and engineering",
+ "hook_type": "paradox",
+ "visual_type": "doodle-sketch",
+ "accent_type": null,
+ "look": "crayon-dark",
+ "visual_rationale": "Beats needing inner-structure (b5, b9), process-over-time (b6, b8, b10) and emergent-behaviour (b1, b7, b11, b13) require drawn raindrop ray paths, moving exit angles and a sky of many drops, which doodle-sketch can draw and kinetic-cards cannot.",
+ "runner_up": "kinetic-cards",
+ "chosen_by": "claude",
+ "rotation_blocked": [
+  "data-motion"
+ ],
+ "duration_s": 115.95
+}

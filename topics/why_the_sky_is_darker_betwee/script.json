@@ -1,0 +1,209 @@
+{
+ "topic_id": "why_the_sky_is_darker_betwee",
+ "title": "Why the Sky Is Darker Between Two Rainbows",
+ "runtime": {
+  "seconds": 106,
+  "why": "the viewer must learn the centre point the angles are measured from, one bounce inside a drop and its outer limit, why that limit makes a bright edged glow, the colour order, the second bounce and its inner limit, the flipped colours, why the strip between gets neither, and why it is dim rather than black"
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "af_heart",
+  "tone": "curious",
+  "why": "Her warm, curious delivery suits a gentle sky puzzle that rewards looking closely at nature."
+ },
+ "music": {
+  "style": "glass",
+  "why": "Clear, glassy tones match sunlight splitting inside raindrops and leave room for a warm narrator."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "Next time you see a double rainbow, look between them. That strip of sky really is darker.",
+   "claims": [],
+   "visual_hint": "double rainbow draws on, the strip between the bows is outlined",
+   "visual_need": "emergent-behaviour",
+   "emotion": "hook",
+   "stress": ["darker"]
+  },
+  {
+   "id": "b2",
+   "text": "To see why, turn your back to the Sun. The shadow of your head marks the point directly opposite it.",
+   "claims": [],
+   "visual_hint": "Sun behind an original simple observer, a line runs through the head to the head's shadow",
+   "visual_need": "concept-metaphor",
+   "emotion": "playful",
+   "stress": ["opposite"]
+  },
+  {
+   "id": "b3",
+   "text": "Both rainbows are circles around that point, so we measure angles outward from it, in degrees.",
+   "claims": [],
+   "visual_hint": "both bows completed as faint circles around the shadow point, an angle arm opens outward",
+   "visual_need": "concept-metaphor",
+   "emotion": "neutral"
+  },
+  {
+   "id": "b4",
+   "text": "The brighter inner bow reaches about forty-two degrees out.",
+   "claims": ["primary_red_deg"],
+   "visual_hint": "side view, angle arm lifts and stops at 42 on the inner bow",
+   "visual_need": "true-scale-comparison",
+   "emotion": "wonder",
+   "stress": ["brighter"]
+  },
+  {
+   "id": "b4b",
+   "text": "The fainter outer bow starts at about fifty-one.",
+   "claims": ["secondary_red_deg"],
+   "visual_hint": "vertical degree ruler, the marker climbs from 42 to 51 where the outer bow begins",
+   "visual_need": "true-scale-comparison",
+   "emotion": "wonder",
+   "stress": ["fainter"]
+  },
+  {
+   "id": "b5",
+   "text": "Now zoom into one raindrop.",
+   "claims": [],
+   "visual_hint": "camera zooms from falling rain into one large drop",
+   "visual_need": "inner-structure",
+   "emotion": "neutral"
+  },
+  {
+   "id": "b5b",
+   "text": "Sunlight enters, bends, reflects off the back, and bends again on the way out.",
+   "claims": ["one_bounce"],
+   "visual_hint": "large raindrop cross-section, one ray traced through its one-reflection path",
+   "visual_need": "inner-structure",
+   "emotion": "neutral"
+  },
+  {
+   "id": "b6",
+   "text": "Where it hits the drop changes the angle it leaves at.",
+   "claims": ["one_bounce"],
+   "visual_hint": "entry point slides over the drop and the exit ray swings",
+   "visual_need": "process-over-time",
+   "emotion": "serious"
+  },
+  {
+   "id": "b6b",
+   "text": "But after one bounce, it never gets beyond about forty-two degrees.",
+   "claims": ["one_bounce", "primary_red_deg"],
+   "visual_hint": "graph of leaving angle against entry point, rising to 42 and turning back",
+   "visual_need": "process-over-time",
+   "emotion": "serious",
+   "stress": ["beyond"]
+  },
+  {
+   "id": "b7",
+   "text": "Lots of light crowds up near that limit. So the bow is really the bright edge of a wide glow.",
+   "claims": [],
+   "visual_hint": "fan of one-bounce exit rays bunching at the limit, becoming a filled disc with a bright rim",
+   "visual_need": "emergent-behaviour",
+   "emotion": "wonder",
+   "stress": ["edge"]
+  },
+  {
+   "id": "b8",
+   "text": "Each colour has a slightly different limit. Red's reaches farthest, so red sits outside.",
+   "claims": ["primary_red_deg", "primary_violet_deg"],
+   "visual_hint": "rim splits into colours, violet inside and red outside",
+   "visual_need": "process-over-time",
+   "emotion": "warm"
+  },
+  {
+   "id": "b9",
+   "text": "Some light bounces twice before escaping. It makes the second, fainter bow.",
+   "claims": ["two_bounces"],
+   "visual_hint": "same drop, a two-reflection path, ending in the fainter second bow",
+   "visual_need": "inner-structure",
+   "emotion": "playful",
+   "stress": ["twice"]
+  },
+  {
+   "id": "b10",
+   "text": "Its limit works the other way.",
+   "claims": ["two_bounces"],
+   "visual_hint": "two degree lines: an arrow stops at a wall from inside, then from the opposite side",
+   "visual_need": "concept-metaphor",
+   "emotion": "serious"
+  },
+  {
+   "id": "b10b",
+   "text": "Twice-bounced light can't come back any closer to that point than about fifty-one degrees.",
+   "claims": ["two_bounces", "secondary_red_deg"],
+   "visual_hint": "fan of two-bounce exit rays stops at 51 from the inner side",
+   "visual_need": "process-over-time",
+   "emotion": "serious",
+   "stress": ["closer"]
+  },
+  {
+   "id": "b11",
+   "text": "So it lights the second bow, and the sky beyond it.",
+   "claims": ["secondary_red_deg"],
+   "visual_hint": "second bow draws and faint glow fills outward from 51",
+   "visual_need": "emergent-behaviour",
+   "emotion": "wonder"
+  },
+  {
+   "id": "b11b",
+   "text": "Its colours are flipped, with red on the inside.",
+   "claims": ["secondary_red_deg", "secondary_violet_deg"],
+   "visual_hint": "colour strips of both bows side by side, the second turns over so red is inside",
+   "visual_need": "concept-metaphor",
+   "emotion": "wonder",
+   "stress": ["flipped"]
+  },
+  {
+   "id": "b12",
+   "text": "So what reaches you from the strip in between?",
+   "claims": [],
+   "visual_hint": "sky of many drops, the strip between 42 and 51 pulses, question held",
+   "visual_need": "text-led",
+   "emotion": "hush"
+  },
+  {
+   "id": "b13",
+   "text": "Neither kind of light. This is Alexander's dark band.",
+   "claims": ["one_bounce", "two_bounces", "band_inner_deg", "band_outer_deg"],
+   "visual_hint": "3D hero: many drops light up inner glow and outer glow, the dark strip appears between",
+   "visual_need": "emergent-behaviour",
+   "emotion": "awe",
+   "stress": ["dark"]
+  },
+  {
+   "id": "b14",
+   "text": "It isn't black, since other light still comes from there.",
+   "claims": [],
+   "visual_hint": "band stays dim blue-grey while faint skylight still arrives from it",
+   "visual_need": "concept-metaphor",
+   "emotion": "warm",
+   "stress": ["black"]
+  },
+  {
+   "id": "b14b",
+   "text": "The band is about nine degrees wide, roughly a fist at arm's length.",
+   "claims": ["band_width_deg", "band_in_fists"],
+   "visual_hint": "an original drawn fist at arm's length spans the arched band",
+   "visual_need": "true-scale-comparison",
+   "emotion": "warm",
+   "stress": ["fist"]
+  },
+  {
+   "id": "b15",
+   "text": "So the dark stripe is a gap, between where one-bounce light ends,",
+   "claims": ["one_bounce", "band_inner_deg"],
+   "visual_hint": "full double rainbow, the gap darkens and an arrow marks where the inner glow ends",
+   "visual_need": "concept-metaphor",
+   "emotion": "warm",
+   "stress": ["gap"]
+  },
+  {
+   "id": "b15b",
+   "text": "and where two-bounce light begins.",
+   "claims": ["two_bounces", "band_outer_deg"],
+   "visual_hint": "quarter-arc view, the outer glow starts beyond the dark gap, then holds",
+   "visual_need": "concept-metaphor",
+   "emotion": "warm"
+  }
+ ]
+}

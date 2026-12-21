@@ -1,0 +1,974 @@
+[
+ {
+  "id": "s1",
+  "renderer": "doodle-sketch",
+  "film": "dbHook",
+  "beats": [
+   "b1"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "double",
+     "beat": "b1",
+     "phrase": "double",
+     "edge": "start"
+    },
+    {
+     "name": "between",
+     "beat": "b1",
+     "phrase": "between",
+     "edge": "start"
+    },
+    {
+     "name": "strip",
+     "beat": "b1",
+     "phrase": "strip",
+     "edge": "start"
+    },
+    {
+     "name": "darker",
+     "beat": "b1",
+     "phrase": "darker",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "double": 1.12,
+    "between": 2.62,
+    "strip": 4.1,
+    "darker": 6.22
+   },
+   "run_time": 7.14,
+   "hold": 0.0
+  },
+  "start": 0.0,
+  "end": 7.14,
+  "duration": 7.14,
+  "overlay": false
+ },
+ {
+  "id": "s2",
+  "renderer": "doodle-sketch",
+  "film": "dbShadow",
+  "beats": [
+   "b2"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "back",
+     "beat": "b2",
+     "phrase": "back",
+     "edge": "start"
+    },
+    {
+     "name": "shadow",
+     "beat": "b2",
+     "phrase": "shadow",
+     "edge": "start"
+    },
+    {
+     "name": "head",
+     "beat": "b2",
+     "phrase": "head",
+     "edge": "end"
+    },
+    {
+     "name": "opposite",
+     "beat": "b2",
+     "phrase": "opposite",
+     "edge": "start"
+    }
+   ],
+   "marks": {
+    "back": 1.66,
+    "shadow": 3.28,
+    "head": 4.26,
+    "opposite": 5.68
+   },
+   "run_time": 7.43,
+   "hold": 0.0
+  },
+  "start": 7.14,
+  "end": 14.57,
+  "duration": 7.43,
+  "overlay": false
+ },
+ {
+  "id": "s3",
+  "renderer": "doodle-sketch",
+  "film": "dbCircles",
+  "beats": [
+   "b3"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "both",
+     "beat": "b3",
+     "phrase": "Both",
+     "edge": "end"
+    },
+    {
+     "name": "circles",
+     "beat": "b3",
+     "phrase": "circles",
+     "edge": "start"
+    },
+    {
+     "name": "point",
+     "beat": "b3",
+     "phrase": "point",
+     "edge": "start"
+    },
+    {
+     "name": "measure",
+     "beat": "b3",
+     "phrase": "measure",
+     "edge": "start"
+    },
+    {
+     "name": "degrees",
+     "beat": "b3",
+     "phrase": "degrees",
+     "edge": "start"
+    }
+   ],
+   "marks": {
+    "both": 0.32,
+    "circles": 1.36,
+    "point": 2.52,
+    "measure": 3.8,
+    "degrees": 6.22
+   },
+   "run_time": 7.78,
+   "hold": 0.0
+  },
+  "start": 14.57,
+  "end": 22.35,
+  "duration": 7.78,
+  "overlay": false
+ },
+ {
+  "id": "s4",
+  "renderer": "doodle-sketch",
+  "film": "dbAngles",
+  "beats": [
+   "b4"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "inner",
+     "beat": "b4",
+     "phrase": "inner bow",
+     "edge": "start"
+    },
+    {
+     "name": "fortyStart",
+     "beat": "b4",
+     "phrase": "forty two",
+     "edge": "start"
+    },
+    {
+     "name": "forty",
+     "beat": "b4",
+     "phrase": "forty two",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "inner": 0.46,
+    "fortyStart": 2.52,
+    "forty": 3.48
+   },
+   "run_time": 4.84,
+   "hold": 0.0
+  },
+  "start": 22.35,
+  "end": 27.19,
+  "duration": 4.84,
+  "overlay": false
+ },
+ {
+  "id": "s4b",
+  "renderer": "doodle-sketch",
+  "film": "dbRuler",
+  "beats": [
+   "b4b"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "outer",
+     "beat": "b4b",
+     "phrase": "outer bow",
+     "edge": "start"
+    },
+    {
+     "name": "fiftyStart",
+     "beat": "b4b",
+     "phrase": "fifty one",
+     "edge": "start"
+    },
+    {
+     "name": "fifty",
+     "beat": "b4b",
+     "phrase": "fifty one",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "outer": 0.46,
+    "fiftyStart": 2.18,
+    "fifty": 2.98
+   },
+   "run_time": 3.73,
+   "hold": 0.0
+  },
+  "start": 27.19,
+  "end": 30.92,
+  "duration": 3.73,
+  "overlay": false
+ },
+ {
+  "id": "s5",
+  "renderer": "doodle-sketch",
+  "film": "dbDrop",
+  "beats": [
+   "b5"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "zoom",
+     "beat": "b5",
+     "phrase": "zoom",
+     "edge": "start"
+    },
+    {
+     "name": "raindrop",
+     "beat": "b5",
+     "phrase": "raindrop",
+     "edge": "start"
+    }
+   ],
+   "marks": {
+    "zoom": 0.24,
+    "raindrop": 1.38
+   },
+   "run_time": 2.92,
+   "hold": 0.0
+  },
+  "start": 30.92,
+  "end": 33.84,
+  "duration": 2.92,
+  "overlay": false
+ },
+ {
+  "id": "s5b",
+  "renderer": "doodle-sketch",
+  "film": "dbTrace",
+  "beats": [
+   "b5b"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "enters",
+     "beat": "b5b",
+     "phrase": "enters",
+     "edge": "start"
+    },
+    {
+     "name": "bends",
+     "beat": "b5b",
+     "phrase": "bends",
+     "edge": "start"
+    },
+    {
+     "name": "reflects",
+     "beat": "b5b",
+     "phrase": "reflects",
+     "edge": "start"
+    },
+    {
+     "name": "again",
+     "beat": "b5b",
+     "phrase": "bends again",
+     "edge": "end"
+    },
+    {
+     "name": "out",
+     "beat": "b5b",
+     "phrase": "out",
+     "edge": "start"
+    }
+   ],
+   "marks": {
+    "enters": 0.28,
+    "bends": 1.24,
+    "reflects": 2.18,
+    "again": 4.44,
+    "out": 5.06
+   },
+   "run_time": 6.28,
+   "hold": 0.0
+  },
+  "start": 33.84,
+  "end": 40.12,
+  "duration": 6.28,
+  "overlay": false
+ },
+ {
+  "id": "s6",
+  "renderer": "doodle-sketch",
+  "film": "dbSweep",
+  "beats": [
+   "b6"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "hits",
+     "beat": "b6",
+     "phrase": "hits",
+     "edge": "start"
+    },
+    {
+     "name": "changes",
+     "beat": "b6",
+     "phrase": "changes",
+     "edge": "start"
+    }
+   ],
+   "marks": {
+    "hits": 0.4,
+    "changes": 1.26
+   },
+   "run_time": 4.12,
+   "hold": 0.0
+  },
+  "start": 40.12,
+  "end": 44.24,
+  "duration": 4.12,
+  "overlay": false
+ },
+ {
+  "id": "s6b",
+  "renderer": "doodle-sketch",
+  "film": "dbLimit",
+  "beats": [
+   "b6b"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "bounce",
+     "beat": "b6b",
+     "phrase": "one bounce",
+     "edge": "end"
+    },
+    {
+     "name": "beyond",
+     "beat": "b6b",
+     "phrase": "beyond",
+     "edge": "end"
+    },
+    {
+     "name": "forty",
+     "beat": "b6b",
+     "phrase": "forty two",
+     "edge": "start"
+    },
+    {
+     "name": "degrees",
+     "beat": "b6b",
+     "phrase": "degrees",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "bounce": 1.18,
+    "beyond": 3.06,
+    "forty": 3.42,
+    "degrees": 4.48
+   },
+   "run_time": 5.7,
+   "hold": 0.0
+  },
+  "start": 44.24,
+  "end": 49.94,
+  "duration": 5.7,
+  "overlay": false
+ },
+ {
+  "id": "s7",
+  "renderer": "doodle-sketch",
+  "film": "dbGlow",
+  "beats": [
+   "b7"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "lots",
+     "beat": "b7",
+     "phrase": "Lots",
+     "edge": "start"
+    },
+    {
+     "name": "crowds",
+     "beat": "b7",
+     "phrase": "crowds",
+     "edge": "start"
+    },
+    {
+     "name": "so",
+     "beat": "b7",
+     "phrase": "So",
+     "edge": "start"
+    },
+    {
+     "name": "edge",
+     "beat": "b7",
+     "phrase": "edge",
+     "edge": "start"
+    },
+    {
+     "name": "glow",
+     "beat": "b7",
+     "phrase": "glow",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "lots": 0.0,
+    "crowds": 0.74,
+    "so": 3.12,
+    "edge": 4.96,
+    "glow": 6.54
+   },
+   "run_time": 7.48,
+   "hold": 0.0
+  },
+  "start": 49.94,
+  "end": 57.42,
+  "duration": 7.48,
+  "overlay": false
+ },
+ {
+  "id": "s8",
+  "renderer": "doodle-sketch",
+  "film": "dbColours",
+  "beats": [
+   "b8"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "colour",
+     "beat": "b8",
+     "phrase": "colour",
+     "edge": "start"
+    },
+    {
+     "name": "limit",
+     "beat": "b8",
+     "phrase": "limit",
+     "edge": "end"
+    },
+    {
+     "name": "red",
+     "beat": "b8",
+     "phrase": "Red's",
+     "edge": "start"
+    },
+    {
+     "name": "farthest",
+     "beat": "b8",
+     "phrase": "farthest",
+     "edge": "start"
+    },
+    {
+     "name": "outside",
+     "beat": "b8",
+     "phrase": "outside",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "colour": 0.16,
+    "limit": 2.48,
+    "red": 3.46,
+    "farthest": 3.96,
+    "outside": 6.2
+   },
+   "run_time": 7.34,
+   "hold": 0.0
+  },
+  "start": 57.42,
+  "end": 64.76,
+  "duration": 7.34,
+  "overlay": false
+ },
+ {
+  "id": "s9",
+  "renderer": "doodle-sketch",
+  "film": "dbTwice",
+  "beats": [
+   "b9"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "bounces",
+     "beat": "b9",
+     "phrase": "bounces",
+     "edge": "start"
+    },
+    {
+     "name": "twice",
+     "beat": "b9",
+     "phrase": "twice",
+     "edge": "end"
+    },
+    {
+     "name": "escaping",
+     "beat": "b9",
+     "phrase": "escaping",
+     "edge": "start"
+    },
+    {
+     "name": "second",
+     "beat": "b9",
+     "phrase": "second",
+     "edge": "start"
+    },
+    {
+     "name": "bow",
+     "beat": "b9",
+     "phrase": "fainter bow",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "bounces": 0.52,
+    "twice": 1.6,
+    "escaping": 2.18,
+    "second": 4.0,
+    "bow": 5.42
+   },
+   "run_time": 6.41,
+   "hold": 0.0
+  },
+  "start": 64.76,
+  "end": 71.17,
+  "duration": 6.41,
+  "overlay": false
+ },
+ {
+  "id": "s10",
+  "renderer": "doodle-sketch",
+  "film": "dbOtherWay",
+  "beats": [
+   "b10"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "limit",
+     "beat": "b10",
+     "phrase": "limit",
+     "edge": "start"
+    },
+    {
+     "name": "other",
+     "beat": "b10",
+     "phrase": "other way",
+     "edge": "start"
+    }
+   ],
+   "marks": {
+    "limit": 0.26,
+    "other": 1.32
+   },
+   "run_time": 2.58,
+   "hold": 0.0
+  },
+  "start": 71.17,
+  "end": 73.75,
+  "duration": 2.58,
+  "overlay": false
+ },
+ {
+  "id": "s10b",
+  "renderer": "doodle-sketch",
+  "film": "dbInner",
+  "beats": [
+   "b10b"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "twice",
+     "beat": "b10b",
+     "phrase": "Twice",
+     "edge": "start"
+    },
+    {
+     "name": "cant",
+     "beat": "b10b",
+     "phrase": "can't",
+     "edge": "start"
+    },
+    {
+     "name": "closer",
+     "beat": "b10b",
+     "phrase": "closer",
+     "edge": "start"
+    },
+    {
+     "name": "fiftyStart",
+     "beat": "b10b",
+     "phrase": "fifty one",
+     "edge": "start"
+    },
+    {
+     "name": "degrees",
+     "beat": "b10b",
+     "phrase": "degrees",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "twice": 0.0,
+    "cant": 1.22,
+    "closer": 2.58,
+    "fiftyStart": 4.74,
+    "degrees": 5.9
+   },
+   "run_time": 7.15,
+   "hold": 0.0
+  },
+  "start": 73.75,
+  "end": 80.9,
+  "duration": 7.15,
+  "overlay": false
+ },
+ {
+  "id": "s11",
+  "renderer": "doodle-sketch",
+  "film": "dbFlip",
+  "beats": [
+   "b11"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "second",
+     "beat": "b11",
+     "phrase": "second bow",
+     "edge": "start"
+    },
+    {
+     "name": "sky",
+     "beat": "b11",
+     "phrase": "sky",
+     "edge": "start"
+    }
+   ],
+   "marks": {
+    "second": 0.78,
+    "sky": 2.06
+   },
+   "run_time": 3.86,
+   "hold": 0.0
+  },
+  "start": 80.9,
+  "end": 84.76,
+  "duration": 3.86,
+  "overlay": false
+ },
+ {
+  "id": "s11b",
+  "renderer": "doodle-sketch",
+  "film": "dbOrder",
+  "beats": [
+   "b11b"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "flipped",
+     "beat": "b11b",
+     "phrase": "flipped",
+     "edge": "start"
+    },
+    {
+     "name": "red",
+     "beat": "b11b",
+     "phrase": "red",
+     "edge": "start"
+    },
+    {
+     "name": "inside",
+     "beat": "b11b",
+     "phrase": "inside",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "flipped": 0.82,
+    "red": 1.84,
+    "inside": 2.98
+   },
+   "run_time": 4.34,
+   "hold": 0.0
+  },
+  "start": 84.76,
+  "end": 89.1,
+  "duration": 4.34,
+  "overlay": false
+ },
+ {
+  "id": "s12",
+  "renderer": "doodle-sketch",
+  "film": "dbAsk",
+  "beats": [
+   "b12"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "reaches",
+     "beat": "b12",
+     "phrase": "reaches",
+     "edge": "end"
+    },
+    {
+     "name": "strip",
+     "beat": "b12",
+     "phrase": "strip",
+     "edge": "start"
+    },
+    {
+     "name": "between",
+     "beat": "b12",
+     "phrase": "between",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "reaches": 0.84,
+    "strip": 1.44,
+    "between": 2.32
+   },
+   "run_time": 3.54,
+   "hold": 0.0
+  },
+  "start": 89.1,
+  "end": 92.64,
+  "duration": 3.54,
+  "overlay": false
+ },
+ {
+  "id": "s13",
+  "renderer": "doodle-sketch",
+  "film": "dbBand",
+  "beats": [
+   "b13"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "alexander",
+     "beat": "b13",
+     "phrase": "Alexander's",
+     "edge": "start"
+    },
+    {
+     "name": "band",
+     "beat": "b13",
+     "phrase": "band",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "alexander": 2.18,
+    "band": 3.88
+   },
+   "run_time": 4.86,
+   "hold": 0.0
+  },
+  "start": 92.64,
+  "end": 97.5,
+  "duration": 4.86,
+  "overlay": false
+ },
+ {
+  "id": "s14",
+  "renderer": "doodle-sketch",
+  "film": "dbFist",
+  "beats": [
+   "b14"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "black",
+     "beat": "b14",
+     "phrase": "black",
+     "edge": "end"
+    },
+    {
+     "name": "other",
+     "beat": "b14",
+     "phrase": "other light",
+     "edge": "start"
+    }
+   ],
+   "marks": {
+    "black": 0.88,
+    "other": 1.42
+   },
+   "run_time": 3.96,
+   "hold": 0.0
+  },
+  "start": 97.5,
+  "end": 101.46,
+  "duration": 3.96,
+  "overlay": false
+ },
+ {
+  "id": "s14b",
+  "renderer": "doodle-sketch",
+  "film": "dbWidth",
+  "beats": [
+   "b14b"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "nineStart",
+     "beat": "b14b",
+     "phrase": "nine",
+     "edge": "start"
+    },
+    {
+     "name": "wide",
+     "beat": "b14b",
+     "phrase": "wide",
+     "edge": "end"
+    },
+    {
+     "name": "fist",
+     "beat": "b14b",
+     "phrase": "fist",
+     "edge": "end"
+    },
+    {
+     "name": "length",
+     "beat": "b14b",
+     "phrase": "length",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "nineStart": 0.88,
+    "wide": 2.42,
+    "fist": 3.94,
+    "length": 5.14
+   },
+   "run_time": 5.91,
+   "hold": 0.0
+  },
+  "start": 101.46,
+  "end": 107.37,
+  "duration": 5.91,
+  "overlay": false
+ },
+ {
+  "id": "s15",
+  "renderer": "doodle-sketch",
+  "film": "dbGap",
+  "beats": [
+   "b15"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "stripe",
+     "beat": "b15",
+     "phrase": "stripe",
+     "edge": "end"
+    },
+    {
+     "name": "gap",
+     "beat": "b15",
+     "phrase": "gap",
+     "edge": "end"
+    },
+    {
+     "name": "one",
+     "beat": "b15",
+     "phrase": "one bounce",
+     "edge": "start"
+    },
+    {
+     "name": "ends",
+     "beat": "b15",
+     "phrase": "ends",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "stripe": 0.88,
+    "gap": 1.68,
+    "one": 2.72,
+    "ends": 4.2
+   },
+   "run_time": 4.84,
+   "hold": 0.0
+  },
+  "start": 107.37,
+  "end": 112.21,
+  "duration": 4.84,
+  "overlay": false
+ },
+ {
+  "id": "s15b",
+  "renderer": "doodle-sketch",
+  "film": "dbClose",
+  "beats": [
+   "b15b"
+  ],
+  "params": {
+   "sync": [
+    {
+     "name": "two",
+     "beat": "b15b",
+     "phrase": "two bounce",
+     "edge": "start"
+    },
+    {
+     "name": "begins",
+     "beat": "b15b",
+     "phrase": "begins",
+     "edge": "end"
+    }
+   ],
+   "marks": {
+    "two": 0.24,
+    "begins": 1.64
+   },
+   "run_time": 2.14,
+   "hold": 1.6
+  },
+  "start": 112.21,
+  "end": 115.95,
+  "duration": 3.74,
+  "overlay": false
+ }
+]
