@@ -1,9 +1,12 @@
 """topics/<id>/brief.json in two stages (RESTRUCTURE.md section 2). The rules are enforced here, not left to memory.
 
-    python -m pipeline.brief init   topics/<id> --category C --hook-type T --duration 45      # stage 1 (skill shorts-brief)
+    python -m pipeline.brief init   topics/<id> --category C --hook-type T                   # stage 1 (skill shorts-brief)
     python -m pipeline.brief select topics/<id> --visual-type V --look L --runner-up R \\
         --rationale "why, from the beats' visual_need" [--accent-type A] [--chosen-by claude|user]   # stage 2 (skill shorts-visual-select)
     python -m pipeline.brief check  topics/<id>
+    python -m pipeline.brief duration topics/<id>     # duration_s = the MEASURED length in words.json (the pipeline calls this after the voice)
+
+Length follows the concept, so nobody types a target: duration_s appears only once a voice has been measured.
 
 select refuses a visual type that is not in `python -m pipeline.state allowed-types` (status ready AND not blocked by the
 rotation rule), a look used in the last 2 videos, a script whose beats lack a valid visual_need, and a missing rationale.
@@ -37,18 +40,25 @@ def _save(topic, d):
     _path(topic).write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def init(topic, category, hook_type, duration_s=None):
+def init(topic, category, hook_type):
     topic = pathlib.Path(topic); tid = topic.name
     if not category.strip(): raise BriefError("category is empty")
     if hook_type not in HOOK_TYPES: raise BriefError(f"hook_type must be one of {HOOK_TYPES}")
-    if duration_s is not None and not (1 <= duration_s <= 180): raise BriefError("duration_s must be 1-180 (hard platform cap 3 min)")
     used = [r["hook_type"] for r in state.recent(HOOK_MEMORY) if r["hook_type"] and r["topic_id"] != tid]
     if hook_type in used: raise BriefError(f"hook_type '{hook_type}' was used in the last {HOOK_MEMORY} videos; pick one of {[h for h in HOOK_TYPES if h not in used]}")
     topic.mkdir(parents=True, exist_ok=True)
     d = {**load(topic), "topic_id": tid, "category": category.strip(), "hook_type": hook_type}
-    if duration_s is not None: d["duration_s"] = duration_s
     _save(topic, d); state.set_brief(tid, category=d["category"], hook_type=hook_type)
     return d
+
+
+def record_duration(topic):
+    """Write duration_s from the voice that was actually produced. -> seconds, or None if the topic has no brief.json or no words.json."""
+    w = pathlib.Path(topic) / "words.json"
+    if not (_path(topic).exists() and w.exists()): return None
+    seconds = round(float(json.loads(w.read_text(encoding="utf-8"))["duration"]), 2)
+    _save(topic, {**load(topic), "duration_s": seconds})
+    return seconds
 
 
 def _check_script(topic):
@@ -101,13 +111,17 @@ def check(topic):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    a = sub.add_parser("init"); a.add_argument("topic"); a.add_argument("--category", required=True); a.add_argument("--hook-type", required=True); a.add_argument("--duration", type=int, required=True)
+    a = sub.add_parser("init"); a.add_argument("topic"); a.add_argument("--category", required=True); a.add_argument("--hook-type", required=True)
     b = sub.add_parser("select"); b.add_argument("topic"); b.add_argument("--visual-type", required=True); b.add_argument("--look", required=True)
     b.add_argument("--rationale", required=True); b.add_argument("--runner-up", required=True); b.add_argument("--accent-type"); b.add_argument("--chosen-by", default="claude")
     c = sub.add_parser("check"); c.add_argument("topic")
+    e = sub.add_parser("duration"); e.add_argument("topic")
     n = ap.parse_args(argv)
     try:
-        if n.cmd == "init": d = init(n.topic, n.category, n.hook_type, n.duration)
+        if n.cmd == "init": d = init(n.topic, n.category, n.hook_type)
+        elif n.cmd == "duration":
+            if record_duration(n.topic) is None: raise BriefError("needs both brief.json and words.json")
+            d = load(n.topic)
         elif n.cmd == "select": d = select(n.topic, n.visual_type, n.look, n.rationale, n.runner_up, n.accent_type, n.chosen_by)
         else: d = check(n.topic)
     except BriefError as e:

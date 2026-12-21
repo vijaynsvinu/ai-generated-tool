@@ -369,8 +369,8 @@ def test_brief_dry_run_picks_from_allowed_types_and_rotation_fires(tmp_path, mon
     why = "seven of nine beats are quantity growth so the chart-driven type shows it best"
     t1 = topic("t1", ["quantity-growth"] * 3)
     with pytest.raises(brief.BriefError, match="stage 1"): brief.select(t1, "data-motion", "l1", why, "doodle-sketch")
-    with pytest.raises(brief.BriefError, match="hook_type"): brief.init(t1, "Math", "nonsense", 45)
-    brief.init(t1, "Math", "number-shock", 45)
+    with pytest.raises(brief.BriefError, match="hook_type"): brief.init(t1, "Math", "nonsense")
+    brief.init(t1, "Math", "number-shock")
     with pytest.raises(brief.BriefError, match="not allowed"): brief.select(t1, "three-scene", "l1", why, "data-motion")      # experimental
     with pytest.raises(brief.BriefError, match="rationale"): brief.select(t1, "data-motion", "l1", "short", "doodle-sketch")
     d = brief.select(t1, "data-motion", "l1", why, "doodle-sketch", accent_type="kinetic-cards")
@@ -379,12 +379,12 @@ def test_brief_dry_run_picks_from_allowed_types_and_rotation_fires(tmp_path, mon
     brief.select(t1, "data-motion", "l1", why, "doodle-sketch")                                                                  # re-selecting its own topic is not a repeat
 
     t2 = topic("t2", ["concept-metaphor"] * 2)
-    with pytest.raises(brief.BriefError, match="used in the last"): brief.init(t2, "Mind", "number-shock", 40)                    # hook memory
-    brief.init(t2, "Mind", "what-if", 40)
+    with pytest.raises(brief.BriefError, match="used in the last"): brief.init(t2, "Mind", "number-shock")                    # hook memory
+    brief.init(t2, "Mind", "what-if")
     with pytest.raises(brief.BriefError, match="not allowed"): brief.select(t2, "data-motion", "l2", why, "doodle-sketch")        # rotation fires on a repeat
     with pytest.raises(brief.BriefError, match="look"): brief.select(t2, "doodle-sketch", "l1", why, "data-motion")               # look repeat
     brief.select(t2, "doodle-sketch", "l2", why, "data-motion", chosen_by="user")
-    t3 = topic("t3", ["quantity-growth", "bad-need"]); brief.init(t3, "Math", "paradox", 30)
+    t3 = topic("t3", ["quantity-growth", "bad-need"]); brief.init(t3, "Math", "paradox")
     with pytest.raises(brief.BriefError, match="visual_need"): brief.select(t3, "kinetic-cards", "l3", why, "data-motion")
     assert brief.main(["check", str(t3)]) == 1
 
@@ -407,3 +407,16 @@ def test_contact_sheet_frame_warnings_and_brief_sameness(tmp_path, monkeypatch):
     (t / "brief.json").write_text(json.dumps({"visual_type": "data-motion", "look": "l2", "hook_type": "paradox", "category": "Math"}), encoding="utf-8")
     msgs = qa.brief_sameness(t)
     assert any(m.startswith("visual_type") for m in msgs) and any(m.startswith("category") for m in msgs) and not any(m.startswith("look") for m in msgs)
+
+
+def test_duration_in_the_brief_is_measured_never_typed(tmp_path, monkeypatch):
+    import json, pytest
+    from pipeline import brief, state
+    monkeypatch.setattr(state, "DB", tmp_path / "s.sqlite")
+    t = tmp_path / "t"
+    assert brief.record_duration(t) is None                                  # never creates a brief
+    assert "duration_s" not in brief.init(t, "Math", "number-shock")
+    with pytest.raises(SystemExit): brief.main(["init", str(t), "--category", "Math", "--hook-type", "what-if", "--duration", "45"])
+    assert brief.record_duration(t) is None                                  # no voice yet: no number
+    (t / "words.json").write_text(json.dumps({"duration": 60.86}), encoding="utf-8")
+    assert brief.record_duration(t) == 60.86 and brief.load(t)["duration_s"] == 60.86

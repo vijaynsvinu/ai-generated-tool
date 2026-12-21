@@ -4,7 +4,7 @@ Steps (sound design = skill shorts-sound-design; sfx_cues.json must exist): voic
 --score bed (default) is the approved surreal bed; --score arc is the planned energetic score of the shorts-music skill, measured by music_check.
 Not automated (done by Claude beforehand): research, script.json, writing the topic's manim scenes + sync specs."""
 import argparse, json, pathlib, subprocess, sys, time, zlib
-from pipeline import parallel, progress
+from pipeline import brief, parallel, progress
 
 def sh(*cmd):
     progress.say("START " + " ".join(cmd)); t0 = time.time()
@@ -23,6 +23,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=None, help="scenes rendered at the same time (default: CPU cores minus 2, at most 6)"); ap.add_argument("--name", default="final.mp4"); ap.add_argument("--music-file", default=None); ap.add_argument("--caption-style", default="bold", choices=["bold", "pill", "editorial"]); a = ap.parse_args()
     p = pathlib.Path(a.pilot); vo = p / "video_out"; progress.to_file(vo / "progress.log")
     if not a.skip_voice: sh("pipeline.voice", str(p / "script.json"))
+    brief.record_duration(p)          # also with --skip-voice: duration_s is always the measured length
     sh("pipeline.timing", str(p))
     scenes = json.loads((p / "scenes.json").read_text(encoding="utf-8"))
     parallel.render_scenes(p, scenes, a.fps, a.jobs)      # scenes are independent: several render at once; final.py joins them in script order

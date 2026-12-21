@@ -370,6 +370,8 @@ def main():
     (out / "words.json").write_text(json.dumps({"voice": "kokoro-82m-int8" if engine == "kokoro" else VOICE, "engine": engine, "speaker": speaker, "tone": tone, "length_scale": scale, "fitted_to_wpm": target, "pace_wpm": round(wpm), "kokoro_speed": getattr(synth_all_kokoro, "speed", None) if engine == "kokoro" else None,
                                                "sample_rate": sr, "speech_end": round(speech_end, 3), "tail": prof["tail"],
                                                "duration": round(total, 3), "beats": beats, "words": words}, indent=1), encoding="utf-8")
+    from pipeline import brief
+    brief.record_duration(out)                  # brief.json duration_s = what was actually measured
     print(f"wrote {audio_dir/'voice.wav'} ({total:.1f}s, speech ends at {speech_end:.1f}s) and words.json ({len(words)} words, {len(beats)} beats)")
 
 
