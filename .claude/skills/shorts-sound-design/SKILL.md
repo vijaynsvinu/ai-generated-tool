@@ -84,3 +84,7 @@ Duration = voice length; LUFS/true peak; `pipeline.qa`; cue log times vs marks; 
 <= 0.5); bed band shares. Never say it "sounds good". Hand the user timestamps to listen to (first cue, biggest hit,
 quiet stretch, voice+sfx overlap, the ending) and ask. Licence is as reported by Openverse and not re-verified on
 the source page - say so.
+
+## User verdict 2026-12-21 (cinematic space video)
+- The ambient synthesised bed (`pipeline.music`, default `--score bed`) is what the user wants. `--score arc` (drums) was taken as "the background music was removed": use it only when the user asks for an energetic score.
+- Effects must be heard, not just logged. Measure each cue's 150 ms against the 300 ms before it: the median was about 0 dB in the videos the user criticised (buried). Effects +6 dB measured +4 dB and the user approved that sample: it is now the default (`SFX_GAIN_DB` in `pipeline/compose.py`).

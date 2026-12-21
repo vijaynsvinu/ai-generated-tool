@@ -7,6 +7,7 @@ def run(cmd):
         raise RuntimeError(f"ffmpeg failed ({r.returncode}): {r.stderr[-800:]}")
 
 VOICE_CHAIN = "anull"      # the approved narration is left exactly as synthesised: no EQ or compression
+SFX_GAIN_DB = 6      # effects were buried under the mix at 0 dB; the user approved this level by ear (2026-12-21)
 MUSIC_CARVE = "equalizer=f=2500:t=q:w=0.9:g=-3"      # leave the speech band to the voice so the music can stay audible without fighting it
 
 
@@ -17,7 +18,7 @@ def audio_parts(vi, mi, si):
     if mi is not None:    # music ~18 dB under the voice, carved in the speech band, ducking further while the voice speaks (sidechain)
         parts += [f"[{mi}:a]aformat=channel_layouts=stereo,volume=0.45,{MUSIC_CARVE}[m0]", "[m0][vs]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[m]"]; mix.append("[m]")
     else: parts += ["[vs]anullsink"]
-    if si is not None: parts += [f"[{si}:a]aformat=channel_layouts=stereo,volume=1.0[fx]"]; mix.append("[fx]")
+    if si is not None: parts += [f"[{si}:a]aformat=channel_layouts=stereo,volume={SFX_GAIN_DB}dB,alimiter=limit=0.85:level=disabled[fx]"]; mix.append("[fx]")
     parts += ["".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=14,aresample=48000[a]"]
     return parts
 
