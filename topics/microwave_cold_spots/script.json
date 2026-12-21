@@ -1,0 +1,150 @@
+{
+ "topic_id": "microwave_cold_spots",
+ "title": "Why Your Microwave Has Cold Spots",
+ "runtime": {
+  "seconds": 61,
+  "why": "a first-time viewer must grasp four steps: the waves are twelve centimetres long, they bounce and overlap, crests add and cancel into fixed hot and cold spots half a wavelength apart, and the turntable only moves food through that pattern"
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_michael",
+  "tone": "energetic",
+  "why": "A lively male voice suits a playful kitchen-physics hook and differs from the previous video's af_bella."
+ },
+ "music": {
+  "style": "warm",
+  "why": "A warm, light bed suits an everyday kitchen explainer, differs from the last video's pulse, and leaves room for the quiet closing beat."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "Inside your microwave, there are cold spots about six centimetres apart.",
+   "claims": [
+    "half_wavelength_cm_rounded"
+   ],
+   "visual_need": "inner-structure",
+   "visual_note": "oven seen from above, glowing hot and cold patches mapped on a plate",
+   "emotion": "hook",
+   "stress": [
+    "six"
+   ]
+  },
+  {
+   "id": "b2",
+   "text": "They are not random. The waves in there are twelve point two centimetres long.",
+   "claims": [
+    "wavelength_cm_rounded"
+   ],
+   "visual_need": "true-scale-comparison",
+   "visual_note": "a wave drawn with a 12.2 cm ruler against a plate",
+   "emotion": "wonder",
+   "stress": [
+    "twelve"
+   ]
+  },
+  {
+   "id": "b3",
+   "text": "The waves bounce off the metal walls, so waves going out meet waves coming back.",
+   "claims": [
+    "frequency_ghz"
+   ],
+   "visual_need": "process-over-time",
+   "visual_note": "wave bouncing between two walls, crossing itself",
+   "emotion": "neutral"
+  },
+  {
+   "id": "b4",
+   "text": "Where crest meets crest, they add up. That is a hot spot.",
+   "claims": [],
+   "visual_need": "emergent-behaviour",
+   "visual_note": "two waves adding into a tall peak, spot glows hot",
+   "emotion": "excited",
+   "stress": [
+    "hot"
+   ]
+  },
+  {
+   "id": "b5",
+   "text": "Where crest meets trough, they cancel. That is a cold spot.",
+   "claims": [],
+   "visual_need": "emergent-behaviour",
+   "visual_note": "two waves cancelling to flat, spot stays cool",
+   "emotion": "serious",
+   "stress": [
+    "cold"
+   ]
+  },
+  {
+   "id": "b6",
+   "text": "The pattern never moves. Physicists call it a standing wave.",
+   "claims": [],
+   "visual_need": "concept-metaphor",
+   "visual_note": "a standing wave like a skipping rope, fixed nodes",
+   "emotion": "wonder"
+  },
+  {
+   "id": "b7",
+   "text": "Peaks sit half a wavelength apart, about six point one centimetres. Real ovens vary.",
+   "claims": [
+    "half_wavelength_cm_rounded"
+   ],
+   "visual_need": "quantity-growth",
+   "visual_note": "12.2 halved to 6.1 on screen, ruler between two peaks",
+   "emotion": "neutral",
+   "stress": [
+    "half"
+   ]
+  },
+  {
+   "id": "b8",
+   "text": "Take out the turntable, lay down marshmallows, and they melt in separate dots.",
+   "claims": [],
+   "visual_need": "inner-structure",
+   "visual_note": "tray of marshmallows, a few melt into dots",
+   "emotion": "playful"
+  },
+  {
+   "id": "b9",
+   "text": "Measure those dots and multiply by two point four five gigahertz, and you get a rough speed of light.",
+   "claims": [
+    "frequency_ghz"
+   ],
+   "visual_need": "text-led",
+   "visual_note": "spacing x2 x 2.45 GHz = about 3 x10^8 m/s, roughly",
+   "emotion": "awe",
+   "stress": [
+    "gigahertz"
+   ]
+  },
+  {
+   "id": "b10",
+   "text": "The turntable does not remove the pattern. It just spins your food through it.",
+   "claims": [],
+   "visual_need": "process-over-time",
+   "visual_note": "plate rotating through a fixed glow map",
+   "emotion": "serious",
+   "stress": [
+    "spins"
+   ]
+  },
+  {
+   "id": "b11",
+   "text": "That is why stirring halfway helps.",
+   "claims": [],
+   "visual_need": "process-over-time",
+   "visual_note": "a spoon stirring, colours evening out",
+   "emotion": "warm"
+  },
+  {
+   "id": "b12",
+   "text": "Your microwave is not broken. It is drawing a map of invisible waves.",
+   "claims": [],
+   "visual_need": "concept-metaphor",
+   "visual_note": "final map of hot and cold rings fading in over the oven",
+   "emotion": "hush",
+   "stress": [
+    "map"
+   ]
+  }
+ ]
+}

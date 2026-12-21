@@ -1,0 +1,276 @@
+[
+ {
+  "at": "s1.start",
+  "dt": 0.0,
+  "role": "riser",
+  "sound": "riser/build",
+  "weight": 0.4,
+  "why": "opening sweep into the first picture",
+  "dur": 0.9,
+  "align": "peak"
+ },
+ {
+  "at": "s1.start",
+  "dt": 0.9,
+  "role": "hit_sub",
+  "sound": "cut_hit/sub",
+  "weight": 0.35,
+  "why": "opening impact: hot and cold dots land on the oven plate"
+ },
+ {
+  "at": "s1.cold",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.35,
+  "why": "'cold spots' label appears"
+ },
+ {
+  "at": "s1.six",
+  "role": "ding",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.3,
+  "why": "'6 cm' dimension and number appear"
+ },
+ {
+  "at": "s2.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "cut to the wave scene"
+ },
+ {
+  "at": "s2.waves",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.3,
+  "why": "'microwaves' label appears"
+ },
+ {
+  "at": "s2.twelve",
+  "role": "ding",
+  "sound": "pro_notify/ding_2167",
+  "weight": 0.3,
+  "why": "wave freezes, '12.2 cm' and ruler appear"
+ },
+ {
+  "at": "s3.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "cut to the walls scene"
+ },
+ {
+  "at": "s3.walls",
+  "dt": 0.3,
+  "role": "tick",
+  "sound": "click/tink",
+  "weight": 0.35,
+  "why": "outgoing wave hits the metal wall"
+ },
+ {
+  "at": "s3.out",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.3,
+  "why": "'going out' label appears"
+ },
+ {
+  "at": "s3.back",
+  "role": "tick",
+  "sound": "hover_tick/mid",
+  "weight": 0.3,
+  "why": "'coming back' label appears"
+ },
+ {
+  "at": "s4.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "cut to the add-and-cancel scene"
+ },
+ {
+  "at": "s4.hot",
+  "role": "ding",
+  "sound": "pro_notify/ding_2296",
+  "weight": 0.3,
+  "why": "'hot spot' label, the disc glows"
+ },
+ {
+  "at": "s4.trough",
+  "dt": -0.4,
+  "role": "whoosh",
+  "sound": "whoosh_fast/reverse",
+  "weight": 0.25,
+  "why": "the second wave slides out of step"
+ },
+ {
+  "at": "s4.cold",
+  "role": "ding",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.3,
+  "why": "'cold spot' label, the disc shrinks to a dot"
+ },
+ {
+  "at": "s5.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "cut to the standing wave"
+ },
+ {
+  "at": "s5.never",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.3,
+  "why": "fixed nodes and the heat strip appear"
+ },
+ {
+  "at": "s5.standing",
+  "role": "ding",
+  "sound": "pro_notify/ding_1930",
+  "weight": 0.3,
+  "why": "'standing wave' label appears"
+ },
+ {
+  "at": "s6.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "cut to the half-wavelength scene"
+ },
+ {
+  "at": "s6.half",
+  "role": "ding",
+  "sound": "pro_notify/ding_2167",
+  "weight": 0.3,
+  "why": "half-wavelength bracket '6.1 cm' appears"
+ },
+ {
+  "at": "s6.six",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.3,
+  "why": "'12.2 / 2 = 6.1 cm' appears"
+ },
+ {
+  "at": "s6.vary",
+  "role": "tick",
+  "sound": "hover_tick/detent",
+  "weight": 0.3,
+  "why": "'real ovens vary': the peaks drift"
+ },
+ {
+  "at": "s7.take",
+  "dt": 0.1,
+  "role": "whoosh",
+  "sound": "whoosh_fast/whip",
+  "weight": 0.3,
+  "why": "the glass turntable slides out"
+ },
+ {
+  "at": "s7.lay",
+  "role": "tick",
+  "sound": "drip/plink",
+  "weight": 0.3,
+  "why": "marshmallows land on the tray"
+ },
+ {
+  "at": "s7.melt",
+  "role": "ding",
+  "sound": "drip/bloop",
+  "weight": 0.3,
+  "why": "marshmallows on hot spots toast"
+ },
+ {
+  "at": "s7.dots",
+  "role": "ding",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.3,
+  "why": "'melted dots' label appears"
+ },
+ {
+  "at": "s8.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "cut to the speed-of-light maths"
+ },
+ {
+  "at": "s8.ghz",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.3,
+  "why": "'x 2.45 GHz' appears"
+ },
+ {
+  "at": "s8.get",
+  "dt": 0.0,
+  "role": "riser",
+  "sound": "riser/build",
+  "weight": 0.3,
+  "why": "build to the result",
+  "dur": 0.9,
+  "align": "peak"
+ },
+ {
+  "at": "s8.get",
+  "role": "ding",
+  "sound": "pro_notify/ding_2296",
+  "weight": 0.35,
+  "why": "'299,000 km/s' result box appears"
+ },
+ {
+  "at": "s9.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "cut to the turntable scene"
+ },
+ {
+  "at": "s9.pattern",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.3,
+  "why": "'pattern stays fixed' label appears"
+ },
+ {
+  "at": "s9.stir",
+  "role": "whoosh",
+  "sound": "whoosh_fast/sleeve",
+  "weight": 0.25,
+  "why": "the spoon starts to swirl"
+ },
+ {
+  "at": "s9.halfway",
+  "role": "ding",
+  "sound": "pro_notify/ding_1930",
+  "weight": 0.3,
+  "why": "'stir halfway' label appears"
+ },
+ {
+  "at": "s10.drawing",
+  "role": "hit_sub",
+  "sound": "cut_hit/sub",
+  "weight": 0.35,
+  "why": "the full hot and cold map fills the oven"
+ },
+ {
+  "at": "s10.map",
+  "dt": 0.0,
+  "role": "riser",
+  "sound": "riser/swell",
+  "weight": 0.3,
+  "why": "build to the closing line",
+  "dur": 1.4,
+  "align": "peak"
+ },
+ {
+  "at": "s10.invisible",
+  "dt": 0.0,
+  "role": "ding",
+  "sound": "shimmer/m4",
+  "weight": 0.22,
+  "why": "ripples of invisible waves spread",
+  "dur": 2.0
+ }
+]

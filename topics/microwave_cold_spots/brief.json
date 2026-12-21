@@ -1,0 +1,13 @@
+{
+ "topic_id": "microwave_cold_spots",
+ "category": "Everyday physics and engineering",
+ "hook_type": "number-shock",
+ "duration_s": 45,
+ "visual_type": "data-motion",
+ "accent_type": null,
+ "look": "cream-lab",
+ "visual_rationale": "Beats b3 to b7 and b9 need waves bouncing, adding and cancelling, a ruler and a formula, which Manim draws exactly; no hand-drawn accent was built, all ten scenes are data-motion.",
+ "runner_up": "doodle-sketch",
+ "chosen_by": "claude",
+ "rotation_blocked": []
+}

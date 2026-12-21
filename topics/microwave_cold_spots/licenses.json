@@ -1,0 +1,7 @@
+{
+ "music": {"style": "warm", "source": "synthesised in pipeline/music.py (numpy); original, no samples, no downloads", "provenance": "topics/microwave_cold_spots/video_out/audio/music.json"},
+ "sfx": {"source": "earshot bank (pipeline.sfx default), no real recordings, no downloads", "log": "topics/microwave_cold_spots/video_out/audio/sfx_log.json"},
+ "voice": {"engine": "kokoro", "name": "am_michael", "model": "kokoro-82m-int8"},
+ "visuals": "all drawn in code (Manim Community, MIT); no third-party clips, characters or logos",
+ "credit_required_in_description": false
+}

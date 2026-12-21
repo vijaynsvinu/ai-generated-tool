@@ -1,0 +1,17 @@
+{
+ "title": "🔥 Why Your Microwave Has Cold Spots ❄️",
+ "description": "🔥 Your microwave has hot and cold spots about six centimetres apart. Here is why. 🤯\n\nMicrowave ovens send out waves about 12 cm long. They bounce off the metal walls and add up into a standing wave: some places get strong waves (hot), others get cancelled waves (cold). The turntable just moves your food through the pattern.\n\n🔢 THE NUMBERS\n🔹 Frequency: 2.45 GHz (2,450 MHz)\n🔹 Speed of light: 299,792,458 m/s\n🔹 Wavelength = speed ÷ frequency ≈ 12.2 cm\n🔹 Hot spots sit about half a wavelength apart ≈ 6.1 cm 📏\n🔹 Check it yourself: the speed of light is about 12.2 cm × 2.45 GHz ≈ 299,000 km/s 🍫\n\n💡 Your microwave is not broken. It is drawing a map of invisible waves.\n\n📌 Assumptions: spacing is the ideal free-space value; in real ovens it varies with shape and food, so treat 6 cm as roughly.\n\n📚 SOURCES\n• Microwave oven frequency (2,450 MHz):\nhttps://hps.org/hpspublications/articles/microwaveoven/\n• Speed of light (299,792,458 m/s, SI definition):\nhttps://www.bipm.org/en/measurement-units/si-defining-constants\n• Wavelength and hot-spot spacing in ovens:\nhttps://uwaterloo.ca/centre-advanced-science-education/news/letter-editor-evaluate-and-validate-procedures-described\n• Marshmallow map of your microwave:\nhttps://www.scientificamerican.com/article/create-a-marshmallow-map-of-your-microwave-oven/\n• Why microwaves heat unevenly, and what the turntable does:\nhttps://www.comsol.com/blogs/why-does-a-microwave-heat-food-unevenly/\n\n🎙️ Narration is a synthetic voice (Kokoro).\n🎨 Original animation and music, made with code.\n\n#Shorts #physics #microwave #science",
+ "tags": [
+  "microwave cold spots",
+  "standing wave",
+  "microwave oven physics",
+  "wavelength",
+  "everyday physics"
+ ],
+ "categoryId": "27",
+ "ai_disclosure": true,
+ "thumbnail": {
+  "big": "6 cm",
+  "small": "Why microwaves heat unevenly"
+ }
+}
