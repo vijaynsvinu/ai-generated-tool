@@ -11,3 +11,11 @@ def test_number_words_become_digits():
 
 def test_non_numbers_stay():
     assert run("one more fold, a tenth of a millimeter and then") == "one more fold, a tenth of a millimeter and then"
+
+
+def test_spoken_decimals_become_one_number():
+    def W(t): return [{"word": w, "start": i, "end": i + 1} for i, w in enumerate(t.split())]
+    assert [x["word"] for x in digits(W("multiply by two point four five gigahertz, and"))][2:4] == ["2.45", "gigahertz,"]
+    assert [x["word"] for x in digits(W("are twelve point two centimetres"))][1:3] == ["12.2", "centimetres"]
+    assert [x["word"] for x in digits(W("about six point one centimetres."))][1] == "6.1"
+    assert [x["word"] for x in digits(W("one point three million"))] == ["1.3 million"]

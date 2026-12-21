@@ -45,6 +45,18 @@ def digits(words):
             used += 1; j += 1
             if re.search(r"[.,:;?!]$", words[j - 1]["word"]): break
         value = total + cur
+        # 'two point four five' -> '2.45', 'twelve point two' -> '12.2' (digits spoken one by one after "point")
+        if used and j + 1 < len(words) and _bare(words[j]["word"]) == "point" and not re.search(r"[.,:;?!]$", words[j - 1]["word"]):
+            k = j + 1
+            while k < len(words) and _bare(words[k]["word"]) in UNITS and UNITS[_bare(words[k]["word"])] < 10:
+                k += 1
+                if re.search(r"[.,:;?!]$", words[k - 1]["word"]): break
+            if k > j + 1:
+                frac = "".join(str(UNITS[_bare(w["word"])]) for w in words[j + 1:k])
+                tail = re.search(r"[.,:;?!]*$", words[k - 1]["word"]).group()
+                out.append({**words[i], "word": f"{value:,}.{frac}" + tail, "end": words[k - 1]["end"], "key": True})
+                i = k
+                continue
         if used and value and not (used == 1 and _bare(words[i]["word"]) == "one"):
             tail = re.search(r"[.,:;?!]*$", words[j - 1]["word"]).group()
             out.append({**words[i], "word": f"{value:,}" + tail, "end": words[j - 1]["end"], "key": True}); i = j
