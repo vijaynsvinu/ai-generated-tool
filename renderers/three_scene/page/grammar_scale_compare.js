@@ -28,7 +28,10 @@ export function build(stage, scene) {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(g), transparent: true, depthWrite: false })); s.scale.set(sun.radius * 3.0, sun.radius * 3.0, 1); s.position.set(sun.x, sun.y, -1); stage.scene.add(s); }
   const k = Math.tan(look.fov * Math.PI / 360) * 2, h0 = P.view_start, h1 = P.view_end, y0 = P.center_start_y, y1 = P.center_end_y;
   return { update(t, dur) {
-    const u = smooth(t / dur), h = h0 * Math.pow(h1 / h0, u), cy = lerp(y0, y1, u), z = h / k;     // view height grows exponentially: a steady pull-back
+    const u = smooth(t / dur), h = h0 * Math.pow(h1 / h0, u), z = h / k;                            // view height grows exponentially: a steady pull-back
+    // the centre moves in step with the view HEIGHT, not with time: otherwise a big size ratio leaves the small object behind and the middle of the move is empty
+    const cy = lerp(y0, y1, h1 === h0 ? u : (h - h0) / (h1 - h0));
+    cam.near = Math.max(0.05, z * 0.005); cam.far = Math.max(4000, z * 4); cam.updateProjectionMatrix();   // star-sized objects put the camera past any fixed far plane
     cam.position.set(Math.sin(u * 1.2) * h * 0.04, cy + h * 0.02, z); cam.lookAt(0, cy, 0);
     objs.forEach(({ o, m, lab }) => { m.rotation.y = t * (o.spin ?? 0.15); lab.scale.set(h * 0.2, h * 0.067, 1); if (o.label_inside) lab.position.set(o.x, o.y, o.radius + 1); else if (o.label_side === "right") lab.position.set(o.x + o.radius + h * 0.13, o.y, 0); else lab.position.set(o.x, o.y + o.radius + h * 0.035, 0); });
   } };
