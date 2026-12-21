@@ -38,6 +38,21 @@ You need `ffmpeg`, Python 3.11+, Node 20+.
 
 Third-party, not committed: `huashu-art-motion` (linked from `vendor/` by `scripts/install_skills.sh`) and the `anidoodle` plugin. Licence notes: `docs/guardrails.md`.
 
+## Run commands (`package.json`)
+
+No need to activate the virtualenv. Put `--` before anything you pass to the command.
+
+| Command | What it does |
+|---|---|
+| `npm run studio` | the guided flow: category, idea, finished video |
+| `npm run studio -- --resume <topic>` | continue one that stopped |
+| `npm run make -- topics/<topic> --fps 60` | render a topic that already has script, scenes and sound cues |
+| `npm run make -- topics/<topic> --skip-voice` | render again and keep the existing voice |
+| `npm run scene -- topics/<topic> s3 --fps 60` | re-render one scene only |
+| `npm run listen -- topics/<topic>` | write the listening checklist |
+| `npm run history` / `npm run allowed-types` | past videos / visual types you may use next |
+| `npm test` | all tests (slow) |
+
 ## How to work with it
 
 Easiest: `python -m pipeline.studio` (see "One command" below). Step by step, each step maps to a skill:
