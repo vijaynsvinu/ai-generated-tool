@@ -174,3 +174,11 @@ def test_new_topic_in_claude_code_mode_waits_for_the_choice(tmp_path, monkeypatc
     idea = {"title": "t", "hook": "h", "key_number": "n", "visual_plan": "v", "category": "Math and numbers"}
     assert studio.generate("old", idea, 1, mode="claude-code") is None and studio.exit_for(None) == 10
     assert "visual_choice.json" in (t / "handoff" / "visual_select.md").read_text(encoding="utf-8")
+
+
+def test_two_videos_in_a_row_never_share_a_narrator(tmp_path):
+    import json, os
+    for name, speaker, age in (("old", "af_heart", 100), ("latest", "am_michael", 200), ("current", "bm_george", 300)):
+        (tmp_path / name).mkdir(); w = tmp_path / name / "words.json"
+        w.write_text(json.dumps({"engine": "kokoro", "speaker": speaker})); os.utime(w, (age, age))
+    assert studio.last_narrator(tmp_path, "current") == "am_michael"

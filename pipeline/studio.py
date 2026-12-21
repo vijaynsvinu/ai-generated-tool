@@ -223,6 +223,15 @@ def used_music_styles(root=ROOT):
     return [x for x in out if x]
 
 
+def last_narrator(topics, pid):
+    """Kokoro voice of the most recently voiced OTHER topic, or None: two videos in a row never share a narrator."""
+    for w in sorted(pathlib.Path(topics).glob("*/words.json"), key=lambda p: p.stat().st_mtime, reverse=True):
+        if w.parent.name == pid: continue
+        k = catalog.read(w) or {}
+        return k.get("speaker") if k.get("engine") == "kokoro" else None
+    return None
+
+
 def check_script(pilot, pid):
     s = read_json(pilot / "script.json", "script.json")
     beats = s.get("beats") or []
@@ -250,6 +259,7 @@ def check_script(pilot, pid):
     if sv.get("engine") not in voice.ENGINES: raise StageError(f"voice.engine must be one of {list(voice.ENGINES)} (kokoro is the default for new videos); choose the narrator from the content")
     if sv["engine"] == "kokoro":
         if sv.get("name") not in voice.KOKORO_VOICES: raise StageError(f"voice.name must be one of {sorted(voice.KOKORO_VOICES)}")
+        if sv["name"] == last_narrator(pilot.parent, pid): raise StageError(f"voice.name '{sv['name']}' narrated the last video: choose a different narrator")
         if len((sv.get("why") or "").split()) < 5: raise StageError("voice.why: one sentence on why this narrator fits THIS topic and script (mood, subject, hook)")
     emos = [b.get("emotion") for b in beats]
     badE = sorted({e for e in emos if e and e not in voice.EMOTIONS})
