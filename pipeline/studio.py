@@ -161,6 +161,19 @@ def get_ideas(category, done, ask=claude_cli.ask):
     return clean, r["cost"]
 
 
+def cached_ideas(category, done, days=CACHE_DAYS, root=ROOT):
+    """The last idea list for this category, if recent, minus anything made since. Closing the menu must not cost a second research run."""
+    try: c = json.loads((root / ".studio" / "ideas.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError): return None
+    if c.get("category") != category or time.time() - c.get("saved", 0) > days * 86400: return None
+    return [i for i in c.get("ideas", []) if not catalog.too_similar(i["title"], done)] or None
+
+
+def keep_ideas(category, ideas, root=ROOT):
+    (root / ".studio").mkdir(exist_ok=True)
+    (root / ".studio" / "ideas.json").write_text(json.dumps({"saved": time.time(), "category": category, "ideas": ideas}, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 def model_arg():
     return None if LIGHT_MODEL in ("", "default") else LIGHT_MODEL
 
@@ -727,7 +740,7 @@ def main():
               "Want menus and headless Claude instead? run it in your own terminal, or add --mode cli.")
         return
     print("Already made:\n" + past_block(done))
-    cat = idea = None; force = False
+    cat = idea = None; force = fresh = False
     while idea is None:
         if cat is None:
             cats = None if force else cached_categories(done)
@@ -739,11 +752,14 @@ def main():
             if i is None: return
             if i == -1: force = True; continue
             cat = cats[i]
-        say(f"asking Claude for 10 ideas in '{cat['name']}' (trend research, about 2-3 minutes)")
-        ideas, _ = get_ideas(cat, done)
+        ideas = None if fresh else cached_ideas(cat["name"], done)
+        if ideas: say("using the ideas found earlier for this category (no web research); press r for a new list")
+        else:
+            say(f"asking Claude for 10 ideas in '{cat['name']}' (trend research, a few minutes; costs usage)")
+            ideas, _ = get_ideas(cat, done); keep_ideas(cat["name"], ideas)
         i = choose(f"Select an idea - {cat['name']}", show_ideas(ideas), preset=a.idea); a.idea = None
         if i is None: return
-        if i == -1: continue
+        if i == -1: fresh = True; continue
         idea = ideas[i]; idea["category"] = cat["name"]
     n = a.iterations
     if n is None:

@@ -182,3 +182,10 @@ def test_two_videos_in_a_row_never_share_a_narrator(tmp_path):
         (tmp_path / name).mkdir(); w = tmp_path / name / "words.json"
         w.write_text(json.dumps({"engine": "kokoro", "speaker": speaker})); os.utime(w, (age, age))
     assert studio.last_narrator(tmp_path, "current") == "am_michael"
+
+
+def test_closing_the_idea_menu_does_not_throw_the_ideas_away(tmp_path):
+    ideas = [{"title": "Why Wires Sing in a Winter Wind"}]
+    studio.keep_ideas("Everyday physics", ideas, root=tmp_path)
+    assert studio.cached_ideas("Everyday physics", [], root=tmp_path) == ideas
+    assert studio.cached_ideas("Math and numbers", [], root=tmp_path) is None
