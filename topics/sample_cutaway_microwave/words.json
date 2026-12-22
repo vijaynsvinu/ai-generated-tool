@@ -1,0 +1,205 @@
+{
+ "voice": "kokoro-82m-int8",
+ "engine": "kokoro",
+ "speaker": "am_michael",
+ "tone": "energetic",
+ "length_scale": null,
+ "fitted_to_wpm": 165,
+ "pace_wpm": 153,
+ "kokoro_speed": 0.938,
+ "sample_rate": 24000,
+ "speech_end": 9.61,
+ "tail": 1.4,
+ "duration": 10.0,
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0.0,
+   "end": 4.59,
+   "emotion": "hook"
+  },
+  {
+   "id": "b2",
+   "start": 5.19,
+   "end": 9.61,
+   "emotion": "wonder"
+  }
+ ],
+ "words": [
+  {
+   "beat": "b1",
+   "word": "Inside",
+   "start": 0.0,
+   "end": 0.28,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "your",
+   "start": 0.28,
+   "end": 0.64,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "microwave,",
+   "start": 0.64,
+   "end": 1.22,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "there",
+   "start": 1.64,
+   "end": 1.72,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "are",
+   "start": 1.72,
+   "end": 1.84,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "cold",
+   "start": 1.84,
+   "end": 2.14,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "spots",
+   "start": 2.14,
+   "end": 2.5,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "about",
+   "start": 2.5,
+   "end": 2.98,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "six",
+   "start": 2.98,
+   "end": 3.4,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "centimetres",
+   "start": 3.4,
+   "end": 4.1,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "apart.",
+   "start": 4.1,
+   "end": 4.38,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "They",
+   "start": 5.19,
+   "end": 5.27,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "are",
+   "start": 5.27,
+   "end": 5.37,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "not",
+   "start": 5.37,
+   "end": 5.57,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "random.",
+   "start": 5.57,
+   "end": 6.09,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "The",
+   "start": 6.55,
+   "end": 6.57,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "waves",
+   "start": 6.57,
+   "end": 6.83,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "in",
+   "start": 6.83,
+   "end": 7.21,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "there",
+   "start": 7.21,
+   "end": 7.37,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "are",
+   "start": 7.37,
+   "end": 7.49,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "twelve",
+   "start": 7.49,
+   "end": 7.77,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "point",
+   "start": 7.77,
+   "end": 8.21,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "two",
+   "start": 8.21,
+   "end": 8.51,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "centimetres",
+   "start": 8.51,
+   "end": 9.21,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "long.",
+   "start": 9.21,
+   "end": 9.41,
+   "matched": true
+  }
+ ]
+}

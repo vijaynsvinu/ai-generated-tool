@@ -14,7 +14,8 @@ REGISTRY = {
     "kinetic-cards": "renderers.kinetic_cards",
     "depth-parallax": "renderers.depth_parallax",    # experimental (phase 6)
     "3d-comparison": "renderers.three_comparison",   # experimental (phase 8)
-    "three-scene": "renderers.three_scene",          # experimental: not chosen by shorts-visual-select until docs/visual-types.md says ready
+    "three-scene": "renderers.three_scene",
+    "3d-cutaway": "renderers.three_cutaway",         # experimental: cut planes, exploded views, part labels on the three-scene engine          # experimental: not chosen by shorts-visual-select until docs/visual-types.md says ready
 }
 ALIASES = {"manim": "data-motion", "anidoodle": "doodle-sketch", "huashu": "kinetic-cards"}
 

@@ -91,7 +91,15 @@ def cached_categories(done, days=CACHE_DAYS, root=ROOT):
     except (OSError, ValueError): return None
     if time.time() - c.get("saved", 0) > days * 86400: return None
     for cat in c["categories"]: cat["made_so_far"] = sum(1 for v in done if v["category"] == cat["name"])
-    return c["categories"]
+    return with_pinned(c["categories"], done, root)
+
+
+def with_pinned(cats, done=(), root=ROOT):
+    """Categories the user asked to keep (docs/categories_pinned.json) are added after the researched ones, unless already there."""
+    try: pinned = json.loads((root / "docs" / "categories_pinned.json").read_text(encoding="utf-8"))["categories"]
+    except (OSError, ValueError, KeyError): return list(cats)
+    have = {c.get("name") for c in cats}
+    return list(cats) + [{**p, "made_so_far": sum(1 for v in done if v.get("category") == p["name"])} for p in pinned if p["name"] not in have]
 
 
 def with_streamers(cats, done=()):
@@ -101,7 +109,7 @@ def with_streamers(cats, done=()):
 
 
 def save_categories(cats, root=ROOT):
-    cats = with_streamers(cats)
+    cats = with_pinned(with_streamers(cats), root=root)
     (root / ".studio").mkdir(exist_ok=True)
     (root / ".studio" / "categories.json").write_text(json.dumps({"saved": time.time(), "categories": cats}, indent=1, ensure_ascii=False), encoding="utf-8")
 
@@ -354,6 +362,21 @@ def check_three_scene(s, pilot=None):
     return None
 
 
+def check_cutaway(s):
+    """-> a problem text, or None. The extra cutaway params (page/cutaway.js) are checked before any frame is drawn."""
+    p = s.get("params") or {}; world = p.get("world") or []; ids = [o.get("id") for o in world]
+    if not any(o.get("cut") or o.get("explode") or o.get("ghost") for o in world):
+        return "a 3d-cutaway scene opens something up: give at least one world object cut, explode or ghost (and animate <id>.cut / .explode / .ghost)"
+    for o in world:
+        if o.get("cut") and not (isinstance(o["cut"], dict) and len(o["cut"].get("normal", [0, 0, 1])) == 3): return f"object {o.get('id')}: cut must be {{normal: [x,y,z], cap: '#hex'}}"
+        if o.get("explode") is not None and not isinstance(o.get("explode"), (int, float)): return f"object {o.get('id')}: explode is a distance in scene units"
+    for l in p.get("labels") or []:
+        if not l.get("at") or not l.get("text"): return "every label needs at and text"
+        if l.get("id") not in ids and not l.get("point"): return f"label {l.get('text')!r}: id must name a world object (or give a point)"
+        if l.get("side", "left") not in ("left", "right"): return f"label {l.get('text')!r}: side is left or right"
+    return None
+
+
 def check_scenes(pilot, pid):
     from pipeline import timing
     sc = read_json(pilot / "scenes.json", "scenes.json")
@@ -370,8 +393,9 @@ def check_scenes(pilot, pid):
                 raise StageError(f"{s['id']}: class {s['params'].get('scene')} not in manim_scenes.py")
         elif kind == "doodle-sketch" and not (s.get("film") and (ROOT / "renderers" / "anidoodle_films" / f"{s['film']}.ts").exists()):
             raise StageError(f"{s['id']}: needs \"film\": a film in renderers/anidoodle_films/<film>.ts")
-        elif kind == "three-scene":
-            bad = check_three_scene(s, pilot)
+        elif kind in ("three-scene", "3d-cutaway"):
+            if kind == "3d-cutaway": s = {**s, "params": {"kind": "film", "film": "shots", "look": "cosmos", **(s.get("params") or {})}}
+            bad = check_three_scene(s, pilot) or (check_cutaway(s) if kind == "3d-cutaway" else None)
             if bad: raise StageError(f"{s['id']}: {bad}")
         elif kind == "kinetic-cards" and not (s.get("spec") and (pilot / s["spec"]).exists()):
             raise StageError(f"{s['id']}: needs \"spec\": a clip spec file inside the topic folder (huashu/<id>.json)")
@@ -458,6 +482,11 @@ SCENE_RULES = {
                    "NEVER use a sun or star sphere, a heat field, a glass ball or a wave as a stand-in for something else; never a black empty frame. One hero object fills 30-60% of the frame above the captions; "
                    "scenes may change place (a new setting per scene is fine). 'at' is a sync name from this scene (the camera moves ON the spoken word); each sync name must change the picture. "
                    "Numbers are \"fact:<key>\" (derived keys go in facts.py). Text sits at py 110 (title), 190 (big number), 390 (note); at most 2 text items at once.",
+    "3d-cutaway": "Renderer '3d-cutaway' = cinematic 3D that OPENS SOMETHING UP to show how it works inside. Read skills visual-3d-cutaway and visual-three-scene first (all of both). "
+                  "Scene params are the three-scene ones (setting, props, world, cam, anim, text, sync) plus: on the object being explained, cut {normal, cap} and/or explode <distance> and/or ghost true, "
+                  "animated with \"<id>.cut\" / \"<id>.explode\" / \"<id>.ghost\" (0..1) ON the words that name what is inside; and params.labels [{at, out?, id, part, text, side}] naming the parts as they are spoken. "
+                  "Build the object in topics/{pid}/props3d.js as NAMED parts (mesh.name = 'piston', ...; mark the outer casing userData.shell = true) so it can be cut, exploded, seen through and labelled. "
+                  "One object per scene, big in frame; at most 3 labels at once; numbers are \"fact:<key>\".",
     "kinetic-cards": "Renderer 'kinetic-cards': each scene has \"spec\": \"huashu/<scene id>.json\" and you write that clip spec inside topics/{pid}/; numbers are \"fact:<key>\". No scene of this type may run over 8 s.",
 }
 
@@ -539,7 +568,7 @@ def claude_stage(name, pilot, pid, idea, done, validate, cost, ask=claude_cli.as
             raise Handoff(name, write_handoff(pilot, pid, name, prompt + f"\n\nYour previous files failed this check: {e}\nFix the files in topics/{pid}/ and make sure they pass."), str(e))
         say(f"  checked: {name} files are valid"); os.replace(req, req.with_suffix(".done.md")); return
     for attempt in (1, 2):
-        cost[0] += ask(prompt, tools=WRITE, label=name if attempt == 1 else f"{name} (fix)", timeout=1800, model=model)["cost"]
+        cost[0] += ask(prompt, tools=WRITE, label=name if attempt == 1 else f"{name} (fix)", timeout=3600 if name == "scenes" else 1800, model=model)["cost"]
         try:
             validate(pilot, pid); say(f"  checked: {name} files are valid"); return
         except StageError as e:
@@ -553,6 +582,8 @@ def render_stage(pilot, pid, idea, done, fps, cost, ask=claude_cli.ask, mode="cl
     for attempt in (1, 2, 3):
         rc, tail = run_cmd(py("pipeline.make", str(pilot), "--fps", str(fps), "--skip-voice", "--name", name, *(["--jobs", str(jobs)] if jobs else [])), f"render + mix ({name})")
         if rc == 0: return pilot / "video_out" / "final" / name
+        if attempt == 1 and re.search(r"page did not start|ERR_CONNECTION_REFUSED|Target page, context or browser has been closed", tail):
+            say("  the 3D page failed to start (a machine or browser hiccup, not the scene): trying the render once more before asking Claude"); continue
         task = (ctx(pid, idea, done) + f"TASK: `python -m pipeline.make topics/{pid}` failed. Last output:\n{tail}\n\nFix the cause in topics/{pid}/ "
                 f"(its scene sources, scenes.json params, sfx_cues.json). Do not edit pipeline/ or other topics. Keep the layout rules and facts.py numbers.")
         if mode == "claude-code": raise Handoff("render_repair", write_handoff(pilot, pid, "render_repair", task), "render failed")

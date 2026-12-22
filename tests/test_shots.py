@@ -71,3 +71,15 @@ def test_topic_props_are_checked(tmp_path):
     (tmp_path / "props3d.js").write_text("export const PROPS = { volcano(ctx) { const r = Math.random(); } };\n", encoding="utf-8")
     s["params"]["world"][0]["block"] = "volcano"
     assert "Math.random" in studio.check_three_scene(s, tmp_path)
+
+
+def test_experimental_type_needs_the_users_recorded_permission(tmp_path, monkeypatch):
+    from pipeline import brief
+    monkeypatch.setattr(state, "DB", tmp_path / "s.sqlite")
+    t = tmp_path / "t1"; t.mkdir()
+    d = {"topic_id": "t1", "category": "c", "hook_type": "h", "visual_type": "three-scene", "look": "setting", "runner_up": "data-motion", "chosen_by": "claude",
+         "visual_rationale": "the beats are places and objects that need lit three dimensional shots"}
+    (t / "brief.json").write_text(json.dumps(d), encoding="utf-8")
+    with pytest.raises(brief.BriefError, match="allow_experimental"): brief.check(t)
+    d["allow_experimental"] = {"type": "three-scene", "by": "user", "date": "2026-12-22"}; (t / "brief.json").write_text(json.dumps(d), encoding="utf-8")
+    assert brief.check(t)["visual_type"] == "three-scene"

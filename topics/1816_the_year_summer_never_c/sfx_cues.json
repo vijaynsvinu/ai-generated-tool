@@ -1,0 +1,558 @@
+[
+ {
+  "at": "s1.start",
+  "dt": 0.0,
+  "role": "riser",
+  "sound": "riser/build",
+  "dur": 0.9,
+  "weight": 0.38,
+  "why": "opening sweep over the green June farm, from the first frame"
+ },
+ {
+  "at": "s1.start",
+  "dt": 0.9,
+  "role": "hit_sub",
+  "sound": "cut_hit/sub",
+  "weight": 0.4,
+  "why": "opening impact: the farm under the JUNE 1816 label, as the year is spoken"
+ },
+ {
+  "at": "s1.snowed",
+  "dt": 0.2,
+  "role": "ding",
+  "sound": "shimmer/m4",
+  "dur": 2.0,
+  "align": "peak",
+  "weight": 0.2,
+  "why": "snow starts to fall and whitens the farm"
+ },
+ {
+  "at": "s1.cause",
+  "dt": -0.03,
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "cut from the snowy farm to the smoking volcano"
+ },
+ {
+  "at": "s1.volcano",
+  "dt": 0.2,
+  "role": "hit_sub",
+  "sound": "sub_drop/punch",
+  "weight": 0.28,
+  "why": "the volcano erupts, APRIL 1815 label is up"
+ },
+ {
+  "at": "s1.other",
+  "dt": -0.42,
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.21,
+  "why": "cut to the globe, which swings to the far side of the world"
+ },
+ {
+  "at": "s1.world",
+  "role": "ding",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.27,
+  "why": "the globe settles on Indonesia and the ash starts to spread"
+ },
+ {
+  "at": "s2.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change: dive toward the globe"
+ },
+ {
+  "at": "s2.sumbawa",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.38,
+  "why": "SUMBAWA, INDONESIA label appears"
+ },
+ {
+  "at": "s2.island",
+  "dt": -0.03,
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.28,
+  "why": "cut from the globe to the island at dusk"
+ },
+ {
+  "at": "s2.april",
+  "role": "ding",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.27,
+  "why": "APRIL 1815 label appears, the crater starts to glow"
+ },
+ {
+  "at": "s2.exploded",
+  "role": "riser",
+  "sound": "riser/tension",
+  "dur": 1.5,
+  "align": "peak",
+  "weight": 0.28,
+  "why": "build-up while the crater glows brighter, into the eruption"
+ },
+ {
+  "at": "s2.exploded",
+  "dt": 0.68,
+  "role": "hit_sub",
+  "sound": "impact/deep",
+  "dur": 0.6,
+  "weight": 0.294,
+  "why": "the ash column blasts up, in the pause after 'exploded'"
+ },
+ {
+  "at": "s2.seven",
+  "role": "hit_sub",
+  "sound": "cut_hit/punch",
+  "weight": 0.26,
+  "why": "the number 7 lands and the gauge starts to fill"
+ },
+ {
+  "at": "s2.eight",
+  "dt": 0.1,
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "OUT OF 8 label appears"
+ },
+ {
+  "at": "s3.start",
+  "dt": -0.15,
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to the side view of the ash column"
+ },
+ {
+  "at": "s3.ash",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "ASH AND GAS label appears"
+ },
+ {
+  "at": "s3.forty",
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.28,
+  "why": "the column shoots up while the km counter runs"
+ },
+ {
+  "at": "s3.forty",
+  "dt": 1.0,
+  "role": "ding",
+  "sound": "drip/plink",
+  "weight": 0.2,
+  "why": "the counter lands on 40+ km"
+ },
+ {
+  "at": "s3.calm",
+  "dt": 0.45,
+  "role": "ding",
+  "sound": "shimmer/m4",
+  "dur": 2.0,
+  "align": "peak",
+  "weight": 0.2,
+  "why": "the calm blue layer opens above the clouds"
+ },
+ {
+  "at": "s3.strat",
+  "role": "ding",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.27,
+  "why": "STRATOSPHERE label appears"
+ },
+ {
+  "at": "s4.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to the gas above the clouds"
+ },
+ {
+  "at": "s4.gas",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "SULPHUR DIOXIDE label appears"
+ },
+ {
+  "at": "s4.turned",
+  "dt": 0.6,
+  "role": "ding",
+  "sound": "drip/plink",
+  "weight": 0.2,
+  "why": "gas has turned into droplets, TINY DROPLETS label appears"
+ },
+ {
+  "at": "s4.bounce",
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.28,
+  "why": "sunbeams strike the droplets and bounce back up"
+ },
+ {
+  "at": "s4.norain",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "NO RAIN UP HERE label appears, rain falls only below"
+ },
+ {
+  "at": "s4.stayed",
+  "dt": 0.2,
+  "role": "ding",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.27,
+  "why": "STILL THERE, MONTHS LATER label appears as days flick past"
+ },
+ {
+  "at": "s5.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to the globe with the spreading veil"
+ },
+ {
+  "at": "s5.planet",
+  "role": "ding",
+  "sound": "shimmer/m4",
+  "dur": 1.5,
+  "align": "peak",
+  "weight": 0.2,
+  "why": "the veil closes around the whole planet"
+ },
+ {
+  "at": "s5.less",
+  "dt": -0.03,
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.28,
+  "why": "cut to the sunlit farm with the LESS SUNLIGHT label"
+ },
+ {
+  "at": "s6.start",
+  "dt": -0.1,
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to the farm plots"
+ },
+ {
+  "at": "s6.less",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "EQUAL SHARES OF SUNLIGHT label and the light shafts appear"
+ },
+ {
+  "at": "s6.two",
+  "dt": -0.45,
+  "role": "riser",
+  "sound": "riser/tension",
+  "dur": 0.9,
+  "align": "peak",
+  "weight": 0.32,
+  "why": "build-up in the pause before the answer"
+ },
+ {
+  "at": "s6.two",
+  "role": "hit_sub",
+  "sound": "cut_hit/sub",
+  "weight": 0.3,
+  "why": "the ~2% number lands and one shaft of light goes out"
+ },
+ {
+  "at": "s6.sunlight",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "OF THE SUNLIGHT EARTH ABSORBS label appears"
+ },
+ {
+  "at": "s7.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "scene change to the globe at night"
+ },
+ {
+  "at": "s7.tropics",
+  "role": "ding",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.25,
+  "why": "THE TROPICS label appears and the tropics turn icy blue"
+ },
+ {
+  "at": "s7.northern",
+  "dt": 0.1,
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "NORTHERN HEMISPHERE label appears"
+ },
+ {
+  "at": "s7.eight",
+  "dt": -0.45,
+  "role": "riser",
+  "sound": "riser/swell",
+  "dur": 1.0,
+  "align": "peak",
+  "weight": 0.25,
+  "why": "build-up while the thermometer comes up and starts to fall"
+ },
+ {
+  "at": "s7.eight",
+  "role": "hit_sub",
+  "sound": "sub_drop/punch",
+  "weight": 0.24,
+  "why": "the 0.8 degree number lands"
+ },
+ {
+  "at": "s8.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to the thermometer in the grey landscape"
+ },
+ {
+  "at": "s8.local",
+  "role": "ding",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.27,
+  "why": "LOCAL SWINGS label appears as Boston's thermometer rises"
+ },
+ {
+  "at": "s8.boston",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "the view moves in on Boston's thermometer"
+ },
+ {
+  "at": "s8.three",
+  "role": "ding",
+  "sound": "drip/plink",
+  "weight": 0.2,
+  "why": "Boston's -3.0 number appears and its column falls"
+ },
+ {
+  "at": "s8.geneva",
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.28,
+  "why": "Geneva's thermometer rises beside the others"
+ },
+ {
+  "at": "s8.four",
+  "role": "ding",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.24,
+  "why": "Geneva's -3.8 number appears"
+ },
+ {
+  "at": "s8.four",
+  "dt": 0.7,
+  "role": "hit_sub",
+  "sound": "cut_hit/punch",
+  "weight": 0.3,
+  "why": "Geneva's column hits its lowest point, in the pause after 'four'"
+ },
+ {
+  "at": "s9.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to the young corn in frost"
+ },
+ {
+  "at": "s9.crops",
+  "dt": 0.3,
+  "role": "paper",
+  "sound": "swipe/paper",
+  "weight": 0.3,
+  "why": "the frosted corn leaves wilt and collapse"
+ },
+ {
+  "at": "s9.four",
+  "dt": -0.2,
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.28,
+  "why": "cut to the map of four states"
+ },
+ {
+  "at": "s9.four",
+  "dt": 0.25,
+  "role": "ding",
+  "sound": "drip/plink",
+  "weight": 0.2,
+  "why": "4 STATES number is up and the first state turns white"
+ },
+ {
+  "at": "s9.may",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "MAY 1816 label appears"
+ },
+ {
+  "at": "s10.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change to the Albany street"
+ },
+ {
+  "at": "s10.sixth",
+  "role": "ding",
+  "sound": "pro_notify/ding_2045",
+  "weight": 0.25,
+  "why": "6 JUNE 1816 label appears"
+ },
+ {
+  "at": "s10.snow",
+  "dt": 0.1,
+  "role": "ding",
+  "sound": "shimmer/m4",
+  "dur": 2.0,
+  "align": "peak",
+  "weight": 0.2,
+  "why": "snow starts to fall on the street"
+ },
+ {
+  "at": "s10.albany",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "ALBANY, NEW YORK label appears"
+ },
+ {
+  "at": "s10.maine",
+  "dt": -0.03,
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.28,
+  "why": "cut to the log cabin with the MAINE label"
+ },
+ {
+  "at": "s10.four",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "the day counter appears and starts to run"
+ },
+ {
+  "at": "s10.days",
+  "role": "ding",
+  "sound": "pro_notify/ding_1822",
+  "weight": 0.27,
+  "why": "the counter lands on 423, DAYS AFTER THE ERUPTION label appears"
+ },
+ {
+  "at": "s10.eruption",
+  "dt": -0.03,
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "cut back to the erupting volcano"
+ },
+ {
+  "at": "s11.start",
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.3,
+  "why": "scene change to the harvest cart, AUGUST 1816 label appears"
+ },
+ {
+  "at": "s11.frost",
+  "role": "ding",
+  "sound": "drip/plink",
+  "weight": 0.2,
+  "why": "frost whitens the tall corn"
+ },
+ {
+  "at": "s11.failed",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "HARVESTS FAILED label appears"
+ },
+ {
+  "at": "s11.failed",
+  "dt": 0.65,
+  "role": "hit_sub",
+  "sound": "sub_drop/long",
+  "dur": 1.0,
+  "weight": 0.45,
+  "why": "the camera settles over the nearly empty cart, in the pause after 'failed'"
+ },
+ {
+  "at": "s12.start",
+  "dt": -0.15,
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.3,
+  "why": "scene change back to the snowed-in June farm"
+ },
+ {
+  "at": "s12.june",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "JUNE 1816 label appears"
+ },
+ {
+  "at": "s12.tambora",
+  "dt": -1.75,
+  "role": "riser",
+  "sound": "riser/build",
+  "dur": 1.0,
+  "weight": 0.32,
+  "why": "build-up as the camera lifts off the farm, before the reveal"
+ },
+ {
+  "at": "s12.tambora",
+  "dt": -0.75,
+  "role": "hit_big",
+  "sound": "impact/deep",
+  "dur": 1.0,
+  "weight": 0.65,
+  "why": "biggest impact, in the breath before Tambora is named as the cause"
+ },
+ {
+  "at": "s12.tambora",
+  "dt": -0.03,
+  "role": "whoosh",
+  "sound": "whoosh_fast/tight",
+  "weight": 0.28,
+  "why": "cut to the globe with the erupting volcano"
+ },
+ {
+  "at": "s12.circling",
+  "role": "whoosh",
+  "sound": "whoosh_fast/crisp",
+  "weight": 0.28,
+  "why": "the ash veil sweeps around the turning globe"
+ },
+ {
+  "at": "s12.summer",
+  "role": "tick",
+  "sound": "hover_tick/ping",
+  "weight": 0.36,
+  "why": "THE YEAR WITHOUT A SUMMER label appears"
+ },
+ {
+  "at": "s12.summer",
+  "dt": 0.9,
+  "role": "hit_sub",
+  "sound": "sub_drop/long",
+  "dur": 1.6,
+  "weight": 0.45,
+  "why": "closing hit after the last word, once daylight has faded on the veiled globe"
+ }
+]

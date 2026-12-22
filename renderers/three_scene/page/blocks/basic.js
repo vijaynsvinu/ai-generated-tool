@@ -104,10 +104,11 @@ function dust(ctx, { count = 500, spread = [14, 10, 14], color = "#9fb4d8", size
 
 // an eruption column: a hot core that cools into grey ash, rising and then spreading into a cap, with a shockwave ring at the base.
 // props: rise 0..1 (column height), spread 0..1 (cap), cool 0..1 (orange to ash), shock 0..1 (ring), on (opacity)
-function plume(ctx, { height = 2, radius = 0.3, count = 420, hot = "#ff7a1a", ash = "#8c8279", size = 0.55 }) {
-  const R = ctx.rng(21), pos = [], seed = [], hh = [];
+// `from`: draw nothing below this height (e.g. the crater rim when the block stands at sea level)
+function plume(ctx, { height = 2, radius = 0.3, count = 420, hot = "#ff7a1a", ash = "#8c8279", size = 0.55, from = 0 }) {
+  const R = ctx.rng(21), pos = [], seed = [], hh = [], h0 = Math.min(0.95, Math.max(0, from / height));
   for (let i = 0; i < count; i++) {
-    const h = Math.pow(R(), 0.85), a = R() * Math.PI * 2, cap = Math.max(0, (h - 0.72) / 0.28);
+    const h = h0 + (1 - h0) * Math.pow(R(), 0.85), a = R() * Math.PI * 2, cap = Math.max(0, (h - 0.72) / 0.28);
     const r = radius * (0.3 + 0.75 * h) * Math.sqrt(R()) + radius * 2.4 * cap * cap * Math.sqrt(R());
     pos.push(Math.cos(a) * r, h * height, Math.sin(a) * r); seed.push(R()); hh.push(h);
   }
@@ -146,7 +147,7 @@ function meter(ctx, { length = 4, segments = 8, thick = 0.3, color = "#ff8a3a", 
   }
   return { group, update: (get) => {
     const on = get("on", 1), v = get("value", 0);
-    cells.forEach((m, i) => { const f = Math.max(0, Math.min(1, v - i)); m.emissiveIntensity = f * 1.9; m.color.set(track).lerp(col(color), f * 0.55); });
+    cells.forEach((m, i) => { const f = Math.max(0, Math.min(1, v - i)); m.emissiveIntensity = f * 0.9; m.color.set(track).lerp(col(color), f); m.toneMapped = f < 0.5; });   // a lit cell shows its real colour (tone mapping turned it khaki)
     group.scale.setScalar(Math.max(1e-6, on)); group.visible = on > 0.001;
   } };
 }

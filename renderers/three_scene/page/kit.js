@@ -48,7 +48,8 @@ export function createKit(stage, scene, opts = {}) {
     fragmentShader: `uniform sampler2D tDiffuse;uniform float f,shade;varying vec2 u;void main(){vec2 d=u-.5;
       vec3 c=vec3(texture2D(tDiffuse,u+d*.0018).r,texture2D(tDiffuse,u).g,texture2D(tDiffuse,u-d*.0018).b);
       c*=1.-.45*smoothstep(.3,.8,length(d*vec2(1.,.75)));
-      c*=1.-shade*smoothstep(.44,.12,u.y);                      // a darker lower third, so white captions read on a bright sky or snow
+      float L=dot(c,vec3(.299,.587,.114)), band=smoothstep(.58,.30,u.y);   // the caption area (centre y=1345) and below
+      c*=1.-band*shade*(.75+.45*smoothstep(.3,.9,L));                 // a soft, even veil, a little darker on bright snow or cloud; never a slab with an edge (review 2026-12-22)
       c+=(fract(sin(dot(u*vec2(1080.,1920.)+f,vec2(12.9898,78.233)))*43758.5453)-.5)*.022; gl_FragColor=vec4(c,1.);}` });
   composer.addPass(film);
 

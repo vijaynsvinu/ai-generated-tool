@@ -85,6 +85,18 @@ class _Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
 
+class _Server(http.server.ThreadingHTTPServer):
+    """The page asks for about 15 modules at once. The default queue of 5 pending connections overflows when the machine is busy
+    (3 renders at once), and Windows then REFUSES the extra connections: the page never starts (seen 2026-12-22, scenes s5 and s6)."""
+    request_queue_size = 128
+    daemon_threads = True
+
+
+def serve(handler=None):
+    """-> a running local server for the page (port chosen by the OS)."""
+    srv = _Server(("127.0.0.1", 0), handler or _Handler); threading.Thread(target=srv.serve_forever, daemon=True).start(); return srv
+
+
 def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None, timings=None, page=PAGE, looks=None, **_):
     """-> mp4 path. frames: render only the first N frames (proofs). stills: {frame_index: png path} extra PNGs. timings: list that receives seconds per frame."""
     from playwright.sync_api import sync_playwright
@@ -97,7 +109,7 @@ def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None,
     if p.get("kind") == "film" and not re.fullmatch(r"[a-z0-9_]+", str(p.get("film", ""))): raise RuntimeError(f"bad film name {p.get('film')!r}")
     payload = {**scene, "fps": fps, "width": W, "height": H, "duration_s": n_all / fps, "look": look}
     _Handler.scene_bytes = json.dumps(payload).encode(); _Handler.page = pathlib.Path(page); _Handler.topic = topic
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Handler); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    srv = serve()
     out = pathlib.Path(out) if out else topic / "video_out" / "three_scene" / f"{scene['id']}.mp4"; out.parent.mkdir(parents=True, exist_ok=True)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "16",
                            "-pix_fmt", "yuv420p", "-r", str(fps), str(out)], stdin=subprocess.PIPE)

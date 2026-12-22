@@ -106,8 +106,8 @@
  "1816_the_year_summer_never_c": {
   "features": {
    "title": "❄️ It Snowed in June 1816: A Volcano Stole Summer 🌋",
-   "length_s": 103.0,
-   "words": 220,
+   "length_s": 103.2,
+   "words": 221,
    "hook_emotion": "hook",
    "hook_type": "statement",
    "emotions_used": [
@@ -124,7 +124,7 @@
    "voice_speaker": "bm_george",
    "pace_wpm": 131,
    "music_style": "tense",
-   "scenes": 7,
+   "scenes": 12,
    "has_3d": false,
    "idea_kind": "trending",
    "runtime_planned_s": 88,

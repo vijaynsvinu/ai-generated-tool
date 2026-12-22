@@ -1,0 +1,21 @@
+{
+ "topic": "microwave_cold_spots",
+ "angle": "Your microwave heats in a fixed pattern of hot and cold spots because its waves are about 12 cm long; reflections make a standing wave, so hot spots sit roughly 6 cm apart. The turntable only moves the food through them.",
+ "claims": [
+  {"id": "c1", "text": "Domestic ovens use microwaves at 2,450 MHz", "value": 2450, "unit": "MHz", "source_url": "https://hps.org/hpspublications/articles/microwaveoven/", "how_computed": "stated by source"},
+  {"id": "c2", "text": "Speed of light is exactly 299,792,458 m/s", "value": 299792458, "unit": "m/s", "source_url": "https://www.bipm.org/en/measurement-units/si-defining-constants", "how_computed": "SI definition"},
+  {"id": "c3", "text": "Wavelength at 2.45 GHz is about 12.2 cm", "value": 12.2, "unit": "cm", "source_url": "https://uwaterloo.ca/centre-advanced-science-education/news/letter-editor-evaluate-and-validate-procedures-described", "how_computed": "c / f = 299792458 / 2.45e9 = 0.1224 m (facts.py)"},
+  {"id": "c4", "text": "Hot spots sit about half a wavelength apart, about 6.1 cm in free space; in a real oven the spacing varies a lot, so say roughly", "value": 6.1, "unit": "cm", "source_url": "https://uwaterloo.ca/centre-advanced-science-education/news/letter-editor-evaluate-and-validate-procedures-described", "how_computed": "lambda / 2 (facts.py); source reports wide variation in real ovens"},
+  {"id": "c5", "text": "Stationary marshmallows or chocolate melt in separate spots, mapping the hot spots (turntable removed)", "value": null, "unit": null, "source_url": "https://www.scientificamerican.com/article/create-a-marshmallow-map-of-your-microwave-oven/", "how_computed": "described by source"},
+  {"id": "c6", "text": "A turntable moves food through the pattern but leaves uneven bands; it does not remove the pattern", "value": null, "unit": null, "source_url": "https://www.comsol.com/blogs/why-does-a-microwave-heat-food-unevenly/", "how_computed": "described by source"},
+  {"id": "c7", "text": "Microwaves do not cook from the inside out; heat forms in the outer layer of food", "value": null, "unit": null, "source_url": "https://www.fda.gov/Radiation-EmittingProducts/ResourcesforYouRadiationEmittingProducts/ucm252762.htm", "how_computed": "FDA statement; depth about 1-1.5 in per USDA via TIME https://time.com/3701846/microwave-myths-facts/ (secondary)"}
+ ],
+ "refutation_pass": [
+  "c3/c4: the spacing 'about 6 cm' is the free-space half-wavelength. The Waterloo letter shows measured spacing varies and can be shorter, so the script says 'roughly' and never promises 6 cm in the viewer's own oven.",
+  "Earlier search hint 'turntable averages along circular paths so bands remain' is from a patent; kept only as the general claim c6.",
+  "Dropped: any penetration depth for water in cm (no source found), 'cold spots 3 cm apart' (patent figure, not explained), and any damper-like precise oven dimensions.",
+  "Dropped: 2450 MHz as exact band centre (ITU text not confirmed); we only say ovens run at 2,450 MHz.",
+  "c7 depth rests on one secondary source (TIME quoting USDA): script says 'about an inch or so' or omits the number."
+ ],
+ "not_verified": ["Primary ITU Radio Regulations text; FDA page text read only through search summary; marshmallow spacing not measured by us."]
+}

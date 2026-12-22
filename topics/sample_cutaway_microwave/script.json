@@ -1,0 +1,46 @@
+{
+ "topic_id": "microwave_cold_spots",
+ "title": "Why Your Microwave Has Cold Spots",
+ "runtime": {
+  "seconds": 10.0,
+  "why": "10 second look test of 3d-cutaway"
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_michael",
+  "tone": "energetic",
+  "why": "A lively male voice suits a playful kitchen-physics hook and differs from the previous video's af_bella."
+ },
+ "music": {
+  "style": "warm",
+  "why": "A warm, light bed suits an everyday kitchen explainer, differs from the last video's pulse, and leaves room for the quiet closing beat."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "Inside your microwave, there are cold spots about six centimetres apart.",
+   "claims": [
+    "half_wavelength_cm_rounded"
+   ],
+   "visual_need": "inner-structure",
+   "visual_note": "oven seen from above, glowing hot and cold patches mapped on a plate",
+   "emotion": "hook",
+   "stress": [
+    "six"
+   ]
+  },
+  {
+   "id": "b2",
+   "text": "They are not random. The waves in there are twelve point two centimetres long.",
+   "claims": [
+    "wavelength_cm_rounded"
+   ],
+   "visual_need": "true-scale-comparison",
+   "visual_note": "a wave drawn with a 12.2 cm ruler against a plate",
+   "emotion": "wonder",
+   "stress": [
+    "twelve"
+   ]
+  }
+ ]
+}

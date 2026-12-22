@@ -1,0 +1,10 @@
+{
+ "kind": "trending",
+ "title": "Why your microwave has cold spots",
+ "category": "How it works inside (cutaways)",
+ "hook": "Inside your microwave, there are cold spots about six centimetres apart.",
+ "key_number": "cold spots about 6.1 cm apart, half of the 12.2 cm microwave wavelength (facts.py)",
+ "visual_plan": "Open the oven up: cut away the front and see through the case to show the cavity, the turntable and the standing waves with their cold spots.",
+ "runtime_s": 10,
+ "runtime_why": "10 second look test"
+}

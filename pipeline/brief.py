@@ -100,8 +100,11 @@ def check(topic):
     if missing: raise BriefError(f"brief.json incomplete, missing: {missing}")
     ready = state.ready_types(); tid = pathlib.Path(topic).name
     ok, blocked, _ = state.allowed_types(as_of=tid)                     # rotation against the videos made before this one
-    if d["visual_type"] not in ready: raise BriefError(f"visual_type '{d['visual_type']}' is not allowed: it is not status 'ready' in docs/visual-types.md")
-    if d["visual_type"] not in ok: raise BriefError(f"visual_type '{d['visual_type']}' is not allowed: blocked by rotation {blocked}")
+    allow = d.get("allow_experimental")                                 # the user's explicit "allow experimental" for this video: {"type", "by", "date"}
+    allowed_exp = isinstance(allow, dict) and allow.get("type") == d["visual_type"] and allow.get("by") == "user"
+    if d["visual_type"] not in ready and not allowed_exp:
+        raise BriefError(f"visual_type '{d['visual_type']}' is not allowed: it is not status 'ready' in docs/visual-types.md (an experimental type needs the user's explicit allow_experimental in brief.json)")
+    if d["visual_type"] not in ok and not (allowed_exp and d["visual_type"] not in blocked): raise BriefError(f"visual_type '{d['visual_type']}' is not allowed: blocked by rotation {blocked}")
     a = d.get("accent_type")
     if a and (a == d["visual_type"] or a not in ready): raise BriefError("accent_type must be a ready type different from visual_type")
     if len(d["visual_rationale"].split()) < 8: raise BriefError("visual_rationale: at least 8 words, from the beats' visual_need")

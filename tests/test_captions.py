@@ -27,3 +27,13 @@ def test_spoken_years_are_written_as_years():
     assert t("in eighteen sixteen it") == ["in", "1816", "it"]
     assert t("nineteen eighty four") == ["1984"]
     assert t("twenty five degrees") == ["25", "degrees"]
+
+
+def test_fast_captions_take_words_from_the_next_one():
+    from pipeline.captions import steady, chunk
+    w = lambda word, s, e: {"word": word, "start": s, "end": e}
+    words = [w("and", 0.0, 0.12), w("with", 0.14, 0.28), w("no", 0.3, 0.42), w("rain", 0.46, 0.8), w("up", 0.85, 1.0), w("there.", 1.02, 1.5)]
+    gs = steady(chunk(words, maxw=3), 3)
+    assert [" ".join(x["word"] for x in g) for g in gs] == ["and with no rain", "up there."]
+    slow = [w("one", 0.0, 0.5), w("two", 0.6, 1.1), w("three", 1.2, 1.7), w("four", 1.8, 2.3)]
+    assert len(steady(chunk(slow, maxw=3), 3)) == 2                     # slow speech is left alone

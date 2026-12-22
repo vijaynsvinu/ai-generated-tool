@@ -10,6 +10,7 @@ import * as THREE from "three";
 import { createKit, NOISE } from "/kit.js";
 import { BLOCKS } from "/blocks/basic.js";
 import { buildSetting, roundSprite, fbm2 } from "/sets.js";
+import { wanted as cutawayWanted, makeCutaway } from "/cutaway.js";
 
 const MOODS = { ember: ["#06040a", "#ffd2a0", "#6f8dff"], deep: ["#02040c", "#cfe0ff", "#3fd0c0"], clean: ["#0a0f1c", "#ffffff", "#ffb060"] };
 
@@ -67,7 +68,9 @@ export async function build(stage, scene) {
     camera.position.set(c[0] + sway, c[1] + bob, c[2]); camera.lookAt(c[3], c[4], c[5]); camera.fov = c[6];
     camera.setViewOffset(1080, 1920, 0, 230 + c[7], 1080, 1920); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   };
-  const pose = (t, global) => { for (const { o, b } of objects) b.update((prop, fallback) => kit.track(`${o.id}.${prop}`, t, o[prop] ?? fallback), global); };
+  let cut = null;                                                       // cutaway tools (3d-cutaway): only when a scene asks for them
+  const pose = (t, global) => { cut?.undo(); for (const { o, b } of objects) b.update((prop, fallback) => kit.track(`${o.id}.${prop}`, t, o[prop] ?? fallback), global); cut?.apply(t); };
+  if (cutawayWanted(P)) cut = makeCutaway({ objects, P, kit, renderer, px, show });
   // whatever a shot asks for, nothing may end up behind the captions: shift the picture up a little, then move the camera back
   const fit = () => { for (const key of cams) {
     pose(key.t, key.t + (P.t0 || 0));
@@ -92,11 +95,12 @@ export async function build(stage, scene) {
       label.setAttribute("x", (ax + bx) / 2); label.setAttribute("y", Math.min(ay, by) - 46);
       if (o > 0.5) boxes.push({ what: "measure " + m.label, bottom: Math.max(ay, by) + 22 });
     }
+    cut?.labels(t, boxes);
   }
   fit();
   return kit.finish({
     update, subjects: () => boxes,
-    state: (t) => [...camAt(t).map((x, k) => (k === 6 ? x / 10 : k === 7 ? x / 100 : x)), ...(P.measures || []).map((m) => show(m, t))],
-    refs: () => [...P.cam.map((k) => k[0]), ...(P.measures || []).flatMap((m) => [m.at, m.out])],
+    state: (t) => [...camAt(t).map((x, k) => (k === 6 ? x / 10 : k === 7 ? x / 100 : x)), ...(P.measures || []).map((m) => show(m, t)), ...(cut ? cut.state(t) : [])],
+    refs: () => [...P.cam.map((k) => k[0]), ...(P.measures || []).flatMap((m) => [m.at, m.out]), ...(cut ? cut.refs() : [])],
   });
 }

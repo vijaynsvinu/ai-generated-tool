@@ -1,0 +1,643 @@
+[
+ {
+  "id": "s1",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b1"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     8,
+     42
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "inside",
+     "beat": "b1",
+     "phrase": "Inside",
+     "edge": "start"
+    },
+    {
+     "name": "microwave",
+     "beat": "b1",
+     "phrase": "microwave",
+     "edge": "start"
+    },
+    {
+     "name": "cold",
+     "beat": "b1",
+     "phrase": "cold",
+     "edge": "start"
+    },
+    {
+     "name": "spots",
+     "beat": "b1",
+     "phrase": "spots",
+     "edge": "start"
+    },
+    {
+     "name": "six",
+     "beat": "b1",
+     "phrase": "six",
+     "edge": "start"
+    },
+    {
+     "name": "apart",
+     "beat": "b1",
+     "phrase": "apart",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "kitchen",
+     "block": "kitchen",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "oven",
+     "block": "oven",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "halfwave_cm": "fact:half_wavelength_cm_rounded",
+     "cut": {
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "cap": "#e8963c"
+     },
+     "ghost": true
+    },
+    {
+     "id": "food",
+     "block": "pancake",
+     "at": [
+      0,
+      0.55,
+      0
+     ],
+     "halfwave_cm": "fact:half_wavelength_cm_rounded"
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -2.5,
+      4.2,
+      16.2
+     ],
+     [
+      0.8,
+      1.45,
+      0
+     ],
+     40
+    ],
+    [
+     "microwave+0.5",
+     [
+      -1.2,
+      4.6,
+      15.0
+     ],
+     [
+      0.5,
+      1.4,
+      0
+     ],
+     40
+    ],
+    [
+     "cold+0.4",
+     [
+      -1.6,
+      7.96,
+      8.7
+     ],
+     [
+      0,
+      0.6,
+      0
+     ],
+     40
+    ],
+    [
+     "spots+0.4",
+     [
+      -1.4,
+      7.8,
+      8.6
+     ],
+     [
+      0,
+      0.6,
+      0
+     ],
+     40
+    ],
+    [
+     "six+0.5",
+     [
+      -0.15,
+      6.2,
+      5.8
+     ],
+     [
+      0.1,
+      0.6,
+      0.1
+     ],
+     40
+    ],
+    [
+     "end",
+     [
+      0.2,
+      6.25,
+      5.8
+     ],
+     [
+      0.1,
+      0.6,
+      0.1
+     ],
+     40
+    ]
+   ],
+   "anim": {
+    "oven.cut": [
+     [
+      "inside",
+      0
+     ],
+     [
+      "inside+0.15",
+      0
+     ],
+     [
+      "inside+0.55",
+      0.39
+     ]
+    ],
+    "oven.ghost": [
+     [
+      "microwave",
+      0
+     ],
+     [
+      "microwave+1.0",
+      1
+     ]
+    ],
+    "food.heat": [
+     [
+      "cold",
+      0
+     ],
+     [
+      "cold+0.75",
+      1
+     ]
+    ],
+    "food.mark": [
+     [
+      "spots",
+      0
+     ],
+     [
+      "spots+0.7",
+      1
+     ]
+    ],
+    "food.gap": [
+     [
+      "six",
+      0
+     ],
+     [
+      "six+0.45",
+      1
+     ]
+    ],
+    "food.pulse": [
+     [
+      "apart",
+      0
+     ],
+     [
+      "apart+0.4",
+      1
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "at": "spots",
+     "out": "six",
+     "id": "food",
+     "part": "cold_spot",
+     "text": "COLD SPOT",
+     "side": "left",
+     "py": 1080
+    }
+   ],
+   "text": [
+    {
+     "at": "start",
+     "out": "six",
+     "text": "INSIDE YOUR MICROWAVE",
+     "py": 110,
+     "size": 58,
+     "spacing": 2
+    },
+    {
+     "at": "six",
+     "text": "BETWEEN COLD SPOTS",
+     "py": 110,
+     "size": 58,
+     "spacing": 2
+    },
+    {
+     "at": "six",
+     "text": "{n} cm",
+     "n": "fact:half_wavelength_cm_rounded",
+     "decimals": 1,
+     "count": [
+      "six",
+      "six+0.4"
+     ],
+     "py": 190,
+     "size": 160,
+     "color": "#ffd166"
+    }
+   ],
+   "marks": {
+    "inside": 0.0,
+    "microwave": 0.64,
+    "cold": 1.84,
+    "spots": 2.14,
+    "six": 2.98,
+    "apart": 4.1
+   },
+   "run_time": 5.19,
+   "hold": 0.0
+  },
+  "start": 0.0,
+  "end": 5.19,
+  "duration": 5.19,
+  "overlay": false
+ },
+ {
+  "id": "s2",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b2"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     8,
+     42
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "random",
+     "beat": "b2",
+     "phrase": "random",
+     "edge": "start"
+    },
+    {
+     "name": "waves",
+     "beat": "b2",
+     "phrase": "waves",
+     "edge": "start"
+    },
+    {
+     "name": "twelve",
+     "beat": "b2",
+     "phrase": "twelve",
+     "edge": "start"
+    },
+    {
+     "name": "cm",
+     "beat": "b2",
+     "phrase": "centimetres",
+     "edge": "start"
+    },
+    {
+     "name": "long",
+     "beat": "b2",
+     "phrase": "long",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "kitchen",
+     "block": "kitchen",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "oven",
+     "block": "oven",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "halfwave_cm": "fact:half_wavelength_cm_rounded",
+     "cut": {
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "cap": "#e8963c"
+     },
+     "ghost": true,
+     "lid": 0
+    },
+    {
+     "id": "food",
+     "block": "pancake",
+     "at": [
+      0,
+      0.55,
+      0
+     ],
+     "halfwave_cm": "fact:half_wavelength_cm_rounded"
+    },
+    {
+     "id": "wave",
+     "block": "standing_wave",
+     "at": [
+      0,
+      1.6,
+      0
+     ],
+     "wavelength_cm": "fact:wavelength_cm_rounded"
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.3,
+      10.4,
+      2.7
+     ],
+     [
+      0,
+      0.6,
+      0
+     ],
+     40
+    ],
+    [
+     "random+0.5",
+     [
+      0.2,
+      9.8,
+      2.6
+     ],
+     [
+      0,
+      0.6,
+      0
+     ],
+     40
+    ],
+    [
+     "waves+0.4",
+     [
+      0.9,
+      5.1,
+      10.8
+     ],
+     [
+      0,
+      1.2,
+      0
+     ],
+     40
+    ],
+    [
+     "twelve+0.6",
+     [
+      -0.4,
+      4.6,
+      9.6
+     ],
+     [
+      0,
+      1.2,
+      0
+     ],
+     40
+    ],
+    [
+     "long",
+     [
+      -0.6,
+      4.55,
+      9.5
+     ],
+     [
+      0,
+      1.2,
+      0
+     ],
+     40
+    ],
+    [
+     "long+0.5",
+     [
+      -0.6,
+      4.35,
+      9.0
+     ],
+     [
+      0,
+      1.25,
+      0
+     ],
+     40
+    ]
+   ],
+   "anim": {
+    "oven.cut": [
+     [
+      "start",
+      0.39
+     ]
+    ],
+    "oven.ghost": [
+     [
+      "start",
+      1
+     ]
+    ],
+    "food.heat": [
+     [
+      "start",
+      1
+     ]
+    ],
+    "food.mark": [
+     [
+      "start",
+      1
+     ]
+    ],
+    "food.grid": [
+     [
+      "random",
+      0
+     ],
+     [
+      "random+0.6",
+      1
+     ]
+    ],
+    "wave.grow": [
+     [
+      "waves",
+      0
+     ],
+     [
+      "waves+0.8",
+      1
+     ]
+    ],
+    "wave.span": [
+     [
+      "twelve",
+      0
+     ],
+     [
+      "twelve+0.45",
+      1
+     ]
+    ],
+    "wave.drop": [
+     [
+      "cm",
+      0
+     ],
+     [
+      "cm+0.6",
+      1
+     ]
+    ],
+    "wave.settle": [
+     [
+      "twelve",
+      0
+     ],
+     [
+      "twelve+0.4",
+      1
+     ]
+    ],
+    "wave.pulse": [
+     [
+      "long",
+      0
+     ],
+     [
+      "long+0.4",
+      1
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "at": "waves",
+     "out": "twelve",
+     "point": [
+      1.53,
+      1.6,
+      0
+     ],
+     "text": "WAVE",
+     "side": "right",
+     "py": 470
+    }
+   ],
+   "text": [
+    {
+     "at": "random",
+     "out": "waves",
+     "text": "NOT RANDOM: A GRID",
+     "py": 110,
+     "size": 58,
+     "spacing": 2
+    },
+    {
+     "at": "twelve",
+     "text": "ONE FULL WAVE",
+     "py": 110,
+     "size": 58,
+     "spacing": 2
+    },
+    {
+     "at": "twelve",
+     "text": "{n} cm",
+     "n": "fact:wavelength_cm_rounded",
+     "decimals": 1,
+     "count": [
+      "twelve",
+      "twelve+0.4"
+     ],
+     "py": 190,
+     "size": 160,
+     "color": "#ffd166"
+    }
+   ],
+   "marks": {
+    "random": 0.38,
+    "waves": 1.38,
+    "twelve": 2.3,
+    "cm": 3.32,
+    "long": 4.02
+   },
+   "run_time": 3.41,
+   "hold": 1.4
+  },
+  "start": 5.19,
+  "end": 10.0,
+  "duration": 4.81,
+  "overlay": false
+ }
+]

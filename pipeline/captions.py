@@ -94,6 +94,23 @@ def chunk(words, maxw, maxchars=18, gap=0.35):
     if cur: groups.append(cur)
     return groups
 
+def steady(groups, maxw, maxchars=18, min_s=0.75, max_cps=18):
+    """A caption that would flash by (shown under min_s, or faster than max_cps characters a second) takes words from the
+    start of the next one, up to maxw+1 words and maxchars+6 characters, never across the end of a sentence.
+    Fast speech gets a longer caption, not a blink."""
+    gs = [list(g) for g in groups]; i = 0
+    text = lambda ws: " ".join(w["word"] for w in ws)
+    while i < len(gs) - 1:
+        g, nxt = gs[i], gs[i + 1]
+        def fast():
+            span = nxt[0]["start"] - g[0]["start"]
+            return span < min_s or len(text(g)) / max(span, 0.01) > max_cps
+        while nxt and fast() and len(g) < maxw + 1 and len(text(g + nxt[:1])) <= maxchars + 6 and g[-1]["word"][-1:] not in ".?!":
+            g.append(nxt.pop(0))
+        if not nxt: gs.pop(i + 1); continue
+        i += 1
+    return gs
+
 def font(name, size):
     if name == "bold":
         f = ImageFont.truetype(str(FONTS / "BricolageGrotesque.ttf"), size); f.set_variation_by_name("ExtraBold"); return f
@@ -184,7 +201,8 @@ class Phrase:
         return band
 
 def timeline(words, style, total):
-    gs = chunk(digits(words), maxw={"bold": 3, "pill": 4, "editorial": 4}[style])
+    mw = {"bold": 3, "pill": 4, "editorial": 4}[style]
+    gs = steady(chunk(digits(words), maxw=mw), mw)
     out = []
     for i, g in enumerate(gs):
         start = g[0]["start"] - 0.08

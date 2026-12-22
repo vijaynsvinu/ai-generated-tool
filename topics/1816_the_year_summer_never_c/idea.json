@@ -1,0 +1,18 @@
+{
+ "kind": "trending",
+ "title": "1816: The Year Summer Never Came",
+ "hook": "In 1816 it snowed in New England in summer, and the cause was a volcano on the other side of the world.",
+ "key_number": "Tambora erupted in April 1815 and ranks VEI 7 (UCAR SciEd; Smith College Climate Lit). Look up the global cooling figure in the same sources for facts.py before using it.",
+ "why_viral": "A counter-intuitive cause and effect chain from one eruption to a failed harvest. It has a clear map and timeline.",
+ "trend_evidence": "Evergreen. A 2024 study in Climate of the Past on the 1816 cold outbreaks gives fresh angle. Sources: UCAR, AAAS, Nature Geoscience. No Shorts-specific trend data found.",
+ "novelty_evidence": "n/a",
+ "visual_plan": "Globe in code with an ash veil spreading from Sumbawa, then a temperature dip line across 1815 to 1817 and harvest bars shrinking for Europe and New England.",
+ "difficulty": "medium",
+ "runtime_s": 60,
+ "runtime_why": "Steps: eruption, ash and sulphate veil, sunlight loss, cold 1816, failed crops.",
+ "sources": [
+  "https://scied.ucar.edu/learning-zone/how-climate-works/mount-tambora-and-year-without-summer",
+  "https://www.aaas.org/year-without-summer"
+ ],
+ "category": "History by the numbers (unknown gems)"
+}

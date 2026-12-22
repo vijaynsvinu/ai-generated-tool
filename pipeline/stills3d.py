@@ -10,11 +10,12 @@ import argparse, http.server, json, pathlib, sys, threading
 
 STEP_S = 0.25            # sweep step for the caption gate; two hits in a row = at least 0.25 s, three = resting (the render's rule is 0.4 s)
 COLS, ROWS = 6, 4
+SHOTS_TYPES = ("three-scene", "3d-cutaway")      # visual types drawn by the shots director
 
 
 def three_scenes(pilot):
     from renderers import canonical
-    return [s for s in json.loads((pilot / "scenes.json").read_text(encoding="utf-8")) if canonical(s.get("renderer", "")) == "three-scene"]
+    return [s for s in json.loads((pilot / "scenes.json").read_text(encoding="utf-8")) if canonical(s.get("renderer", "")) in SHOTS_TYPES]
 
 
 def check(pilot, out=None):
@@ -29,9 +30,9 @@ def check(pilot, out=None):
     with sync_playwright() as pw:
         b = T.launch(pw, True)
         for s in scenes:
-            p = resolve_facts(s["params"], pilot); fps = 30; dur = s["duration"]
+            p = resolve_facts({"kind": "film", "film": "shots", "look": "cosmos", **s["params"]}, pilot); fps = 30; dur = s["duration"]
             T._Handler.scene_bytes = json.dumps({**s, "params": p, "fps": fps, "width": 540, "height": 960, "duration_s": dur, "look": T.LOOKS[p.get("look", "cosmos")]}).encode(); T._Handler.page = T.PAGE; T._Handler.topic = pilot
-            srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), T._Handler); threading.Thread(target=srv.serve_forever, daemon=True).start()
+            srv = T.serve()
             pg = b.new_page(viewport={"width": 540, "height": 960}); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
             try:

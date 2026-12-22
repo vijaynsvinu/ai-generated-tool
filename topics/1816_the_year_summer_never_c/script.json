@@ -1,0 +1,135 @@
+{
+ "topic_id": "1816_the_year_summer_never_c",
+ "title": "1816: The Year Summer Never Came",
+ "runtime": {
+  "seconds": 88,
+  "why": "A first-time viewer must follow a chain of steps: the eruption, what the stratosphere is, how the sulphur gas became a sunlight-reflecting veil, how little sunlight was lost, why a small average hides big local cold, the frost and snow of 1816, and the failed harvests, ending on the payoff."
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "bm_george",
+  "tone": "serious",
+  "why": "A measured British male voice suits a historical disaster told as a chain of cause and effect, and differs from the recent female and upbeat male narrators."
+ },
+ "music": {
+  "style": "tense",
+  "why": "A low, uneasy bed fits a slow-building natural disaster and the grave narrator, and sits under the globe, veil and frost visuals without competing."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "In June of eighteen sixteen, it snowed in New York and Maine. The cause was a volcano on the other side of the world.",
+   "claims": ["snow_date"],
+   "visual_hint": "snowflakes falling on a summer green New England field, then a globe turns to Indonesia",
+   "visual_need": "history-place-time",
+   "emotion": "hook",
+   "stress": ["snowed", "volcano"]
+  },
+  {
+   "id": "b2",
+   "text": "It began on Sumbawa, an island in Indonesia, in April eighteen fifteen. Mount Tambora exploded: a seven, on a scale that ends at eight.",
+   "claims": ["vei", "vei_scale_max"],
+   "visual_hint": "globe zooms to Sumbawa, volcano erupts, an eruption scale bar fills to seven of eight",
+   "visual_need": "ranking-or-geography",
+   "emotion": "serious",
+   "stress": ["seven"]
+  },
+  {
+   "id": "b3",
+   "text": "It threw ash and gas more than forty kilometers up, above the weather, into a calm upper layer called the stratosphere.",
+   "claims": ["plume_km"],
+   "visual_hint": "side-view layers of the atmosphere, plume rising through weather clouds into the stratosphere",
+   "visual_need": "inner-structure",
+   "emotion": "wonder",
+   "stress": ["forty", "stratosphere"]
+  },
+  {
+   "id": "b4",
+   "text": "The gas was sulphur dioxide. It turned into tiny droplets that bounce sunlight back to space, and with no rain up there, they stayed for months.",
+   "claims": [],
+   "visual_hint": "gas molecules become droplets, sunbeams bounce off them back to space, no rain in the layer",
+   "visual_need": "process-over-time",
+   "emotion": "neutral",
+   "stress": ["bounce"]
+  },
+  {
+   "id": "b5",
+   "text": "Winds spread the veil around the planet, and less sunlight reached the ground.",
+   "claims": [],
+   "visual_hint": "globe with an ash veil spreading from Sumbawa until it wraps the planet, ground darkens",
+   "visual_need": "process-over-time",
+   "emotion": "serious"
+  },
+  {
+   "id": "b6",
+   "text": "How much less? About two percent of the sunlight Earth absorbs.",
+   "claims": ["forcing_pct_of_absorbed_sun"],
+   "visual_hint": "a bar of absorbed sunlight with a thin two percent slice cut away",
+   "visual_need": "true-scale-comparison",
+   "emotion": "neutral",
+   "stress": ["two"]
+  },
+  {
+   "id": "b7",
+   "text": "That sounds tiny. Across the tropics and the northern hemisphere, the average fell by up to eight tenths of a degree Celsius.",
+   "claims": ["cool_c_high"],
+   "visual_hint": "temperature line across 1815 to 1817 dipping a small amount",
+   "visual_need": "quantity-growth",
+   "emotion": "serious",
+   "stress": ["eight"]
+  },
+  {
+   "id": "b8",
+   "text": "But an average hides the local swings.",
+   "claims": [],
+   "visual_hint": "the small dip zooms and splits into sharper local dips",
+   "visual_need": "concept-metaphor",
+   "emotion": "hush"
+  },
+  {
+   "id": "b9",
+   "text": "Boston's summer ran three degrees colder than normal, and Geneva's afternoons nearly four.",
+   "claims": ["boston_summer_c", "geneva_afternoon_c"],
+   "visual_hint": "two thermometer bars dropping for Boston and Geneva against the small global dip",
+   "visual_need": "ranking-or-geography",
+   "emotion": "awe",
+   "stress": ["three", "four"]
+  },
+  {
+   "id": "b10",
+   "text": "Frost killed crops across four states in May.",
+   "claims": ["may_frost_states"],
+   "visual_hint": "map of New England and New York with four states turning frost white, wilted crops",
+   "visual_need": "ranking-or-geography",
+   "emotion": "serious",
+   "stress": ["four"]
+  },
+  {
+   "id": "b11",
+   "text": "Then, on the sixth of June, snow fell in Albany and in Maine, four hundred twenty-three days after the eruption.",
+   "claims": ["snow_date", "days_eruption_to_snow"],
+   "visual_hint": "calendar counter from the eruption to the sixth of June, snow falling on two map pins",
+   "visual_need": "history-place-time",
+   "emotion": "urgent",
+   "stress": ["hundred"]
+  },
+  {
+   "id": "b12",
+   "text": "In August, frost struck New England again, and harvests failed.",
+   "claims": [],
+   "visual_hint": "harvest bars shrinking for New England as frost returns",
+   "visual_need": "quantity-growth",
+   "emotion": "serious",
+   "stress": ["failed"]
+  },
+  {
+   "id": "b13",
+   "text": "So the June snow was no local freak. It was Tambora's sulphur haze, circling the world, and taking the summer with it.",
+   "claims": [],
+   "visual_hint": "snowy field pulls back to the globe wrapped in the veil, then the veil fades",
+   "visual_need": "concept-metaphor",
+   "emotion": "warm",
+   "stress": ["circling"]
+  }
+ ]
+}

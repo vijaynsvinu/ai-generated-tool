@@ -189,3 +189,12 @@ def test_closing_the_idea_menu_does_not_throw_the_ideas_away(tmp_path):
     studio.keep_ideas("Everyday physics", ideas, root=tmp_path)
     assert studio.cached_ideas("Everyday physics", [], root=tmp_path) == ideas
     assert studio.cached_ideas("Math and numbers", [], root=tmp_path) is None
+
+
+def test_pinned_categories_are_added_once(tmp_path):
+    from pipeline import studio
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "categories_pinned.json").write_text(json.dumps({"categories": [{"name": "P", "description": "d", "why_now": "w", "made_so_far": 0, "risk": "r"}]}), encoding="utf-8")
+    out = studio.with_pinned([{"name": "A"}], [{"category": "P"}], root=tmp_path)
+    assert [c["name"] for c in out] == ["A", "P"] and out[1]["made_so_far"] == 1
+    assert [c["name"] for c in studio.with_pinned(out, root=tmp_path)] == ["A", "P"]          # never twice

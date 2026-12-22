@@ -68,7 +68,7 @@ export function buildSetting(world, renderer, setting, rng) {
   const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), skyMaterial(S)));
   envScene.children[0].material.uniforms.sunD.value.copy(sunDir(el0));
   const pm = new THREE.PMREMGenerator(renderer); world.environment = pm.fromScene(envScene, 0.04).texture; pm.dispose();
-  world.background = null;
+  world.background = null; const exposure0 = renderer.toneMappingExposure;
   const fogCol = new THREE.Color(S.horizon); world.fog = S.fog ? new THREE.FogExp2(fogCol, S.fog) : null;
 
   // light that matches the sky
@@ -126,7 +126,9 @@ export function buildSetting(world, renderer, setting, rng) {
       dome.position.copy(camera.position);
       const dim = get("dim", 0), el = get("sunEl", el0), sd = sunDir(el);
       skyMat.uniforms.t.value = time; skyMat.uniforms.dim.value = dim; skyMat.uniforms.sunD.value.copy(sd);
-      sun.position.copy(sd).multiplyScalar(60); sun.intensity = S.sunI * (1 - dim * 0.7) * Math.min(1, Math.max(0.15, el / 12)); hemi.intensity = S.hi * (1 - dim * 0.45);
+      sun.position.copy(sd).multiplyScalar(60); sun.intensity = S.sunI * (1 - dim * 0.7) * Math.min(1, Math.max(0.15, el / 12)); hemi.intensity = S.hi * (1 - dim * 0.55);
+      // dimming must darken the WHOLE picture (ground, buildings, crops), not only the sky: the reflections and the exposure drop too
+      world.environmentIntensity = 1 - dim * 0.75; renderer.toneMappingExposure = exposure0 * (1 - dim * 0.3);
       if (world.fog) { world.fog.color.set(S.horizon); const L = (world.fog.color.r + world.fog.color.g + world.fog.color.b) / 3; world.fog.color.lerp(new THREE.Color(L, L * 0.95, L * 0.9), dim * 0.75).multiplyScalar(1 - dim * 0.45); }
       if (wx) { wx.t.value = time; wx.cam.value.copy(camera.position); wx.amt.value = get("weather", 1); }
       if (colors) {

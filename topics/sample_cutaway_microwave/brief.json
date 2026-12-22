@@ -1,0 +1,18 @@
+{
+ "topic_id": "sample_cutaway_microwave",
+ "category": "How it works inside (cutaways)",
+ "hook_type": "statement",
+ "duration_s": 10.0,
+ "visual_type": "3d-cutaway",
+ "accent_type": null,
+ "look": "setting",
+ "visual_rationale": "Look test of the new 3d-cutaway type: open a microwave oven to show the cavity, the waves inside and the cold spots.",
+ "runner_up": "three-scene",
+ "chosen_by": "claude",
+ "allow_experimental": {
+  "type": "3d-cutaway",
+  "by": "user",
+  "date": "2026-12-22",
+  "note": "user: 'let's 3d-cutaway ... Build' (10 s look-test sample)"
+ }
+}

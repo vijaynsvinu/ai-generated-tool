@@ -1,0 +1,5169 @@
+[
+ {
+  "id": "s1",
+  "renderer": "three-scene",
+  "beats": [
+   "b1"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "Green June farm, snow falls on 'snowed'; cut to a smoking volcano island that erupts on 'volcano'; cut to a globe that turns from snowy New England to Indonesia on 'other'.",
+   "setting": {
+    "sky": "day",
+    "ground": "field",
+    "weather": "snow",
+    "flat": 12,
+    "hills": 1.5,
+    "mountains": 14,
+    "sun": [
+     40,
+     34
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "snowed",
+     "beat": "b1",
+     "phrase": "snowed",
+     "edge": "start"
+    },
+    {
+     "name": "maine",
+     "beat": "b1",
+     "phrase": "Maine",
+     "edge": "start"
+    },
+    {
+     "name": "cause",
+     "beat": "b1",
+     "phrase": "cause",
+     "edge": "start"
+    },
+    {
+     "name": "volcano",
+     "beat": "b1",
+     "phrase": "volcano",
+     "edge": "start"
+    },
+    {
+     "name": "other",
+     "beat": "b1",
+     "phrase": "other",
+     "edge": "start"
+    },
+    {
+     "name": "world",
+     "beat": "b1",
+     "phrase": "world",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "house",
+     "block": "farmhouse",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "onGround": true
+    },
+    {
+     "id": "maple",
+     "block": "tree",
+     "at": [
+      -6.5,
+      0,
+      -1.5
+     ],
+     "onGround": true
+    },
+    {
+     "id": "barn",
+     "block": "barn",
+     "at": [
+      -9.5,
+      0,
+      -9.0
+     ],
+     "rot": [
+      0,
+      0.5,
+      0
+     ],
+     "onGround": true
+    },
+    {
+     "id": "fence",
+     "block": "fence",
+     "at": [
+      0,
+      0,
+      4.0
+     ],
+     "length": 15
+    },
+    {
+     "id": "corn",
+     "block": "corn",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.45
+    },
+    {
+     "id": "flakes",
+     "block": "flurry",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": 0
+    },
+    {
+     "id": "dusk",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": "#1c2748",
+     "low": "#d98c5c",
+     "stars": 0,
+     "on": 0
+    },
+    {
+     "id": "peak",
+     "block": "volcano",
+     "at": [
+      0,
+      150,
+      0
+     ],
+     "on": 0
+    },
+    {
+     "id": "column",
+     "block": "plume",
+     "at": [
+      0,
+      153.1,
+      0
+     ],
+     "height": 4.7,
+     "radius": 0.75,
+     "count": 1000,
+     "size": 1.25,
+     "ash": "#857b72",
+     "on": 0
+    },
+    {
+     "id": "high",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": 0
+    },
+    {
+     "id": "globe",
+     "block": "globe",
+     "at": [
+      0,
+      40,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      -0.41
+     ],
+     "radius": 3,
+     "pin": [
+      44,
+      -70
+     ],
+     "vent": [
+      -8.25,
+      118
+     ],
+     "lon": -75,
+     "lat": 15,
+     "pinScale": 3.0,
+     "ventScale": 2.6,
+     "column": 0.36,
+     "on": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      8.5,
+      3.4,
+      14.0
+     ],
+     [
+      0,
+      2.2,
+      0
+     ],
+     48
+    ],
+    [
+     "snowed",
+     [
+      7.6,
+      3.3,
+      12.8
+     ],
+     [
+      0,
+      2.2,
+      0
+     ],
+     48
+    ],
+    [
+     "snowed+1.6",
+     [
+      6.0,
+      1.6,
+      12.6
+     ],
+     [
+      0,
+      2.5,
+      0
+     ],
+     48
+    ],
+    [
+     "maine",
+     [
+      5.8,
+      1.6,
+      12.4
+     ],
+     [
+      0,
+      2.5,
+      0
+     ],
+     48
+    ],
+    [
+     "maine+1.1",
+     [
+      11.0,
+      9.0,
+      16.0
+     ],
+     [
+      0,
+      1.5,
+      0
+     ],
+     46
+    ],
+    [
+     "cause-0.035",
+     [
+      11.1,
+      9.1,
+      16.1
+     ],
+     [
+      0,
+      1.5,
+      0
+     ],
+     46
+    ],
+    [
+     "cause-0.031",
+     [
+      2.4,
+      152.4,
+      17.6
+     ],
+     [
+      0,
+      152.7,
+      0
+     ],
+     45
+    ],
+    [
+     "volcano",
+     [
+      2.1,
+      152.4,
+      17.0
+     ],
+     [
+      0,
+      152.7,
+      0
+     ],
+     45
+    ],
+    [
+     "volcano+0.5",
+     [
+      1.6,
+      152.6,
+      22.5
+     ],
+     [
+      0,
+      153.6,
+      0
+     ],
+     45
+    ],
+    [
+     "volcano+0.753",
+     [
+      1.5,
+      152.6,
+      22.8
+     ],
+     [
+      0,
+      153.6,
+      0
+     ],
+     45
+    ],
+    [
+     "volcano+0.757",
+     [
+      0,
+      40.6,
+      16.6
+     ],
+     [
+      0,
+      40,
+      0
+     ],
+     40
+    ],
+    [
+     "other-0.3",
+     [
+      0,
+      40.6,
+      16.7
+     ],
+     [
+      0,
+      40,
+      0
+     ],
+     40
+    ],
+    [
+     "other+0.5",
+     [
+      -0.2,
+      40.6,
+      24.0
+     ],
+     [
+      -0.2,
+      40,
+      0
+     ],
+     40
+    ],
+    [
+     "end",
+     [
+      -0.2,
+      40.7,
+      23.6
+     ],
+     [
+      -0.2,
+      40,
+      0
+     ],
+     40
+    ]
+   ],
+   "anim": {
+    "set.weather": [
+     [
+      "start",
+      0.35
+     ],
+     [
+      "snowed-0.3",
+      0.35
+     ],
+     [
+      "snowed+0.3",
+      1
+     ],
+     [
+      "cause-0.035",
+      1
+     ],
+     [
+      "cause-0.031",
+      0
+     ]
+    ],
+    "flakes.on": [
+     [
+      "start",
+      0.4
+     ],
+     [
+      "snowed-0.3",
+      0.4
+     ],
+     [
+      "snowed+0.3",
+      1
+     ],
+     [
+      "cause-0.035",
+      1
+     ],
+     [
+      "cause-0.031",
+      0
+     ]
+    ],
+    "set.snow": [
+     [
+      "snowed-0.1",
+      0
+     ],
+     [
+      "snowed+1.0",
+      0.5
+     ],
+     [
+      "maine+0.6",
+      0.9
+     ]
+    ],
+    "set.dim": [
+     [
+      "snowed-0.2",
+      0
+     ],
+     [
+      "snowed+1.0",
+      0.5
+     ],
+     [
+      "maine",
+      0.5
+     ],
+     [
+      "maine+1.0",
+      0.62
+     ],
+     [
+      "cause-0.035",
+      0.62
+     ],
+     [
+      "cause-0.031",
+      0.25
+     ],
+     [
+      "volcano+0.753",
+      0.25
+     ],
+     [
+      "volcano+0.757",
+      0.62
+     ]
+    ],
+    "set.sunEl": [
+     [
+      "cause-0.035",
+      34
+     ],
+     [
+      "cause-0.031",
+      22
+     ],
+     [
+      "volcano+0.753",
+      22
+     ],
+     [
+      "volcano+0.757",
+      34
+     ]
+    ],
+    "house.snow": [
+     [
+      "snowed-0.1",
+      0
+     ],
+     [
+      "snowed+1.0",
+      1
+     ]
+    ],
+    "barn.snow": [
+     [
+      "snowed-0.1",
+      0
+     ],
+     [
+      "snowed+1.0",
+      1
+     ]
+    ],
+    "corn.frost": [
+     [
+      "snowed-0.1",
+      0
+     ],
+     [
+      "snowed+1.1",
+      1
+     ]
+    ],
+    "maple.frost": [
+     [
+      "snowed-0.1",
+      0
+     ],
+     [
+      "snowed+1.1",
+      1
+     ]
+    ],
+    "house.on": [
+     [
+      "cause-0.035",
+      1
+     ],
+     [
+      "cause-0.031",
+      0
+     ]
+    ],
+    "dusk.on": [
+     [
+      "cause-0.035",
+      0
+     ],
+     [
+      "cause-0.031",
+      1
+     ],
+     [
+      "volcano+0.753",
+      1
+     ],
+     [
+      "volcano+0.757",
+      0
+     ]
+    ],
+    "peak.on": [
+     [
+      "cause-0.035",
+      0
+     ],
+     [
+      "cause-0.031",
+      1
+     ],
+     [
+      "volcano+0.753",
+      1
+     ],
+     [
+      "volcano+0.757",
+      0
+     ]
+    ],
+    "peak.glow": [
+     [
+      "cause",
+      0.25
+     ],
+     [
+      "volcano",
+      0.4
+     ],
+     [
+      "volcano+0.3",
+      1
+     ]
+    ],
+    "peak.flow": [
+     [
+      "volcano",
+      0
+     ],
+     [
+      "volcano+0.7",
+      1
+     ]
+    ],
+    "column.on": [
+     [
+      "cause-0.035",
+      0
+     ],
+     [
+      "cause-0.031",
+      1
+     ],
+     [
+      "volcano+0.753",
+      1
+     ],
+     [
+      "volcano+0.757",
+      0
+     ]
+    ],
+    "column.rise": [
+     [
+      "cause",
+      0.16
+     ],
+     [
+      "volcano",
+      0.3
+     ],
+     [
+      "volcano+0.45",
+      1
+     ]
+    ],
+    "column.cool": [
+     [
+      "cause",
+      0.8
+     ],
+     [
+      "volcano",
+      0.7
+     ],
+     [
+      "volcano+0.25",
+      0.1
+     ],
+     [
+      "volcano+0.75",
+      0.3
+     ]
+    ],
+    "column.spread": [
+     [
+      "volcano+0.2",
+      0
+     ],
+     [
+      "volcano+0.75",
+      0.6
+     ]
+    ],
+    "high.on": [
+     [
+      "volcano+0.753",
+      0
+     ],
+     [
+      "volcano+0.757",
+      1
+     ]
+    ],
+    "globe.on": [
+     [
+      "volcano+0.753",
+      0
+     ],
+     [
+      "volcano+0.757",
+      1
+     ]
+    ],
+    "globe.lon": [
+     [
+      "volcano+0.757",
+      -75
+     ],
+     [
+      "other-0.3",
+      -79
+     ],
+     [
+      "other+0.5",
+      -173
+     ],
+     [
+      "end",
+      -175
+     ]
+    ],
+    "globe.lat": [
+     [
+      "other-0.3",
+      15
+     ],
+     [
+      "other+0.5",
+      32
+     ]
+    ],
+    "globe.erupt": [
+     [
+      "volcano+0.753",
+      0
+     ],
+     [
+      "volcano+0.757",
+      1
+     ]
+    ],
+    "globe.spread": [
+     [
+      "other",
+      0.1
+     ],
+     [
+      "world+0.6",
+      0.35
+     ]
+    ],
+    "globe.veil": [
+     [
+      "world",
+      0
+     ],
+     [
+      "end",
+      0.1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "start",
+     "out": "cause-0.1",
+     "text": "fact:label_june_1816",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffffff"
+    },
+    {
+     "at": "volcano",
+     "out": "volcano+0.75",
+     "text": "fact:label_april_1815",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffd9a0"
+    }
+   ],
+   "marks": {
+    "snowed": 2.4,
+    "maine": 4.3,
+    "cause": 5.5,
+    "volcano": 6.3,
+    "other": 7.48,
+    "world": 8.34
+   },
+   "run_time": 9.74,
+   "hold": 0.0
+  },
+  "start": 0.0,
+  "end": 9.74,
+  "duration": 9.74,
+  "overlay": false
+ },
+ {
+  "id": "s2",
+  "renderer": "three-scene",
+  "beats": [
+   "b2"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "Dive from the globe to Sumbawa; cut on 'island' to the smoking island at dusk; it blows up on 'exploded'; an eight-cell gauge on the water fills to seven on 'seven'.",
+   "setting": {
+    "sky": "dusk",
+    "ground": "none",
+    "weather": "ash",
+    "sun": [
+     -40,
+     20
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "sumbawa",
+     "beat": "b2",
+     "phrase": "Sumbawa",
+     "edge": "start"
+    },
+    {
+     "name": "island",
+     "beat": "b2",
+     "phrase": "island",
+     "edge": "start"
+    },
+    {
+     "name": "april",
+     "beat": "b2",
+     "phrase": "April",
+     "edge": "start"
+    },
+    {
+     "name": "exploded",
+     "beat": "b2",
+     "phrase": "exploded",
+     "edge": "start"
+    },
+    {
+     "name": "seven",
+     "beat": "b2",
+     "phrase": "seven",
+     "edge": "start"
+    },
+    {
+     "name": "eight",
+     "beat": "b2",
+     "phrase": "eight",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "dusk",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": "#232a4e",
+     "low": "#d07a50",
+     "stars": 0,
+     "on": 0
+    },
+    {
+     "id": "high",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": 1
+    },
+    {
+     "id": "globe",
+     "block": "globe",
+     "at": [
+      0,
+      150,
+      0
+     ],
+     "radius": 3,
+     "lon": 96,
+     "lat": -20,
+     "ventScale": 1.8,
+     "column": 0.4,
+     "erupt": 0.6,
+     "spread": 0,
+     "scenery": true,
+     "on": 1
+    },
+    {
+     "id": "peak",
+     "block": "volcano",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": 0
+    },
+    {
+     "id": "column",
+     "block": "plume",
+     "at": [
+      0,
+      3.1,
+      0
+     ],
+     "height": 4.0,
+     "radius": 0.8,
+     "count": 1000,
+     "size": 1.3,
+     "ash": "#7d746c",
+     "on": 0
+    },
+    {
+     "id": "gauge",
+     "block": "meter",
+     "at": [
+      -1.5,
+      1.0,
+      8.6
+     ],
+     "rot": [
+      0,
+      -0.186,
+      0
+     ],
+     "length": 5.0,
+     "segments": "fact:vei_scale_max",
+     "thick": 0.5,
+     "color": "#ff7a2a",
+     "track": "#2a3350",
+     "on": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0,
+      150.9,
+      20.5
+     ],
+     [
+      0,
+      150.1,
+      0
+     ],
+     42
+    ],
+    [
+     "sumbawa",
+     [
+      0,
+      151.1,
+      18.0
+     ],
+     [
+      0,
+      150.3,
+      0
+     ],
+     42
+    ],
+    [
+     "island-0.030",
+     [
+      0,
+      151.3,
+      17.0
+     ],
+     [
+      0,
+      150.3,
+      0
+     ],
+     42
+    ],
+    [
+     "island-0.026",
+     [
+      -7.0,
+      1.7,
+      17.8
+     ],
+     [
+      0,
+      2.7,
+      0
+     ],
+     42
+    ],
+    [
+     "april",
+     [
+      -6.2,
+      1.8,
+      18.4
+     ],
+     [
+      0,
+      2.7,
+      0
+     ],
+     42
+    ],
+    [
+     "exploded",
+     [
+      -5.4,
+      1.8,
+      18.2
+     ],
+     [
+      0,
+      2.7,
+      0
+     ],
+     42
+    ],
+    [
+     "exploded+0.9",
+     [
+      -4.6,
+      2.2,
+      23.5
+     ],
+     [
+      0,
+      3.9,
+      0
+     ],
+     42
+    ],
+    [
+     "seven",
+     [
+      -4.5,
+      2.2,
+      23.5
+     ],
+     [
+      0,
+      3.9,
+      0
+     ],
+     42
+    ],
+    [
+     "eight",
+     [
+      -4.3,
+      2.2,
+      23.3
+     ],
+     [
+      0,
+      3.9,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -3.8,
+      2.3,
+      22.5
+     ],
+     [
+      0,
+      3.9,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "set.weather": [
+     [
+      "island-0.030",
+      0
+     ],
+     [
+      "island-0.026",
+      0.15
+     ],
+     [
+      "exploded+0.4",
+      0.15
+     ],
+     [
+      "exploded+1.8",
+      1
+     ]
+    ],
+    "set.dim": [
+     [
+      "exploded",
+      0.1
+     ],
+     [
+      "exploded+1.5",
+      0.45
+     ]
+    ],
+    "high.on": [
+     [
+      "island-0.030",
+      1
+     ],
+     [
+      "island-0.026",
+      0
+     ]
+    ],
+    "globe.on": [
+     [
+      "island-0.030",
+      1
+     ],
+     [
+      "island-0.026",
+      0
+     ]
+    ],
+    "globe.lon": [
+     [
+      "start",
+      96
+     ],
+     [
+      "sumbawa+0.8",
+      118
+     ]
+    ],
+    "globe.lat": [
+     [
+      "start",
+      -20
+     ],
+     [
+      "sumbawa+0.6",
+      -55
+     ]
+    ],
+    "dusk.on": [
+     [
+      "island-0.030",
+      0
+     ],
+     [
+      "island-0.026",
+      1
+     ]
+    ],
+    "peak.on": [
+     [
+      "island-0.030",
+      0
+     ],
+     [
+      "island-0.026",
+      1
+     ]
+    ],
+    "peak.glow": [
+     [
+      "island",
+      0.15
+     ],
+     [
+      "april",
+      0.2
+     ],
+     [
+      "april+0.5",
+      0.55
+     ],
+     [
+      "exploded",
+      0.7
+     ],
+     [
+      "exploded+0.3",
+      1
+     ]
+    ],
+    "peak.flow": [
+     [
+      "exploded+0.1",
+      0
+     ],
+     [
+      "exploded+1.3",
+      1
+     ]
+    ],
+    "column.on": [
+     [
+      "island-0.030",
+      0
+     ],
+     [
+      "island-0.026",
+      1
+     ]
+    ],
+    "column.rise": [
+     [
+      "island",
+      0.12
+     ],
+     [
+      "april",
+      0.16
+     ],
+     [
+      "april+0.5",
+      0.32
+     ],
+     [
+      "exploded",
+      0.42
+     ],
+     [
+      "exploded+0.8",
+      1
+     ]
+    ],
+    "column.cool": [
+     [
+      "april",
+      0.85
+     ],
+     [
+      "exploded",
+      0.7
+     ],
+     [
+      "exploded+0.3",
+      0.05
+     ],
+     [
+      "seven+1.0",
+      0.4
+     ]
+    ],
+    "column.spread": [
+     [
+      "exploded+0.4",
+      0
+     ],
+     [
+      "seven",
+      0.6
+     ],
+     [
+      "end",
+      0.9
+     ]
+    ],
+    "gauge.on": [
+     [
+      "seven-0.35",
+      0
+     ],
+     [
+      "seven",
+      1
+     ]
+    ],
+    "gauge.value": [
+     [
+      "seven",
+      0
+     ],
+     [
+      "seven+0.8",
+      "fact:vei"
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "sumbawa",
+     "out": "april-0.15",
+     "text": "SUMBAWA, INDONESIA",
+     "py": 110,
+     "size": 58,
+     "spacing": 8,
+     "color": "#ffffff"
+    },
+    {
+     "at": "april",
+     "out": "exploded+0.6",
+     "text": "fact:label_april_1815",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffd9a0"
+    },
+    {
+     "at": "seven",
+     "text": "ERUPTION SCALE",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffd9a0"
+    },
+    {
+     "at": "seven",
+     "text": "{n}",
+     "n": "fact:vei",
+     "py": 190,
+     "size": 170
+    },
+    {
+     "at": "eight+0.1",
+     "text": "OUT OF {n}",
+     "n": "fact:vei_scale_max",
+     "py": 390,
+     "size": 64,
+     "spacing": 10,
+     "color": "#ffffff"
+    }
+   ],
+   "marks": {
+    "sumbawa": 0.66,
+    "island": 1.88,
+    "april": 4.0,
+    "exploded": 7.02,
+    "seven": 8.32,
+    "eight": 10.52
+   },
+   "run_time": 11.97,
+   "hold": 0.0
+  },
+  "start": 9.74,
+  "end": 21.71,
+  "duration": 11.97,
+  "overlay": false
+ },
+ {
+  "id": "s3",
+  "renderer": "three-scene",
+  "beats": [
+   "b3"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "Side view on one scale (1 unit = 10 km for mountain, clouds, layer edge and column): the grey ash column climbs, passes through the rain clouds, and on 'calm' a deep blue, smooth layer with a bright lower edge opens above the clouds, where the column spreads out.",
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     -35,
+     32
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "ash",
+     "beat": "b3",
+     "phrase": "ash",
+     "edge": "start"
+    },
+    {
+     "name": "forty",
+     "beat": "b3",
+     "phrase": "forty",
+     "edge": "start"
+    },
+    {
+     "name": "weather",
+     "beat": "b3",
+     "phrase": "weather",
+     "edge": "start"
+    },
+    {
+     "name": "calm",
+     "beat": "b3",
+     "phrase": "calm",
+     "edge": "start"
+    },
+    {
+     "name": "strat",
+     "beat": "b3",
+     "phrase": "stratosphere",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "air",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": "#07122e",
+     "low": "#8fb6de",
+     "stars": 0,
+     "on": 1
+    },
+    {
+     "id": "peak",
+     "block": "volcano",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "radius": 1.7,
+     "height": "fact:summit_units",
+     "crater": 0.1,
+     "scenery": true
+    },
+    {
+     "id": "column",
+     "block": "plume",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "height": "fact:plume_units",
+     "radius": 0.36,
+     "count": 1300,
+     "size": 0.62,
+     "ash": "#8a8077",
+     "from": "fact:summit_units"
+    },
+    {
+     "id": "clouds",
+     "block": "cloudbank",
+     "at": [
+      0,
+      0.65,
+      0
+     ],
+     "spread": [
+      9,
+      0.5,
+      5
+     ],
+     "count": 420,
+     "size": 1.25,
+     "hole": 0.75,
+     "on": 0
+    },
+    {
+     "id": "rain",
+     "block": "rainfall",
+     "at": [
+      0,
+      0.55,
+      0.6
+     ],
+     "span": [
+      6.5,
+      0.55,
+      2.4
+     ],
+     "length": 0.1,
+     "thick": 0.013,
+     "fall": 0.9,
+     "count": 420,
+     "on": 0
+    },
+    {
+     "id": "edge",
+     "block": "hazelayer",
+     "at": [
+      0,
+      "fact:strat_floor_y",
+      0
+     ],
+     "back": 3,
+     "on": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.9,
+      0.75,
+      6.0
+     ],
+     [
+      0,
+      0.8,
+      0
+     ],
+     42
+    ],
+    [
+     "ash",
+     [
+      0.8,
+      0.8,
+      5.9
+     ],
+     [
+      0,
+      0.85,
+      0
+     ],
+     42
+    ],
+    [
+     "forty-0.3",
+     [
+      0.6,
+      0.9,
+      6.6
+     ],
+     [
+      0,
+      1.0,
+      0
+     ],
+     42
+    ],
+    [
+     "forty+1.1",
+     [
+      0,
+      2.7,
+      15.8
+     ],
+     [
+      0,
+      2.4,
+      0
+     ],
+     42
+    ],
+    [
+     "weather-0.1",
+     [
+      0.1,
+      2.7,
+      15.7
+     ],
+     [
+      0,
+      2.4,
+      0
+     ],
+     42
+    ],
+    [
+     "weather+0.9",
+     [
+      1.5,
+      1.9,
+      13.0
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "calm",
+     [
+      1.4,
+      1.8,
+      13.1
+     ],
+     [
+      0,
+      2.15,
+      0
+     ],
+     42
+    ],
+    [
+     "calm+0.7",
+     [
+      -1.0,
+      1.3,
+      13.6
+     ],
+     [
+      0,
+      2.35,
+      0
+     ],
+     42
+    ],
+    [
+     "strat",
+     [
+      -1.1,
+      1.3,
+      13.4
+     ],
+     [
+      0,
+      2.3,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -2.2,
+      1.3,
+      12.9
+     ],
+     [
+      0,
+      2.25,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "peak.glow": [
+     [
+      "start",
+      0.35
+     ],
+     [
+      "ash",
+      0.45
+     ]
+    ],
+    "peak.flow": [
+     [
+      "start",
+      0.6
+     ],
+     [
+      "forty",
+      1
+     ]
+    ],
+    "column.rise": [
+     [
+      "start",
+      0.14
+     ],
+     [
+      "ash",
+      0.18
+     ],
+     [
+      "forty-0.2",
+      0.38
+     ],
+     [
+      "forty+1.1",
+      1
+     ]
+    ],
+    "column.cool": [
+     [
+      "start",
+      0.6
+     ],
+     [
+      "forty+1.2",
+      0.55
+     ],
+     [
+      "strat",
+      0.7
+     ]
+    ],
+    "column.spread": [
+     [
+      "forty+0.9",
+      0
+     ],
+     [
+      "calm",
+      0.15
+     ],
+     [
+      "strat+0.8",
+      0.75
+     ]
+    ],
+    "clouds.on": [
+     [
+      "weather-0.6",
+      0
+     ],
+     [
+      "weather+0.3",
+      1
+     ]
+    ],
+    "rain.on": [
+     [
+      "weather-0.1",
+      0
+     ],
+     [
+      "weather+0.6",
+      1
+     ]
+    ],
+    "edge.on": [
+     [
+      "calm-0.1",
+      0
+     ],
+     [
+      "calm+0.9",
+      1
+     ]
+    ]
+   },
+   "measures": [
+    {
+     "at": "forty+0.9",
+     "out": "weather-0.2",
+     "a": [
+      -2.2,
+      0,
+      0
+     ],
+     "b": [
+      -2.2,
+      "fact:plume_units",
+      0
+     ],
+     "label": ""
+    }
+   ],
+   "text": [
+    {
+     "at": "ash",
+     "out": "forty-0.1",
+     "text": "ASH AND GAS",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffd9a0"
+    },
+    {
+     "at": "forty",
+     "out": "weather-0.1",
+     "text": "{n}+ km",
+     "n": "fact:plume_km",
+     "count": [
+      "forty-0.1",
+      "forty+1.0"
+     ],
+     "py": 190,
+     "size": 150
+    },
+    {
+     "at": "strat",
+     "text": "STRATOSPHERE",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#cfe6ff"
+    }
+   ],
+   "marks": {
+    "ash": 0.34,
+    "forty": 2.08,
+    "weather": 4.42,
+    "calm": 5.6,
+    "strat": 7.26
+   },
+   "run_time": 8.94,
+   "hold": 0.0
+  },
+  "start": 21.71,
+  "end": 30.65,
+  "duration": 8.94,
+  "overlay": false
+ },
+ {
+  "id": "s4",
+  "renderer": "three-scene",
+  "beats": [
+   "b4"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "Above the clouds: gas molecules turn into glossy droplets, sunbeams strike them and bounce up; the camera drops to show rain falling only from the cloud deck below; clouds race past and days go by while the droplets stay.",
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     -35,
+     40
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "gas",
+     "beat": "b4",
+     "phrase": "sulphur",
+     "edge": "start"
+    },
+    {
+     "name": "turned",
+     "beat": "b4",
+     "phrase": "turned",
+     "edge": "start"
+    },
+    {
+     "name": "bounce",
+     "beat": "b4",
+     "phrase": "bounce",
+     "edge": "start"
+    },
+    {
+     "name": "norain",
+     "beat": "b4",
+     "phrase": "no rain",
+     "edge": "start"
+    },
+    {
+     "name": "stayed",
+     "beat": "b4",
+     "phrase": "stayed",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "air",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": "#0a1a40",
+     "low": "#7fa9d8",
+     "stars": 0,
+     "on": 1
+    },
+    {
+     "id": "night",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": "#02050f",
+     "low": "#16264a",
+     "stars": 1,
+     "on": 0
+    },
+    {
+     "id": "drops",
+     "block": "aerosol",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "clouds",
+     "block": "cloudbank",
+     "at": [
+      0,
+      -1.8,
+      -1.5
+     ],
+     "spread": [
+      15,
+      0.8,
+      7
+     ],
+     "count": 520,
+     "size": 2.3
+    },
+    {
+     "id": "rain",
+     "block": "rainfall",
+     "at": [
+      0,
+      -2.05,
+      -0.5
+     ],
+     "span": [
+      11,
+      4.5,
+      4
+     ],
+     "length": 0.32,
+     "thick": 0.024,
+     "count": 520,
+     "on": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      1.4,
+      0.6,
+      9.2
+     ],
+     [
+      0,
+      0.65,
+      0
+     ],
+     42
+    ],
+    [
+     "gas",
+     [
+      1.0,
+      0.6,
+      8.8
+     ],
+     [
+      0,
+      0.65,
+      0
+     ],
+     42
+    ],
+    [
+     "turned",
+     [
+      0.6,
+      0.6,
+      8.4
+     ],
+     [
+      0,
+      0.6,
+      0
+     ],
+     42
+    ],
+    [
+     "turned+1.2",
+     [
+      -0.9,
+      0.7,
+      7.6
+     ],
+     [
+      -0.1,
+      0.55,
+      0
+     ],
+     42
+    ],
+    [
+     "bounce-0.3",
+     [
+      -1.0,
+      0.7,
+      7.7
+     ],
+     [
+      -0.1,
+      0.55,
+      0
+     ],
+     42
+    ],
+    [
+     "bounce+0.8",
+     [
+      0.3,
+      0.2,
+      10.0
+     ],
+     [
+      0,
+      0.95,
+      0
+     ],
+     42
+    ],
+    [
+     "norain",
+     [
+      0.9,
+      0.2,
+      9.8
+     ],
+     [
+      0,
+      0.95,
+      0
+     ],
+     42
+    ],
+    [
+     "norain+1.0",
+     [
+      0.2,
+      -0.5,
+      12.8
+     ],
+     [
+      0,
+      -0.45,
+      0
+     ],
+     42
+    ],
+    [
+     "stayed",
+     [
+      0.1,
+      -0.5,
+      12.7
+     ],
+     [
+      0,
+      -0.45,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -1.6,
+      -0.3,
+      12.0
+     ],
+     [
+      0,
+      -0.35,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "drops.turn": [
+     [
+      "turned",
+      0
+     ],
+     [
+      "turned+0.8",
+      1
+     ]
+    ],
+    "drops.shine": [
+     [
+      "norain-0.8",
+      1
+     ],
+     [
+      "norain-0.1",
+      0
+     ]
+    ],
+    "drops.rays": [
+     [
+      "bounce-0.7",
+      0
+     ],
+     [
+      "bounce",
+      1
+     ]
+    ],
+    "drops.back": [
+     [
+      "bounce",
+      0
+     ],
+     [
+      "bounce+0.9",
+      1
+     ]
+    ],
+    "rain.on": [
+     [
+      "norain-0.1",
+      0
+     ],
+     [
+      "norain+0.7",
+      1
+     ],
+     [
+      "stayed-0.2",
+      1
+     ],
+     [
+      "stayed+0.4",
+      0.35
+     ]
+    ],
+    "clouds.shift": [
+     [
+      "stayed",
+      0
+     ],
+     [
+      "end",
+      14
+     ]
+    ],
+    "night.on": [
+     [
+      "stayed",
+      0
+     ],
+     [
+      "stayed+0.5",
+      0.35
+     ],
+     [
+      "stayed+1.0",
+      0
+     ],
+     [
+      "stayed+1.5",
+      0.35
+     ],
+     [
+      "stayed+2.0",
+      0
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "gas",
+     "out": "turned",
+     "text": "SULPHUR DIOXIDE",
+     "py": 110,
+     "size": 58,
+     "spacing": 8,
+     "color": "#ffe08a"
+    },
+    {
+     "at": "turned+0.6",
+     "out": "bounce+0.1",
+     "text": "TINY DROPLETS",
+     "py": 110,
+     "size": 58,
+     "spacing": 8,
+     "color": "#d6e9ff"
+    },
+    {
+     "at": "norain",
+     "out": "stayed-0.1",
+     "text": "NO RAIN UP HERE",
+     "py": 110,
+     "size": 58,
+     "spacing": 8,
+     "color": "#d6e9ff"
+    },
+    {
+     "at": "stayed+0.2",
+     "text": "STILL THERE, MONTHS LATER",
+     "py": 110,
+     "size": 54,
+     "spacing": 4,
+     "color": "#ffe08a"
+    }
+   ],
+   "marks": {
+    "gas": 0.62,
+    "turned": 2.86,
+    "bounce": 4.78,
+    "norain": 7.56,
+    "stayed": 9.12
+   },
+   "run_time": 11.22,
+   "hold": 0.0
+  },
+  "start": 30.65,
+  "end": 41.87,
+  "duration": 11.22,
+  "overlay": false
+ },
+ {
+  "id": "s5",
+  "renderer": "three-scene",
+  "beats": [
+   "b5"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "The veil spreads from the volcano right round the turning globe; cut on 'less' to a brightly sunlit farm with sharp shadows; the sunlight fades until the ground is dull and grey.",
+   "setting": {
+    "sky": "day",
+    "ground": "field",
+    "weather": "none",
+    "flat": 12,
+    "hills": 1.2,
+    "mountains": 10,
+    "sun": [
+     50,
+     34
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "spread",
+     "beat": "b5",
+     "phrase": "spread",
+     "edge": "start"
+    },
+    {
+     "name": "planet",
+     "beat": "b5",
+     "phrase": "planet",
+     "edge": "start"
+    },
+    {
+     "name": "less",
+     "beat": "b5",
+     "phrase": "less",
+     "edge": "start"
+    },
+    {
+     "name": "ground",
+     "beat": "b5",
+     "phrase": "ground",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "oak",
+     "block": "tree",
+     "at": [
+      1.1,
+      0,
+      -1.0
+     ],
+     "height": 4.6,
+     "seed": 17,
+     "onGround": true
+    },
+    {
+     "id": "barn",
+     "block": "barn",
+     "at": [
+      -4.6,
+      0,
+      -6.5
+     ],
+     "rot": [
+      0,
+      0.45,
+      0
+     ],
+     "onGround": true
+    },
+    {
+     "id": "fence",
+     "block": "fence",
+     "at": [
+      0,
+      0,
+      3.6
+     ],
+     "length": 15
+    },
+    {
+     "id": "corn",
+     "block": "corn",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.4,
+     "z0": 4.4,
+     "z1": 10
+    },
+    {
+     "id": "high",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": 1
+    },
+    {
+     "id": "globe",
+     "block": "globe",
+     "at": [
+      0,
+      150,
+      0
+     ],
+     "radius": 3,
+     "lon": 112,
+     "lat": -45,
+     "ventScale": 2,
+     "column": 0.4,
+     "on": 1
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.8,
+      151.2,
+      17.2
+     ],
+     [
+      0,
+      150.2,
+      0
+     ],
+     42
+    ],
+    [
+     "spread",
+     [
+      0.6,
+      151.1,
+      17.0
+     ],
+     [
+      0,
+      150.2,
+      0
+     ],
+     42
+    ],
+    [
+     "planet",
+     [
+      -0.6,
+      150.7,
+      17.8
+     ],
+     [
+      0,
+      150.2,
+      0
+     ],
+     42
+    ],
+    [
+     "less-0.030",
+     [
+      -0.8,
+      150.6,
+      18.0
+     ],
+     [
+      0,
+      150.2,
+      0
+     ],
+     42
+    ],
+    [
+     "less-0.026",
+     [
+      -1.6,
+      1.8,
+      13.6
+     ],
+     [
+      0,
+      2.4,
+      0
+     ],
+     42
+    ],
+    [
+     "ground",
+     [
+      -1.1,
+      1.7,
+      12.6
+     ],
+     [
+      0,
+      2.3,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -0.7,
+      1.9,
+      12.0
+     ],
+     [
+      0,
+      2.0,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "set.dim": [
+     [
+      "less-0.030",
+      0.6
+     ],
+     [
+      "less-0.026",
+      0
+     ],
+     [
+      "less+0.3",
+      0
+     ],
+     [
+      "ground",
+      0.55
+     ],
+     [
+      "ground+0.8",
+      0.9
+     ]
+    ],
+    "high.on": [
+     [
+      "less-0.030",
+      1
+     ],
+     [
+      "less-0.026",
+      0
+     ]
+    ],
+    "globe.on": [
+     [
+      "less-0.030",
+      1
+     ],
+     [
+      "less-0.026",
+      0
+     ]
+    ],
+    "globe.erupt": [
+     [
+      "start",
+      1
+     ],
+     [
+      "planet",
+      0.5
+     ]
+    ],
+    "globe.spread": [
+     [
+      "start",
+      0.2
+     ],
+     [
+      "spread+0.6",
+      0.4
+     ]
+    ],
+    "globe.lat": [
+     [
+      "spread+0.5",
+      -45
+     ],
+     [
+      "planet+0.4",
+      8
+     ]
+    ],
+    "globe.veil": [
+     [
+      "start",
+      0.08
+     ],
+     [
+      "spread",
+      0.14
+     ],
+     [
+      "planet+0.4",
+      1
+     ]
+    ],
+    "globe.lon": [
+     [
+      "start",
+      112
+     ],
+     [
+      "spread",
+      120
+     ],
+     [
+      "less",
+      250
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "less+0.1",
+     "text": "LESS SUNLIGHT",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffe2a8"
+    }
+   ],
+   "marks": {
+    "spread": 0.32,
+    "planet": 1.86,
+    "less": 2.59,
+    "ground": 4.28
+   },
+   "run_time": 5.52,
+   "hold": 0.0
+  },
+  "start": 41.87,
+  "end": 47.39,
+  "duration": 5.52,
+  "overlay": false
+ },
+ {
+  "id": "s6",
+  "renderer": "three-scene",
+  "beats": [
+   "b6"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "Forty-eight equal farm plots, one equal shaft of sunlight each (240 W/m2 absorbed / 5 W/m2 lost = 48): on 'two percent' exactly one shaft goes out and its plot goes dark.",
+   "setting": {
+    "sky": "day",
+    "ground": "field",
+    "weather": "none",
+    "flat": 9,
+    "hills": 1.0,
+    "mountains": 12,
+    "sun": [
+     35,
+     48
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "less",
+     "beat": "b6",
+     "phrase": "less",
+     "edge": "start"
+    },
+    {
+     "name": "two",
+     "beat": "b6",
+     "phrase": "two",
+     "edge": "start"
+    },
+    {
+     "name": "sunlight",
+     "beat": "b6",
+     "phrase": "sunlight",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "plots",
+     "block": "sunplots",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "parts": "fact:sun_parts",
+     "height": 2.6,
+     "beams": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      5.5,
+      6.2,
+      14.6
+     ],
+     [
+      0,
+      0.9,
+      0
+     ],
+     42
+    ],
+    [
+     "less",
+     [
+      5.0,
+      6.6,
+      14.6
+     ],
+     [
+      0,
+      0.9,
+      0
+     ],
+     42
+    ],
+    [
+     "two",
+     [
+      3.2,
+      9.6,
+      13.0
+     ],
+     [
+      0,
+      0.9,
+      0
+     ],
+     42
+    ],
+    [
+     "two+0.7",
+     [
+      1.0,
+      12.4,
+      10.4
+     ],
+     [
+      0.1,
+      0.8,
+      0.2
+     ],
+     42
+    ],
+    [
+     "sunlight",
+     [
+      0.9,
+      12.4,
+      10.3
+     ],
+     [
+      0.1,
+      0.8,
+      0.2
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -0.9,
+      12.0,
+      10.3
+     ],
+     [
+      0.1,
+      0.8,
+      0.2
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "plots.beams": [
+     [
+      "less-0.3",
+      0
+     ],
+     [
+      "less+0.8",
+      1
+     ]
+    ],
+    "plots.lost": [
+     [
+      "two",
+      0
+     ],
+     [
+      "two+0.5",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "less",
+     "out": "two+0.1",
+     "text": "EQUAL SHARES OF SUNLIGHT",
+     "py": 110,
+     "size": 54,
+     "spacing": 5,
+     "color": "#ffe2a8"
+    },
+    {
+     "at": "two",
+     "text": "~{n}%",
+     "n": "fact:forcing_pct_of_absorbed_sun",
+     "decimals": 0,
+     "py": 170,
+     "size": 140
+    },
+    {
+     "at": "sunlight",
+     "text": "OF THE SUNLIGHT EARTH ABSORBS",
+     "py": 330,
+     "size": 46,
+     "spacing": 3,
+     "color": "#ffe2a8"
+    }
+   ],
+   "marks": {
+    "less": 0.38,
+    "two": 1.58,
+    "sunlight": 2.74
+   },
+   "run_time": 5.49,
+   "hold": 0.0
+  },
+  "start": 47.39,
+  "end": 52.88,
+  "duration": 5.49,
+  "overlay": false
+ },
+ {
+  "id": "s7",
+  "renderer": "three-scene",
+  "beats": [
+   "b7"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "The globe's tropics, then everything north of them, turn icy blue; a thermometer comes up in front and its red column falls 0.8 degrees, less than one tick.",
+   "setting": {
+    "sky": "night",
+    "ground": "none",
+    "weather": "none"
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "tropics",
+     "beat": "b7",
+     "phrase": "tropics",
+     "edge": "start"
+    },
+    {
+     "name": "northern",
+     "beat": "b7",
+     "phrase": "northern",
+     "edge": "start"
+    },
+    {
+     "name": "average",
+     "beat": "b7",
+     "phrase": "average",
+     "edge": "start"
+    },
+    {
+     "name": "fell",
+     "beat": "b7",
+     "phrase": "fell",
+     "edge": "start"
+    },
+    {
+     "name": "eight",
+     "beat": "b7",
+     "phrase": "eight",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "high",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": "#081230",
+     "low": "#24427a",
+     "on": 1
+    },
+    {
+     "id": "globe",
+     "block": "globe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "radius": 3,
+     "lon": 60,
+     "lat": 14,
+     "pinScale": 0.001,
+     "ventScale": 0.001,
+     "veil": 0.0
+    },
+    {
+     "id": "therm",
+     "block": "thermometer",
+     "at": [
+      1.1,
+      -2.3,
+      6
+     ],
+     "perC": "fact:therm_u_per_c",
+     "label": "AVERAGE",
+     "on": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      1.6,
+      0.4,
+      19.0
+     ],
+     [
+      0,
+      0.3,
+      0
+     ],
+     42
+    ],
+    [
+     "tropics",
+     [
+      0.6,
+      0.6,
+      17.2
+     ],
+     [
+      0,
+      0.3,
+      0
+     ],
+     42
+    ],
+    [
+     "northern",
+     [
+      0.2,
+      0.9,
+      17.0
+     ],
+     [
+      0,
+      0.3,
+      0
+     ],
+     42
+    ],
+    [
+     "northern+0.9",
+     [
+      -0.5,
+      3.2,
+      16.8
+     ],
+     [
+      0,
+      0.3,
+      0
+     ],
+     42
+    ],
+    [
+     "average-0.2",
+     [
+      -0.4,
+      3.0,
+      17.0
+     ],
+     [
+      0,
+      0.3,
+      0
+     ],
+     42
+    ],
+    [
+     "average+0.5",
+     [
+      0.4,
+      0.8,
+      21.0
+     ],
+     [
+      0.5,
+      0.55,
+      6
+     ],
+     42
+    ],
+    [
+     "eight",
+     [
+      0.5,
+      0.8,
+      20.8
+     ],
+     [
+      0.5,
+      0.55,
+      6
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      1.5,
+      0.9,
+      20.4
+     ],
+     [
+      0.6,
+      0.55,
+      6
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "globe.lon": [
+     [
+      "start",
+      60
+     ],
+     [
+      "end",
+      -40
+     ]
+    ],
+    "globe.tropics": [
+     [
+      "tropics",
+      0
+     ],
+     [
+      "tropics+0.6",
+      1
+     ]
+    ],
+    "globe.north": [
+     [
+      "northern",
+      0
+     ],
+     [
+      "northern+0.7",
+      1
+     ]
+    ],
+    "therm.on": [
+     [
+      "average+0.1",
+      0
+     ],
+     [
+      "average+0.7",
+      1
+     ]
+    ],
+    "therm.drop": [
+     [
+      "fell",
+      0
+     ],
+     [
+      "eight+0.5",
+      "fact:cool_c_high"
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "tropics",
+     "out": "northern",
+     "text": "THE TROPICS",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#cfe6ff"
+    },
+    {
+     "at": "northern+0.1",
+     "out": "average",
+     "text": "NORTHERN HEMISPHERE",
+     "py": 110,
+     "size": 58,
+     "spacing": 7,
+     "color": "#cfe6ff"
+    },
+    {
+     "at": "eight",
+     "text": "DOWN BY UP TO",
+     "py": 110,
+     "size": 58,
+     "spacing": 8,
+     "color": "#cfe6ff"
+    },
+    {
+     "at": "eight",
+     "text": "{n}°C",
+     "n": "fact:cool_c_high",
+     "decimals": 1,
+     "py": 190,
+     "size": 160
+    }
+   ],
+   "marks": {
+    "tropics": 2.26,
+    "northern": 3.2,
+    "average": 5.0,
+    "fell": 5.3,
+    "eight": 6.42
+   },
+   "run_time": 10.14,
+   "hold": 0.0
+  },
+  "start": 52.88,
+  "end": 63.02,
+  "duration": 10.14,
+  "overlay": false
+ },
+ {
+  "id": "s8",
+  "renderer": "three-scene",
+  "beats": [
+   "b8",
+   "b9"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "The same average thermometer in a grey landscape; Boston's rises beside it on 'local' and Geneva's when it is named; they fall 3.0 and 3.8 degrees on the same scale. A New England church stands behind Boston, alpine peaks behind Geneva.",
+   "setting": {
+    "sky": "overcast",
+    "ground": "field",
+    "weather": "none",
+    "flat": 12,
+    "hills": 0.6,
+    "mountains": 0,
+    "sun": [
+     -30,
+     38
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "hides",
+     "beat": "b8",
+     "phrase": "hides",
+     "edge": "start"
+    },
+    {
+     "name": "local",
+     "beat": "b8",
+     "phrase": "local",
+     "edge": "start"
+    },
+    {
+     "name": "boston",
+     "beat": "b9",
+     "phrase": "Boston's",
+     "edge": "start"
+    },
+    {
+     "name": "three",
+     "beat": "b9",
+     "phrase": "three",
+     "edge": "start"
+    },
+    {
+     "name": "geneva",
+     "beat": "b9",
+     "phrase": "Geneva's",
+     "edge": "start"
+    },
+    {
+     "name": "four",
+     "beat": "b9",
+     "phrase": "four",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "avg",
+     "block": "thermometer",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "perC": "fact:therm_u_per_c",
+     "label": "AVERAGE",
+     "drop": "fact:cool_c_high"
+    },
+    {
+     "id": "bos",
+     "block": "thermometer",
+     "at": [
+      -1.6,
+      0,
+      0.1
+     ],
+     "perC": "fact:therm_u_per_c",
+     "label": "BOSTON",
+     "rise": 0
+    },
+    {
+     "id": "gen",
+     "block": "thermometer",
+     "at": [
+      1.6,
+      0,
+      0.1
+     ],
+     "perC": "fact:therm_u_per_c",
+     "label": "GENEVA",
+     "rise": 0
+    },
+    {
+     "id": "church",
+     "block": "church",
+     "at": [
+      -4.4,
+      0,
+      -13
+     ],
+     "rot": [
+      0,
+      0.35,
+      0
+     ],
+     "scale": 0.8,
+     "onGround": true
+    },
+    {
+     "id": "alps",
+     "block": "peaks",
+     "at": [
+      10.1,
+      0,
+      -31
+     ],
+     "height": 12.8,
+     "spread": 24
+    },
+    {
+     "id": "wood",
+     "block": "pines",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "inner": 17,
+     "outer": 30,
+     "count": 40,
+     "size": 0.7
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.8,
+      2.7,
+      13.4
+     ],
+     [
+      0,
+      2.75,
+      0
+     ],
+     42
+    ],
+    [
+     "hides",
+     [
+      0.2,
+      2.7,
+      13.8
+     ],
+     [
+      0,
+      2.75,
+      0
+     ],
+     42
+    ],
+    [
+     "local",
+     [
+      -1.2,
+      2.8,
+      14.6
+     ],
+     [
+      0,
+      2.77,
+      0
+     ],
+     42
+    ],
+    [
+     "boston",
+     [
+      -0.6,
+      2.8,
+      14.6
+     ],
+     [
+      0,
+      2.77,
+      0
+     ],
+     42
+    ],
+    [
+     "boston+0.9",
+     [
+      -1.0,
+      2.6,
+      14.2
+     ],
+     [
+      0,
+      2.77,
+      0
+     ],
+     42
+    ],
+    [
+     "geneva",
+     [
+      -0.8,
+      2.6,
+      14.3
+     ],
+     [
+      0,
+      2.77,
+      0
+     ],
+     42
+    ],
+    [
+     "geneva+1.0",
+     [
+      -2.6,
+      2.6,
+      14.3
+     ],
+     [
+      0.2,
+      2.77,
+      0
+     ],
+     42
+    ],
+    [
+     "four",
+     [
+      -2.5,
+      2.6,
+      14.3
+     ],
+     [
+      0.2,
+      2.77,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0.6,
+      2.8,
+      14.6
+     ],
+     [
+      0,
+      2.77,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "bos.rise": [
+     [
+      "hides+0.6",
+      0
+     ],
+     [
+      "local+0.6",
+      1
+     ]
+    ],
+    "gen.rise": [
+     [
+      "geneva-0.2",
+      0
+     ],
+     [
+      "geneva+0.6",
+      1
+     ]
+    ],
+    "bos.drop": [
+     [
+      "three-0.1",
+      0
+     ],
+     [
+      "three+0.9",
+      "fact:boston_summer_c"
+     ]
+    ],
+    "gen.drop": [
+     [
+      "four-0.4",
+      0
+     ],
+     [
+      "four+0.7",
+      "fact:geneva_afternoon_c"
+     ]
+    ],
+    "set.dim": [
+     [
+      "hides",
+      0
+     ],
+     [
+      "four+0.6",
+      0.35
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "local",
+     "out": "boston+0.2",
+     "text": "LOCAL SWINGS",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffffff"
+    },
+    {
+     "at": "boston+0.4",
+     "text": "UP TO",
+     "py": 96,
+     "size": 46,
+     "px": 536,
+     "color": "#ffffff"
+    },
+    {
+     "at": "boston+0.4",
+     "text": "−{n}°C",
+     "n": "fact:cool_c_high",
+     "decimals": 1,
+     "py": 148,
+     "size": 72,
+     "px": 536,
+     "color": "#ffffff"
+    },
+    {
+     "at": "three",
+     "text": "−{n}°C",
+     "n": "fact:boston_summer_c",
+     "decimals": 1,
+     "py": 124,
+     "size": 92,
+     "px": 250,
+     "color": "#bfe0ff"
+    },
+    {
+     "at": "four",
+     "text": "−{n}°C",
+     "n": "fact:geneva_afternoon_c",
+     "decimals": 1,
+     "py": 124,
+     "size": 92,
+     "px": 826,
+     "color": "#bfe0ff"
+    }
+   ],
+   "marks": {
+    "hides": 0.62,
+    "local": 1.88,
+    "boston": 4.07,
+    "three": 5.37,
+    "geneva": 8.15,
+    "four": 9.99
+   },
+   "run_time": 11.5,
+   "hold": 0.0
+  },
+  "start": 63.02,
+  "end": 74.52,
+  "duration": 11.5,
+  "overlay": false
+ },
+ {
+  "id": "s9",
+  "renderer": "three-scene",
+  "beats": [
+   "b10"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "Low in a field of young corn: frost whitens it, then it wilts and collapses; cut on 'four' to four state map pieces (NY, VT, NH, MA) that turn white one after another.",
+   "setting": {
+    "sky": "day",
+    "ground": "field",
+    "weather": "none",
+    "flat": 10,
+    "hills": 1.2,
+    "mountains": 12,
+    "sun": [
+     -60,
+     24
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "killed",
+     "beat": "b10",
+     "phrase": "killed",
+     "edge": "start"
+    },
+    {
+     "name": "crops",
+     "beat": "b10",
+     "phrase": "crops",
+     "edge": "start"
+    },
+    {
+     "name": "four",
+     "beat": "b10",
+     "phrase": "four",
+     "edge": "start"
+    },
+    {
+     "name": "may",
+     "beat": "b10",
+     "phrase": "May",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "corn",
+     "block": "corn",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "x0": -3.2,
+     "x1": 3.2,
+     "z0": -5,
+     "z1": 2.2,
+     "row": 0.5,
+     "step": 0.36,
+     "size": 0.55,
+     "seed": 14
+    },
+    {
+     "id": "barn",
+     "block": "barn",
+     "at": [
+      -5.5,
+      0,
+      -14
+     ],
+     "rot": [
+      0,
+      0.5,
+      0
+     ],
+     "onGround": true
+    },
+    {
+     "id": "map",
+     "block": "statemap",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      1.1,
+      1.25,
+      5.9
+     ],
+     [
+      0,
+      0.6,
+      0
+     ],
+     42
+    ],
+    [
+     "crops",
+     [
+      0.8,
+      1.1,
+      5.4
+     ],
+     [
+      0,
+      0.55,
+      0
+     ],
+     42
+    ],
+    [
+     "four-0.035",
+     [
+      0.3,
+      0.95,
+      4.8
+     ],
+     [
+      0,
+      0.45,
+      0
+     ],
+     42
+    ],
+    [
+     "four-0.031",
+     [
+      1.0,
+      11.6,
+      6.2
+     ],
+     [
+      0.1,
+      0,
+      0.1
+     ],
+     42
+    ],
+    [
+     "may",
+     [
+      0.3,
+      11.8,
+      5.8
+     ],
+     [
+      0.1,
+      0,
+      0.1
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -0.4,
+      11.8,
+      5.4
+     ],
+     [
+      0.1,
+      0,
+      0.1
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "corn.frost": [
+     [
+      "start",
+      0.1
+     ],
+     [
+      "killed+0.3",
+      1
+     ]
+    ],
+    "corn.wilt": [
+     [
+      "killed",
+      0
+     ],
+     [
+      "crops+0.95",
+      1
+     ]
+    ],
+    "corn.on": [
+     [
+      "four-0.035",
+      1
+     ],
+     [
+      "four-0.031",
+      0
+     ]
+    ],
+    "set.snow": [
+     [
+      "start",
+      0.05
+     ],
+     [
+      "killed+0.4",
+      0.3
+     ],
+     [
+      "four-0.035",
+      0.3
+     ],
+     [
+      "four-0.031",
+      0
+     ]
+    ],
+    "set.dim": [
+     [
+      "start",
+      0.1
+     ],
+     [
+      "crops+0.6",
+      0.35
+     ]
+    ],
+    "map.on": [
+     [
+      "four-0.035",
+      0
+     ],
+     [
+      "four-0.031",
+      1
+     ]
+    ],
+    "map.frost": [
+     [
+      "four+0.05",
+      0
+     ],
+     [
+      "may+0.2",
+      4
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "four",
+     "text": "{n} STATES",
+     "n": "fact:may_frost_states",
+     "py": 190,
+     "size": 130
+    },
+    {
+     "at": "may",
+     "text": "fact:label_may_1816",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#cfe6ff"
+    }
+   ],
+   "marks": {
+    "killed": 0.18,
+    "crops": 0.52,
+    "four": 1.64,
+    "may": 2.84
+   },
+   "run_time": 4.1,
+   "hold": 0.0
+  },
+  "start": 74.52,
+  "end": 78.62,
+  "duration": 4.1,
+  "overlay": false
+ },
+ {
+  "id": "s10",
+  "renderer": "three-scene",
+  "beats": [
+   "b11"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "Albany: a brick street and church as snow starts on 'snow'; cut on 'Maine' to a log cabin in snowy pines while the day counter runs; cut on 'eruption' back to the smoking volcano that caused it.",
+   "setting": {
+    "sky": "overcast",
+    "ground": "field",
+    "weather": "snow",
+    "flat": 13,
+    "hills": 1.2,
+    "mountains": 10,
+    "sun": [
+     40,
+     34
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "sixth",
+     "beat": "b11",
+     "phrase": "sixth",
+     "edge": "start"
+    },
+    {
+     "name": "snow",
+     "beat": "b11",
+     "phrase": "snow",
+     "edge": "start"
+    },
+    {
+     "name": "albany",
+     "beat": "b11",
+     "phrase": "Albany",
+     "edge": "start"
+    },
+    {
+     "name": "maine",
+     "beat": "b11",
+     "phrase": "Maine",
+     "edge": "start"
+    },
+    {
+     "name": "four",
+     "beat": "b11",
+     "phrase": "four",
+     "edge": "start"
+    },
+    {
+     "name": "days",
+     "beat": "b11",
+     "phrase": "days",
+     "edge": "start"
+    },
+    {
+     "name": "eruption",
+     "beat": "b11",
+     "phrase": "eruption",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "church",
+     "block": "church",
+     "at": [
+      2.7,
+      0,
+      -4.5
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0
+     ],
+     "scale": 0.82,
+     "onGround": true
+    },
+    {
+     "id": "street",
+     "block": "rowhouses",
+     "at": [
+      -4.2,
+      0,
+      -4
+     ],
+     "rot": [
+      0,
+      0.3,
+      0
+     ],
+     "onGround": true
+    },
+    {
+     "id": "elm",
+     "block": "tree",
+     "at": [
+      6.6,
+      0,
+      -1.5
+     ],
+     "height": 4.6,
+     "seed": 23,
+     "onGround": true
+    },
+    {
+     "id": "cabin",
+     "block": "cabin",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "on": 0
+    },
+    {
+     "id": "wood",
+     "block": "pines",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "snow": 0.5,
+     "on": 0
+    },
+    {
+     "id": "flakes",
+     "block": "flurry",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "min": [
+      -7,
+      0,
+      1
+     ],
+     "on": 0
+    },
+    {
+     "id": "dusk",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": "#1c2748",
+     "low": "#d98c5c",
+     "stars": 0,
+     "on": 0
+    },
+    {
+     "id": "peak",
+     "block": "volcano",
+     "at": [
+      0,
+      150,
+      0
+     ],
+     "on": 0
+    },
+    {
+     "id": "column",
+     "block": "plume",
+     "at": [
+      0,
+      153.1,
+      0
+     ],
+     "height": 3.6,
+     "radius": 0.75,
+     "count": 1000,
+     "size": 1.25,
+     "ash": "#857b72",
+     "on": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      3.2,
+      1.8,
+      16.0
+     ],
+     [
+      -0.4,
+      3.4,
+      -4
+     ],
+     42
+    ],
+    [
+     "sixth",
+     [
+      2.8,
+      1.8,
+      15.6
+     ],
+     [
+      -0.4,
+      3.4,
+      -4
+     ],
+     42
+    ],
+    [
+     "snow",
+     [
+      2.0,
+      1.8,
+      15.0
+     ],
+     [
+      -0.4,
+      3.4,
+      -4
+     ],
+     42
+    ],
+    [
+     "albany",
+     [
+      0.6,
+      1.9,
+      14.2
+     ],
+     [
+      -0.3,
+      3.4,
+      -4
+     ],
+     42
+    ],
+    [
+     "maine-0.035",
+     [
+      -0.8,
+      2.2,
+      13.4
+     ],
+     [
+      -0.2,
+      3.3,
+      -4
+     ],
+     42
+    ],
+    [
+     "maine-0.031",
+     [
+      6.4,
+      2.0,
+      15.0
+     ],
+     [
+      0,
+      2.3,
+      0
+     ],
+     42
+    ],
+    [
+     "four",
+     [
+      5.4,
+      2.1,
+      14.6
+     ],
+     [
+      0,
+      2.3,
+      0
+     ],
+     42
+    ],
+    [
+     "days",
+     [
+      2.1,
+      2.9,
+      15.4
+     ],
+     [
+      0,
+      2.4,
+      0
+     ],
+     42
+    ],
+    [
+     "eruption-0.035",
+     [
+      -0.8,
+      3.9,
+      16.4
+     ],
+     [
+      0,
+      2.4,
+      0
+     ],
+     42
+    ],
+    [
+     "eruption-0.031",
+     [
+      -3.4,
+      152.5,
+      21.6
+     ],
+     [
+      0,
+      153.4,
+      0
+     ],
+     45
+    ],
+    [
+     "end",
+     [
+      -2.2,
+      152.6,
+      20.8
+     ],
+     [
+      0,
+      153.4,
+      0
+     ],
+     45
+    ]
+   ],
+   "anim": {
+    "set.weather": [
+     [
+      "snow-0.3",
+      0
+     ],
+     [
+      "snow+0.4",
+      1
+     ],
+     [
+      "eruption-0.035",
+      1
+     ],
+     [
+      "eruption-0.031",
+      0
+     ]
+    ],
+    "set.snow": [
+     [
+      "snow-0.1",
+      0
+     ],
+     [
+      "albany+0.6",
+      0.6
+     ],
+     [
+      "maine-0.035",
+      0.8
+     ],
+     [
+      "maine-0.031",
+      0.75
+     ],
+     [
+      "days",
+      1
+     ]
+    ],
+    "set.dim": [
+     [
+      "maine-0.035",
+      0.15
+     ],
+     [
+      "maine-0.031",
+      0.3
+     ],
+     [
+      "eruption-0.035",
+      0.3
+     ],
+     [
+      "eruption-0.031",
+      0.1
+     ]
+    ],
+    "flakes.on": [
+     [
+      "snow-0.3",
+      0
+     ],
+     [
+      "snow+0.4",
+      1
+     ],
+     [
+      "eruption-0.035",
+      1
+     ],
+     [
+      "eruption-0.031",
+      0
+     ]
+    ],
+    "church.snow": [
+     [
+      "snow",
+      0
+     ],
+     [
+      "albany+0.6",
+      1
+     ]
+    ],
+    "street.snow": [
+     [
+      "snow",
+      0
+     ],
+     [
+      "albany+0.6",
+      1
+     ]
+    ],
+    "elm.frost": [
+     [
+      "snow",
+      0
+     ],
+     [
+      "albany+0.6",
+      1
+     ]
+    ],
+    "church.on": [
+     [
+      "maine-0.035",
+      1
+     ],
+     [
+      "maine-0.031",
+      0
+     ]
+    ],
+    "street.on": [
+     [
+      "maine-0.035",
+      1
+     ],
+     [
+      "maine-0.031",
+      0
+     ]
+    ],
+    "elm.on": [
+     [
+      "maine-0.035",
+      1
+     ],
+     [
+      "maine-0.031",
+      0
+     ]
+    ],
+    "cabin.on": [
+     [
+      "maine-0.035",
+      0
+     ],
+     [
+      "maine-0.031",
+      1
+     ],
+     [
+      "eruption-0.035",
+      1
+     ],
+     [
+      "eruption-0.031",
+      0
+     ]
+    ],
+    "cabin.snow": [
+     [
+      "maine",
+      0.6
+     ],
+     [
+      "days",
+      1
+     ]
+    ],
+    "wood.on": [
+     [
+      "maine-0.035",
+      0
+     ],
+     [
+      "maine-0.031",
+      1
+     ],
+     [
+      "eruption-0.035",
+      1
+     ],
+     [
+      "eruption-0.031",
+      0
+     ]
+    ],
+    "dusk.on": [
+     [
+      "eruption-0.035",
+      0
+     ],
+     [
+      "eruption-0.031",
+      1
+     ]
+    ],
+    "peak.on": [
+     [
+      "eruption-0.035",
+      0
+     ],
+     [
+      "eruption-0.031",
+      1
+     ]
+    ],
+    "peak.glow": [
+     [
+      "eruption",
+      0.9
+     ],
+     [
+      "end",
+      1
+     ]
+    ],
+    "peak.flow": [
+     [
+      "eruption",
+      0.7
+     ],
+     [
+      "end",
+      1
+     ]
+    ],
+    "column.on": [
+     [
+      "eruption-0.035",
+      0
+     ],
+     [
+      "eruption-0.031",
+      1
+     ]
+    ],
+    "column.rise": [
+     [
+      "eruption-0.1",
+      0.75
+     ],
+     [
+      "eruption+0.5",
+      1
+     ]
+    ],
+    "column.cool": [
+     [
+      "eruption",
+      0.1
+     ],
+     [
+      "end",
+      0.3
+     ]
+    ],
+    "column.spread": [
+     [
+      "eruption",
+      0.2
+     ],
+     [
+      "end",
+      0.7
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "sixth",
+     "out": "four-0.1",
+     "text": "fact:label_6_june_1816",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffffff"
+    },
+    {
+     "at": "albany",
+     "out": "maine-0.1",
+     "text": "ALBANY, NEW YORK",
+     "py": 190,
+     "size": 72,
+     "spacing": 4,
+     "color": "#cfe6ff"
+    },
+    {
+     "at": "maine",
+     "out": "four-0.1",
+     "text": "MAINE",
+     "py": 190,
+     "size": 72,
+     "spacing": 8,
+     "color": "#cfe6ff"
+    },
+    {
+     "at": "four",
+     "text": "{n}",
+     "n": "fact:days_eruption_to_snow",
+     "count": [
+      "four",
+      "days"
+     ],
+     "py": 160,
+     "size": 180
+    },
+    {
+     "at": "days",
+     "text": "DAYS AFTER THE ERUPTION",
+     "py": 360,
+     "size": 52,
+     "spacing": 4,
+     "color": "#ffd9a0"
+    }
+   ],
+   "marks": {
+    "sixth": 0.7,
+    "snow": 1.92,
+    "albany": 2.96,
+    "maine": 4.16,
+    "four": 5.16,
+    "days": 6.28,
+    "eruption": 7.46
+   },
+   "run_time": 9.04,
+   "hold": 0.0
+  },
+  "start": 78.62,
+  "end": 87.66,
+  "duration": 9.04,
+  "overlay": false
+ },
+ {
+  "id": "s11",
+  "renderer": "three-scene",
+  "beats": [
+   "b12"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "A harvest cart waits by tall August corn at low sun; frost whitens the field on 'frost'; the camera rises over the cart on 'harvests' to show it almost empty while the corn collapses.",
+   "setting": {
+    "sky": "day",
+    "ground": "field",
+    "weather": "none",
+    "flat": 11,
+    "hills": 1.4,
+    "mountains": 12,
+    "sun": [
+     -50,
+     22
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "august",
+     "beat": "b12",
+     "phrase": "August",
+     "edge": "start"
+    },
+    {
+     "name": "frost",
+     "beat": "b12",
+     "phrase": "frost",
+     "edge": "start"
+    },
+    {
+     "name": "again",
+     "beat": "b12",
+     "phrase": "again",
+     "edge": "start"
+    },
+    {
+     "name": "harvests",
+     "beat": "b12",
+     "phrase": "harvests",
+     "edge": "start"
+    },
+    {
+     "name": "failed",
+     "beat": "b12",
+     "phrase": "failed",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "cart",
+     "block": "cart",
+     "at": [
+      -0.3,
+      0,
+      2.2
+     ],
+     "rot": [
+      0,
+      0.22,
+      0
+     ]
+    },
+    {
+     "id": "corn",
+     "block": "corn",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "x0": -7,
+     "x1": 7,
+     "z0": -8,
+     "z1": 0.2,
+     "row": 0.75,
+     "step": 0.45,
+     "size": 1.0,
+     "seed": 24
+    },
+    {
+     "id": "barn",
+     "block": "barn",
+     "at": [
+      7.5,
+      0,
+      -14
+     ],
+     "rot": [
+      0,
+      -0.5,
+      0
+     ],
+     "onGround": true
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      3.6,
+      1.8,
+      11.4
+     ],
+     [
+      -0.2,
+      1.3,
+      1.2
+     ],
+     42
+    ],
+    [
+     "frost",
+     [
+      3.0,
+      1.8,
+      11.1
+     ],
+     [
+      -0.2,
+      1.3,
+      1.2
+     ],
+     42
+    ],
+    [
+     "again",
+     [
+      1.7,
+      1.9,
+      11.0
+     ],
+     [
+      -0.2,
+      1.3,
+      1.2
+     ],
+     42
+    ],
+    [
+     "harvests",
+     [
+      1.2,
+      2.3,
+      10.7
+     ],
+     [
+      -0.1,
+      1.2,
+      1.4
+     ],
+     42
+    ],
+    [
+     "failed+0.5",
+     [
+      0.7,
+      5.6,
+      8.6
+     ],
+     [
+      0,
+      0.95,
+      1.7
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0.1,
+      5.8,
+      8.3
+     ],
+     [
+      0,
+      0.95,
+      1.7
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "corn.frost": [
+     [
+      "frost-0.1",
+      0
+     ],
+     [
+      "frost+0.9",
+      1
+     ]
+    ],
+    "corn.wilt": [
+     [
+      "again",
+      0
+     ],
+     [
+      "failed+0.7",
+      1
+     ]
+    ],
+    "set.snow": [
+     [
+      "frost",
+      0
+     ],
+     [
+      "frost+1.1",
+      0.4
+     ]
+    ],
+    "set.dim": [
+     [
+      "august",
+      0
+     ],
+     [
+      "frost+0.8",
+      0.25
+     ],
+     [
+      "failed+0.6",
+      0.5
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "august",
+     "out": "harvests",
+     "text": "fact:label_august_1816",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffd9a0"
+    },
+    {
+     "at": "failed",
+     "text": "HARVESTS FAILED",
+     "py": 190,
+     "size": 92,
+     "spacing": 3,
+     "color": "#ffffff"
+    }
+   ],
+   "marks": {
+    "august": 0.14,
+    "frost": 0.92,
+    "again": 2.22,
+    "harvests": 3.26,
+    "failed": 3.78
+   },
+   "run_time": 5.4,
+   "hold": 0.0
+  },
+  "start": 87.66,
+  "end": 93.06,
+  "duration": 5.4,
+  "overlay": false
+ },
+ {
+  "id": "s12",
+  "renderer": "three-scene",
+  "beats": [
+   "b13"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "Back to the snowed-in June farm, from the other side; the camera lifts off it on 'local'; cut on 'Tambora's' to the globe, where the ash veil circles the turning world and closes over New England; daylight fades on 'summer', then the picture holds.",
+   "setting": {
+    "sky": "day",
+    "ground": "field",
+    "weather": "snow",
+    "flat": 12,
+    "hills": 1.5,
+    "mountains": 14,
+    "sun": [
+     -40,
+     34
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "june",
+     "beat": "b13",
+     "phrase": "June",
+     "edge": "start"
+    },
+    {
+     "name": "local",
+     "beat": "b13",
+     "phrase": "local",
+     "edge": "start"
+    },
+    {
+     "name": "tambora",
+     "beat": "b13",
+     "phrase": "Tambora's",
+     "edge": "start"
+    },
+    {
+     "name": "circling",
+     "beat": "b13",
+     "phrase": "circling",
+     "edge": "start"
+    },
+    {
+     "name": "summer",
+     "beat": "b13",
+     "phrase": "summer",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "house",
+     "block": "farmhouse",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "onGround": true,
+     "snow": 1
+    },
+    {
+     "id": "maple",
+     "block": "tree",
+     "at": [
+      6.0,
+      0,
+      -2.5
+     ],
+     "onGround": true,
+     "frost": 1
+    },
+    {
+     "id": "barn",
+     "block": "barn",
+     "at": [
+      9.0,
+      0,
+      -10
+     ],
+     "rot": [
+      0,
+      -0.5,
+      0
+     ],
+     "onGround": true,
+     "snow": 1
+    },
+    {
+     "id": "fence",
+     "block": "fence",
+     "at": [
+      0,
+      0,
+      4.0
+     ],
+     "length": 15
+    },
+    {
+     "id": "corn",
+     "block": "corn",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.45,
+     "frost": 1
+    },
+    {
+     "id": "flakes",
+     "block": "flurry",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "min": [
+      -9,
+      0,
+      1
+     ],
+     "on": 1
+    },
+    {
+     "id": "high",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": 0
+    },
+    {
+     "id": "globe",
+     "block": "globe",
+     "at": [
+      0,
+      150,
+      0
+     ],
+     "radius": 3,
+     "pin": [
+      44,
+      -70
+     ],
+     "vent": [
+      -8.25,
+      118
+     ],
+     "lon": 112,
+     "lat": -55,
+     "pinScale": 2.0,
+     "ventScale": 2,
+     "column": 0.4,
+     "on": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -5.6,
+      1.7,
+      13.0
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     46
+    ],
+    [
+     "june",
+     [
+      -5.4,
+      1.7,
+      12.9
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     46
+    ],
+    [
+     "local",
+     [
+      -6.2,
+      3.0,
+      13.6
+     ],
+     [
+      0,
+      2.0,
+      0
+     ],
+     46
+    ],
+    [
+     "tambora-0.035",
+     [
+      -9.0,
+      9.5,
+      17.5
+     ],
+     [
+      0,
+      1.6,
+      0
+     ],
+     46
+    ],
+    [
+     "tambora-0.031",
+     [
+      0.9,
+      151.3,
+      17.0
+     ],
+     [
+      0,
+      150.2,
+      0
+     ],
+     42
+    ],
+    [
+     "circling",
+     [
+      0.5,
+      151.1,
+      17.2
+     ],
+     [
+      0,
+      150.2,
+      0
+     ],
+     42
+    ],
+    [
+     "summer",
+     [
+      -0.5,
+      150.9,
+      18.2
+     ],
+     [
+      0,
+      150.2,
+      0
+     ],
+     42
+    ],
+    [
+     "summer+0.7",
+     [
+      -0.2,
+      151.0,
+      17.4
+     ],
+     [
+      0,
+      150.2,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "set.snow": [
+     [
+      "start",
+      0.9
+     ],
+     [
+      "local",
+      0.95
+     ]
+    ],
+    "set.weather": [
+     [
+      "tambora-0.035",
+      1
+     ],
+     [
+      "tambora-0.031",
+      0
+     ]
+    ],
+    "set.dim": [
+     [
+      "start",
+      0.5
+     ],
+     [
+      "tambora-0.035",
+      0.62
+     ]
+    ],
+    "flakes.on": [
+     [
+      "tambora-0.035",
+      1
+     ],
+     [
+      "tambora-0.031",
+      0
+     ]
+    ],
+    "house.on": [
+     [
+      "tambora-0.035",
+      1
+     ],
+     [
+      "tambora-0.031",
+      0
+     ]
+    ],
+    "high.on": [
+     [
+      "tambora-0.035",
+      0
+     ],
+     [
+      "tambora-0.031",
+      1
+     ]
+    ],
+    "globe.on": [
+     [
+      "tambora-0.035",
+      0
+     ],
+     [
+      "tambora-0.031",
+      1
+     ]
+    ],
+    "globe.erupt": [
+     [
+      "tambora",
+      0.6
+     ],
+     [
+      "tambora+0.7",
+      1
+     ],
+     [
+      "circling+0.6",
+      1
+     ],
+     [
+      "summer",
+      0.3
+     ]
+    ],
+    "globe.spread": [
+     [
+      "tambora",
+      0.1
+     ],
+     [
+      "circling",
+      0.4
+     ]
+    ],
+    "globe.lat": [
+     [
+      "tambora",
+      -55
+     ],
+     [
+      "circling",
+      -48
+     ],
+     [
+      "summer",
+      16
+     ]
+    ],
+    "globe.veil": [
+     [
+      "tambora",
+      0.02
+     ],
+     [
+      "circling",
+      0.16
+     ],
+     [
+      "summer+0.5",
+      1
+     ]
+    ],
+    "globe.lon": [
+     [
+      "tambora",
+      112
+     ],
+     [
+      "circling",
+      124
+     ],
+     [
+      "summer+0.7",
+      288
+     ]
+    ],
+    "globe.sun": [
+     [
+      "summer-0.1",
+      1
+     ],
+     [
+      "summer+0.7",
+      0.55
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "june",
+     "out": "tambora-0.1",
+     "text": "fact:label_june_1816",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffffff"
+    },
+    {
+     "at": "summer",
+     "text": "THE YEAR WITHOUT A SUMMER",
+     "py": 110,
+     "size": 58,
+     "spacing": 2,
+     "color": "#ffd9a0"
+    }
+   ],
+   "marks": {
+    "june": 0.24,
+    "local": 1.64,
+    "tambora": 3.3,
+    "circling": 5.32,
+    "summer": 7.54
+   },
+   "run_time": 8.36,
+   "hold": 1.8
+  },
+  "start": 93.06,
+  "end": 103.22,
+  "duration": 10.16,
+  "overlay": false
+ }
+]

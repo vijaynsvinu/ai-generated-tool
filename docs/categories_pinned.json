@@ -1,0 +1,26 @@
+{
+ "note": "Categories that always appear in the studio menu, after the ones Claude researches each week (pipeline/studio.py with_pinned). Added 2026-12-22 at the user's request. made_so_far is counted from the catalog.",
+ "categories": [
+  {
+   "name": "How it works inside (cutaways)",
+   "description": "Open up a familiar thing and show how it works inside: an engine, a lock, a heart valve, a skyscraper's core, a volcano's plumbing, a phone battery. Each video cuts the object open or explodes it into its parts, one part per beat, in cinematic 3D.",
+   "why_now": "Our trend notes (RESTRUCTURE.md, section 3) list a 3D urban-engineering cutaway explainer at 8.6M TikTok views, and 2026 niche lists (Opus Pro, Fliki) put animated science explainers among the strongest faceless formats. Vendor and marketing sources: directional only.",
+   "made_so_far": 0,
+   "risk": "Low. No policy risk; every part and number must be checked (refutation pass) and drawn in code, no manufacturer diagrams or logos. Fits the 3d-cutaway visual type (experimental until a sample is approved)."
+  },
+  {
+   "name": "What if...? (science thought experiments)",
+   "description": "Extreme but physically honest scenarios worked out with real numbers: what if the Moon were half as far away, what if you dug a hole through the Earth, what if a day lasted a year. The answer follows from published physics, step by step.",
+   "why_now": "vidIQ's tracker for the What If channel (48 uploads, Oct-Nov 2026) shows hypothetical Shorts at about 150K-190K views, and an analytics page describes a surge in animated 'what if' science explainers in 2026. Tracker samples, not official analytics.",
+   "made_so_far": 0,
+   "risk": "Low to medium. Every number from facts.py with a source; label estimates as estimates. Never a scenario that could read as instructions or a dare (weapons, poisons, harming people or animals)."
+  },
+  {
+   "name": "Your body, explained (no health advice)",
+   "description": "How the body does things, as mechanisms: why you yawn, how a cut heals, what your stomach does with a meal, how the eye focuses. Shown as animated anatomy and processes, never as advice.",
+   "why_now": "A creator-tool page (aituber.app) calls 'what happens to your body if...' one of the most searched curiosity questions on YouTube and TikTok in 2026, and listicle guides (Fluxnote) suggest body topics such as cell turnover. Vendor sources: directional only.",
+   "made_so_far": 0,
+   "risk": "Medium. Explanation only: no health, diet, treatment or medical advice, no diagnosis, no 'you should'. Sources must be medical or university references; avoid gore. Code-drawn anatomy only, no medical images."
+  }
+ ]
+}

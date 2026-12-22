@@ -10,6 +10,7 @@ import numpy as np, soundfile as sf
 from pipeline import sfxlib
 
 SR = 44100
+UNDER_VOICE_DB = 8.0      # effects that overlap speech sit at least this far under it (sfx_check fails at 0 dB, warns under 3; two cues on one word add up)
 PITCHED = ("tick", "ping", "ding", "whoosh", "paper", "notify", "hover")     # short sounds that may be re-pitched; hits and risers keep their weight
 PITCH_STEPS = (0, 2, -2, 1, -1, 3, -3)        # semitones, cycled per repeat of the same sound: the same file never sounds twice the same
 ROOMY = ("ding", "notify", "hit_big", "hit_sub", "impact", "riser")       # these get a short room tail
@@ -71,7 +72,10 @@ def build(pilot, total=None, prefer="bank"):
     p = pathlib.Path(pilot); scenes = json.loads((p / "scenes.json").read_text(encoding="utf-8"))
     cues = json.loads((p / "sfx_cues.json").read_text(encoding="utf-8"))
     total = total or scenes[-1]["end"]; vo = p / "video_out"; cache = vo / "sfx"; cache.mkdir(parents=True, exist_ok=True)
-    track = np.zeros((int((total + 1) * SR) + SR, 2)); log = []; used = {}
+    track = np.zeros((int((total + 1) * SR) + SR, 2)); log = []; used = {}; placed = []
+    vf = vo / "audio" / "voice.wav"
+    from pipeline.music_check import read_wav                                   # the voice exactly as pipeline.sfx_check reads it (resampled to SR)
+    voice = read_wav(vf) if vf.exists() else None
     for i, c in enumerate(cues):
         t = resolve(scenes, c["at"]) + c.get("dt", 0.0)
         role = c.get("role"); man = sfxlib.load_manifest()
@@ -91,8 +95,34 @@ def build(pilot, total=None, prefer="bank"):
         st = room_tail(x, seed=i + 1) if any(w in key for w in ROOMY) else np.stack([x, x], axis=1)
         gl, gr = pan_curve(kind, len(st), i); st = st * np.stack([gl, gr], axis=1) * np.sqrt(2)
         a = max(0, int((t - lead) * SR)); b = min(len(track), a + len(st))
-        track[a:b] += st[:b - a]
-        log.append({"t": round(t, 3), "sound": src, "weight": c.get("weight", 0.5), "align": c.get("align", "start"), "why": c.get("why", ""), "pitch_semitones": semis, "pan": kind})
+        # never louder than the speech it lands on: measured the way pipeline.sfx_check measures it (0.1 s before to 0.3 s after
+        # the mark), the effect is turned down until it sits UNDER_VOICE_DB below the voice. A hit in a pause keeps its level.
+        duck = 1.0
+        if voice is not None:
+            va, vb = max(0, int((t - 0.1) * SR)), min(len(voice), int((t + 0.3) * SR))
+            seg = voice[va:vb]; vr = float(np.sqrt((seg ** 2).mean())) if len(seg) else 0.0
+            ea, eb = max(0, va - a), max(0, min(len(st), vb - a)); er = float(np.sqrt((st[ea:eb].mean(axis=1) ** 2).mean())) if eb > ea else 0.0
+            if vr > 0.02 and er > 0: duck = min(1.0, vr * 10 ** (-UNDER_VOICE_DB / 20) / er)
+        track[a:b] += st[:b - a] * duck; placed.append([a, b, st[:b - a], duck, t])
+        log.append({"t": round(t, 3), "sound": src, "weight": c.get("weight", 0.5), "ducked_db": round(20 * np.log10(duck), 1), "align": c.get("align", "start"), "why": c.get("why", ""), "pitch_semitones": semis, "pan": kind})
+    # second pass: effects that land on the same word add up, so re-measure each word window on the summed track and turn down
+    # every effect in a window that is still too close to the voice
+    if voice is not None:
+        for _ in range(3):
+            changed = False
+            for a, b, st, duck, t in placed:
+                va, vb = max(0, int((t - 0.1) * SR)), min(len(voice), int((t + 0.3) * SR))
+                vr = float(np.sqrt((voice[va:vb] ** 2).mean())) if vb > va else 0.0
+                er = float(np.sqrt((track[va:vb].mean(axis=1) ** 2).mean())) if vb > va else 0.0    # only this window, not the whole track
+                if vr > 0.02 and er > vr * 10 ** (-(UNDER_VOICE_DB - 2) / 20):
+                    g = vr * 10 ** (-UNDER_VOICE_DB / 20) / er
+                    for p in placed:
+                        if p[0] < vb and p[1] > va: track[p[0]:p[1]] -= p[2] * p[3] * (1 - g); p[3] *= g
+                    changed = True
+            if not changed: break
+        for l, p in zip(log, placed): l["ducked_db"] = round(20 * np.log10(max(p[3], 1e-6)), 1)
+    peak = float(np.abs(track).max())
+    if peak > 0.89: track *= 0.89 / peak                                          # one gentle gain instead of hard clipping
     track = np.clip(track, -1, 1)
     out = vo / "audio" / "sfx.wav"; out.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(out), track[:int(total * SR)].astype("float32"), SR, subtype="PCM_16")

@@ -165,7 +165,10 @@ def speech_checks(pilot, video):
     m["pauses_over_0.8s"] = [{"time": round(t, 2), "length": round(d, 2)} for t, d in gaps]
     for t, d in gaps: out.append(issue(t, "major" if d > 1.5 else "minor", f"{d:.1f}s pause in the narration", "voice speed"))
     m["integrated_lufs"], m["true_peak_dbfs"] = loudness(video)
-    x = np.abs(decode(video, 44100)); m["samples_at_full_scale"] = int((x >= 0.999).sum())
+    # each channel as it really is: a mono fold-down adds L and R at 0.707 each, so a voice centred at -2 dBFS reads as 1.12 (a false clip)
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vn", "-ar", "44100", "-f", "f32le", "-"], capture_output=True, check=True)
+    x = np.abs(np.frombuffer(r.stdout, dtype=np.float32)).reshape(-1, 2).max(axis=1) if len(r.stdout) % 8 == 0 else np.abs(decode(video, 44100))
+    m["samples_at_full_scale"] = int((x >= 0.999).sum())
     if m["true_peak_dbfs"] is not None and m["true_peak_dbfs"] > -0.1 or m["samples_at_full_scale"] > 20:
         out.append(issue(float(np.argmax(x)) / 44100, "major", f"audio clips (true peak {m['true_peak_dbfs']} dBFS, "
                          f"{m['samples_at_full_scale']} samples at full scale)", "sfx cue"))

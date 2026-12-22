@@ -19,7 +19,7 @@ import argparse, json, re
 from pathlib import Path
 
 from renderers import canonical
-CAMERA_TYPES = ("three-scene", "3d-comparison", "depth-parallax")      # a camera move runs for the whole scene, so a long scene is not static
+CAMERA_TYPES = ("three-scene", "3d-comparison", "depth-parallax", "3d-cutaway")      # a camera move runs for the whole scene, so a long scene is not static
 from renderers.data_motion import HOLD       # seconds a data-motion scene stays still after its animation ends
 LONG = 8.0                                       # flag scenes longer than this with no visual change
 

@@ -19,7 +19,7 @@ def audio_parts(vi, mi, si):
         parts += [f"[{mi}:a]aformat=channel_layouts=stereo,volume=0.45,{MUSIC_CARVE}[m0]", "[m0][vs]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[m]"]; mix.append("[m]")
     else: parts += ["[vs]anullsink"]
     if si is not None: parts += [f"[{si}:a]aformat=channel_layouts=stereo,volume={SFX_GAIN_DB}dB,alimiter=limit=0.85:level=disabled[fx]"]; mix.append("[fx]")
-    parts += ["".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=14,aresample=48000[a]"]
+    parts += ["".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=14,aresample=48000,alimiter=limit=0.79:attack=1:release=50:level=disabled[a]"]   # one-pass loudnorm can overshoot: a hard ceiling at -2 dBFS keeps the AAC encode under -1
     return parts
 
 
