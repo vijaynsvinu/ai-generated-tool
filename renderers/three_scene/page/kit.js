@@ -43,11 +43,12 @@ export function createKit(stage, scene, opts = {}) {
   composer.addPass(new RenderPass(world, camera));
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(scene.width, scene.height), 0.32, 0.55, 0.82));
   composer.addPass(new OutputPass());
-  const film = new ShaderPass({ uniforms: { tDiffuse: { value: null }, f: { value: 0 } },
+  const film = new ShaderPass({ uniforms: { tDiffuse: { value: null }, f: { value: 0 }, shade: { value: opts.shade || 0 } },
     vertexShader: `varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader: `uniform sampler2D tDiffuse;uniform float f;varying vec2 u;void main(){vec2 d=u-.5;
+    fragmentShader: `uniform sampler2D tDiffuse;uniform float f,shade;varying vec2 u;void main(){vec2 d=u-.5;
       vec3 c=vec3(texture2D(tDiffuse,u+d*.0018).r,texture2D(tDiffuse,u).g,texture2D(tDiffuse,u-d*.0018).b);
       c*=1.-.45*smoothstep(.3,.8,length(d*vec2(1.,.75)));
+      c*=1.-shade*smoothstep(.44,.12,u.y);                      // a darker lower third, so white captions read on a bright sky or snow
       c+=(fract(sin(dot(u*vec2(1080.,1920.)+f,vec2(12.9898,78.233)))*43758.5453)-.5)*.022; gl_FragColor=vec4(c,1.);}` });
   composer.addPass(film);
 

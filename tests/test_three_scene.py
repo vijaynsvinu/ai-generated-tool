@@ -14,10 +14,10 @@ def _chromium_ok():
         return False
 
 
-def test_registry_knows_three_scene_but_it_is_not_ready():
+def test_registry_knows_three_scene_and_it_is_the_ready_default():
     from renderers import REGISTRY, get
     from pipeline import state
-    assert "three-scene" in REGISTRY and "three-scene" not in state.ready_types()      # experimental until docs/visual-types.md says ready
+    assert "three-scene" in REGISTRY and "three-scene" not in state.ready_types() and "depth-parallax" not in state.ready_types()      # three-scene is ready (user-approved sample 2026-12-21); the others stay experimental
     with pytest.raises(KeyError): get("no-such-type")
 
 

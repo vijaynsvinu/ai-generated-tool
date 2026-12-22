@@ -1,0 +1,14 @@
+{
+ "kind": "trending",
+ "title": "The Date Computers Break: 19 January 2038",
+ "hook": "At 03:14:07 UTC on 19 January 2038, a lot of old computers will think it is 1901.",
+ "key_number": "2,147,483,647 seconds after 1 Jan 1970 = 03:14:07 UTC, 19 Jan 2038 (largest signed 32-bit integer; Wikipedia 'Year 2038 problem', TechTarget)",
+ "why_viral": "A countdown with a precise date plus a 'is my device affected?' payoff. The fix (64 bits) is a satisfying one-beat reveal. Easy to comment and share.",
+ "trend_evidence": "Hackaday 'The Epochalypse: It's Y2K, But 38 Years Later' (July 2025), Kaspersky and Tom's Guide pieces; coverage keeps recurring as 2038 gets closer (WebSearch, Dec 2026). The search showed no hard view-count data.",
+ "novelty_evidence": "n/a",
+ "visual_plan": "A 32-bit odometer of 31 bits plus a sign bit ticks up from 0 (1970). When the last bit fills, it rolls over to a negative number and a calendar jumps to 1901. Then a 64-bit counter slides in; its overflow point is about 292 billion years away (computed in facts.py).",
+ "difficulty": "easy",
+ "runtime_s": 50,
+ "runtime_why": "Steps: seconds counter since 1970, 32-bit limit, rollover to negative/1901, 64-bit fix.",
+ "category": "Computing and AI explained"
+}

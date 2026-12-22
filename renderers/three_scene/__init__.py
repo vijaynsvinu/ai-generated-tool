@@ -3,7 +3,7 @@
 STATUS: experimental (RESTRUCTURE.md phase 5). Pure function of the frame: the page sets everything from t = frame / fps.
 Scene kinds ("params.kind"): scale_ladder, scale_compare, cosmos. Contract: renderers/base.py. Look presets: LOOKS below (params.look names one).
 """
-import hashlib, http.server, json, pathlib, shutil, subprocess, sys, threading, time
+import hashlib, http.server, json, pathlib, re, shutil, subprocess, sys, threading, time
 
 PAGE = pathlib.Path(__file__).resolve().parent / "page"
 VENDOR = pathlib.Path(__file__).resolve().parent / "lib"          # committed; served to the pages as /vendor/ (a folder named vendor/ is gitignored)
@@ -23,6 +23,11 @@ SIZE = (1080, 1920)
 SOFTWARE_GL = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 GPU_GL = ["--use-gl=angle", "--use-angle=d3d11" if sys.platform == "win32" else "--use-angle=default", "--ignore-gpu-blocklist", "--enable-gpu"]
 CINEMATIC = ("cosmos", "film")                          # word-driven kinds: GPU, dead-word check
+BLOCKS = ("room", "disc", "field", "wave", "sphere", "dust", "plume", "meter")        # page/blocks/basic.js; a test keeps the two lists equal
+MOODS = ("deep", "ember", "clean")                                       # page/films/shots.js (old: settings replace moods)
+SKIES = ("day", "overcast", "dusk", "night", "space")                    # page/sets.js
+GROUNDS = ("field", "snow", "sea", "desert", "rock", "city", "none")
+WEATHERS = ("none", "snow", "rain", "ash")
 CAPTION_GRACE_S = 0.4                                   # a subject may cross the caption area this long while the camera moves, never rest there
 
 
@@ -64,10 +69,14 @@ def frames_of(scene, fps):
 
 
 class _Handler(http.server.BaseHTTPRequestHandler):
-    scene_bytes = b"{}"; page = PAGE                      # page: folder served at / (depth_parallax reuses this server with its own page)
+    scene_bytes = b"{}"; page = PAGE; topic = None         # page: folder served at / (depth_parallax reuses this server with its own page)
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/scene.json": body, ctype = self.scene_bytes, "application/json"
+        elif path == "/props.js":                                    # the topic's own 3D props (topics/<id>/props3d.js), written by Claude for that topic
+            f = pathlib.Path(self.topic or ".") / "props3d.js"
+            if not self.topic or not f.is_file(): self.send_error(404); return
+            body, ctype = f.read_bytes(), "text/javascript"
         else:
             f = (VENDOR / path[len("/vendor/"):]) if path.startswith("/vendor/") else (self.page / ("index.html" if path == "/" else path.lstrip("/")))
             if not f.is_file(): self.send_error(404); return
@@ -85,8 +94,9 @@ def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None,
     scene = {**scene, "params": resolve_facts(scene["params"], topic)}
     n_all = frames_of(scene, fps); n = min(n_all, frames) if frames else n_all
     p = scene["params"]; look = (looks or LOOKS)[p.get("look", "blueprint-dark")]
+    if p.get("kind") == "film" and not re.fullmatch(r"[a-z0-9_]+", str(p.get("film", ""))): raise RuntimeError(f"bad film name {p.get('film')!r}")
     payload = {**scene, "fps": fps, "width": W, "height": H, "duration_s": n_all / fps, "look": look}
-    _Handler.scene_bytes = json.dumps(payload).encode(); _Handler.page = pathlib.Path(page)
+    _Handler.scene_bytes = json.dumps(payload).encode(); _Handler.page = pathlib.Path(page); _Handler.topic = topic
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Handler); threading.Thread(target=srv.serve_forever, daemon=True).start()
     out = pathlib.Path(out) if out else topic / "video_out" / "three_scene" / f"{scene['id']}.mp4"; out.parent.mkdir(parents=True, exist_ok=True)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "16",
@@ -109,8 +119,8 @@ def render(scene, topic_dir, fps, size=SIZE, out=None, frames=None, stills=None,
                 for box in found if isinstance(found, list) else []:
                     hits.setdefault(box["what"].split("\n")[0], []).append(i)
                 if broken: raise RuntimeError(f"three-scene page error at frame {i}: {broken[-1]}")
-                png = pg.screenshot(type="png"); ff.stdin.write(png)
-                if stills and i in stills: pathlib.Path(stills[i]).write_bytes(png)
+                if stills and i in stills: pathlib.Path(stills[i]).write_bytes(pg.screenshot(type="png"))
+                ff.stdin.write(pg.screenshot(type="jpeg", quality=97))       # a PNG screenshot costs about 2 s a frame here, a JPEG 0.2 s; at quality 97 the difference is invisible after the encode
                 if timings is not None: timings.append(time.time() - t0)
             b.close()
     finally:

@@ -1,13 +1,13 @@
 # Visual types (catalogue)
 
-Status: `data-motion`, `doodle-sketch` and `kinetic-cards` are ready (the `manim`, `anidoodle` and `huashu` renderers). `three-scene`, `depth-parallax` and `3d-comparison` are built but `experimental`: a type becomes `ready` only after a real video was made with it and the user approved it. A type may only be chosen by `shorts-visual-select` when its status is `ready` (proof still + clip exist). Full design: `RESTRUCTURE.md` sections 2, 3 and 7.
+Status: `data-motion`, `doodle-sketch` and `kinetic-cards` are ready (the `manim`, `anidoodle` and `huashu` renderers). `three-scene` is back to `experimental` (2026-12-22): its first full studio video (1816) was rejected by the user (black empty space, microwave parts used for a volcano story). It is being rebuilt with real settings (sky, ground, weather) and per-topic props; it becomes ready and the default again only after the user approves samples on different topics. `depth-parallax` and `3d-comparison` are built but `experimental`: a type becomes `ready` only after a real video was made with it and the user approved it. A type may only be chosen by `shorts-visual-select` when its status is `ready` (proof still + clip exist). Full design: `RESTRUCTURE.md` sections 2, 3 and 7.
 
 | id | Engine | Best for | Status |
 |---|---|---|---|
 | data-motion | Manim CE (2D) | numbers, growth, graphs, geometry | ready (as renderer `manim`) |
 | doodle-sketch | Anidoodle | hooks, metaphors, hand-drawn objects | ready (as renderer `anidoodle`) |
 | kinetic-cards | huashu-art-motion | milestone cards, kinetic type; accents only (sits still between cues) | ready (as renderer `huashu`) |
-| three-scene | Three.js + Playwright (Blender optional) | scale ladders, towers, orbit reveals, fly-throughs | experimental: proof still + 3 s clip rendered 2026-12-19 (0.5 s per frame, no GPU); not used in a real video yet |
+| three-scene | Three.js + Playwright, shots director with reusable blocks (see skill visual-three-scene) | the default: physics, light and waves, scale, structure, processes, space; anything that can be shown as lit objects and a moving camera | experimental: 10 s microwave sample approved 2026-12-21, but the first full video (1816, 2026-12-22) was rejected; rebuilding with settings + per-topic props. When ready again: exempt from the type rotation; 60 fps renders in about 18 min for 100 s with 3 workers |
 | depth-parallax | layered 2.5D (Three.js), art drawn in code | diorama, history, mood | experimental: proof still + 3 s clip rendered 2026-12-19 (1.2-1.4 s per frame, no GPU); generic landscape only, not used in a real video |
 | 3d-comparison | three-scene engine, kind scale_compare, look daylight-lab | true-scale comparisons (planets, sizes) | experimental: proof still + 3 s clip rendered 2026-12-19 (0.42-0.48 s per frame, no GPU); Earth / Jupiter / Sun only, not used in a real video |
 
@@ -30,7 +30,7 @@ Extended and trending types (simulation, kinetic-type, whiteboard, code-terminal
 | code-or-network | code-terminal, data-motion |
 | text-led | kinetic-type, kinetic-cards, text-story |
 
-Rotation rule, enforced by `python -m pipeline.state allowed-types` (records come from `python -m pipeline.state brief <topic> visual_type=... look=...`): no `visual_type` used in the last 3 videos, no `look` used in the last 2. Only types whose status above starts with "ready" are ever offered. `python -m pipeline.brief init|select|check topics/<id>` (skills `shorts-brief`, `shorts-visual-select`) writes `brief.json` and records the choice; the one-command studio does this in its `visual_select` stage.
+Rotation rule (three-scene is exempt: it is the default), enforced by `python -m pipeline.state allowed-types` (records come from `python -m pipeline.state brief <topic> visual_type=... look=...`): no `visual_type` used in the last 3 videos, no `look` used in the last 2. Only types whose status above starts with "ready" are ever offered. `python -m pipeline.brief init|select|check topics/<id>` (skills `shorts-brief`, `shorts-visual-select`) writes `brief.json` and records the choice; the one-command studio does this in its `visual_select` stage.
 
 Category priors (tie-breakers only; the script's `visual_need` decides):
 | Category | First | Second | Accent |

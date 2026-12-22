@@ -1,0 +1,16 @@
+{
+ "topic_id": "sample_2038_3d10",
+ "category": "Tech / computing",
+ "hook_type": "statement",
+ "duration_s": 10.5,
+ "visual_type": "three-scene",
+ "accent_type": null,
+ "look": "setting",
+ "visual_rationale": "Look test of the rebuilt cinematic 3D on a tech topic: a clock reaching a precise second, computers, and a date jumping back to 1901.",
+ "runner_up": "data-motion",
+ "chosen_by": "claude",
+ "rotation_blocked": [
+  "doodle-sketch",
+  "data-motion"
+ ]
+}

@@ -1,0 +1,610 @@
+{
+ "_about": "Two scenes of the approved 10 s sample (topic microwave_cold_spots). Copy the SHAPE, not the content: the world list repeats in every scene, the camera and animation tracks are keyed to sync names, numbers are fact: keys. Units are arbitrary (here 1 unit = 10 cm); facts.py holds derived keys such as half_wavelength_units.",
+ "facts_py_extra": "def facts():\n    f = _base()\n    return {**f, \"half_wavelength_units\": f[\"half_wavelength_cm\"] / 10, \"wavelength_units\": f[\"wavelength_cm\"] / 10}",
+ "scenes": [
+  {
+   "id": "s1",
+   "beats": [
+    "b1"
+   ],
+   "renderer": "three-scene",
+   "params": {
+    "kind": "film",
+    "film": "shots",
+    "look": "cosmos",
+    "world": [
+     {
+      "id": "box",
+      "block": "room",
+      "size": [
+       6.4,
+       4.8,
+       9
+      ],
+      "floor": -1.2,
+      "at": [
+       0,
+       0,
+       1.8
+      ]
+     },
+     {
+      "id": "plate",
+      "block": "disc",
+      "radius": 2.1,
+      "at": [
+       0,
+       -1.05,
+       0
+      ]
+     },
+     {
+      "id": "heat",
+      "block": "field",
+      "radius": 2.0,
+      "spacing": "fact:half_wavelength_units",
+      "at": [
+       0,
+       -0.97,
+       0
+      ],
+      "on": 0.3
+     },
+     {
+      "id": "w",
+      "block": "wave",
+      "length": 5,
+      "wavelength": "fact:wavelength_units",
+      "amplitude": 0.35,
+      "at": [
+       0,
+       0.1,
+       0
+      ],
+      "on": 0,
+      "grow": 0,
+      "run": 0
+     },
+     {
+      "id": "specks",
+      "block": "dust"
+     }
+    ],
+    "cam": [
+     [
+      "start",
+      [
+       3.0,
+       2.4,
+       9.0
+      ],
+      [
+       0,
+       -0.5,
+       0
+      ],
+      42
+     ],
+     [
+      "inside+1.4",
+      [
+       0.8,
+       2.4,
+       7.2
+      ],
+      [
+       0,
+       -0.6,
+       0
+      ],
+      42
+     ],
+     [
+      "cold",
+      [
+       0.8,
+       2.4,
+       7.2
+      ],
+      [
+       0,
+       -0.6,
+       0
+      ],
+      42
+     ],
+     [
+      "cold+0.9",
+      [
+       0,
+       6.0,
+       5.6
+      ],
+      [
+       0,
+       -0.95,
+       0
+      ],
+      44
+     ],
+     [
+      "six",
+      [
+       0,
+       6.0,
+       5.6
+      ],
+      [
+       0,
+       -0.95,
+       0
+      ],
+      44
+     ],
+     [
+      "six+0.8",
+      [
+       0.4,
+       3.3,
+       3.3
+      ],
+      [
+       0.3,
+       -0.9,
+       0.4
+      ],
+      42
+     ],
+     [
+      "apart",
+      [
+       0.4,
+       3.3,
+       3.3
+      ],
+      [
+       0.3,
+       -0.9,
+       0.4
+      ],
+      42
+     ],
+     [
+      "end",
+      [
+       0.35,
+       2.7,
+       2.8
+      ],
+      [
+       0.3,
+       -0.9,
+       0.6
+      ],
+      40
+     ]
+    ],
+    "anim": {
+     "heat.on": [
+      [
+       "cold",
+       0.3
+      ],
+      [
+       "cold+0.7",
+       1
+      ]
+     ]
+    },
+    "measures": [
+     {
+      "at": "six",
+      "a": [
+       0,
+       -0.62,
+       0.92
+      ],
+      "b": [
+       "fact:half_wavelength_units",
+       -0.62,
+       0.92
+      ],
+      "label": ""
+     }
+    ],
+    "text": [
+     {
+      "at": "cold",
+      "text": "COLD SPOTS",
+      "py": 110,
+      "size": 58,
+      "spacing": 10,
+      "color": "#ffd9a0"
+     },
+     {
+      "at": "six",
+      "text": "{n} cm",
+      "py": 190,
+      "size": 180,
+      "n": "fact:half_wavelength_cm_rounded",
+      "decimals": 1
+     },
+     {
+      "at": "apart",
+      "text": "APART",
+      "py": 390,
+      "size": 52,
+      "spacing": 10,
+      "color": "#cfe0ff"
+     }
+    ],
+    "sync": [
+     {
+      "name": "inside",
+      "beat": "b1",
+      "phrase": "Inside",
+      "edge": "start"
+     },
+     {
+      "name": "cold",
+      "beat": "b1",
+      "phrase": "cold spots",
+      "edge": "start"
+     },
+     {
+      "name": "six",
+      "beat": "b1",
+      "phrase": "six",
+      "edge": "start"
+     },
+     {
+      "name": "apart",
+      "beat": "b1",
+      "phrase": "apart",
+      "edge": "start"
+     }
+    ],
+    "run_time": 5.19,
+    "hold": 0.0,
+    "setting": {
+     "sky": "night",
+     "ground": "none",
+     "weather": "none"
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "beats": [
+    "b2"
+   ],
+   "renderer": "three-scene",
+   "params": {
+    "kind": "film",
+    "film": "shots",
+    "look": "cosmos",
+    "world": [
+     {
+      "id": "box",
+      "block": "room",
+      "size": [
+       6.4,
+       4.8,
+       9
+      ],
+      "floor": -1.2,
+      "at": [
+       0,
+       0,
+       1.8
+      ]
+     },
+     {
+      "id": "plate",
+      "block": "disc",
+      "radius": 2.1,
+      "at": [
+       0,
+       -1.05,
+       0
+      ]
+     },
+     {
+      "id": "heat",
+      "block": "field",
+      "radius": 2.0,
+      "spacing": "fact:half_wavelength_units",
+      "at": [
+       0,
+       -0.97,
+       0
+      ],
+      "on": 0.3
+     },
+     {
+      "id": "w",
+      "block": "wave",
+      "length": 5,
+      "wavelength": "fact:wavelength_units",
+      "amplitude": 0.35,
+      "at": [
+       0,
+       0.1,
+       0
+      ],
+      "on": 0,
+      "grow": 0,
+      "run": 0
+     },
+     {
+      "id": "specks",
+      "block": "dust"
+     }
+    ],
+    "cam": [
+     [
+      "start",
+      [
+       0.35,
+       2.7,
+       2.8
+      ],
+      [
+       0.3,
+       -0.9,
+       0.6
+      ],
+      40
+     ],
+     [
+      "rand",
+      [
+       0.35,
+       2.7,
+       2.8
+      ],
+      [
+       0.3,
+       -0.9,
+       0.6
+      ],
+      40
+     ],
+     [
+      "rand+0.8",
+      [
+       0,
+       3.0,
+       8.0
+      ],
+      [
+       0,
+       -0.5,
+       0
+      ],
+      42
+     ],
+     [
+      "waves",
+      [
+       0,
+       3.0,
+       8.0
+      ],
+      [
+       0,
+       -0.5,
+       0
+      ],
+      42
+     ],
+     [
+      "waves+0.8",
+      [
+       2.0,
+       1.6,
+       8.2
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      42
+     ],
+     [
+      "twelve",
+      [
+       2.0,
+       1.6,
+       8.2
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      42
+     ],
+     [
+      "twelve+0.7",
+      [
+       0.6,
+       0.9,
+       6.6
+      ],
+      [
+       0.55,
+       0.15,
+       0
+      ],
+      42
+     ],
+     [
+      "long",
+      [
+       0.6,
+       0.9,
+       6.6
+      ],
+      [
+       0.55,
+       0.15,
+       0
+      ],
+      42
+     ],
+     [
+      "end",
+      [
+       -3.2,
+       1.9,
+       8.0
+      ],
+      [
+       0.2,
+       -0.1,
+       0
+      ],
+      42
+     ]
+    ],
+    "anim": {
+     "heat.on": [
+      [
+       "start",
+       1
+      ],
+      [
+       "waves",
+       1
+      ],
+      [
+       "waves+0.8",
+       0.4
+      ]
+     ],
+     "w.on": [
+      [
+       "waves",
+       0
+      ],
+      [
+       "waves+0.2",
+       1
+      ]
+     ],
+     "w.grow": [
+      [
+       "waves",
+       0
+      ],
+      [
+       "waves+0.9",
+       1
+      ]
+     ],
+     "w.shift": [
+      [
+       "waves",
+       -16
+      ],
+      [
+       "twelve",
+       -2
+      ],
+      [
+       "twelve+0.5",
+       0
+      ]
+     ]
+    },
+    "measures": [
+     {
+      "at": "twelve",
+      "a": [
+       0,
+       0.6,
+       0
+      ],
+      "b": [
+       "fact:wavelength_units",
+       0.6,
+       0
+      ],
+      "label": ""
+     }
+    ],
+    "text": [
+     {
+      "at": "rand",
+      "text": "NOT RANDOM",
+      "py": 110,
+      "size": 58,
+      "out": "waves",
+      "spacing": 10,
+      "color": "#ffd9a0"
+     },
+     {
+      "at": "waves",
+      "text": "MICROWAVES",
+      "py": 110,
+      "size": 58,
+      "spacing": 10,
+      "color": "#ffd9a0"
+     },
+     {
+      "at": "twelve",
+      "text": "{n} cm",
+      "py": 190,
+      "size": 180,
+      "n": "fact:wavelength_cm_rounded",
+      "decimals": 1
+     },
+     {
+      "at": "long",
+      "text": "ONE WAVE",
+      "py": 390,
+      "size": 52,
+      "spacing": 10,
+      "color": "#cfe0ff"
+     }
+    ],
+    "sync": [
+     {
+      "name": "rand",
+      "beat": "b2",
+      "phrase": "random",
+      "edge": "start"
+     },
+     {
+      "name": "waves",
+      "beat": "b2",
+      "phrase": "waves",
+      "edge": "start"
+     },
+     {
+      "name": "twelve",
+      "beat": "b2",
+      "phrase": "twelve",
+      "edge": "start"
+     },
+     {
+      "name": "long",
+      "beat": "b2",
+      "phrase": "long",
+      "edge": "start"
+     }
+    ],
+    "run_time": 3.42,
+    "hold": 1.4,
+    "setting": {
+     "sky": "night",
+     "ground": "none",
+     "weather": "none"
+    }
+   }
+  }
+ ],
+ "note": "Shape example only (the 10 s microwave sample: the topic IS a metal box, so a room is right here). Choose YOUR setting and props from YOUR topic."
+}

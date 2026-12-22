@@ -6,7 +6,7 @@ Rules (always):
 - All visuals generated from code or our own skills. No third-party clips, characters, logos, or mascots.
 - Every number comes from the topic's `facts.py` and has a source. No health, legal, finance or political advice.
 - Upload PRIVATE only. Never publish or schedule publicly without explicit approval per video.
-- STANDING: after every finished render, upload the candidate as PRIVATE to the Dreamloom channel (UCyZbC0A-XvK5r1UDBLuWfvw) through the user's Chrome (skill `shorts-publish`; no Google Cloud API). Do it without being asked, then report. Stop and ask if Chrome is not connected, the channel differs, the file is over 10 MB, or Google asks for any sign-in step.
+- STANDING: after every finished render, upload the candidate as PRIVATE to the Dreamloom channel (UCyZbC0A-XvK5r1UDBLuWfvw) through the user's Chrome (skill `shorts-publish`; no Google Cloud API). Do it without being asked, then report. Stop and ask if Chrome is not connected, the channel differs, or Google asks for any sign-in step. File size is NOT a reason to stop (YouTube takes large files; user decision 2026-12-22): see the large-file route in skill `shorts-publish`.
 - Never claim a tool works until it has been run. Say what was and was not tested.
 - Keep Claude usage low: Claude does research/script/scene spec/QA; scripts in `pipeline/` do rendering, mixing, upload.
 - Read `docs/guardrails.md` (policy, licences, disclosure) before choosing assets.

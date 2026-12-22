@@ -31,6 +31,24 @@ def digits(words):
                         f"{_bare(words[i + 3]['word'])}" + tail, "end": words[i + 3]["end"], "key": True})
             i += 4
             continue
+        # a year read as two numbers: 'eighteen sixteen' -> '1816', 'nineteen eighty four' -> '1984' (never '34' or '102')
+        b0 = _bare(words[i]["word"])
+        if i + 1 < len(words) and (b0 in UNITS and 10 <= UNITS[b0] <= 19 or b0 == "twenty") \
+                and not re.search(r"[.,:;?!]$", words[i]["word"]):
+            b1 = _bare(words[i + 1]["word"]); n = 2; second = None
+            if b1 in UNITS and 10 <= UNITS[b1] <= 19: second = UNITS[b1]
+            elif b1 in TENS:
+                second = TENS[b1]
+                if i + 2 < len(words) and not re.search(r"[.,:;?!]$", words[i + 1]["word"]):
+                    b2 = _bare(words[i + 2]["word"])
+                    if b2 in UNITS and 1 <= UNITS[b2] <= 9: second += UNITS[b2]; n = 3
+            if second is not None:
+                year = (20 if b0 == "twenty" else UNITS[b0]) * 100 + second
+                if 1000 <= year <= 2099:
+                    tail = re.search(r"[.,:;?!]*$", words[i + n - 1]["word"]).group()
+                    out.append({**words[i], "word": f"{year}" + tail, "end": words[i + n - 1]["end"], "key": True})
+                    i += n
+                    continue
         j, total, cur, used = i, 0, 0, 0
         while j < len(words):
             b = _bare(words[j]["word"])

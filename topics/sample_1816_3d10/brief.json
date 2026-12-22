@@ -1,0 +1,16 @@
+{
+ "topic_id": "1816_the_year_summer_never_c",
+ "category": "History by the numbers (unknown gems)",
+ "hook_type": "myth-bust",
+ "duration_s": 102.98,
+ "visual_type": "three-scene",
+ "accent_type": null,
+ "look": "deep",
+ "visual_rationale": "Most beats are lit 3D structure and process: the globe and Sumbawa (b2, b5), atmosphere layers and plume (b3), droplets bouncing sunlight (b4), a two percent slice (b6), and a final pull-back from snow field to veiled globe (b1, b13). Temperature dips and thermometers (b7-b9, b12) become 3D bars and lines in the same scene.",
+ "runner_up": "kinetic-cards",
+ "chosen_by": "claude",
+ "rotation_blocked": [
+  "doodle-sketch",
+  "data-motion"
+ ]
+}

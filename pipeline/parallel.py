@@ -11,6 +11,9 @@ import concurrent.futures as cf, os, pathlib, subprocess, sys, time
 from pipeline.progress import say
 
 
+THREE_WORKERS = 3
+
+
 def default_jobs():
     return max(1, min(6, (os.cpu_count() or 2) - 2))     # manim scenes use one core each: leave two cores for the system, the encoder and the browser scenes (was half the cores, at most 4)
 
@@ -33,13 +36,18 @@ def render_scenes(pilot, scenes, fps=60, jobs=None):
     """Render the given scene dicts. Raises SystemExit naming every scene that failed (not just the first)."""
     jobs = jobs or default_jobs(); t0 = time.time()
     from renderers import canonical                      # "manim" and "data-motion" are the same renderer: those run in parallel, browser-based ones (anidoodle, three.js types) one at a time
-    manim = [s for s in scenes if canonical(s["renderer"]) == "data-motion"]; other = [s for s in scenes if canonical(s["renderer"]) != "data-motion"]
-    n = max(1, min(jobs, len(manim)))
-    say(f"rendering {len(scenes)} scene(s): {len(manim)} manim on {n} worker(s) at once, {len(other)} browser-based one at a time")
+    manim = [s for s in scenes if canonical(s["renderer"]) == "data-motion"]; three = [s for s in scenes if canonical(s["renderer"]) == "three-scene"]
+    other = [s for s in scenes if canonical(s["renderer"]) not in ("data-motion", "three-scene")]
+    n = max(1, min(jobs, len(manim))); n3 = max(1, min(jobs, THREE_WORKERS, len(three)))
+    say(f"rendering {len(scenes)} scene(s): {len(manim)} manim on {n} worker(s) at once, {len(three)} 3D on {n3} worker(s) at once, {len(other)} browser-based one at a time")
     failed = {}
     if manim:
         with cf.ThreadPoolExecutor(max_workers=n) as ex:
             for sid, err in ex.map(lambda s: _one(pilot, s, fps, n > 1), manim):
+                if err: failed[sid] = err
+    if three:                                    # measured on this laptop: 1 worker 3.4 frames/s, 2 workers 7.6, 3 workers 8.6 (more only add memory)
+        with cf.ThreadPoolExecutor(max_workers=n3) as ex:
+            for sid, err in ex.map(lambda s: _one(pilot, s, fps, False), sorted(three, key=lambda s: -s["duration"])):
                 if err: failed[sid] = err
     for s in other:
         sid, err = _one(pilot, s, fps, False)

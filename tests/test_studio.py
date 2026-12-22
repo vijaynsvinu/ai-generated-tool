@@ -139,7 +139,7 @@ def test_blocked_unready_and_unexplained_choices_are_refused(pilot):
     assert state.recent(1, ("topic_id", "visual_type", "look"))[0] == {"topic_id": "paper42", "visual_type": "doodle-sketch", "look": "crayon-night"}
     state.set_brief("later", visual_type="doodle-sketch", look="x")          # a later video must not make an earlier choice illegal
     studio.brief_mod.check(pilot)
-    (pilot / "brief.json").write_text(json.dumps({**b, "visual_type": "three-scene"}), encoding="utf-8")
+    (pilot / "brief.json").write_text(json.dumps({**b, "visual_type": "depth-parallax"}), encoding="utf-8")
     with pytest.raises(studio.brief_mod.BriefError, match="not allowed"): studio.brief_mod.check(pilot)
 
 

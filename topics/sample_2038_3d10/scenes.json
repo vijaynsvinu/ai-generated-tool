@@ -1,0 +1,429 @@
+[
+ {
+  "id": "s1",
+  "renderer": "three-scene",
+  "beats": [
+   "b1"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "night",
+    "ground": "none",
+    "weather": "none"
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "seven",
+     "beat": "b1",
+     "phrase": "seven",
+     "edge": "start"
+    },
+    {
+     "name": "utc",
+     "beat": "b1",
+     "phrase": "UTC",
+     "edge": "start"
+    },
+    {
+     "name": "date",
+     "beat": "b1",
+     "phrase": "nineteenth",
+     "edge": "start"
+    },
+    {
+     "name": "year",
+     "beat": "b1",
+     "phrase": "twenty thirty eight",
+     "edge": "start"
+    },
+    {
+     "name": "many",
+     "beat": "b1",
+     "phrase": "many",
+     "edge": "start"
+    },
+    {
+     "name": "computers",
+     "beat": "b1",
+     "phrase": "computers",
+     "edge": "start"
+    },
+    {
+     "name": "think",
+     "beat": "b1",
+     "phrase": "think",
+     "edge": "start"
+    },
+    {
+     "name": "back",
+     "beat": "b1",
+     "phrase": "nineteen oh one",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "office",
+     "block": "office",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "desk",
+     "block": "desk",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "fleet",
+     "block": "fleet",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "years": [
+      "fact:year_last_text",
+      "fact:year_wrap_text"
+     ],
+     "clocks": [
+      "fact:clock_last",
+      "fact:clock_wrap"
+     ]
+    },
+    {
+     "id": "hero",
+     "block": "crt",
+     "at": [
+      0,
+      0.6,
+      0
+     ],
+     "clocks": [
+      "fact:clock_minus_2",
+      "fact:clock_minus_1",
+      "fact:clock_last",
+      "fact:clock_wrap"
+     ],
+     "days": [
+      "fact:day_last",
+      "fact:day_wrap"
+     ],
+     "years": [
+      "fact:year_last_text",
+      "fact:year_wrap_text"
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      2.4,
+      3.1,
+      9.6
+     ],
+     [
+      0,
+      1.7,
+      0.2
+     ],
+     42
+    ],
+    [
+     "seven",
+     [
+      1.1,
+      2.1,
+      8.4
+     ],
+     [
+      0,
+      1.65,
+      0.2
+     ],
+     42
+    ],
+    [
+     "date",
+     [
+      0.6,
+      2.05,
+      8.2
+     ],
+     [
+      0,
+      1.65,
+      0.2
+     ],
+     42
+    ],
+    [
+     "date+1.0",
+     [
+      -1.5,
+      2.2,
+      8.4
+     ],
+     [
+      0,
+      1.65,
+      0.2
+     ],
+     42
+    ],
+    [
+     "year",
+     [
+      -1.4,
+      2.15,
+      8.3
+     ],
+     [
+      0,
+      1.65,
+      0.2
+     ],
+     42
+    ],
+    [
+     "year+0.8",
+     [
+      -0.3,
+      1.9,
+      7.7
+     ],
+     [
+      0,
+      1.65,
+      0.2
+     ],
+     42
+    ],
+    [
+     "many",
+     [
+      -0.25,
+      1.9,
+      7.7
+     ],
+     [
+      0,
+      1.65,
+      0.2
+     ],
+     42
+    ],
+    [
+     "many+0.75",
+     [
+      0,
+      6.2,
+      11.5
+     ],
+     [
+      0,
+      1.46,
+      -4
+     ],
+     42
+    ],
+    [
+     "back",
+     [
+      0,
+      6.1,
+      11.3
+     ],
+     [
+      0,
+      1.42,
+      -4
+     ],
+     42
+    ],
+    [
+     "back+0.95",
+     [
+      0,
+      5.2,
+      9.8
+     ],
+     [
+      0,
+      2.25,
+      -0.5
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0,
+      5.15,
+      9.65
+     ],
+     [
+      0,
+      2.23,
+      -0.5
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "hero.tick": [
+     [
+      "seven-1.0",
+      0
+     ],
+     [
+      "seven-0.96",
+      1
+     ],
+     [
+      "seven",
+      1
+     ],
+     [
+      "seven+0.04",
+      2
+     ],
+     [
+      "back",
+      2
+     ],
+     [
+      "back+0.04",
+      3
+     ]
+    ],
+    "hero.bar": [
+     [
+      "seven",
+      0
+     ],
+     [
+      "back",
+      1
+     ]
+    ],
+    "hero.utc": [
+     [
+      "utc",
+      0
+     ],
+     [
+      "utc+0.25",
+      1
+     ]
+    ],
+    "hero.day": [
+     [
+      "date",
+      0
+     ],
+     [
+      "date+0.35",
+      1
+     ]
+    ],
+    "hero.year": [
+     [
+      "year",
+      0
+     ],
+     [
+      "year+0.45",
+      1
+     ]
+    ],
+    "hero.glitch": [
+     [
+      "think",
+      0
+     ],
+     [
+      "think+0.3",
+      1
+     ],
+     [
+      "back",
+      1
+     ],
+     [
+      "back+0.4",
+      0
+     ]
+    ],
+    "fleet.lit": [
+     [
+      "many",
+      0
+     ],
+     [
+      "computers",
+      0.35
+     ],
+     [
+      "computers+0.4",
+      1
+     ]
+    ],
+    "fleet.flip": [
+     [
+      "back+0.05",
+      0
+     ],
+     [
+      "back+0.8",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "start",
+     "out": "date",
+     "text": "THE DATE COMPUTERS BREAK",
+     "py": 110,
+     "size": 58,
+     "spacing": 2
+    },
+    {
+     "at": "back",
+     "text": "ONE SECOND LATER",
+     "py": 110,
+     "size": 58,
+     "spacing": 2
+    }
+   ],
+   "marks": {
+    "seven": 1.98,
+    "utc": 2.8,
+    "date": 4.16,
+    "year": 5.8,
+    "many": 6.92,
+    "computers": 7.26,
+    "think": 8.18,
+    "back": 8.72
+   },
+   "run_time": 8.9,
+   "hold": 1.6
+  },
+  "start": 0.0,
+  "end": 10.5,
+  "duration": 10.5,
+  "overlay": false
+ }
+]

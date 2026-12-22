@@ -12,7 +12,7 @@ const stage = createStage(scene);
 const grammar = scene.params.kind === "film"                       // one film module per topic: page/films/<name>.js
   ? (await import(`/films/${scene.params.film}.js`)).build : GRAMMARS[scene.params.kind];
 if (!grammar) throw new Error("unknown three-scene kind " + scene.params.kind);
-const api = grammar(stage, scene);          // {update(t, dur)} sets everything from the time only: a pure function of the frame
+const api = await grammar(stage, scene);          // {update(t, dur)} sets everything from the time only: a pure function of the frame
 window.renderFrame = (i) => { const t = i / scene.fps; api.update(t, scene.duration_s); if (api.render !== false) stage.render();
   return api.layout ? api.layout() : []; };      // [{what, bottom}] of anything inside the caption area
 window.quietWords = () => (api.quiet ? api.quiet() : []);

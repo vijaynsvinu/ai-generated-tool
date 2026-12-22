@@ -1,0 +1,794 @@
+[
+ {
+  "id": "s1",
+  "renderer": "three-scene",
+  "beats": [
+   "b1"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "Three shots with two hard cuts. 1) A green June farm (clapboard house, corn, maple); on 'snowed' heavy snow falls and settles on fields, corn and roof; on 'Maine' the camera rises over the white farm. 2) Cut on 'cause' to a large volcano island in the sea at dusk, smoking; on 'volcano' it erupts, lava runs and the camera pulls back to show the ash column. 3) Cut on 'on the other side' to a globe with a pin on snowy New England; on 'other' it turns across the Pacific until the pin is near the right edge and the erupting volcano in Indonesia near the left edge, both in view; on 'world' a little ash starts to spread from the volcano while the globe drifts.",
+   "setting": {
+    "sky": "day",
+    "ground": "field",
+    "weather": "snow",
+    "flat": 12,
+    "hills": 1.5,
+    "mountains": 14,
+    "sun": [
+     40,
+     34
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "snowed",
+     "beat": "b1",
+     "phrase": "snowed",
+     "edge": "start"
+    },
+    {
+     "name": "maine",
+     "beat": "b1",
+     "phrase": "Maine",
+     "edge": "start"
+    },
+    {
+     "name": "cause",
+     "beat": "b1",
+     "phrase": "cause",
+     "edge": "start"
+    },
+    {
+     "name": "volcano",
+     "beat": "b1",
+     "phrase": "volcano",
+     "edge": "start"
+    },
+    {
+     "name": "other",
+     "beat": "b1",
+     "phrase": "other",
+     "edge": "start"
+    },
+    {
+     "name": "world",
+     "beat": "b1",
+     "phrase": "world",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "house",
+     "block": "farmhouse",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "onGround": true
+    },
+    {
+     "id": "maple",
+     "block": "tree",
+     "at": [
+      -6.5,
+      0,
+      -1.5
+     ],
+     "onGround": true
+    },
+    {
+     "id": "barn",
+     "block": "barn",
+     "at": [
+      -9.5,
+      0,
+      -9.0
+     ],
+     "rot": [
+      0,
+      0.5,
+      0
+     ],
+     "onGround": true
+    },
+    {
+     "id": "fence",
+     "block": "fence",
+     "at": [
+      0,
+      0,
+      4.0
+     ],
+     "length": 15
+    },
+    {
+     "id": "corn",
+     "block": "corn",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.45
+    },
+    {
+     "id": "flakes",
+     "block": "flurry",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": 0
+    },
+    {
+     "id": "dusk",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": "#1c2748",
+     "low": "#d98c5c",
+     "stars": 0,
+     "on": 0
+    },
+    {
+     "id": "peak",
+     "block": "volcano",
+     "at": [
+      0,
+      150,
+      0
+     ],
+     "on": 0
+    },
+    {
+     "id": "column",
+     "block": "plume",
+     "at": [
+      0,
+      153.1,
+      0
+     ],
+     "height": 4.7,
+     "radius": 0.75,
+     "count": 1000,
+     "size": 1.25,
+     "ash": "#857b72",
+     "on": 0
+    },
+    {
+     "id": "high",
+     "block": "highsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": 0
+    },
+    {
+     "id": "globe",
+     "block": "globe",
+     "at": [
+      0,
+      40,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      -0.41
+     ],
+     "radius": 3,
+     "pin": [
+      44,
+      -70
+     ],
+     "vent": [
+      -8.25,
+      118
+     ],
+     "lon": -75,
+     "lat": 15,
+     "pinScale": 2.2,
+     "ventScale": 3,
+     "column": 0.38,
+     "on": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      8.5,
+      3.4,
+      14.0
+     ],
+     [
+      0,
+      2.2,
+      0
+     ],
+     48
+    ],
+    [
+     "snowed",
+     [
+      7.6,
+      3.3,
+      12.8
+     ],
+     [
+      0,
+      2.2,
+      0
+     ],
+     48
+    ],
+    [
+     "snowed+1.6",
+     [
+      6.0,
+      1.6,
+      12.6
+     ],
+     [
+      0,
+      2.0,
+      0
+     ],
+     48
+    ],
+    [
+     "maine",
+     [
+      5.8,
+      1.6,
+      12.4
+     ],
+     [
+      0,
+      2.0,
+      0
+     ],
+     48
+    ],
+    [
+     "maine+1.1",
+     [
+      11.0,
+      9.0,
+      16.0
+     ],
+     [
+      0,
+      1.5,
+      0
+     ],
+     46
+    ],
+    [
+     "cause-0.035",
+     [
+      11.1,
+      9.1,
+      16.1
+     ],
+     [
+      0,
+      1.5,
+      0
+     ],
+     46
+    ],
+    [
+     "cause-0.031",
+     [
+      2.4,
+      152.4,
+      17.6
+     ],
+     [
+      0,
+      152.7,
+      0
+     ],
+     45
+    ],
+    [
+     "volcano",
+     [
+      2.1,
+      152.4,
+      17.0
+     ],
+     [
+      0,
+      152.7,
+      0
+     ],
+     45
+    ],
+    [
+     "volcano+0.5",
+     [
+      1.6,
+      152.6,
+      22.5
+     ],
+     [
+      0,
+      153.6,
+      0
+     ],
+     45
+    ],
+    [
+     "volcano+0.753",
+     [
+      1.5,
+      152.6,
+      22.8
+     ],
+     [
+      0,
+      153.6,
+      0
+     ],
+     45
+    ],
+    [
+     "volcano+0.757",
+     [
+      0,
+      40.6,
+      16.6
+     ],
+     [
+      0,
+      40,
+      0
+     ],
+     40
+    ],
+    [
+     "other-0.3",
+     [
+      0,
+      40.6,
+      16.7
+     ],
+     [
+      0,
+      40,
+      0
+     ],
+     40
+    ],
+    [
+     "other+0.5",
+     [
+      -0.6,
+      40.6,
+      21.6
+     ],
+     [
+      -0.6,
+      40,
+      0
+     ],
+     40
+    ],
+    [
+     "end",
+     [
+      -0.6,
+      40.7,
+      21.2
+     ],
+     [
+      -0.6,
+      40,
+      0
+     ],
+     40
+    ]
+   ],
+   "anim": {
+    "set.weather": [
+     [
+      "snowed-0.3",
+      0
+     ],
+     [
+      "snowed+0.3",
+      1
+     ],
+     [
+      "cause-0.035",
+      1
+     ],
+     [
+      "cause-0.031",
+      0
+     ]
+    ],
+    "flakes.on": [
+     [
+      "snowed-0.3",
+      0
+     ],
+     [
+      "snowed+0.3",
+      1
+     ],
+     [
+      "cause-0.035",
+      1
+     ],
+     [
+      "cause-0.031",
+      0
+     ]
+    ],
+    "set.snow": [
+     [
+      "snowed-0.1",
+      0
+     ],
+     [
+      "snowed+1.0",
+      0.5
+     ],
+     [
+      "maine+0.6",
+      0.9
+     ]
+    ],
+    "set.dim": [
+     [
+      "snowed-0.2",
+      0
+     ],
+     [
+      "snowed+1.0",
+      0.5
+     ],
+     [
+      "maine",
+      0.5
+     ],
+     [
+      "maine+1.0",
+      0.62
+     ],
+     [
+      "cause-0.035",
+      0.62
+     ],
+     [
+      "cause-0.031",
+      0.25
+     ],
+     [
+      "volcano+0.753",
+      0.25
+     ],
+     [
+      "volcano+0.757",
+      0.62
+     ]
+    ],
+    "set.sunEl": [
+     [
+      "cause-0.035",
+      34
+     ],
+     [
+      "cause-0.031",
+      22
+     ],
+     [
+      "volcano+0.753",
+      22
+     ],
+     [
+      "volcano+0.757",
+      34
+     ]
+    ],
+    "house.snow": [
+     [
+      "snowed-0.1",
+      0
+     ],
+     [
+      "snowed+1.0",
+      1
+     ]
+    ],
+    "barn.snow": [
+     [
+      "snowed-0.1",
+      0
+     ],
+     [
+      "snowed+1.0",
+      1
+     ]
+    ],
+    "corn.frost": [
+     [
+      "snowed-0.1",
+      0
+     ],
+     [
+      "snowed+1.1",
+      1
+     ]
+    ],
+    "maple.frost": [
+     [
+      "snowed-0.1",
+      0
+     ],
+     [
+      "snowed+1.1",
+      1
+     ]
+    ],
+    "house.on": [
+     [
+      "cause-0.035",
+      1
+     ],
+     [
+      "cause-0.031",
+      0
+     ]
+    ],
+    "dusk.on": [
+     [
+      "cause-0.035",
+      0
+     ],
+     [
+      "cause-0.031",
+      1
+     ],
+     [
+      "volcano+0.753",
+      1
+     ],
+     [
+      "volcano+0.757",
+      0
+     ]
+    ],
+    "peak.on": [
+     [
+      "cause-0.035",
+      0
+     ],
+     [
+      "cause-0.031",
+      1
+     ],
+     [
+      "volcano+0.753",
+      1
+     ],
+     [
+      "volcano+0.757",
+      0
+     ]
+    ],
+    "peak.glow": [
+     [
+      "cause",
+      0.25
+     ],
+     [
+      "volcano",
+      0.4
+     ],
+     [
+      "volcano+0.3",
+      1
+     ]
+    ],
+    "peak.flow": [
+     [
+      "volcano",
+      0
+     ],
+     [
+      "volcano+0.7",
+      1
+     ]
+    ],
+    "column.on": [
+     [
+      "cause-0.035",
+      0
+     ],
+     [
+      "cause-0.031",
+      1
+     ],
+     [
+      "volcano+0.753",
+      1
+     ],
+     [
+      "volcano+0.757",
+      0
+     ]
+    ],
+    "column.rise": [
+     [
+      "cause",
+      0.16
+     ],
+     [
+      "volcano",
+      0.3
+     ],
+     [
+      "volcano+0.45",
+      1
+     ]
+    ],
+    "column.cool": [
+     [
+      "cause",
+      0.8
+     ],
+     [
+      "volcano",
+      0.7
+     ],
+     [
+      "volcano+0.25",
+      0.1
+     ],
+     [
+      "volcano+0.75",
+      0.3
+     ]
+    ],
+    "column.spread": [
+     [
+      "volcano+0.2",
+      0
+     ],
+     [
+      "volcano+0.75",
+      0.6
+     ]
+    ],
+    "high.on": [
+     [
+      "volcano+0.753",
+      0
+     ],
+     [
+      "volcano+0.757",
+      1
+     ]
+    ],
+    "globe.on": [
+     [
+      "volcano+0.753",
+      0
+     ],
+     [
+      "volcano+0.757",
+      1
+     ]
+    ],
+    "globe.lon": [
+     [
+      "volcano+0.757",
+      -75
+     ],
+     [
+      "other-0.3",
+      -79
+     ],
+     [
+      "other+0.5",
+      -173
+     ],
+     [
+      "end",
+      -175
+     ]
+    ],
+    "globe.lat": [
+     [
+      "other-0.3",
+      15
+     ],
+     [
+      "other+0.5",
+      32
+     ]
+    ],
+    "globe.erupt": [
+     [
+      "volcano+0.753",
+      0
+     ],
+     [
+      "volcano+0.757",
+      1
+     ]
+    ],
+    "globe.spread": [
+     [
+      "other",
+      0.1
+     ],
+     [
+      "world+0.6",
+      0.35
+     ]
+    ],
+    "globe.veil": [
+     [
+      "world",
+      0
+     ],
+     [
+      "end",
+      0.1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "start",
+     "out": "cause-0.1",
+     "text": "fact:label_june_1816",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffffff"
+    },
+    {
+     "at": "volcano",
+     "out": "volcano+0.75",
+     "text": "fact:label_april_1815",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffd9a0"
+    }
+   ],
+   "marks": {
+    "snowed": 2.4,
+    "maine": 4.32,
+    "cause": 5.54,
+    "volcano": 6.32,
+    "other": 7.5,
+    "world": 8.38
+   },
+   "run_time": 7.99,
+   "hold": 1.8
+  },
+  "start": 0.0,
+  "end": 9.79,
+  "duration": 9.79,
+  "overlay": false
+ }
+]

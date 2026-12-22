@@ -28,7 +28,7 @@ from pipeline.progress import say
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ITERATIONS = (1, 5, 10, 15)
-STAGES = ("research", "script", "visual_select", "voice", "scenes", "sound", "render", "review", "publish_kit")
+STAGES = ("research", "script", "visual_select", "voice", "scenes", "stills", "sound", "render", "review", "publish_kit")
 LIGHT_MODEL = os.environ.get("STUDIO_LIGHT_MODEL", "sonnet")     # categories, ideas and metadata do not need the strongest model (set STUDIO_LIGHT_MODEL=default to skip)
 CACHE_DAYS = 7                                                   # categories are cached this long: no web research on every run
 GEMS = 5                                                       # of the 10 ideas, this many are "unknown gems" (the rest trending); override with {"gems": N} in .studio/prefs.json
@@ -321,6 +321,39 @@ def scene_types(pilot):
     return b.get("visual_type") or "data-motion", b.get("accent_type")
 
 
+def check_three_scene(s, pilot=None):
+    """-> a problem text, or None. The shots director reads only data (plus the topic's own props3d.js), so it is checked here, before any frame is drawn."""
+    from renderers import three_scene as T
+    p = s.get("params") or {}
+    if p.get("kind") != "film" or p.get("film") != "shots": return 'params needs "kind": "film" and "film": "shots"'
+    if p.get("look", "cosmos") != "cosmos": return 'params.look must be "cosmos" (the page look); the place goes in params.setting'
+    st = p.get("setting")
+    if not isinstance(st, dict): return 'params.setting is required: {"sky": day|overcast|dusk|night|space, "ground": field|snow|sea|desert|rock|city|none, "weather": none|snow|rain|ash} chosen from the content'
+    if st.get("sky") not in T.SKIES: return f"setting.sky must be one of {list(T.SKIES)}"
+    if st.get("ground", "none") not in T.GROUNDS: return f"setting.ground must be one of {list(T.GROUNDS)}"
+    if st.get("weather", "none") not in T.WEATHERS: return f"setting.weather must be one of {list(T.WEATHERS)}"
+    props = []
+    if p.get("props"):
+        f = pathlib.Path(pilot or ".") / "props3d.js"
+        if not f.is_file(): return "params.props is true but topics/<id>/props3d.js does not exist"
+        src = f.read_text(encoding="utf-8")
+        if "export const PROPS" not in src: return "props3d.js must `export const PROPS = { name: (ctx, params) => ({group, update}) }`"
+        if re.search(r"\b(fetch|XMLHttpRequest|import\s*\(|WebSocket|localStorage|Date\.now|Math\.random|performance\.now)\b", src): return "props3d.js may not load anything, use the clock or Math.random (use ctx.rng(seed))"
+        props = re.findall(r"^\s*(?:function\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*(?:\(|[:=]\s*(?:\(|function))", src, re.M)
+    world = p.get("world")
+    if not isinstance(world, list) or not world: return "params.world must be a non-empty list of objects"
+    ids = [o.get("id") for o in world]
+    if len(set(ids)) != len(ids) or not all(ids): return "every world object needs a unique id"
+    for o in world:
+        if o.get("block") not in T.BLOCKS and o.get("block") not in props: return f"object {o.get('id')}: block must be one of {list(T.BLOCKS)} or a prop in props3d.js"
+    cam = p.get("cam")
+    if not isinstance(cam, list) or len(cam) < 2 or not all(isinstance(k, list) and len(k) >= 3 and len(k[1]) == 3 and len(k[2]) == 3 for k in cam):
+        return "params.cam needs at least 2 keys [at, [x,y,z] eye, [x,y,z] target, fov]"
+    for name in (p.get("anim") or {}):
+        if name.split(".")[0] not in ids + ["set"]: return f"anim track {name}: no object with that id (or 'set' for the setting)"
+    return None
+
+
 def check_scenes(pilot, pid):
     from pipeline import timing
     sc = read_json(pilot / "scenes.json", "scenes.json")
@@ -337,6 +370,9 @@ def check_scenes(pilot, pid):
                 raise StageError(f"{s['id']}: class {s['params'].get('scene')} not in manim_scenes.py")
         elif kind == "doodle-sketch" and not (s.get("film") and (ROOT / "renderers" / "anidoodle_films" / f"{s['film']}.ts").exists()):
             raise StageError(f"{s['id']}: needs \"film\": a film in renderers/anidoodle_films/<film>.ts")
+        elif kind == "three-scene":
+            bad = check_three_scene(s, pilot)
+            if bad: raise StageError(f"{s['id']}: {bad}")
         elif kind == "kinetic-cards" and not (s.get("spec") and (pilot / s["spec"]).exists()):
             raise StageError(f"{s['id']}: needs \"spec\": a clip spec file inside the topic folder (huashu/<id>.json)")
     try: _, _, built, problems = timing.build(pilot)
@@ -413,6 +449,15 @@ SCENE_RULES = {
                    "through scene_value() from the file named in SCENE_JSON (never from environment variables per field), config.frame_rate from scene_value(\"fps\", 30), scene zoomed to 0.84 and lifted so artwork ends above y=1270 and "
                    "stays inside 12%-78% of the height (captions own the band below), large type, numbers imported from facts.py.",
     "doodle-sketch": "Renderer 'doodle-sketch': each scene has \"film\": \"<name>\" and you write renderers/anidoodle_films/<name>.ts (a NEW file for this topic; never edit an existing film). No scene of this type may run over 8 s.",
+    "three-scene": "Renderer 'three-scene' = cinematic 3D in a REAL PLACE. Read skill visual-three-scene first (all of it). Every scene has params {\"kind\":\"film\",\"film\":\"shots\",\"look\":\"cosmos\","
+                   "\"setting\":{\"sky\":day|overcast|dusk|night|space,\"ground\":field|snow|sea|desert|rock|city|none,\"weather\":none|snow|rain|ash}, \"props\":true if you wrote props3d.js, "
+                   "\"world\":[objects], \"cam\":[[at,[eye],[target],fov],...], \"anim\":{\"<id>.<prop>\" or \"set.snow|weather|dim|sunEl\":[[at,value],...]}, \"text\":[...]} plus sync. "
+                   "Choose the setting from WHAT THE SENTENCES ARE ABOUT (a farm in summer = day + field; a storm at sea = overcast + sea + rain; space only when the topic is in space). "
+                   "Show the real things the narration names as 3D objects: when the shared blocks do not have them, WRITE topics/{pid}/props3d.js (export const PROPS = {name: (ctx, params) => ({group, update(get, time)})}, "
+                   "three.js meshes with MeshStandardMaterial, ctx.rng(seed) for randomness, ctx.groundY(x,z) to stand on the ground) and set params.props true. "
+                   "NEVER use a sun or star sphere, a heat field, a glass ball or a wave as a stand-in for something else; never a black empty frame. One hero object fills 30-60% of the frame above the captions; "
+                   "scenes may change place (a new setting per scene is fine). 'at' is a sync name from this scene (the camera moves ON the spoken word); each sync name must change the picture. "
+                   "Numbers are \"fact:<key>\" (derived keys go in facts.py). Text sits at py 110 (title), 190 (big number), 390 (note); at most 2 text items at once.",
     "kinetic-cards": "Renderer 'kinetic-cards': each scene has \"spec\": \"huashu/<scene id>.json\" and you write that clip spec inside topics/{pid}/; numbers are \"fact:<key>\". No scene of this type may run over 8 s.",
 }
 
@@ -440,7 +485,10 @@ def visual_task(pid, pilot):
     return (f"TASK: follow skill shorts-visual-select. Read topics/{pid}/script.json. Every beat needs a visual_need from {list(brief_mod.VISUAL_NEEDS)}; add any that are missing (change nothing else in the script). "
             f"Then write topics/{pid}/visual_choice.json: {{hook_type, visual_type, accent_type (or null), look, rationale, runner_up, chosen_by:'claude'}}. Do NOT write brief.json: code writes it and refuses a bad choice.\n"
             f"From `python -m pipeline.state allowed-types`, the ONLY types you may use for visual_type and accent_type: {ok}. Blocked by rotation: {blocked or '-'}. Looks not to reuse: {looks or '-'}. "
-            f"hook_type: {hook}. rationale: 8 words or more, citing the beats' visual_need. runner_up: a different visual type.")
+            f"hook_type: {hook}. rationale: 8 words or more, citing the beats' visual_need. runner_up: a different visual type.\n"
+            + ("DEFAULT: choose 'three-scene' (cinematic 3D in a real setting: sky, ground, weather, lit objects, a moving camera) whenever the beats can be shown that way. "
+               "Choose another type only when the beats are mainly characters acting, a list or ranking of text, or a plain data chart; say which beats force it. "
+               "For three-scene the look is the setting's sky (day, overcast, dusk, night, space) chosen from the content." if "three-scene" in ok else ""))
 
 
 def prompts(pid, idea, done, pilot=None):
@@ -467,6 +515,7 @@ def prompts(pid, idea, done, pilot=None):
                       "Recently used styles to avoid: %s." % (pid, pid, ", ".join(voice.KOKORO_VOICES), ", ".join(voice.EMOTIONS), styles, recent) + "\nEvery beat also has visual_need (what it must show), one of " + ", ".join(brief_mod.VISUAL_NEEDS) + ".",
         "visual_select": c + visual_task(pid, pilot),
         "scenes": c + scenes_task(pid, pilot),
+        "stills": c + stills_prompt(pid, pilot),
         "sound": c + "TASK: follow skill shorts-sound-design (default path: the approved earshot-bank effects, 'sound' ids as in topics/paper42/sfx_cues.json; reuse sound ids that appear there). Write topics/%s/sfx_cues.json: "
                      "like topics/paper42/sfx_cues.json, each 'at' = '<scene id>.<mark name>' or '<scene id>.start' using marks that exist in topics/%s/scenes.json (after pipeline.timing), with role/weight/why. "
                      "MORE EFFECTS (standing user request): about one cue every 2-3 s of video - one at EVERY scene change, one on every label or number that appears, a build-up riser and a hit on the payoff, soft ticks on reveals. "
@@ -514,6 +563,32 @@ def render_stage(pilot, pid, idea, done, fps, cost, ask=claude_cli.ask, mode="cl
         if "step failed: pipeline.qa" in tail and final.exists():   # only the QA check failed: the video is rendered, so re-check it instead of rendering everything again (about 30 min)
             rc2, _ = run_cmd(py("pipeline.qa", "check", str(final), str(pilot / "script.json")), "qa re-check")
             if rc2 == 0: return final
+
+
+def check_stills(pilot, pid):
+    r = run_cmd(py("pipeline.stills3d", str(pilot)), "3D stills and gates")
+    rep = read_json(pilot / "video_out" / "stills3d" / "report.json", "stills3d report")
+    if rep["problems"]: raise StageError("3D stills check: " + "; ".join(rep["problems"]))
+
+
+def stills_stage(pilot, pid, idea, done, cost, ask=claude_cli.ask, mode="cli"):
+    """Minutes, not hours: render one still per key word, run the gates, let Claude LOOK and fix the scene data once, then check again."""
+    from pipeline import stills3d
+    if not stills3d.three_scenes(pilot): say("  SKIPPED: no three-scene scenes"); return
+    run_cmd(py("pipeline.stills3d", str(pilot)), "3D stills and gates")          # so the sheets exist when Claude looks
+    claude_stage("stills", pilot, pid, idea, done, check_stills, cost, ask, mode)
+
+
+def stills_prompt(pid, pilot):
+    rep = pilot / "video_out" / "stills3d" / "report.json"
+    probs = (json.loads(rep.read_text(encoding="utf-8")).get("problems") if rep.exists() else None) or []
+    return (f"TASK: look before the long render. Read docs/style-rulebook.md. The pipeline rendered stills of every 3D scene: topics/{pid}/video_out/stills3d/sheet_*.png "
+            "(one row per scene, scene id in green; each cell is the frame just after a key word, the last cell is the end of the scene). "
+            f"Automatic gates found: {probs or 'nothing'}. Open EVERY sheet with Read. The reference sheets docs/references/cinematic/*.jpg show the approved CRAFT (lit solid objects, framing), not a setting to copy. "
+            "MEANING CHECK, cell by cell: write down the spoken words for that key word, then say whether the frame SHOWS it (the named thing is visible, recognisable and large enough). "
+            "A frame that only works because of its text label FAILS. A black or empty frame FAILS. A sun, star, glass ball, heat field or wave standing in for something else FAILS. "
+            f"Fix every failing cell and what else is weak in topics/{pid}/scenes.json (and topics/{pid}/props3d.js, derived numbers in facts.py): a subject too small, hidden or overlapping, text on top of text, a word that changes nothing. "
+            "Edit only files in the topic folder, never renderers/ or pipeline/. One round: leave what works alone. The code re-renders the sheets and re-checks the gates after you finish.")
 
 
 def judge_prompt(pid, pilot, n):
@@ -589,7 +664,7 @@ def generate(pid, idea, iterations, fps=60, ask=claude_cli.ask, mode="cli", jobs
     st = load_state(pilot); cost = [st.get("cost", 0.0)]
     done = [v for v in catalog.done_videos() if v["id"] != pid]
     (pilot / "idea.json").write_text(json.dumps(idea, indent=1, ensure_ascii=False), encoding="utf-8")
-    say(f"=== STUDIO ({mode} mode): making '{idea['title']}' in topics/{pid}  ({iterations} improvement pass(es) at most, {fps} fps) ===")
+    say(f"=== STUDIO ({mode} mode): making '{idea['title']}' in topics/{pid}  ({iterations} improvement pass(es) at most, {fps or 'auto'} fps) ===")
     say(f"live log: {pilot / 'video_out' / 'progress.log'}")
 
     def stage(name, fn):
@@ -614,6 +689,9 @@ def generate(pid, idea, iterations, fps=60, ask=claude_cli.ask, mode="cli", jobs
             if not ok: raise StageError(f"no visual type is allowed for this video (blocked by rotation: {blocked}); another type has to be marked ready in docs/visual-types.md")
             claude_stage("visual_select", pilot, pid, idea, done, check_visual_select, cost, ask, mode)
         stage("visual_select", visual_select)
+        if fps is None:
+            fps = 60                                    # 3D too: about 18 min for 100 s with 3 workers (2026-12-22)
+            say(f"  frame rate: {fps} fps (pass --fps to change it)")
 
         def make_voice():
             rc, tail = run_cmd(py("pipeline.voice", str(pilot / "script.json")), "voice + word timestamps (Piper + Whisper)")
@@ -625,6 +703,7 @@ def generate(pid, idea, iterations, fps=60, ask=claude_cli.ask, mode="cli", jobs
         stage("voice", make_voice)
         stage("scenes", lambda: claude_stage("scenes", pilot, pid, idea, done, check_scenes, cost, ask, mode))
         run_cmd(py("pipeline.timing", str(pilot)), "scene timings")
+        stage("stills", lambda: stills_stage(pilot, pid, idea, done, cost, ask, mode))
         stage("sound", lambda: claude_stage("sound", pilot, pid, idea, done, check_sound, cost, ask, mode))
         video = stage("render", lambda: render_stage(pilot, pid, idea, done, fps, cost, ask, mode, jobs)) or next((pilot / "video_out" / "final").glob(f"{pid}_v1.mp4"))
         b = brief_mod.load(pilot)
@@ -705,7 +784,7 @@ def start(idea, n, a, done, mode):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--resume"); ap.add_argument("--category"); ap.add_argument("--idea", type=int); ap.add_argument("--pick", type=int)
-    ap.add_argument("--iterations", type=int, choices=ITERATIONS); ap.add_argument("--fps", type=int, default=60)
+    ap.add_argument("--iterations", type=int, choices=ITERATIONS); ap.add_argument("--fps", type=int, default=None, help="default: 30 for 3D videos (about 1 s per frame), 60 for the others")
     ap.add_argument("--plan-only", action="store_true"); ap.add_argument("--mode", choices=["cli", "claude-code"])
     ap.add_argument("--jobs", type=int, default=None, help="scenes rendered at the same time (default: CPU cores minus 2, at most 6)")
     ap.add_argument("--brief", action="store_true", help="print the instructions for the 10 ideas (trending + unknown gems) and stop"); ap.add_argument("--history", action="store_true"); ap.add_argument("--save-ideas"); ap.add_argument("--save-categories")

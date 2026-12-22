@@ -84,12 +84,71 @@ function sphere(ctx, { kind = "glass", radius = 1, color = "#cfe6ff" }) {
 }
 
 // floating specks that give the camera something to move past
-function dust(ctx, { count = 500, spread = [14, 10, 14], color = "#9fb4d8", size = 0.025 }) {
+// `fall` > 0 makes them drift down (snow, ash); `fall` < 0 makes them rise (embers). They wrap round, so it never runs out.
+function dust(ctx, { count = 500, spread = [14, 10, 14], color = "#9fb4d8", size = 0.025, fall = 0 }) {
   const R = ctx.rng(9), pos = [];
   for (let i = 0; i < count; i++) pos.push((R() - 0.5) * spread[0], (R() - 0.5) * spread[1], (R() - 0.5) * spread[2]);
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  const group = new THREE.Points(g, new THREE.PointsMaterial({ color: col(color), size, transparent: true, opacity: 0.55, depthWrite: false }));
-  return { group, backdrop: true, update: (get, time) => { group.position.y = Math.sin(time * 0.2) * 0.15; group.rotation.y = time * 0.01; } };
+  // round soft sprite: a bare PointsMaterial draws hard SQUARES when a speck passes near the camera (review round 3)
+  const cv = document.createElement("canvas"); cv.width = cv.height = 64;
+  const cx = cv.getContext("2d"), gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.45, "rgba(255,255,255,0.6)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
+  const group = new THREE.Points(g, new THREE.PointsMaterial({ color: col(color), size, map: new THREE.CanvasTexture(cv), alphaTest: 0.02, transparent: true, opacity: 0.55, depthWrite: false }));
+  const base = Float32Array.from(pos), arr = g.attributes.position.array, H = spread[1];
+  return { group, backdrop: true, update: (get, time) => {
+    group.position.y = fall ? 0 : Math.sin(time * 0.2) * 0.15; group.rotation.y = time * 0.01;
+    if (fall) { for (let i = 0; i < count; i++) { const y = base[i * 3 + 1] - fall * time + H / 2; arr[i * 3 + 1] = y - Math.floor(y / H) * H - H / 2; arr[i * 3] = base[i * 3] + Math.sin(time * 0.7 + i) * 0.06; } g.attributes.position.needsUpdate = true; }
+  } };
 }
 
-export const BLOCKS = { room, disc, field, wave, sphere, dust };
+// an eruption column: a hot core that cools into grey ash, rising and then spreading into a cap, with a shockwave ring at the base.
+// props: rise 0..1 (column height), spread 0..1 (cap), cool 0..1 (orange to ash), shock 0..1 (ring), on (opacity)
+function plume(ctx, { height = 2, radius = 0.3, count = 420, hot = "#ff7a1a", ash = "#8c8279", size = 0.55 }) {
+  const R = ctx.rng(21), pos = [], seed = [], hh = [];
+  for (let i = 0; i < count; i++) {
+    const h = Math.pow(R(), 0.85), a = R() * Math.PI * 2, cap = Math.max(0, (h - 0.72) / 0.28);
+    const r = radius * (0.3 + 0.75 * h) * Math.sqrt(R()) + radius * 2.4 * cap * cap * Math.sqrt(R());
+    pos.push(Math.cos(a) * r, h * height, Math.sin(a) * r); seed.push(R()); hh.push(h);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("aSeed", new THREE.Float32BufferAttribute(seed, 1)); g.setAttribute("aH", new THREE.Float32BufferAttribute(hh, 1));
+  const U = { t: { value: 0 }, rise: { value: 0 }, spread: { value: 0 }, cool: { value: 0 }, on: { value: 1 }, px: { value: 1 }, size: { value: size }, hot: { value: col(hot) }, ash: { value: col(ash) } };
+  const pts = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false,
+    vertexShader: `uniform float t,rise,spread,px,size;attribute float aSeed;attribute float aH;varying float vH;varying float vS;varying float vOn;
+      void main(){vec3 p=position;float k=smoothstep(aH-.05,aH+.02,rise);vH=aH;vS=aSeed;vOn=k;
+        float cap=max(0.,(aH-.72)/.28);p.xz*=1.+spread*cap*1.5;p.y+=spread*cap*.18;
+        p.x+=sin(t*1.7+aSeed*40.)*.05*(.4+aH);p.z+=cos(t*1.3+aSeed*31.)*.05*(.4+aH);p.y+=sin(t*1.1+aSeed*25.)*.03;
+        vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+        gl_PointSize=min(260.,size*(.65+aSeed*.8)*(.55+.9*aH)*(.4+.6*k)*projectionMatrix[1][1]*px*.5/max(.1,-mv.z));}`,
+    fragmentShader: `uniform float cool,on;uniform vec3 hot,ash;varying float vH;varying float vS;varying float vOn;
+      void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float a=smoothstep(1.,.15,d);
+        float heat=clamp(1.-vH*1.15-cool*.9+(vS-.5)*.25,0.,1.);
+        vec3 c=mix(ash*(.55+.45*vS),hot*1.5,heat);c+=vec3(1.,.75,.35)*pow(heat,3.)*.6;
+        gl_FragColor=vec4(c,a*.62*on*vOn);}` }));
+  pts.frustumCulled = false;
+  const ringM = new THREE.MeshBasicMaterial({ color: col("#ffd9a8"), transparent: true, opacity: 0, depthWrite: false });
+  const shock = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.6, 0.03, 8, 96), ringM); shock.rotation.x = Math.PI / 2;
+  const group = new THREE.Group(); group.add(pts, shock); U.px.value = 1920 * (ctx.k || 1);
+  return { group, outline: [[0, 0, 0]], update: (get, time) => {
+    U.t.value = time; U.rise.value = get("rise", 0); U.spread.value = get("spread", 0); U.cool.value = get("cool", 0); U.on.value = get("on", 1);
+    const s = get("shock", 0); shock.scale.setScalar(1 + s * 5); ringM.opacity = s > 0 && s < 1 ? (1 - s) * 0.8 : 0;
+    group.visible = U.on.value > 0.001 && (U.rise.value > 0.001 || s > 0);
+  } };
+}
+
+// a segmented gauge: `segments` cells in a row, the first `value` of them lit (a fraction lights the last one partly)
+function meter(ctx, { length = 4, segments = 8, thick = 0.3, color = "#ff8a3a", track = "#222c44" }) {
+  const group = new THREE.Group(), cells = [], gap = 0.08, w = (length - gap * (segments - 1)) / segments;
+  for (let i = 0; i < segments; i++) {
+    const m = new THREE.MeshStandardMaterial({ color: col(track), roughness: 0.35, metalness: 0.3, emissive: col(color), emissiveIntensity: 0 });
+    const c = new THREE.Mesh(new THREE.BoxGeometry(w, thick, thick * 0.8), m); c.position.x = -length / 2 + w / 2 + i * (w + gap); group.add(c); cells.push(m);
+  }
+  return { group, update: (get) => {
+    const on = get("on", 1), v = get("value", 0);
+    cells.forEach((m, i) => { const f = Math.max(0, Math.min(1, v - i)); m.emissiveIntensity = f * 1.9; m.color.set(track).lerp(col(color), f * 0.55); });
+    group.scale.setScalar(Math.max(1e-6, on)); group.visible = on > 0.001;
+  } };
+}
+
+export const BLOCKS = { room, disc, field, wave, sphere, dust, plume, meter };

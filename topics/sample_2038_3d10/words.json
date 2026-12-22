@@ -1,0 +1,205 @@
+{
+ "voice": "kokoro-82m-int8",
+ "engine": "kokoro",
+ "speaker": "af_bella",
+ "tone": "curious",
+ "length_scale": null,
+ "fitted_to_wpm": 155,
+ "pace_wpm": 143,
+ "sample_rate": 24000,
+ "speech_end": 9.81,
+ "tail": 1.6,
+ "duration": 10.5,
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0.0,
+   "end": 9.81,
+   "emotion": "hook"
+  }
+ ],
+ "words": [
+  {
+   "beat": "b1",
+   "word": "One",
+   "start": 0.0,
+   "end": 0.22,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "tick",
+   "start": 0.22,
+   "end": 0.54,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "after",
+   "start": 0.54,
+   "end": 0.78,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "three",
+   "start": 0.78,
+   "end": 1.16,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "fourteen",
+   "start": 1.16,
+   "end": 1.6,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "and",
+   "start": 1.6,
+   "end": 1.98,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "seven",
+   "start": 1.98,
+   "end": 2.24,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "seconds",
+   "start": 2.24,
+   "end": 2.8,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "UTC,",
+   "start": 2.8,
+   "end": 3.0,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "on",
+   "start": 3.9,
+   "end": 4.08,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "the",
+   "start": 4.08,
+   "end": 4.16,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "nineteenth",
+   "start": 4.16,
+   "end": 4.4,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "of",
+   "start": 4.4,
+   "end": 4.74,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "January,",
+   "start": 4.74,
+   "end": 4.96,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "twenty",
+   "start": 5.8,
+   "end": 5.92,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "thirty",
+   "start": 5.92,
+   "end": 6.22,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "eight,",
+   "start": 6.22,
+   "end": 6.6,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "many",
+   "start": 6.92,
+   "end": 7.26,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "computers",
+   "start": 7.26,
+   "end": 7.78,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "will",
+   "start": 7.78,
+   "end": 8.18,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "think",
+   "start": 8.18,
+   "end": 8.46,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "it",
+   "start": 8.46,
+   "end": 8.6,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "is",
+   "start": 8.6,
+   "end": 8.72,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "nineteen",
+   "start": 8.72,
+   "end": 9.0,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "oh",
+   "start": 9.0,
+   "end": 9.44,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "one.",
+   "start": 9.44,
+   "end": 9.7,
+   "matched": true
+  }
+ ]
+}

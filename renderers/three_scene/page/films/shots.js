@@ -3,18 +3,24 @@
 //   params.cam    [[at, [eye], [target], fov], ...]                                      camera keys tied to spoken words
 //   params.anim   {"<id>.<prop>": [[at, value], ...]}
 //   params.measures [{at, out?, a: [x,y,z], b: [x,y,z], label}]                          a dimension drawn between two points in the world
-//   params.text   see kit.js      params.mood "ember" | "deep" | "clean"
+//   params.text   see kit.js
+//   params.setting {sky, ground, weather, ...}   WHERE it happens (page/sets.js): lit sky, ground and weather. Old scenes without it use params.mood (dark space).
+//   params.props   true -> also load the topic's own objects from topics/<id>/props3d.js (export const PROPS = {name: (ctx, params) => ({group, update})})
 import * as THREE from "three";
-import { createKit } from "/kit.js";
+import { createKit, NOISE } from "/kit.js";
 import { BLOCKS } from "/blocks/basic.js";
+import { buildSetting, roundSprite, fbm2 } from "/sets.js";
 
 const MOODS = { ember: ["#06040a", "#ffd2a0", "#6f8dff"], deep: ["#02040c", "#cfe0ff", "#3fd0c0"], clean: ["#0a0f1c", "#ffffff", "#ffb060"] };
 
-export function build(stage, scene) {
-  const camera = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.05, 200);
+export async function build(stage, scene) {
+  const P0 = scene.params, camera = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.05, P0.setting ? 2000 : 200);
   camera.setViewOffset(1080, 1920, 0, 230, 1080, 1920);                 // the picture's centre sits at y=730, clear of the captions
-  const kit = createKit(stage, scene, { camera }), P = kit.params, { world, renderer, lerp, smooth, at } = kit;
-  const [bg, key, rim] = MOODS[P.mood || "deep"];
+  const kit = createKit(stage, scene, { camera, shade: P0.setting ? 0.42 : 0 }), P = kit.params, { world, renderer, lerp, smooth, at } = kit;
+  const set = P.setting ? buildSetting(world, renderer, P.setting, kit.rng) : null;
+  const ctx = { THREE, NOISE, rng: (s) => kit.rng(s), k: scene.width / 1080, groundY: set ? set.groundY : () => 0, sprite: roundSprite, fbm2 };
+  const LIB = { ...BLOCKS, ...(P.props ? (await import("/props.js")).PROPS : {}) };
+  if (!set) { const [bg, key, rim] = MOODS[P.mood || "deep"];
   world.background = new THREE.Color(bg); world.fog = new THREE.FogExp2(new THREE.Color(bg), 0.028);
 
   // an environment made in code, so metal and glass have something to reflect
@@ -23,12 +29,14 @@ export function build(stage, scene) {
   card(key, 6, [-6, 5, 5], 6, 4); card(rim, 5, [7, 2, -4], 3, 7); card("#ffffff", 1.2, [0, 8, 0], 9, 9); card(rim, 1.6, [-7, 0, -5], 2, 8); card("#8a93a8", 0.5, [0, 0, 10], 12, 6);
   const pm = new THREE.PMREMGenerator(renderer); world.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
   const sun = new THREE.DirectionalLight(new THREE.Color(key), 1.7); sun.position.set(-4, 6, 5); world.add(sun);
-  const back = new THREE.DirectionalLight(new THREE.Color(rim), 1.4); back.position.set(5, 3, -5); world.add(back);
+  const back = new THREE.DirectionalLight(new THREE.Color(rim), 1.4); back.position.set(5, 3, -5); world.add(back); }
 
-  const ctx = { rng: (s) => kit.rng(s) };
   const objects = (P.world || []).map((o) => {
-    if (!BLOCKS[o.block]) throw new Error("unknown block " + o.block);
-    const b = BLOCKS[o.block](ctx, o); b.group.position.set(...(o.at || [0, 0, 0])); if (o.rot) b.group.rotation.set(...o.rot); world.add(b.group); return { o, b };
+    if (!LIB[o.block]) throw new Error("unknown block " + o.block);
+    const b = LIB[o.block](ctx, o), at0 = o.at || [0, 0, 0];
+    b.group.position.set(at0[0], o.onGround && set ? set.groundY(at0[0], at0[2]) + at0[1] : at0[1], at0[2]); if (o.rot) b.group.rotation.set(...o.rot); if (o.scale) b.group.scale.setScalar(o.scale);
+    if (set) b.group.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    world.add(b.group); return { o, b };
   });
 
   const measures = (P.measures || []).map((m) => {
@@ -65,13 +73,14 @@ export function build(stage, scene) {
     pose(key.t, key.t + (P.t0 || 0));
     const low = () => { aim(key.v); return Math.max(0, ...objects.filter(({ b }) => !b.backdrop && b.group.visible).map(({ o, b }) => lowest(o, b))); };
     key.v[7] = Math.max(0, Math.min(150, low() - 1235));
-    for (let i = 0; i < 60 && low() > 1235; i++) for (const k of [0, 1, 2]) key.v[k] = key.v[k + 3] + (key.v[k] - key.v[k + 3]) * 1.03;
+    for (let i = 0; i < 16 && low() > 1235; i++) for (const k of [0, 1, 2]) key.v[k] = key.v[k + 3] + (key.v[k] - key.v[k + 3]) * 1.03;
   } };
 
   function update(t, global) {
     const c = camAt(t), sway = Math.sin(global * 0.55) * 0.05;          // the frame is never completely still
     aim(c, sway, Math.sin(global * 0.4) * 0.03);
     boxes.length = 0; pose(t, global);
+    if (set) set.update((prop, fallback) => kit.track(`set.${prop}`, t, fallback), global, camera);
     for (const { o, b } of objects) {
       if (!b.backdrop && b.group.visible) boxes.push({ what: o.id, bottom: lowest(o, b) });
     }

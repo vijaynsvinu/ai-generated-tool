@@ -4,6 +4,7 @@ import hashlib, re, sqlite3, sys, pathlib
 DB = pathlib.Path("state.sqlite")
 VISUAL_DOC = pathlib.Path(__file__).resolve().parent.parent / "docs" / "visual-types.md"
 BRIEF_FIELDS = ("category", "hook_type", "visual_type", "accent_type", "look")   # written by shorts-brief / shorts-visual-select
+NO_ROTATION = ("three-scene",)                                                 # the default type: the rotation rule does not block it (videos differ by look and setting instead)
 LAST_TYPES, LAST_LOOKS = 3, 2                                                     # rotation rule: no type in the last 3 videos, no look in the last 2
 
 def conn():
@@ -69,7 +70,7 @@ def allowed_types(doc=None, exclude=None, as_of=None):
     rows = [r for r in every if r["visual_type"] and r["topic_id"] != exclude]   # exclude = the topic being (re)selected
     blocked = []
     for r in rows[:LAST_TYPES]:
-        if r["visual_type"] not in blocked: blocked.append(r["visual_type"])
+        if r["visual_type"] not in blocked and r["visual_type"] not in NO_ROTATION: blocked.append(r["visual_type"])
     looks = []
     for r in [r for r in rows if r["look"]][:LAST_LOOKS]:
         if r["look"] not in looks: looks.append(r["look"])

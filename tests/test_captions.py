@@ -19,3 +19,11 @@ def test_spoken_decimals_become_one_number():
     assert [x["word"] for x in digits(W("are twelve point two centimetres"))][1:3] == ["12.2", "centimetres"]
     assert [x["word"] for x in digits(W("about six point one centimetres."))][1] == "6.1"
     assert [x["word"] for x in digits(W("one point three million"))] == ["1.3 million"]
+
+
+def test_spoken_years_are_written_as_years():
+    from pipeline.captions import digits
+    def t(s): return [w["word"] for w in digits([{"word": x, "start": i, "end": i + .5} for i, x in enumerate(s.split())])]
+    assert t("in eighteen sixteen it") == ["in", "1816", "it"]
+    assert t("nineteen eighty four") == ["1984"]
+    assert t("twenty five degrees") == ["25", "degrees"]

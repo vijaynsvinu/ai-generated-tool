@@ -1,0 +1,192 @@
+{
+ "voice": "kokoro-82m-int8",
+ "engine": "kokoro",
+ "speaker": "bm_george",
+ "tone": "serious",
+ "length_scale": null,
+ "fitted_to_wpm": 140,
+ "pace_wpm": 131,
+ "kokoro_speed": 0.854,
+ "sample_rate": 24000,
+ "speech_end": 8.99,
+ "tail": 1.8,
+ "duration": 9.79,
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0.0,
+   "end": 8.99,
+   "emotion": "hook"
+  }
+ ],
+ "words": [
+  {
+   "beat": "b1",
+   "word": "In",
+   "start": 0.0,
+   "end": 0.14,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "June",
+   "start": 0.14,
+   "end": 0.34,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "of",
+   "start": 0.34,
+   "end": 0.64,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "eighteen",
+   "start": 0.64,
+   "end": 0.88,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "sixteen,",
+   "start": 0.88,
+   "end": 1.62,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "it",
+   "start": 2.14,
+   "end": 2.4,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "snowed",
+   "start": 2.4,
+   "end": 3.04,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "in",
+   "start": 3.04,
+   "end": 3.2,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "New",
+   "start": 3.2,
+   "end": 3.44,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "York",
+   "start": 3.44,
+   "end": 3.86,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "and",
+   "start": 3.86,
+   "end": 4.32,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "Maine.",
+   "start": 4.32,
+   "end": 4.58,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "The",
+   "start": 5.5,
+   "end": 5.54,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "cause",
+   "start": 5.54,
+   "end": 5.78,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "was",
+   "start": 5.78,
+   "end": 6.2,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "a",
+   "start": 6.2,
+   "end": 6.32,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "volcano",
+   "start": 6.32,
+   "end": 6.74,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "on",
+   "start": 6.74,
+   "end": 7.4,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "the",
+   "start": 7.4,
+   "end": 7.5,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "other",
+   "start": 7.5,
+   "end": 7.72,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "side",
+   "start": 7.72,
+   "end": 8.12,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "of",
+   "start": 8.12,
+   "end": 8.26,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "the",
+   "start": 8.26,
+   "end": 8.38,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "world.",
+   "start": 8.38,
+   "end": 8.7,
+   "matched": true
+  }
+ ]
+}

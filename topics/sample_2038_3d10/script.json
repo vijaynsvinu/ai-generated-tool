@@ -1,0 +1,31 @@
+{
+ "topic_id": "the_date_computers_break_19",
+ "title": "The Date Computers Break: 19 January 2038",
+ "runtime": {
+  "seconds": 10.5,
+  "why": "10 second look test of the rebuilt 3D, second topic"
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "af_bella",
+  "tone": "curious",
+  "why": "A smooth, clear female voice suits a how-it-works technology explainer with counting visuals, and differs from the earlier male-led number videos."
+ },
+ "music": {
+  "style": "pulse",
+  "why": "A steady ticking pulse mirrors the counter adding one every second, builds toward the rollover, and stays light enough for a clear, curious narrator."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "One tick after three fourteen and seven seconds UTC, on the nineteenth of January, twenty thirty-eight, many computers will think it is nineteen oh one.",
+   "claims": [
+    "last_second_utc",
+    "max_year",
+    "wrap_year"
+   ],
+   "visual_hint": "calendar showing 19 Jan 2038 flips to 1901 with glitch; clock 03:14:07",
+   "emotion": "hook"
+  }
+ ]
+}
