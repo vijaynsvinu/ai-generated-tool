@@ -1,0 +1,4785 @@
+[
+ {
+  "id": "s1",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b1",
+   "b2"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     -40,
+     42
+    ]
+   },
+   "sync": [
+    {
+     "name": "tiny",
+     "beat": "b1",
+     "phrase": "tiny",
+     "edge": "start"
+    },
+    {
+     "name": "inside",
+     "beat": "b1",
+     "phrase": "inside",
+     "edge": "start"
+    },
+    {
+     "name": "eight",
+     "beat": "b1",
+     "phrase": "eight",
+     "edge": "start"
+    },
+    {
+     "name": "battery",
+     "beat": "b1",
+     "phrase": "battery",
+     "edge": "start"
+    },
+    {
+     "name": "moving",
+     "beat": "b2",
+     "phrase": "moving",
+     "edge": "start"
+    },
+    {
+     "name": "time",
+     "beat": "b2",
+     "phrase": "time",
+     "edge": "start"
+    },
+    {
+     "name": "follow",
+     "beat": "b2",
+     "phrase": "Follow",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#8a5a34",
+     "tool": true
+    },
+    {
+     "id": "watch",
+     "block": "watch",
+     "ghost": true,
+     "rate": 8,
+     "amp": 110,
+     "step": "fact:seconds_hand_step_deg",
+     "focus": [
+      0.773,
+      -1.171,
+      0.8
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      4.5,
+      -6.5,
+      15
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "inside",
+     [
+      2.5,
+      -5,
+      14.8
+     ],
+     [
+      0,
+      -0.1,
+      0
+     ],
+     42
+    ],
+    [
+     "eight",
+     [
+      1.4,
+      -2.9,
+      6.3
+     ],
+     [
+      0.77,
+      -1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "battery",
+     [
+      0.2,
+      -2.8,
+      6.1
+     ],
+     [
+      0.77,
+      -1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "moving",
+     [
+      -0.6,
+      -3.0,
+      6.3
+     ],
+     [
+      0.77,
+      -1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "time",
+     [
+      -7.5,
+      -7,
+      14
+     ],
+     [
+      0,
+      0,
+      0.9
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -9,
+      -5.5,
+      13.8
+     ],
+     [
+      0,
+      0,
+      0.9
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "watch.ghost": [
+     [
+      "start",
+      0
+     ],
+     [
+      "tiny",
+      0
+     ],
+     [
+      "tiny+0.9",
+      1
+     ]
+    ],
+    "watch.zoom": [
+     [
+      "inside",
+      0
+     ],
+     [
+      "eight",
+      1
+     ],
+     [
+      "moving",
+      1
+     ],
+     [
+      "time",
+      0
+     ]
+    ],
+    "watch.glow_balance": [
+     [
+      "tiny",
+      0
+     ],
+     [
+      "tiny+0.5",
+      0.8
+     ],
+     [
+      "eight",
+      0.7
+     ],
+     [
+      "battery",
+      0.7
+     ],
+     [
+      "battery+0.9",
+      0
+     ]
+    ],
+    "watch.spread": [
+     [
+      "moving",
+      0
+     ],
+     [
+      "time",
+      0.55
+     ]
+    ],
+    "watch.glow_barrel": [
+     [
+      "follow",
+      0
+     ],
+     [
+      "follow+0.7",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "eight",
+     "out": "moving",
+     "text": "{n}",
+     "n": "fact:beats_per_second",
+     "py": 180,
+     "size": 170
+    },
+    {
+     "at": "eight+0.4",
+     "out": "moving",
+     "text": "swings every second",
+     "py": 365,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "tiny": 1.5,
+    "inside": 2.22,
+    "eight": 3.98,
+    "battery": 6.0,
+    "moving": 8.63,
+    "time": 10.29,
+    "follow": 11.63
+   },
+   "run_time": 13.2,
+   "hold": 0.0
+  },
+  "start": 0.0,
+  "end": 13.2,
+  "duration": 13.2,
+  "overlay": false
+ },
+ {
+  "id": "s2",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b3",
+   "b4"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "overcast",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     30,
+     45
+    ]
+   },
+   "sync": [
+    {
+     "name": "starts",
+     "beat": "b3",
+     "phrase": "starts",
+     "edge": "start"
+    },
+    {
+     "name": "mainspring",
+     "beat": "b3",
+     "phrase": "mainspring",
+     "edge": "start"
+    },
+    {
+     "name": "long",
+     "beat": "b3",
+     "phrase": "long",
+     "edge": "start"
+    },
+    {
+     "name": "coiled",
+     "beat": "b3",
+     "phrase": "coiled",
+     "edge": "start"
+    },
+    {
+     "name": "drum",
+     "beat": "b3",
+     "phrase": "drum",
+     "edge": "start"
+    },
+    {
+     "name": "barrel",
+     "beat": "b3",
+     "phrase": "barrel",
+     "edge": "start"
+    },
+    {
+     "name": "winding",
+     "beat": "b4",
+     "phrase": "Winding",
+     "edge": "start"
+    },
+    {
+     "name": "storing",
+     "beat": "b4",
+     "phrase": "storing",
+     "edge": "start"
+    },
+    {
+     "name": "unwinds",
+     "beat": "b4",
+     "phrase": "unwinds",
+     "edge": "start"
+    },
+    {
+     "name": "turns",
+     "beat": "b4",
+     "phrase": "turns",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#2f4a63",
+     "wood": false
+    },
+    {
+     "id": "drum",
+     "block": "barrel",
+     "peak": 0.95,
+     "cut": {
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "cap": "#f08a3c"
+     }
+    },
+    {
+     "id": "ribbon",
+     "block": "strip",
+     "at": [
+      0,
+      3.05,
+      0.4
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      4.5,
+      -7,
+      9.8
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "mainspring",
+     [
+      2.8,
+      -5,
+      11
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "long",
+     [
+      1.5,
+      -4,
+      11.6
+     ],
+     [
+      0,
+      0.1,
+      0
+     ],
+     42
+    ],
+    [
+     "long+0.8",
+     [
+      0,
+      -3,
+      13
+     ],
+     [
+      0,
+      0.8,
+      0
+     ],
+     42
+    ],
+    [
+     "coiled",
+     [
+      -1.5,
+      -3.5,
+      13
+     ],
+     [
+      0,
+      0.8,
+      0
+     ],
+     42
+    ],
+    [
+     "drum",
+     [
+      -4.5,
+      -6.5,
+      9.4
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "winding",
+     [
+      -2.5,
+      -4,
+      11
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "storing",
+     [
+      0,
+      -1.2,
+      12
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "turns",
+     [
+      1.5,
+      -2.5,
+      11.6
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      3,
+      -4,
+      11
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "drum.cut": [
+     [
+      "starts",
+      0
+     ],
+     [
+      "mainspring+0.5",
+      1
+     ]
+    ],
+    "ribbon.on": [
+     [
+      "long-0.1",
+      0
+     ],
+     [
+      "long+0.6",
+      1
+     ],
+     [
+      "coiled",
+      1
+     ],
+     [
+      "coiled+0.7",
+      0
+     ]
+    ],
+    "drum.wind": [
+     [
+      "start",
+      0.35
+     ],
+     [
+      "winding",
+      0.35
+     ],
+     [
+      "storing+0.7",
+      0.95
+     ],
+     [
+      "unwinds",
+      0.95
+     ],
+     [
+      "end",
+      0.35
+     ]
+    ],
+    "drum.free": [
+     [
+      "unwinds-0.4",
+      0
+     ],
+     [
+      "unwinds",
+      1
+     ]
+    ],
+    "drum.glow": [
+     [
+      "coiled",
+      0
+     ],
+     [
+      "coiled+0.6",
+      0.6
+     ],
+     [
+      "drum+0.4",
+      0
+     ],
+     [
+      "storing",
+      0
+     ],
+     [
+      "storing+0.8",
+      1
+     ],
+     [
+      "unwinds",
+      1
+     ],
+     [
+      "end",
+      0.15
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "at": "mainspring",
+     "out": "winding",
+     "id": "drum",
+     "part": "coil",
+     "text": "MAINSPRING",
+     "side": "left",
+     "py": 1130
+    },
+    {
+     "at": "barrel",
+     "out": "winding",
+     "id": "drum",
+     "part": "rim",
+     "text": "BARREL",
+     "side": "right",
+     "py": 1130
+    }
+   ],
+   "text": [
+    {
+     "at": "storing",
+     "out": "unwinds",
+     "text": "ENERGY STORED",
+     "py": 130,
+     "size": 64,
+     "spacing": 2
+    },
+    {
+     "at": "turns",
+     "text": "BARREL TURNS",
+     "py": 130,
+     "size": 64,
+     "spacing": 2
+    }
+   ],
+   "marks": {
+    "starts": 0.18,
+    "mainspring": 0.96,
+    "long": 2.36,
+    "coiled": 3.9,
+    "drum": 5.38,
+    "barrel": 6.16,
+    "winding": 7.37,
+    "storing": 9.43,
+    "unwinds": 11.31,
+    "turns": 12.25
+   },
+   "run_time": 13.95,
+   "hold": 0.0
+  },
+  "start": 13.2,
+  "end": 27.15,
+  "duration": 13.95,
+  "overlay": false
+ },
+ {
+  "id": "s3",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b5"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     60,
+     35
+    ]
+   },
+   "sync": [
+    {
+     "name": "pushes",
+     "beat": "b5",
+     "phrase": "pushes",
+     "edge": "start"
+    },
+    {
+     "name": "gear",
+     "beat": "b5",
+     "phrase": "gear",
+     "edge": "start"
+    },
+    {
+     "name": "chain",
+     "beat": "b5",
+     "phrase": "chain",
+     "edge": "start"
+    },
+    {
+     "name": "toothed",
+     "beat": "b5",
+     "phrase": "toothed",
+     "edge": "start"
+    },
+    {
+     "name": "each",
+     "beat": "b5",
+     "phrase": "each",
+     "edge": "start"
+    },
+    {
+     "name": "faster",
+     "beat": "b5",
+     "phrase": "faster",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#5a3a26",
+     "soft": true,
+     "z": -1.6
+    },
+    {
+     "id": "train",
+     "block": "movement",
+     "size": 2.2,
+     "parts": [
+      "barrel",
+      "w2",
+      "w3",
+      "w4"
+     ],
+     "bridge": "train",
+     "ghost": true,
+     "bounds": [
+      -0.83,
+      0.05,
+      1.3
+     ],
+     "focus": [
+      -1.35,
+      -0.3,
+      0.87
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -5,
+      -6,
+      9
+     ],
+     [
+      -2.95,
+      -0.5,
+      0
+     ],
+     42
+    ],
+    [
+     "pushes",
+     [
+      -4.6,
+      -6,
+      9.7
+     ],
+     [
+      -2.85,
+      -0.4,
+      0
+     ],
+     42
+    ],
+    [
+     "gear",
+     [
+      -4.2,
+      -6.6,
+      12.8
+     ],
+     [
+      -2.0,
+      0,
+      0.2
+     ],
+     42
+    ],
+    [
+     "toothed",
+     [
+      -5,
+      -8,
+      13
+     ],
+     [
+      -1.8,
+      0.2,
+      0.7
+     ],
+     42
+    ],
+    [
+     "each",
+     [
+      -3,
+      -8,
+      13
+     ],
+     [
+      -1.8,
+      0.2,
+      0.7
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0.4,
+      -7.8,
+      13.6
+     ],
+     [
+      -1.8,
+      0.2,
+      0.7
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "train.show_bridge": [
+     [
+      "chain",
+      1
+     ],
+     [
+      "toothed",
+      0
+     ]
+    ],
+    "train.zoom": [
+     [
+      "start",
+      1
+     ],
+     [
+      "pushes",
+      1
+     ],
+     [
+      "gear",
+      0
+     ]
+    ],
+    "train.ghost": [
+     [
+      "pushes",
+      0
+     ],
+     [
+      "gear+0.3",
+      1
+     ]
+    ],
+    "train.spin": [
+     [
+      "start",
+      0
+     ],
+     [
+      "end",
+      3.5
+     ]
+    ],
+    "train.wind": [
+     [
+      "start",
+      0.8
+     ],
+     [
+      "end",
+      0.7
+     ]
+    ],
+    "train.spread": [
+     [
+      "chain",
+      0
+     ],
+     [
+      "toothed+0.7",
+      0.6
+     ]
+    ],
+    "train.glow_barrel": [
+     [
+      "start",
+      0
+     ],
+     [
+      "pushes",
+      0.8
+     ],
+     [
+      "gear",
+      0.8
+     ],
+     [
+      "chain",
+      0
+     ]
+    ],
+    "train.glow_w2": [
+     [
+      "gear",
+      0
+     ],
+     [
+      "gear+0.5",
+      0.8
+     ],
+     [
+      "toothed",
+      0
+     ],
+     [
+      "each",
+      0
+     ],
+     [
+      "each+0.4",
+      0.7
+     ],
+     [
+      "faster",
+      0
+     ]
+    ],
+    "train.glow_w3": [
+     [
+      "chain",
+      0
+     ],
+     [
+      "chain+0.5",
+      0.8
+     ],
+     [
+      "each",
+      0
+     ],
+     [
+      "each+0.5",
+      0
+     ],
+     [
+      "each+0.9",
+      0.7
+     ],
+     [
+      "faster+0.4",
+      0
+     ]
+    ],
+    "train.glow_w4": [
+     [
+      "toothed",
+      0
+     ],
+     [
+      "toothed+0.5",
+      0.8
+     ],
+     [
+      "each",
+      0
+     ],
+     [
+      "faster",
+      0
+     ],
+     [
+      "faster+0.5",
+      1
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "at": "gear",
+     "out": "each",
+     "id": "train",
+     "part": "w3",
+     "text": "GEAR TRAIN",
+     "side": "right",
+     "py": 330
+    },
+    {
+     "at": "each",
+     "id": "train",
+     "part": "barrel",
+     "text": "SLOW",
+     "side": "left",
+     "py": 1130
+    },
+    {
+     "at": "faster",
+     "id": "train",
+     "part": "w4",
+     "text": "FAST",
+     "side": "right",
+     "py": 1130
+    }
+   ],
+   "marks": {
+    "pushes": 0.5,
+    "gear": 1.32,
+    "chain": 2.68,
+    "toothed": 3.26,
+    "each": 4.72,
+    "faster": 5.76
+   },
+   "run_time": 7.99,
+   "hold": 0.0
+  },
+  "start": 27.15,
+  "end": 35.14,
+  "duration": 7.99,
+  "overlay": false
+ },
+ {
+  "id": "s4",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b6"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     45,
+     35
+    ]
+   },
+   "sync": [
+    {
+     "name": "nothing",
+     "beat": "b6",
+     "phrase": "nothing",
+     "edge": "start"
+    },
+    {
+     "name": "hold",
+     "beat": "b6",
+     "phrase": "hold",
+     "edge": "start"
+    },
+    {
+     "name": "spring",
+     "beat": "b6",
+     "phrase": "spring",
+     "edge": "start"
+    },
+    {
+     "name": "unwind",
+     "beat": "b6",
+     "phrase": "unwind",
+     "edge": "start"
+    },
+    {
+     "name": "wild",
+     "beat": "b6",
+     "phrase": "wild",
+     "edge": "start"
+    },
+    {
+     "name": "rush",
+     "beat": "b6",
+     "phrase": "rush",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#6b2f2a",
+     "wood": false
+    },
+    {
+     "id": "watch",
+     "block": "watch",
+     "ghost": true,
+     "beat": 0.5,
+     "step": "fact:seconds_hand_step_deg",
+     "focus": [
+      -1.35,
+      -0.3,
+      1.0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      6,
+      8,
+      13
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "hold",
+     [
+      4,
+      5,
+      14.5
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "spring",
+     [
+      -1.8,
+      -2.6,
+      8
+     ],
+     [
+      -1.15,
+      -0.2,
+      0
+     ],
+     42
+    ],
+    [
+     "unwind",
+     [
+      -1.4,
+      -2.2,
+      7.4
+     ],
+     [
+      -1.15,
+      -0.2,
+      0
+     ],
+     42
+    ],
+    [
+     "wild",
+     [
+      -3.2,
+      3.4,
+      11
+     ],
+     [
+      -0.3,
+      -0.1,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -4.6,
+      4.4,
+      10.4
+     ],
+     [
+      -0.3,
+      -0.1,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "watch.ghost": [
+     [
+      "start",
+      0
+     ],
+     [
+      "nothing+0.5",
+      1
+     ]
+    ],
+    "watch.zoom": [
+     [
+      "hold",
+      0
+     ],
+     [
+      "spring",
+      1
+     ],
+     [
+      "unwind",
+      1
+     ],
+     [
+      "wild",
+      0.6
+     ]
+    ],
+    "watch.show_escape": [
+     [
+      "nothing",
+      1
+     ],
+     [
+      "nothing+0.8",
+      0
+     ]
+    ],
+    "watch.show_fork": [
+     [
+      "nothing",
+      1
+     ],
+     [
+      "nothing+0.8",
+      0
+     ]
+    ],
+    "watch.show_balance": [
+     [
+      "nothing",
+      1
+     ],
+     [
+      "nothing+0.8",
+      0
+     ]
+    ],
+    "watch.show_hairspring": [
+     [
+      "nothing",
+      1
+     ],
+     [
+      "nothing+0.8",
+      0
+     ]
+    ],
+    "watch.glow_barrel": [
+     [
+      "hold",
+      0
+     ],
+     [
+      "spring",
+      0.9
+     ],
+     [
+      "rush",
+      0.9
+     ],
+     [
+      "end",
+      0.2
+     ]
+    ],
+    "watch.wind": [
+     [
+      "start",
+      0.95
+     ],
+     [
+      "unwind",
+      0.95
+     ],
+     [
+      "rush+0.6",
+      0.03
+     ]
+    ],
+    "watch.spin": [
+     [
+      "unwind",
+      0
+     ],
+     [
+      "end",
+      11
+     ]
+    ],
+    "watch.race": [
+     [
+      "unwind",
+      0
+     ],
+     [
+      "end",
+      4
+     ]
+    ],
+    "watch.glow_w4": [
+     [
+      "wild",
+      0
+     ],
+     [
+      "rush",
+      0.6
+     ]
+    ]
+   },
+   "marks": {
+    "nothing": 0.36,
+    "hold": 1.08,
+    "spring": 2.44,
+    "unwind": 3.08,
+    "wild": 4.34,
+    "rush": 4.88
+   },
+   "run_time": 6.19,
+   "hold": 0.0
+  },
+  "start": 35.14,
+  "end": 41.33,
+  "duration": 6.19,
+  "overlay": false
+ },
+ {
+  "id": "s5",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b7",
+   "b8"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "overcast",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     60,
+     35
+    ]
+   },
+   "sync": [
+    {
+     "name": "last",
+     "beat": "b7",
+     "phrase": "last",
+     "edge": "start"
+    },
+    {
+     "name": "escape",
+     "beat": "b7",
+     "phrase": "escape",
+     "edge": "start"
+    },
+    {
+     "name": "teeth",
+     "beat": "b7",
+     "phrase": "teeth",
+     "edge": "start"
+    },
+    {
+     "name": "caught",
+     "beat": "b7",
+     "phrase": "caught",
+     "edge": "start"
+    },
+    {
+     "name": "lever",
+     "beat": "b8",
+     "phrase": "lever",
+     "edge": "start"
+    },
+    {
+     "name": "pallet",
+     "beat": "b8",
+     "phrase": "pallet",
+     "edge": "start"
+    },
+    {
+     "name": "catches",
+     "beat": "b8",
+     "phrase": "catches",
+     "edge": "start"
+    },
+    {
+     "name": "tooth",
+     "beat": "b8",
+     "phrase": "tooth",
+     "edge": "start"
+    },
+    {
+     "name": "locks",
+     "beat": "b8",
+     "phrase": "locks",
+     "edge": "start"
+    },
+    {
+     "name": "chain",
+     "beat": "b8",
+     "phrase": "chain",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#2f5a4c",
+     "wood": false,
+     "soft": true,
+     "z": -2.2
+    },
+    {
+     "id": "esc",
+     "block": "movement",
+     "size": 3.2,
+     "parts": [
+      "w3",
+      "w4",
+      "escape",
+      "fork"
+     ],
+     "beat": 0.5,
+     "escTurns": 2.4,
+     "explode": 0.35,
+     "bounds": [
+      0.3,
+      -0.25,
+      0.92
+     ],
+     "focus": [
+      0.66,
+      -0.48,
+      0.45
+     ],
+     "closeOn": [
+      0.605,
+      -0.22,
+      0.4,
+      0.5
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -3,
+      -7,
+      13
+     ],
+     [
+      0.8,
+      -0.6,
+      0.3
+     ],
+     42
+    ],
+    [
+     "last",
+     [
+      -2,
+      -6.5,
+      12.5
+     ],
+     [
+      0.9,
+      -0.6,
+      0.3
+     ],
+     42
+    ],
+    [
+     "escape",
+     [
+      0.5,
+      -5.5,
+      10.5
+     ],
+     [
+      1.5,
+      -0.9,
+      0.5
+     ],
+     42
+    ],
+    [
+     "teeth",
+     [
+      3.7,
+      -4.7,
+      7.8
+     ],
+     [
+      1.95,
+      -0.75,
+      1.6
+     ],
+     42
+    ],
+    [
+     "caught",
+     [
+      4.2,
+      -4.3,
+      8.0
+     ],
+     [
+      1.95,
+      -0.85,
+      1.6
+     ],
+     42
+    ],
+    [
+     "pallet",
+     [
+      0.6,
+      -5.5,
+      8
+     ],
+     [
+      2.1,
+      -1.6,
+      0.5
+     ],
+     42
+    ],
+    [
+     "tooth",
+     [
+      2.4,
+      -3.4,
+      7.7
+     ],
+     [
+      2.1,
+      -1.5,
+      0.5
+     ],
+     42
+    ],
+    [
+     "chain",
+     [
+      2.0,
+      -3.8,
+      8
+     ],
+     [
+      2.1,
+      -1.5,
+      0.5
+     ],
+     42
+    ],
+    [
+     "chain+1.0",
+     [
+      -1.2,
+      -6.5,
+      12.8
+     ],
+     [
+      0.9,
+      -0.7,
+      0.3
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -2.2,
+      -7.2,
+      13
+     ],
+     [
+      0.8,
+      -0.7,
+      0.3
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "esc.zoom": [
+     [
+      "last",
+      0
+     ],
+     [
+      "teeth",
+      1
+     ],
+     [
+      "chain",
+      1
+     ],
+     [
+      "chain+1.0",
+      0
+     ]
+    ],
+    "esc.explode": [
+     [
+      "escape",
+      0
+     ],
+     [
+      "escape+0.9",
+      1
+     ],
+     [
+      "caught+0.5",
+      1
+     ],
+     [
+      "lever",
+      0
+     ]
+    ],
+    "esc.escrun": [
+     [
+      "start",
+      0
+     ],
+     [
+      "tooth",
+      1
+     ]
+    ],
+    "esc.close": [
+     [
+      "escape",
+      0
+     ],
+     [
+      "teeth",
+      1
+     ],
+     [
+      "caught",
+      1
+     ],
+     [
+      "pallet",
+      0
+     ]
+    ],
+    "esc.show_fork": [
+     [
+      "caught",
+      0
+     ],
+     [
+      "caught+0.5",
+      1
+     ]
+    ],
+    "esc.lift_fork": [
+     [
+      "caught",
+      0.9
+     ],
+     [
+      "lever",
+      0.3
+     ],
+     [
+      "tooth-0.25",
+      0.3
+     ],
+     [
+      "tooth",
+      0
+     ]
+    ],
+    "esc.glow_escape": [
+     [
+      "last",
+      0
+     ],
+     [
+      "last+0.5",
+      0.7
+     ],
+     [
+      "escape+0.8",
+      0
+     ],
+     [
+      "teeth",
+      0
+     ],
+     [
+      "teeth+0.4",
+      0.45
+     ],
+     [
+      "lever",
+      0
+     ]
+    ],
+    "esc.glow_fork": [
+     [
+      "lever",
+      0
+     ],
+     [
+      "lever+0.4",
+      0.5
+     ],
+     [
+      "catches",
+      0
+     ],
+     [
+      "locks",
+      0
+     ],
+     [
+      "locks+0.3",
+      1
+     ],
+     [
+      "chain+0.8",
+      0.25
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "at": "escape",
+     "out": "lever",
+     "id": "esc",
+     "part": "escape",
+     "text": "ESCAPE WHEEL",
+     "side": "left",
+     "py": 330
+    },
+    {
+     "at": "pallet",
+     "id": "esc",
+     "part": "fork",
+     "text": "PALLET FORK",
+     "side": "left",
+     "py": 1130
+    }
+   ],
+   "marks": {
+    "last": 0.36,
+    "escape": 1.48,
+    "teeth": 3.1,
+    "caught": 4.22,
+    "lever": 6.05,
+    "pallet": 6.77,
+    "catches": 7.89,
+    "tooth": 8.49,
+    "locks": 9.45,
+    "chain": 10.11
+   },
+   "run_time": 12.24,
+   "hold": 0.0
+  },
+  "start": 41.33,
+  "end": 53.57,
+  "duration": 12.24,
+  "overlay": false
+ },
+ {
+  "id": "s6",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b9"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "overcast",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     55,
+     40
+    ]
+   },
+   "sync": [
+    {
+     "name": "everything",
+     "beat": "b9",
+     "phrase": "everything",
+     "edge": "start"
+    },
+    {
+     "name": "waits",
+     "beat": "b9",
+     "phrase": "waits",
+     "edge": "start"
+    },
+    {
+     "name": "signal",
+     "beat": "b9",
+     "phrase": "signal",
+     "edge": "start"
+    },
+    {
+     "name": "let",
+     "beat": "b9",
+     "phrase": "let",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#4a3a34",
+     "soft": true
+    },
+    {
+     "id": "watch",
+     "block": "watch",
+     "ghost": true,
+     "beat": 0.5,
+     "step": "fact:seconds_hand_step_deg",
+     "focus": [
+      0.65,
+      -0.6,
+      0.62
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -2.4,
+      -7.2,
+      13.6
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "everything",
+     [
+      -2,
+      -7,
+      13.2
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "waits",
+     [
+      -1.2,
+      -6.4,
+      12.6
+     ],
+     [
+      0,
+      -0.1,
+      0
+     ],
+     42
+    ],
+    [
+     "signal+0.3",
+     [
+      0.9,
+      -4.4,
+      7
+     ],
+     [
+      0.5,
+      -0.45,
+      0
+     ],
+     42
+    ],
+    [
+     "let+0.4",
+     [
+      1.2,
+      -3.6,
+      5.2
+     ],
+     [
+      0.65,
+      -0.58,
+      0.1
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      1.6,
+      -3.2,
+      4.2
+     ],
+     [
+      0.66,
+      -0.6,
+      0.1
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "watch.zoom": [
+     [
+      "waits",
+      0
+     ],
+     [
+      "signal+0.3",
+      1
+     ]
+    ],
+    "watch.ghost": [
+     [
+      "start",
+      0.85
+     ],
+     [
+      "waits",
+      1
+     ]
+    ],
+    "watch.show_balance": [
+     [
+      "start",
+      0
+     ]
+    ],
+    "watch.show_hairspring": [
+     [
+      "start",
+      0
+     ]
+    ],
+    "watch.glow_fork": [
+     [
+      "start",
+      0.4
+     ],
+     [
+      "signal",
+      0.35
+     ],
+     [
+      "signal+0.5",
+      1
+     ],
+     [
+      "let",
+      0.5
+     ],
+     [
+      "let+0.6",
+      1
+     ],
+     [
+      "end",
+      0.6
+     ]
+    ],
+    "bench.lamp": [
+     [
+      "start",
+      1
+     ],
+     [
+      "everything",
+      0.9
+     ],
+     [
+      "waits+0.6",
+      0.8
+     ]
+    ],
+    "set.dim": [
+     [
+      "start",
+      0
+     ],
+     [
+      "waits",
+      0.05
+     ],
+     [
+      "signal",
+      0.12
+     ]
+    ]
+   },
+   "marks": {
+    "everything": 0.28,
+    "waits": 0.84,
+    "signal": 1.82,
+    "let": 2.56
+   },
+   "run_time": 4.25,
+   "hold": 0.0
+  },
+  "start": 53.57,
+  "end": 57.82,
+  "duration": 4.25,
+  "overlay": false
+ },
+ {
+  "id": "s7",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b10"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "dusk",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     40,
+     35
+    ]
+   },
+   "sync": [
+    {
+     "name": "comes",
+     "beat": "b10",
+     "phrase": "comes",
+     "edge": "start"
+    },
+    {
+     "name": "balance",
+     "beat": "b10",
+     "phrase": "balance",
+     "edge": "start"
+    },
+    {
+     "name": "tiny",
+     "beat": "b10",
+     "phrase": "tiny",
+     "edge": "start"
+    },
+    {
+     "name": "begin",
+     "beat": "b10",
+     "phrase": "start",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#33405a",
+     "wood": false,
+     "z": -1.2
+    },
+    {
+     "id": "wheel",
+     "block": "balance",
+     "radius": 2,
+     "cock": true,
+     "rate": 2
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      6,
+      -8,
+      7.5
+     ],
+     [
+      0,
+      0,
+      0.2
+     ],
+     42
+    ],
+    [
+     "comes",
+     [
+      5.5,
+      -8,
+      8
+     ],
+     [
+      0,
+      0,
+      0.2
+     ],
+     42
+    ],
+    [
+     "balance+0.5",
+     [
+      1.5,
+      -4.5,
+      10.4
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "tiny",
+     [
+      0,
+      -4,
+      11
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -4.5,
+      -7,
+      13
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "wheel.cock_off": [
+     [
+      "comes",
+      0
+     ],
+     [
+      "balance+0.4",
+      1
+     ]
+    ],
+    "wheel.amp": [
+     [
+      "comes",
+      0
+     ],
+     [
+      "balance+1.3",
+      130
+     ]
+    ],
+    "wheel.glow": [
+     [
+      "balance",
+      0
+     ],
+     [
+      "balance+0.6",
+      0.6
+     ],
+     [
+      "tiny",
+      0
+     ],
+     [
+      "begin",
+      0
+     ],
+     [
+      "begin+0.5",
+      0.4
+     ]
+    ],
+    "bench.lamp": [
+     [
+      "start",
+      0.3
+     ],
+     [
+      "balance",
+      0.5
+     ],
+     [
+      "balance+0.8",
+      1.2
+     ]
+    ],
+    "set.dim": [
+     [
+      "start",
+      0.65
+     ],
+     [
+      "comes",
+      0.65
+     ],
+     [
+      "balance+0.8",
+      0
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "at": "balance",
+     "id": "wheel",
+     "part": "rim",
+     "text": "BALANCE WHEEL",
+     "side": "left",
+     "py": 1140
+    }
+   ],
+   "marks": {
+    "comes": 0.16,
+    "balance": 0.92,
+    "tiny": 2.54,
+    "begin": 3.86
+   },
+   "run_time": 5.34,
+   "hold": 0.0
+  },
+  "start": 57.82,
+  "end": 63.16,
+  "duration": 5.34,
+  "overlay": false
+ },
+ {
+  "id": "s8",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b11"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     60,
+     35
+    ]
+   },
+   "sync": [
+    {
+     "name": "centre",
+     "beat": "b11",
+     "phrase": "centre",
+     "edge": "start"
+    },
+    {
+     "name": "hairspring",
+     "beat": "b11",
+     "phrase": "hairspring",
+     "edge": "start"
+    },
+    {
+     "name": "coil",
+     "beat": "b11",
+     "phrase": "coil",
+     "edge": "start"
+    },
+    {
+     "name": "slows",
+     "beat": "b11",
+     "phrase": "slows",
+     "edge": "start"
+    },
+    {
+     "name": "turns",
+     "beat": "b11",
+     "phrase": "turns",
+     "edge": "start"
+    },
+    {
+     "name": "sends",
+     "beat": "b11",
+     "phrase": "sends",
+     "edge": "start"
+    },
+    {
+     "name": "gravity",
+     "beat": "b11",
+     "phrase": "gravity",
+     "edge": "start"
+    },
+    {
+     "name": "pendulum",
+     "beat": "b11",
+     "phrase": "pendulum",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "wall",
+     "block": "bench",
+     "color": "#7d5636",
+     "soft": true,
+     "z": -1.2
+    },
+    {
+     "id": "wheel",
+     "block": "balance",
+     "radius": 1.9,
+     "explode": 1.0,
+     "amp": 160,
+     "focus": [
+      0,
+      0,
+      1.25
+     ]
+    },
+    {
+     "id": "clock",
+     "block": "pendulum",
+     "at": [
+      0,
+      -1.6,
+      0
+     ],
+     "length": 2.5,
+     "bob": 0.6
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      1,
+      -4.5,
+      10.4
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "centre",
+     [
+      1.2,
+      -4.5,
+      9.8
+     ],
+     [
+      0,
+      0,
+      0.1
+     ],
+     42
+    ],
+    [
+     "hairspring+0.4",
+     [
+      2.6,
+      -4,
+      6.2
+     ],
+     [
+      0,
+      0,
+      0.7
+     ],
+     42
+    ],
+    [
+     "slows",
+     [
+      -1.6,
+      -3.2,
+      7
+     ],
+     [
+      0,
+      0,
+      0.5
+     ],
+     42
+    ],
+    [
+     "turns",
+     [
+      0,
+      -2.4,
+      10.8
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "gravity",
+     [
+      0.5,
+      -2.6,
+      11.2
+     ],
+     [
+      0,
+      -0.1,
+      0
+     ],
+     42
+    ],
+    [
+     "gravity+1.1",
+     [
+      0.5,
+      -3.4,
+      15
+     ],
+     [
+      0,
+      -1.65,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -1.5,
+      -3.4,
+      15
+     ],
+     [
+      0,
+      -1.65,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "wheel.zoom": [
+     [
+      "centre",
+      0
+     ],
+     [
+      "hairspring+0.4",
+      1
+     ],
+     [
+      "slows",
+      1
+     ],
+     [
+      "turns",
+      0
+     ]
+    ],
+    "wheel.explode": [
+     [
+      "centre",
+      0
+     ],
+     [
+      "hairspring+0.4",
+      1
+     ],
+     [
+      "coil+0.3",
+      1
+     ],
+     [
+      "slows+0.4",
+      0
+     ]
+    ],
+    "wheel.beat": [
+     [
+      "start",
+      -1.5
+     ],
+     [
+      "hairspring+0.6",
+      -0.5
+     ],
+     [
+      "turns",
+      0.5
+     ],
+     [
+      "gravity-0.2",
+      1.5
+     ],
+     [
+      "pendulum-0.1",
+      2.5
+     ],
+     [
+      "end",
+      3.5
+     ]
+    ],
+    "wheel.glow_spring": [
+     [
+      "centre",
+      0
+     ],
+     [
+      "hairspring",
+      0.25
+     ],
+     [
+      "coil",
+      0
+     ],
+     [
+      "slows",
+      0
+     ],
+     [
+      "turns",
+      0.9
+     ],
+     [
+      "sends",
+      0.9
+     ],
+     [
+      "sends+0.8",
+      0
+     ]
+    ],
+    "wheel.on": [
+     [
+      "gravity",
+      1
+     ],
+     [
+      "gravity+1.0",
+      0.6
+     ]
+    ],
+    "clock.on": [
+     [
+      "gravity+0.8",
+      0
+     ],
+     [
+      "pendulum",
+      1
+     ]
+    ],
+    "clock.beat": [
+     [
+      "start",
+      -1.5
+     ],
+     [
+      "hairspring+0.6",
+      -0.5
+     ],
+     [
+      "turns",
+      0.5
+     ],
+     [
+      "gravity-0.2",
+      1.5
+     ],
+     [
+      "pendulum-0.1",
+      2.5
+     ],
+     [
+      "end",
+      3.5
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "at": "hairspring",
+     "out": "turns",
+     "id": "wheel",
+     "part": "coil",
+     "text": "HAIRSPRING",
+     "side": "left",
+     "py": 330
+    }
+   ],
+   "marks": {
+    "centre": 0.32,
+    "hairspring": 1.28,
+    "coil": 2.86,
+    "slows": 3.68,
+    "turns": 5.16,
+    "sends": 6.34,
+    "gravity": 7.94,
+    "pendulum": 9.4
+   },
+   "run_time": 10.78,
+   "hold": 0.0
+  },
+  "start": 63.16,
+  "end": 73.94,
+  "duration": 10.78,
+  "overlay": false
+ },
+ {
+  "id": "s9",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b12"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "overcast",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     35,
+     45
+    ]
+   },
+   "sync": [
+    {
+     "name": "wheel",
+     "beat": "b12",
+     "phrase": "wheel",
+     "edge": "start"
+    },
+    {
+     "name": "knocks",
+     "beat": "b12",
+     "phrase": "knocks",
+     "edge": "start"
+    },
+    {
+     "name": "aside",
+     "beat": "b12",
+     "phrase": "aside",
+     "edge": "start"
+    },
+    {
+     "name": "slips",
+     "beat": "b12",
+     "phrase": "slips",
+     "edge": "start"
+    },
+    {
+     "name": "step",
+     "beat": "b12",
+     "phrase": "step",
+     "edge": "start"
+    },
+    {
+     "name": "caught",
+     "beat": "b12",
+     "phrase": "caught",
+     "edge": "start"
+    },
+    {
+     "name": "sudden",
+     "beat": "b12",
+     "phrase": "sudden",
+     "edge": "start"
+    },
+    {
+     "name": "tick",
+     "beat": "b12",
+     "phrase": "tick",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#453a5c",
+     "wood": false,
+     "z": -2.0
+    },
+    {
+     "id": "esc",
+     "block": "movement",
+     "size": 2.8,
+     "parts": [
+      "escape",
+      "fork",
+      "balance",
+      "hairspring"
+     ],
+     "bridge": "pallet",
+     "ghost": true,
+     "amp": 120,
+     "bounds": [
+      0.69,
+      -0.9,
+      1.04
+     ],
+     "focus": [
+      0.7,
+      -0.62,
+      0.28
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -1,
+      -9,
+      13
+     ],
+     [
+      1.9,
+      -2.4,
+      0
+     ],
+     42
+    ],
+    [
+     "wheel",
+     [
+      0,
+      -8.5,
+      13
+     ],
+     [
+      1.9,
+      -2.4,
+      0
+     ],
+     42
+    ],
+    [
+     "knocks",
+     [
+      3.4,
+      -5.6,
+      6.2
+     ],
+     [
+      2.0,
+      -2.3,
+      0.4
+     ],
+     42
+    ],
+    [
+     "aside",
+     [
+      2.8,
+      -5.4,
+      6.2
+     ],
+     [
+      2.0,
+      -2.3,
+      0.4
+     ],
+     42
+    ],
+    [
+     "slips",
+     [
+      0.6,
+      -4.4,
+      7.6
+     ],
+     [
+      1.8,
+      -1.15,
+      0.4
+     ],
+     42
+    ],
+    [
+     "caught",
+     [
+      1.8,
+      -4.1,
+      7.8
+     ],
+     [
+      1.8,
+      -1.15,
+      0.4
+     ],
+     42
+    ],
+    [
+     "sudden",
+     [
+      2.4,
+      -4.3,
+      7.9
+     ],
+     [
+      1.8,
+      -1.2,
+      0.4
+     ],
+     42
+    ],
+    [
+     "tick",
+     [
+      3.6,
+      -8,
+      12.5
+     ],
+     [
+      1.9,
+      -2.3,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      4.4,
+      -8.6,
+      12.4
+     ],
+     [
+      1.9,
+      -2.3,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "esc.zoom": [
+     [
+      "wheel",
+      0
+     ],
+     [
+      "knocks",
+      1
+     ],
+     [
+      "sudden",
+      1
+     ],
+     [
+      "tick",
+      0
+     ]
+    ],
+    "esc.ghost": [
+     [
+      "start",
+      0
+     ],
+     [
+      "wheel",
+      1
+     ]
+    ],
+    "esc.beat": [
+     [
+      "start",
+      0.5
+     ],
+     [
+      "knocks",
+      0.931
+     ],
+     [
+      "aside+0.3",
+      0.985
+     ],
+     [
+      "slips",
+      0.985
+     ],
+     [
+      "caught",
+      1.04
+     ],
+     [
+      "caught+0.4",
+      1.07
+     ],
+     [
+      "sudden+0.4",
+      1.5
+     ],
+     [
+      "tick+0.9",
+      2.5
+     ],
+     [
+      "end",
+      3.5
+     ]
+    ],
+    "esc.glow_balance": [
+     [
+      "wheel",
+      0
+     ],
+     [
+      "wheel+0.5",
+      0.6
+     ],
+     [
+      "aside",
+      0
+     ]
+    ],
+    "esc.glow_fork": [
+     [
+      "knocks",
+      0
+     ],
+     [
+      "knocks+0.4",
+      0.9
+     ],
+     [
+      "aside+0.8",
+      0
+     ],
+     [
+      "caught",
+      0
+     ],
+     [
+      "caught+0.3",
+      1
+     ],
+     [
+      "sudden",
+      0.2
+     ],
+     [
+      "tick",
+      0.2
+     ],
+     [
+      "tick+0.2",
+      1
+     ],
+     [
+      "end",
+      0
+     ]
+    ],
+    "esc.glow_escape": [
+     [
+      "slips",
+      0
+     ],
+     [
+      "slips+0.6",
+      0.7
+     ],
+     [
+      "step",
+      0.7
+     ],
+     [
+      "caught+0.6",
+      0
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "wheel",
+     "out": "sudden",
+     "text": "SLOW MOTION",
+     "py": 110,
+     "size": 50,
+     "spacing": 4,
+     "color": "#ffd9a0"
+    },
+    {
+     "at": "tick",
+     "text": "TICK",
+     "py": 70,
+     "size": 110
+    }
+   ],
+   "marks": {
+    "wheel": 0.86,
+    "knocks": 2.18,
+    "aside": 2.98,
+    "slips": 5.12,
+    "step": 6.78,
+    "caught": 7.78,
+    "sudden": 9.3,
+    "tick": 10.66
+   },
+   "run_time": 12.29,
+   "hold": 0.0
+  },
+  "start": 73.94,
+  "end": 86.23,
+  "duration": 12.29,
+  "overlay": false
+ },
+ {
+  "id": "s10",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b13"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     70,
+     25
+    ]
+   },
+   "sync": [
+    {
+     "name": "slips",
+     "beat": "b13",
+     "phrase": "slips",
+     "edge": "start"
+    },
+    {
+     "name": "nudges",
+     "beat": "b13",
+     "phrase": "nudges",
+     "edge": "start"
+    },
+    {
+     "name": "gives",
+     "beat": "b13",
+     "phrase": "gives",
+     "edge": "start"
+    },
+    {
+     "name": "push",
+     "beat": "b13",
+     "phrase": "push",
+     "edge": "start"
+    },
+    {
+     "name": "keeps",
+     "beat": "b13",
+     "phrase": "keeps",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#6a4630",
+     "soft": true,
+     "z": -2.0
+    },
+    {
+     "id": "esc",
+     "block": "movement",
+     "size": 2.8,
+     "parts": [
+      "escape",
+      "fork",
+      "balance",
+      "hairspring"
+     ],
+     "bridge": "pallet",
+     "ghost": true,
+     "amp": 120,
+     "bounds": [
+      0.69,
+      -0.9,
+      1.04
+     ],
+     "focus": [
+      0.7,
+      -0.62,
+      0.28
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -3,
+      -7,
+      5.6
+     ],
+     [
+      1.7,
+      -1.2,
+      0.4
+     ],
+     42
+    ],
+    [
+     "slips",
+     [
+      -2.6,
+      -7,
+      5.4
+     ],
+     [
+      1.7,
+      -1.2,
+      0.4
+     ],
+     42
+    ],
+    [
+     "nudges+0.7",
+     [
+      -0.5,
+      -7.6,
+      5.4
+     ],
+     [
+      1.8,
+      -1.5,
+      0.4
+     ],
+     42
+    ],
+    [
+     "gives",
+     [
+      1.5,
+      -8,
+      5.6
+     ],
+     [
+      1.9,
+      -1.8,
+      0.4
+     ],
+     42
+    ],
+    [
+     "push",
+     [
+      5.5,
+      -8.6,
+      6.6
+     ],
+     [
+      2.0,
+      -2.3,
+      0.2
+     ],
+     42
+    ],
+    [
+     "keeps",
+     [
+      6,
+      -10.5,
+      11
+     ],
+     [
+      1.9,
+      -2.5,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      4,
+      -11,
+      12
+     ],
+     [
+      1.9,
+      -2.5,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "esc.zoom": [
+     [
+      "push",
+      1
+     ],
+     [
+      "keeps",
+      0
+     ]
+    ],
+    "esc.ghost": [
+     [
+      "start",
+      0.5
+     ],
+     [
+      "slips+0.3",
+      1
+     ]
+    ],
+    "esc.beat": [
+     [
+      "start",
+      0.85
+     ],
+     [
+      "slips",
+      0.987
+     ],
+     [
+      "nudges+0.7",
+      1.02
+     ],
+     [
+      "gives",
+      1.02
+     ],
+     [
+      "push+0.3",
+      1.07
+     ],
+     [
+      "keeps",
+      1.5
+     ],
+     [
+      "end-0.9",
+      2.5
+     ],
+     [
+      "end",
+      3.5
+     ]
+    ],
+    "esc.glow_escape": [
+     [
+      "start",
+      0
+     ],
+     [
+      "slips",
+      0.2
+     ],
+     [
+      "slips+0.6",
+      1
+     ],
+     [
+      "nudges+0.3",
+      1
+     ],
+     [
+      "gives",
+      0
+     ]
+    ],
+    "esc.glow_fork": [
+     [
+      "nudges",
+      0
+     ],
+     [
+      "nudges+0.6",
+      1
+     ],
+     [
+      "push",
+      1
+     ],
+     [
+      "keeps",
+      0
+     ]
+    ],
+    "esc.glow_balance": [
+     [
+      "gives",
+      0
+     ],
+     [
+      "push",
+      0.5
+     ],
+     [
+      "push+0.4",
+      1
+     ],
+     [
+      "end",
+      0.25
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "at": "push",
+     "id": "esc",
+     "part": "balance",
+     "text": "TINY PUSH",
+     "side": "left",
+     "py": 1130
+    }
+   ],
+   "marks": {
+    "slips": 0.52,
+    "nudges": 2.0,
+    "gives": 4.2,
+    "push": 6.16,
+    "keeps": 7.48
+   },
+   "run_time": 9.47,
+   "hold": 0.0
+  },
+  "start": 86.23,
+  "end": 95.7,
+  "duration": 9.47,
+  "overlay": false
+ },
+ {
+  "id": "s11",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b14"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     30,
+     50
+    ]
+   },
+   "sync": [
+    {
+     "name": "runs",
+     "beat": "b14",
+     "phrase": "runs",
+     "edge": "start"
+    },
+    {
+     "name": "swings",
+     "beat": "b14",
+     "phrase": "swings",
+     "edge": "start"
+    },
+    {
+     "name": "small",
+     "beat": "b14",
+     "phrase": "small",
+     "edge": "start"
+    },
+    {
+     "name": "same",
+     "beat": "b14",
+     "phrase": "same",
+     "edge": "start"
+    },
+    {
+     "name": "big",
+     "beat": "b14",
+     "phrase": "big",
+     "edge": "start"
+    },
+    {
+     "name": "beat",
+     "beat": "b14",
+     "phrase": "beat",
+     "edge": "start"
+    },
+    {
+     "name": "steady",
+     "beat": "b14",
+     "phrase": "steady",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#2c5560",
+     "wood": false,
+     "z": -0.9
+    },
+    {
+     "id": "drum",
+     "block": "barrel",
+     "size": 0.5,
+     "peak": 0.9,
+     "free": 1,
+     "at": [
+      0,
+      2.6,
+      0
+     ],
+     "cut": {
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "cap": "#f08a3c"
+     }
+    },
+    {
+     "id": "wide",
+     "block": "balance",
+     "radius": 1.05,
+     "arc": true,
+     "rate": 1,
+     "amp": 150,
+     "at": [
+      -1.45,
+      -0.6,
+      0
+     ]
+    },
+    {
+     "id": "narrow",
+     "block": "balance",
+     "radius": 1.05,
+     "arc": true,
+     "rate": 1,
+     "at": [
+      1.45,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -1.2,
+      0.2,
+      7.6
+     ],
+     [
+      0,
+      2.35,
+      0
+     ],
+     42
+    ],
+    [
+     "runs",
+     [
+      -0.9,
+      0.2,
+      7.4
+     ],
+     [
+      0,
+      2.35,
+      0
+     ],
+     42
+    ],
+    [
+     "runs+0.6",
+     [
+      -0.4,
+      0,
+      7.8
+     ],
+     [
+      0,
+      2.3,
+      0
+     ],
+     42
+    ],
+    [
+     "swings",
+     [
+      2.4,
+      -4,
+      13
+     ],
+     [
+      0.5,
+      0.7,
+      0
+     ],
+     42
+    ],
+    [
+     "small",
+     [
+      0,
+      -3.5,
+      13.8
+     ],
+     [
+      0,
+      0.8,
+      0
+     ],
+     42
+    ],
+    [
+     "same",
+     [
+      -1,
+      -3.5,
+      13.4
+     ],
+     [
+      0,
+      0.7,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      1,
+      -5,
+      12.8
+     ],
+     [
+      0,
+      0.6,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "drum.cut": [
+     [
+      "start",
+      1
+     ]
+    ],
+    "drum.wind": [
+     [
+      "start",
+      0.9
+     ],
+     [
+      "runs",
+      0.86
+     ],
+     [
+      "small",
+      0.12
+     ]
+    ],
+    "drum.glow": [
+     [
+      "start",
+      0.8
+     ],
+     [
+      "runs",
+      0.8
+     ],
+     [
+      "small",
+      0.05
+     ]
+    ],
+    "narrow.on": [
+     [
+      "swings-0.1",
+      0
+     ],
+     [
+      "swings+0.4",
+      1
+     ]
+    ],
+    "narrow.amp": [
+     [
+      "start",
+      150
+     ],
+     [
+      "swings",
+      145
+     ],
+     [
+      "small-0.3",
+      50
+     ]
+    ],
+    "wide.on": [
+     [
+      "small-0.3",
+      0
+     ],
+     [
+      "small+0.5",
+      1
+     ]
+    ],
+    "wide.glow": [
+     [
+      "big",
+      0
+     ],
+     [
+      "big+0.4",
+      0.7
+     ],
+     [
+      "beat",
+      0
+     ],
+     [
+      "steady",
+      0
+     ],
+     [
+      "steady+0.4",
+      0.5
+     ]
+    ],
+    "narrow.glow": [
+     [
+      "small",
+      0
+     ],
+     [
+      "small+0.4",
+      0.7
+     ],
+     [
+      "same",
+      0
+     ],
+     [
+      "beat",
+      0
+     ],
+     [
+      "beat+0.4",
+      0.5
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "at": "small",
+     "id": "narrow",
+     "part": "wheel",
+     "text": "SMALL SWING",
+     "side": "right",
+     "py": 640
+    },
+    {
+     "at": "big",
+     "id": "wide",
+     "part": "wheel",
+     "text": "BIG SWING",
+     "side": "left",
+     "py": 640
+    }
+   ],
+   "text": [
+    {
+     "at": "same",
+     "text": "NEARLY THE SAME TIME",
+     "py": 130,
+     "size": 68,
+     "spacing": 1
+    }
+   ],
+   "marks": {
+    "runs": 0.96,
+    "swings": 2.3,
+    "small": 4.42,
+    "same": 6.3,
+    "big": 7.38,
+    "beat": 8.62,
+    "steady": 9.78
+   },
+   "run_time": 11.14,
+   "hold": 0.0
+  },
+  "start": 95.7,
+  "end": 106.84,
+  "duration": 11.14,
+  "overlay": false
+ },
+ {
+  "id": "s12",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b15"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "overcast",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     55,
+     40
+    ]
+   },
+   "sync": [
+    {
+     "name": "tick",
+     "beat": "b15",
+     "phrase": "tick",
+     "edge": "start"
+    },
+    {
+     "name": "gears",
+     "beat": "b15",
+     "phrase": "gears",
+     "edge": "start"
+    },
+    {
+     "name": "hands",
+     "beat": "b15",
+     "phrase": "hands",
+     "edge": "start"
+    },
+    {
+     "name": "onestep",
+     "beat": "b15",
+     "phrase": "one step",
+     "edge": "start"
+    },
+    {
+     "name": "eight",
+     "beat": "b15",
+     "phrase": "eight",
+     "edge": "start"
+    },
+    {
+     "name": "seconds",
+     "beat": "b15",
+     "phrase": "seconds hand",
+     "edge": "start"
+    },
+    {
+     "name": "glide",
+     "beat": "b15",
+     "phrase": "glide",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#93683f",
+     "soft": true
+    },
+    {
+     "id": "watch",
+     "block": "watch",
+     "ghost": true,
+     "runBeats": 36,
+     "sec0": -12,
+     "step": "fact:seconds_hand_step_deg",
+     "focus": [
+      0,
+      1.95,
+      0.42
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      8,
+      -8,
+      13.5
+     ],
+     [
+      0,
+      0,
+      0.9
+     ],
+     42
+    ],
+    [
+     "gears",
+     [
+      6.5,
+      -7.5,
+      14
+     ],
+     [
+      0,
+      0,
+      0.8
+     ],
+     42
+    ],
+    [
+     "hands",
+     [
+      3,
+      -5.5,
+      15.3
+     ],
+     [
+      0,
+      0,
+      0.3
+     ],
+     42
+    ],
+    [
+     "onestep",
+     [
+      1.0,
+      0.2,
+      5.2
+     ],
+     [
+      0,
+      1.8,
+      0.6
+     ],
+     42
+    ],
+    [
+     "seconds",
+     [
+      0.4,
+      0.6,
+      4.6
+     ],
+     [
+      0.05,
+      1.85,
+      0.6
+     ],
+     42
+    ],
+    [
+     "glide",
+     [
+      0.2,
+      0.2,
+      5.0
+     ],
+     [
+      0.1,
+      1.8,
+      0.6
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -1.5,
+      -4.5,
+      15.6
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "watch.zoom": [
+     [
+      "hands",
+      0
+     ],
+     [
+      "onestep",
+      1
+     ],
+     [
+      "glide",
+      1
+     ],
+     [
+      "end",
+      0
+     ]
+    ],
+    "watch.ghost": [
+     [
+      "start",
+      1
+     ],
+     [
+      "gears+0.3",
+      1
+     ],
+     [
+      "hands+0.5",
+      0
+     ]
+    ],
+    "watch.spread": [
+     [
+      "start",
+      0.6
+     ],
+     [
+      "tick",
+      0.6
+     ],
+     [
+      "hands+0.3",
+      0
+     ]
+    ],
+    "watch.beat": [
+     [
+      "start",
+      0.5
+     ],
+     [
+      "tick+0.6",
+      1.5
+     ],
+     [
+      "gears",
+      1.5
+     ],
+     [
+      "gears+0.6",
+      2.5
+     ],
+     [
+      "onestep",
+      2.5
+     ],
+     [
+      "onestep+0.6",
+      3.5
+     ]
+    ],
+    "watch.run": [
+     [
+      "eight",
+      0
+     ],
+     [
+      "end",
+      1
+     ]
+    ],
+    "watch.glow_escape": [
+     [
+      "tick",
+      0
+     ],
+     [
+      "tick+0.4",
+      0.9
+     ],
+     [
+      "gears",
+      0
+     ]
+    ],
+    "watch.glow_w4": [
+     [
+      "gears",
+      0
+     ],
+     [
+      "gears+0.4",
+      0.8
+     ],
+     [
+      "hands+0.5",
+      0
+     ]
+    ],
+    "watch.glow_w3": [
+     [
+      "gears",
+      0
+     ],
+     [
+      "gears+0.4",
+      0.8
+     ],
+     [
+      "hands+0.5",
+      0
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "eight",
+     "out": "glide",
+     "text": "{n}",
+     "n": "fact:beats_per_second",
+     "py": 180,
+     "size": 170
+    },
+    {
+     "at": "eight+0.4",
+     "out": "glide",
+     "text": "steps every second",
+     "py": 365,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "tick": 0.28,
+    "gears": 1.74,
+    "hands": 2.7,
+    "onestep": 3.58,
+    "eight": 5.0,
+    "seconds": 6.74,
+    "glide": 8.22
+   },
+   "run_time": 9.49,
+   "hold": 0.0
+  },
+  "start": 106.84,
+  "end": 116.33,
+  "duration": 9.49,
+  "overlay": false
+ },
+ {
+  "id": "s13",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b16"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     50,
+     35
+    ]
+   },
+   "sync": [
+    {
+     "name": "modern",
+     "beat": "b16",
+     "phrase": "modern",
+     "edge": "start"
+    },
+    {
+     "name": "full",
+     "beat": "b16",
+     "phrase": "full",
+     "edge": "start"
+    },
+    {
+     "name": "forty",
+     "beat": "b16",
+     "phrase": "forty two",
+     "edge": "start"
+    },
+    {
+     "name": "thats",
+     "beat": "b16",
+     "phrase": "That's",
+     "edge": "start"
+    },
+    {
+     "name": "one",
+     "beat": "b16",
+     "phrase": "one point",
+     "edge": "start"
+    },
+    {
+     "name": "million",
+     "beat": "b16",
+     "phrase": "million",
+     "edge": "end"
+    },
+    {
+     "name": "swings",
+     "beat": "b16",
+     "phrase": "swings",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#3a4660",
+     "wood": false,
+     "soft": true
+    },
+    {
+     "id": "watch",
+     "block": "watch",
+     "ghost": true,
+     "rate": 8,
+     "amp": 110,
+     "step": "fact:seconds_hand_step_deg",
+     "bounds": [
+      0.2,
+      0,
+      3.0
+     ],
+     "focus": [
+      0.773,
+      -1.171,
+      0.8
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      10,
+      -6,
+      11.5
+     ],
+     [
+      0.4,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "modern",
+     [
+      10.5,
+      -5,
+      11.5
+     ],
+     [
+      0.4,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "forty",
+     [
+      8,
+      -4,
+      13.2
+     ],
+     [
+      0.4,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "thats",
+     [
+      6,
+      -4.5,
+      14
+     ],
+     [
+      0.3,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "one+0.6",
+     [
+      2.4,
+      -3.6,
+      6.8
+     ],
+     [
+      0.77,
+      -1.0,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -0.8,
+      -3.6,
+      6.9
+     ],
+     [
+      0.77,
+      -1.0,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "watch.ghost": [
+     [
+      "modern",
+      0
+     ],
+     [
+      "full+0.2",
+      1
+     ]
+    ],
+    "watch.crown": [
+     [
+      "full-0.2",
+      0
+     ],
+     [
+      "thats",
+      2.5
+     ]
+    ],
+    "watch.wind": [
+     [
+      "start",
+      0.08
+     ],
+     [
+      "full",
+      0.08
+     ],
+     [
+      "thats",
+      0.95
+     ]
+    ],
+    "watch.glow_barrel": [
+     [
+      "full",
+      0
+     ],
+     [
+      "forty",
+      0.8
+     ],
+     [
+      "thats",
+      0.8
+     ],
+     [
+      "one+0.6",
+      0
+     ]
+    ],
+    "watch.zoom": [
+     [
+      "thats",
+      0
+     ],
+     [
+      "one+0.6",
+      1
+     ]
+    ],
+    "watch.glow_balance": [
+     [
+      "one",
+      0
+     ],
+     [
+      "million",
+      0.7
+     ],
+     [
+      "end",
+      0.2
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "forty",
+     "out": "thats",
+     "text": "{n} HOURS",
+     "n": "fact:power_reserve_h",
+     "py": 120,
+     "size": 120
+    },
+    {
+     "at": "one",
+     "text": "{n}",
+     "n": "fact:beats_per_full_wind",
+     "count": [
+      "one",
+      "million"
+     ],
+     "sig": 2,
+     "py": 190,
+     "size": 150
+    },
+    {
+     "at": "swings",
+     "text": "swings per full wind (about)",
+     "py": 365,
+     "size": 50
+    }
+   ],
+   "marks": {
+    "modern": 0.62,
+    "full": 2.14,
+    "forty": 3.68,
+    "thats": 5.56,
+    "one": 6.0,
+    "million": 7.44,
+    "swings": 7.44
+   },
+   "run_time": 8.98,
+   "hold": 0.0
+  },
+  "start": 116.33,
+  "end": 125.31,
+  "duration": 8.98,
+  "overlay": false
+ },
+ {
+  "id": "s14",
+  "renderer": "3d-cutaway",
+  "beats": [
+   "b17"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "props": true,
+   "setting": {
+    "sky": "day",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     -40,
+     42
+    ]
+   },
+   "sync": [
+    {
+     "name": "spring",
+     "beat": "b17",
+     "phrase": "spring",
+     "edge": "start"
+    },
+    {
+     "name": "push",
+     "beat": "b17",
+     "phrase": "push",
+     "edge": "start"
+    },
+    {
+     "name": "time",
+     "beat": "b17",
+     "phrase": "time",
+     "edge": "start"
+    },
+    {
+     "name": "swinging",
+     "beat": "b17",
+     "phrase": "swinging",
+     "edge": "start"
+    },
+    {
+     "name": "gears",
+     "beat": "b17",
+     "phrase": "gears",
+     "edge": "start"
+    },
+    {
+     "name": "done",
+     "beat": "b17",
+     "phrase": "swing",
+     "edge": "end"
+    }
+   ],
+   "world": [
+    {
+     "id": "bench",
+     "block": "bench",
+     "color": "#8a5a34",
+     "tool": true
+    },
+    {
+     "id": "watch",
+     "block": "watch",
+     "ghost": true,
+     "rate": 8,
+     "amp": 110,
+     "wind": 0.7,
+     "step": "fact:seconds_hand_step_deg",
+     "focus": [
+      0.7,
+      -1.0,
+      0.95
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -5,
+      -6.5,
+      15
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "push",
+     [
+      -3.5,
+      -5.5,
+      14.6
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "time",
+     [
+      -1.5,
+      -5,
+      13.8
+     ],
+     [
+      0.1,
+      -0.1,
+      0
+     ],
+     42
+    ],
+    [
+     "swinging",
+     [
+      1.6,
+      -4,
+      8
+     ],
+     [
+      0.7,
+      -0.95,
+      0
+     ],
+     42
+    ],
+    [
+     "gears",
+     [
+      1.2,
+      -4,
+      8.4
+     ],
+     [
+      0.65,
+      -0.9,
+      0
+     ],
+     42
+    ],
+    [
+     "done",
+     [
+      2.2,
+      -5,
+      15.5
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "watch.zoom": [
+     [
+      "time",
+      0
+     ],
+     [
+      "swinging",
+      1
+     ],
+     [
+      "gears",
+      1
+     ],
+     [
+      "done",
+      0
+     ]
+    ],
+    "watch.ghost": [
+     [
+      "start",
+      0
+     ],
+     [
+      "spring+0.8",
+      1
+     ]
+    ],
+    "watch.glow_barrel": [
+     [
+      "spring",
+      0
+     ],
+     [
+      "spring+0.8",
+      1
+     ],
+     [
+      "push",
+      1
+     ],
+     [
+      "time",
+      0.1
+     ]
+    ],
+    "watch.glow_w2": [
+     [
+      "push-0.4",
+      0
+     ],
+     [
+      "push",
+      0.9
+     ],
+     [
+      "time",
+      0
+     ],
+     [
+      "gears",
+      0
+     ],
+     [
+      "gears+0.4",
+      0.7
+     ],
+     [
+      "done",
+      0.1
+     ]
+    ],
+    "watch.glow_w3": [
+     [
+      "push-0.1",
+      0
+     ],
+     [
+      "push+0.3",
+      0.9
+     ],
+     [
+      "time+0.2",
+      0
+     ],
+     [
+      "gears",
+      0
+     ],
+     [
+      "gears+0.6",
+      0.7
+     ],
+     [
+      "done",
+      0.1
+     ]
+    ],
+    "watch.glow_w4": [
+     [
+      "push+0.2",
+      0
+     ],
+     [
+      "push+0.6",
+      0.9
+     ],
+     [
+      "time+0.5",
+      0
+     ],
+     [
+      "gears",
+      0
+     ],
+     [
+      "gears+0.8",
+      0.7
+     ],
+     [
+      "done",
+      0.1
+     ]
+    ],
+    "watch.glow_balance": [
+     [
+      "time",
+      0
+     ],
+     [
+      "swinging",
+      0.8
+     ],
+     [
+      "gears",
+      0.5
+     ],
+     [
+      "done",
+      0.35
+     ]
+    ]
+   },
+   "marks": {
+    "spring": 0.08,
+    "push": 1.96,
+    "time": 3.0,
+    "swinging": 4.52,
+    "gears": 6.28,
+    "done": 7.96
+   },
+   "run_time": 8.27,
+   "hold": 1.6
+  },
+  "start": 125.31,
+  "end": 135.18,
+  "duration": 9.87,
+  "overlay": false
+ }
+]

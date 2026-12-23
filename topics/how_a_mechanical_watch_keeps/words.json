@@ -1,0 +1,2346 @@
+{
+ "voice": "kokoro-82m-int8",
+ "engine": "kokoro",
+ "speaker": "bf_emma",
+ "tone": "curious",
+ "length_scale": null,
+ "fitted_to_wpm": 155,
+ "pace_wpm": 143,
+ "kokoro_speed": 0.75,
+ "sample_rate": 24000,
+ "speech_end": 133.58,
+ "tail": 1.6,
+ "duration": 135.18,
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0.0,
+   "end": 7.3,
+   "emotion": "hook"
+  },
+  {
+   "id": "b2",
+   "start": 7.85,
+   "end": 12.7,
+   "emotion": "playful"
+  },
+  {
+   "id": "b3",
+   "start": 13.2,
+   "end": 19.97,
+   "emotion": "neutral"
+  },
+  {
+   "id": "b4",
+   "start": 20.57,
+   "end": 26.65,
+   "emotion": "warm"
+  },
+  {
+   "id": "b5",
+   "start": 27.15,
+   "end": 34.64,
+   "emotion": "neutral"
+  },
+  {
+   "id": "b6",
+   "start": 35.14,
+   "end": 40.83,
+   "emotion": "urgent"
+  },
+  {
+   "id": "b7",
+   "start": 41.33,
+   "end": 46.25,
+   "emotion": "neutral"
+  },
+  {
+   "id": "b8",
+   "start": 46.9,
+   "end": 52.72,
+   "emotion": "serious"
+  },
+  {
+   "id": "b9",
+   "start": 53.57,
+   "end": 57.02,
+   "emotion": "hush"
+  },
+  {
+   "id": "b10",
+   "start": 57.82,
+   "end": 62.46,
+   "emotion": "awe"
+  },
+  {
+   "id": "b11",
+   "start": 63.16,
+   "end": 73.39,
+   "emotion": "wonder"
+  },
+  {
+   "id": "b12",
+   "start": 73.94,
+   "end": 85.63,
+   "emotion": "excited"
+  },
+  {
+   "id": "b13",
+   "start": 86.23,
+   "end": 95.0,
+   "emotion": "warm"
+  },
+  {
+   "id": "b14",
+   "start": 95.7,
+   "end": 106.29,
+   "emotion": "wonder"
+  },
+  {
+   "id": "b15",
+   "start": 106.84,
+   "end": 115.78,
+   "emotion": "playful"
+  },
+  {
+   "id": "b16",
+   "start": 116.33,
+   "end": 124.71,
+   "emotion": "excited"
+  },
+  {
+   "id": "b17",
+   "start": 125.31,
+   "end": 133.58,
+   "emotion": "warm"
+  }
+ ],
+ "words": [
+  {
+   "beat": "b1",
+   "word": "In",
+   "start": 0.0,
+   "end": 0.2,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "the",
+   "start": 0.2,
+   "end": 0.32,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "next",
+   "start": 0.32,
+   "end": 0.54,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "second,",
+   "start": 0.54,
+   "end": 1.04,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "a",
+   "start": 1.36,
+   "end": 1.5,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "tiny",
+   "start": 1.5,
+   "end": 1.84,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "wheel",
+   "start": 1.84,
+   "end": 2.22,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "inside",
+   "start": 2.22,
+   "end": 2.64,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "this",
+   "start": 2.64,
+   "end": 3.16,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "watch",
+   "start": 3.16,
+   "end": 3.42,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "will",
+   "start": 3.42,
+   "end": 3.74,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "swing",
+   "start": 3.74,
+   "end": 3.98,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "eight",
+   "start": 3.98,
+   "end": 4.42,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "times,",
+   "start": 4.42,
+   "end": 4.86,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "with",
+   "start": 5.54,
+   "end": 5.78,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "no",
+   "start": 5.78,
+   "end": 6.0,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "battery",
+   "start": 6.0,
+   "end": 6.4,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "at",
+   "start": 6.4,
+   "end": 6.76,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "all.",
+   "start": 6.76,
+   "end": 7.06,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "What",
+   "start": 7.85,
+   "end": 8.09,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "keeps",
+   "start": 8.09,
+   "end": 8.33,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "it",
+   "start": 8.33,
+   "end": 8.63,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "moving,",
+   "start": 8.63,
+   "end": 9.07,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "and",
+   "start": 9.07,
+   "end": 9.41,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "what",
+   "start": 9.41,
+   "end": 9.61,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "keeps",
+   "start": 9.61,
+   "end": 9.89,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "it",
+   "start": 9.89,
+   "end": 10.17,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "on",
+   "start": 10.17,
+   "end": 10.29,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "time?",
+   "start": 10.29,
+   "end": 10.79,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "Follow",
+   "start": 11.63,
+   "end": 11.63,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "the",
+   "start": 11.63,
+   "end": 11.91,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "energy.",
+   "start": 11.91,
+   "end": 12.13,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "It",
+   "start": 13.2,
+   "end": 13.38,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "starts",
+   "start": 13.38,
+   "end": 13.74,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "in",
+   "start": 13.74,
+   "end": 14.06,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "the",
+   "start": 14.06,
+   "end": 14.16,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "mainspring,",
+   "start": 14.16,
+   "end": 14.78,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "a",
+   "start": 15.44,
+   "end": 15.56,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "long,",
+   "start": 15.56,
+   "end": 15.82,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "thin",
+   "start": 16.12,
+   "end": 16.3,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "metal",
+   "start": 16.3,
+   "end": 16.76,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "ribbon,",
+   "start": 16.76,
+   "end": 17.1,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "coiled",
+   "start": 17.1,
+   "end": 17.76,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "inside",
+   "start": 17.76,
+   "end": 18.22,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "a",
+   "start": 18.22,
+   "end": 18.58,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "drum",
+   "start": 18.58,
+   "end": 18.8,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "called",
+   "start": 18.8,
+   "end": 19.2,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "the",
+   "start": 19.2,
+   "end": 19.36,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "barrel.",
+   "start": 19.36,
+   "end": 19.66,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "Winding",
+   "start": 20.57,
+   "end": 21.17,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "coils",
+   "start": 21.17,
+   "end": 21.47,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "it",
+   "start": 21.47,
+   "end": 21.81,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "tighter,",
+   "start": 21.81,
+   "end": 22.19,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "storing",
+   "start": 22.63,
+   "end": 22.95,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "energy.",
+   "start": 22.95,
+   "end": 23.49,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "As",
+   "start": 24.27,
+   "end": 24.39,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "it",
+   "start": 24.39,
+   "end": 24.51,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "unwinds,",
+   "start": 24.51,
+   "end": 25.37,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "it",
+   "start": 25.37,
+   "end": 25.45,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "turns",
+   "start": 25.45,
+   "end": 25.73,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "the",
+   "start": 25.73,
+   "end": 26.01,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "barrel.",
+   "start": 26.01,
+   "end": 26.31,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "The",
+   "start": 27.15,
+   "end": 27.31,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "barrel",
+   "start": 27.31,
+   "end": 27.65,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "pushes",
+   "start": 27.65,
+   "end": 28.13,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "the",
+   "start": 28.13,
+   "end": 28.47,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "gear",
+   "start": 28.47,
+   "end": 28.69,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "train,",
+   "start": 28.69,
+   "end": 29.13,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "a",
+   "start": 29.79,
+   "end": 29.83,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "chain",
+   "start": 29.83,
+   "end": 30.15,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "of",
+   "start": 30.15,
+   "end": 30.41,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "toothed",
+   "start": 30.41,
+   "end": 30.85,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "wheels,",
+   "start": 30.85,
+   "end": 31.19,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "each",
+   "start": 31.87,
+   "end": 32.21,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "one",
+   "start": 32.21,
+   "end": 32.49,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "turning",
+   "start": 32.49,
+   "end": 32.91,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "faster",
+   "start": 32.91,
+   "end": 33.39,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "than",
+   "start": 33.39,
+   "end": 33.81,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "the",
+   "start": 33.81,
+   "end": 33.91,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "last.",
+   "start": 33.91,
+   "end": 34.19,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "But",
+   "start": 35.14,
+   "end": 35.32,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "with",
+   "start": 35.32,
+   "end": 35.5,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "nothing",
+   "start": 35.5,
+   "end": 35.94,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "to",
+   "start": 35.94,
+   "end": 36.22,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "hold",
+   "start": 36.22,
+   "end": 36.48,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "it",
+   "start": 36.48,
+   "end": 36.66,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "back,",
+   "start": 36.66,
+   "end": 36.96,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "the",
+   "start": 37.48,
+   "end": 37.58,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "spring",
+   "start": 37.58,
+   "end": 37.88,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "would",
+   "start": 37.88,
+   "end": 38.22,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "unwind",
+   "start": 38.22,
+   "end": 38.92,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "in",
+   "start": 38.92,
+   "end": 39.2,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "one",
+   "start": 39.2,
+   "end": 39.48,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "wild",
+   "start": 39.48,
+   "end": 40.02,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "rush.",
+   "start": 40.02,
+   "end": 40.42,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "So",
+   "start": 41.33,
+   "end": 41.45,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "the",
+   "start": 41.45,
+   "end": 41.69,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "last",
+   "start": 41.69,
+   "end": 41.97,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "wheel,",
+   "start": 41.97,
+   "end": 42.47,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "the",
+   "start": 42.71,
+   "end": 42.81,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "escape",
+   "start": 42.81,
+   "end": 43.03,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "wheel,",
+   "start": 43.03,
+   "end": 43.71,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "has",
+   "start": 44.17,
+   "end": 44.43,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "teeth",
+   "start": 44.43,
+   "end": 44.71,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "made",
+   "start": 44.71,
+   "end": 45.19,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "to",
+   "start": 45.19,
+   "end": 45.43,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "be",
+   "start": 45.43,
+   "end": 45.55,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "caught.",
+   "start": 45.55,
+   "end": 45.91,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "A",
+   "start": 46.9,
+   "end": 47.0,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "small",
+   "start": 47.0,
+   "end": 47.38,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "lever,",
+   "start": 47.38,
+   "end": 47.72,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "the",
+   "start": 47.74,
+   "end": 48.1,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "pallet",
+   "start": 48.1,
+   "end": 48.52,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "fork,",
+   "start": 48.52,
+   "end": 48.76,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "catches",
+   "start": 49.22,
+   "end": 49.56,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "a",
+   "start": 49.56,
+   "end": 49.82,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "tooth,",
+   "start": 49.82,
+   "end": 50.14,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "and",
+   "start": 50.7,
+   "end": 50.78,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "locks",
+   "start": 50.78,
+   "end": 50.96,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "the",
+   "start": 50.96,
+   "end": 51.24,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "whole",
+   "start": 51.24,
+   "end": 51.44,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "chain",
+   "start": 51.44,
+   "end": 51.98,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "still.",
+   "start": 51.98,
+   "end": 52.44,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "Now",
+   "start": 53.57,
+   "end": 53.85,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "everything",
+   "start": 53.85,
+   "end": 54.41,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "waits",
+   "start": 54.41,
+   "end": 54.97,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "for",
+   "start": 54.97,
+   "end": 55.33,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "a",
+   "start": 55.33,
+   "end": 55.39,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "signal",
+   "start": 55.39,
+   "end": 55.75,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "to",
+   "start": 55.75,
+   "end": 56.13,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "let",
+   "start": 56.13,
+   "end": 56.31,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "go.",
+   "start": 56.31,
+   "end": 56.75,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "It",
+   "start": 57.82,
+   "end": 57.98,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "comes",
+   "start": 57.98,
+   "end": 58.26,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "from",
+   "start": 58.26,
+   "end": 58.58,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "the",
+   "start": 58.58,
+   "end": 58.74,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "balance",
+   "start": 58.74,
+   "end": 59.1,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "wheel,",
+   "start": 59.1,
+   "end": 59.58,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "the",
+   "start": 60.3,
+   "end": 60.36,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "tiny",
+   "start": 60.36,
+   "end": 60.64,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "wheel",
+   "start": 60.64,
+   "end": 61.12,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "from",
+   "start": 61.12,
+   "end": 61.52,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "the",
+   "start": 61.52,
+   "end": 61.68,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "start.",
+   "start": 61.68,
+   "end": 62.08,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "At",
+   "start": 63.16,
+   "end": 63.34,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "its",
+   "start": 63.34,
+   "end": 63.48,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "centre",
+   "start": 63.48,
+   "end": 63.96,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "is",
+   "start": 63.96,
+   "end": 64.26,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "the",
+   "start": 64.26,
+   "end": 64.44,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "hairspring,",
+   "start": 64.44,
+   "end": 65.0,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "a",
+   "start": 65.48,
+   "end": 65.66,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "fine",
+   "start": 65.66,
+   "end": 66.02,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "coil",
+   "start": 66.02,
+   "end": 66.44,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "that",
+   "start": 66.44,
+   "end": 66.84,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "slows",
+   "start": 66.84,
+   "end": 67.04,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "the",
+   "start": 67.04,
+   "end": 67.5,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "wheel,",
+   "start": 67.5,
+   "end": 67.8,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "turns",
+   "start": 68.32,
+   "end": 68.56,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "it",
+   "start": 68.56,
+   "end": 68.74,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "around,",
+   "start": 68.74,
+   "end": 69.04,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "and",
+   "start": 69.04,
+   "end": 69.5,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "sends",
+   "start": 69.5,
+   "end": 69.72,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "it",
+   "start": 69.72,
+   "end": 70.02,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "back,",
+   "start": 70.02,
+   "end": 70.3,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "the",
+   "start": 70.72,
+   "end": 70.92,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "way",
+   "start": 70.92,
+   "end": 71.1,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "gravity",
+   "start": 71.1,
+   "end": 71.5,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "returns",
+   "start": 71.5,
+   "end": 72.22,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "a",
+   "start": 72.22,
+   "end": 72.56,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "pendulum.",
+   "start": 72.56,
+   "end": 73.18,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "Each",
+   "start": 73.94,
+   "end": 74.12,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "time",
+   "start": 74.12,
+   "end": 74.62,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "the",
+   "start": 74.62,
+   "end": 74.8,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "wheel",
+   "start": 74.8,
+   "end": 74.96,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "swings",
+   "start": 74.96,
+   "end": 75.42,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "through,",
+   "start": 75.42,
+   "end": 75.82,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "it",
+   "start": 76.06,
+   "end": 76.12,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "knocks",
+   "start": 76.12,
+   "end": 76.34,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "the",
+   "start": 76.34,
+   "end": 76.68,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "fork",
+   "start": 76.68,
+   "end": 76.92,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "aside.",
+   "start": 76.92,
+   "end": 77.24,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "The",
+   "start": 78.18,
+   "end": 78.22,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "escape",
+   "start": 78.22,
+   "end": 78.52,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "wheel",
+   "start": 78.52,
+   "end": 79.06,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "slips",
+   "start": 79.06,
+   "end": 79.42,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "forward",
+   "start": 79.42,
+   "end": 80.04,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "one",
+   "start": 80.04,
+   "end": 80.36,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "small",
+   "start": 80.36,
+   "end": 80.72,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "step,",
+   "start": 80.72,
+   "end": 81.28,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "and",
+   "start": 81.3,
+   "end": 81.62,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "is",
+   "start": 81.62,
+   "end": 81.72,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "caught",
+   "start": 81.72,
+   "end": 81.94,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "again.",
+   "start": 81.94,
+   "end": 82.26,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "That",
+   "start": 83.08,
+   "end": 83.24,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "sudden",
+   "start": 83.24,
+   "end": 83.58,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "stop",
+   "start": 83.58,
+   "end": 84.08,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "is",
+   "start": 84.08,
+   "end": 84.42,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "the",
+   "start": 84.42,
+   "end": 84.6,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "tick",
+   "start": 84.6,
+   "end": 84.82,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "you",
+   "start": 84.82,
+   "end": 85.14,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "hear.",
+   "start": 85.14,
+   "end": 85.38,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "And",
+   "start": 86.23,
+   "end": 86.41,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "as",
+   "start": 86.41,
+   "end": 86.65,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "it",
+   "start": 86.65,
+   "end": 86.75,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "slips,",
+   "start": 86.75,
+   "end": 86.99,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "the",
+   "start": 87.35,
+   "end": 87.45,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "escape",
+   "start": 87.45,
+   "end": 87.87,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "wheel",
+   "start": 87.87,
+   "end": 88.23,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "nudges",
+   "start": 88.23,
+   "end": 88.85,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "the",
+   "start": 88.85,
+   "end": 89.07,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "fork,",
+   "start": 89.07,
+   "end": 89.31,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "and",
+   "start": 90.03,
+   "end": 90.07,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "the",
+   "start": 90.07,
+   "end": 90.19,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "fork",
+   "start": 90.19,
+   "end": 90.43,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "gives",
+   "start": 90.43,
+   "end": 90.81,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "the",
+   "start": 90.81,
+   "end": 91.05,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "balance",
+   "start": 91.05,
+   "end": 91.45,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "wheel",
+   "start": 91.45,
+   "end": 91.77,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "a",
+   "start": 91.77,
+   "end": 92.07,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "tiny",
+   "start": 92.07,
+   "end": 92.39,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "push.",
+   "start": 92.39,
+   "end": 92.87,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "That",
+   "start": 93.61,
+   "end": 93.71,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "keeps",
+   "start": 93.71,
+   "end": 93.99,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "it",
+   "start": 93.99,
+   "end": 94.27,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "swinging.",
+   "start": 94.27,
+   "end": 94.61,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "As",
+   "start": 95.7,
+   "end": 95.94,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "the",
+   "start": 95.94,
+   "end": 96.06,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "mainspring",
+   "start": 96.06,
+   "end": 96.66,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "runs",
+   "start": 96.66,
+   "end": 97.04,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "down,",
+   "start": 97.04,
+   "end": 97.58,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "the",
+   "start": 97.94,
+   "end": 98.0,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "swings",
+   "start": 98.0,
+   "end": 98.24,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "get",
+   "start": 98.24,
+   "end": 98.72,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "smaller.",
+   "start": 98.72,
+   "end": 99.16,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "But",
+   "start": 99.96,
+   "end": 100.0,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "a",
+   "start": 100.0,
+   "end": 100.12,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "small",
+   "start": 100.12,
+   "end": 100.38,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "swing",
+   "start": 100.38,
+   "end": 100.86,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "takes",
+   "start": 100.86,
+   "end": 101.36,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "nearly",
+   "start": 101.36,
+   "end": 101.7,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "the",
+   "start": 101.7,
+   "end": 102.0,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "same",
+   "start": 102.0,
+   "end": 102.28,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "time",
+   "start": 102.28,
+   "end": 102.68,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "as",
+   "start": 102.68,
+   "end": 103.0,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "a",
+   "start": 103.0,
+   "end": 103.08,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "big",
+   "start": 103.08,
+   "end": 103.28,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "one,",
+   "start": 103.28,
+   "end": 103.52,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "so",
+   "start": 104.02,
+   "end": 104.2,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "the",
+   "start": 104.2,
+   "end": 104.32,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "beat",
+   "start": 104.32,
+   "end": 104.56,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "stays",
+   "start": 104.56,
+   "end": 105.04,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "nearly",
+   "start": 105.04,
+   "end": 105.48,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "steady.",
+   "start": 105.48,
+   "end": 105.98,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "Every",
+   "start": 106.84,
+   "end": 107.12,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "tick",
+   "start": 107.12,
+   "end": 107.5,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "also",
+   "start": 107.5,
+   "end": 108.02,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "lets",
+   "start": 108.02,
+   "end": 108.3,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "the",
+   "start": 108.3,
+   "end": 108.58,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "gears,",
+   "start": 108.58,
+   "end": 108.9,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "and",
+   "start": 108.9,
+   "end": 109.44,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "the",
+   "start": 109.44,
+   "end": 109.54,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "hands,",
+   "start": 109.54,
+   "end": 109.82,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "move",
+   "start": 109.82,
+   "end": 110.42,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "one",
+   "start": 110.42,
+   "end": 110.72,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "step.",
+   "start": 110.72,
+   "end": 111.18,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "At",
+   "start": 111.74,
+   "end": 111.84,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "eight",
+   "start": 111.84,
+   "end": 112.08,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "steps",
+   "start": 112.08,
+   "end": 112.46,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "a",
+   "start": 112.46,
+   "end": 112.76,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "second,",
+   "start": 112.76,
+   "end": 113.12,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "the",
+   "start": 113.56,
+   "end": 113.58,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "seconds",
+   "start": 113.58,
+   "end": 113.92,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "hand",
+   "start": 113.92,
+   "end": 114.34,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "seems",
+   "start": 114.34,
+   "end": 114.76,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "to",
+   "start": 114.76,
+   "end": 115.06,
+   "matched": true
+  },
+  {
+   "beat": "b15",
+   "word": "glide.",
+   "start": 115.06,
+   "end": 115.32,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "In",
+   "start": 116.33,
+   "end": 116.49,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "a",
+   "start": 116.49,
+   "end": 116.61,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "common",
+   "start": 116.61,
+   "end": 116.95,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "modern",
+   "start": 116.95,
+   "end": 117.43,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "watch,",
+   "start": 117.43,
+   "end": 117.79,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "one",
+   "start": 118.23,
+   "end": 118.47,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "full",
+   "start": 118.47,
+   "end": 118.77,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "wind",
+   "start": 118.77,
+   "end": 119.07,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "lasts",
+   "start": 119.07,
+   "end": 119.55,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "about",
+   "start": 119.55,
+   "end": 120.01,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "forty",
+   "start": 120.01,
+   "end": 120.35,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "two",
+   "start": 120.35,
+   "end": 120.77,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "hours.",
+   "start": 120.77,
+   "end": 121.11,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "That's",
+   "start": 121.89,
+   "end": 122.15,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "about",
+   "start": 122.15,
+   "end": 122.33,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "one",
+   "start": 122.33,
+   "end": 122.67,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "point",
+   "start": 122.67,
+   "end": 123.09,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "two",
+   "start": 123.09,
+   "end": 123.43,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "million",
+   "start": 123.43,
+   "end": 123.77,
+   "matched": true
+  },
+  {
+   "beat": "b16",
+   "word": "swings.",
+   "start": 123.77,
+   "end": 124.17,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "So",
+   "start": 125.31,
+   "end": 125.31,
+   "matched": false
+  },
+  {
+   "beat": "b17",
+   "word": "the",
+   "start": 125.31,
+   "end": 125.39,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "spring",
+   "start": 125.39,
+   "end": 125.87,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "only",
+   "start": 125.87,
+   "end": 126.31,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "supplies",
+   "start": 126.31,
+   "end": 126.79,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "the",
+   "start": 126.79,
+   "end": 127.27,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "push.",
+   "start": 127.27,
+   "end": 127.53,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "The",
+   "start": 128.29,
+   "end": 128.31,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "time",
+   "start": 128.31,
+   "end": 128.59,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "is",
+   "start": 128.59,
+   "end": 128.81,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "kept",
+   "start": 128.81,
+   "end": 129.07,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "by",
+   "start": 129.07,
+   "end": 129.43,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "a",
+   "start": 129.43,
+   "end": 129.55,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "tiny",
+   "start": 129.55,
+   "end": 129.83,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "swinging",
+   "start": 129.83,
+   "end": 130.33,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "wheel,",
+   "start": 130.33,
+   "end": 130.83,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "and",
+   "start": 131.45,
+   "end": 131.47,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "the",
+   "start": 131.47,
+   "end": 131.59,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "gears",
+   "start": 131.59,
+   "end": 131.89,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "count",
+   "start": 131.89,
+   "end": 132.27,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "every",
+   "start": 132.27,
+   "end": 132.87,
+   "matched": true
+  },
+  {
+   "beat": "b17",
+   "word": "swing.",
+   "start": 132.87,
+   "end": 133.27,
+   "matched": true
+  }
+ ]
+}

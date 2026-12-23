@@ -1,0 +1,15 @@
+{
+ "done": [
+  "research",
+  "script",
+  "visual_select",
+  "voice",
+  "scenes",
+  "stills",
+  "sound",
+  "render"
+ ],
+ "cost": 10.532266600000002,
+ "iterations": 3,
+ "brief_flow": true
+}

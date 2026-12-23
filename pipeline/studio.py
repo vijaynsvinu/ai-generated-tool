@@ -329,6 +329,19 @@ def scene_types(pilot):
     return b.get("visual_type") or "data-motion", b.get("accent_type")
 
 
+def props_syntax(f):
+    """-> None, or the first syntax error of a props3d.js (Node parses it as a module). A broken file stops every 3D page from starting."""
+    import tempfile
+    if not shutil.which("node"): return None
+    with tempfile.TemporaryDirectory() as t:
+        m = pathlib.Path(t) / "props.mjs"; m.write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+        r = subprocess.run(["node", "--check", str(m)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode == 0: return None
+    lines = [l for l in (r.stderr or "").splitlines() if l.strip()]
+    where = next((l.rsplit(":", 1)[-1] for l in lines if l.endswith(tuple("0123456789")) and "props.mjs" in l), "?")
+    return f"line {where}: " + next((l for l in lines if "Error" in l), "syntax error")
+
+
 def check_three_scene(s, pilot=None):
     """-> a problem text, or None. The shots director reads only data (plus the topic's own props3d.js), so it is checked here, before any frame is drawn."""
     from renderers import three_scene as T
@@ -347,6 +360,8 @@ def check_three_scene(s, pilot=None):
         src = f.read_text(encoding="utf-8")
         if "export const PROPS" not in src: return "props3d.js must `export const PROPS = { name: (ctx, params) => ({group, update}) }`"
         if re.search(r"\b(fetch|XMLHttpRequest|import\s*\(|WebSocket|localStorage|Date\.now|Math\.random|performance\.now)\b", src): return "props3d.js may not load anything, use the clock or Math.random (use ctx.rng(seed))"
+        bad = props_syntax(f)
+        if bad: return f"props3d.js does not parse as a JavaScript module: {bad}"
         props = re.findall(r"^\s*(?:function\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*(?:\(|[:=]\s*(?:\(|function))", src, re.M)
     world = p.get("world")
     if not isinstance(world, list) or not world: return "params.world must be a non-empty list of objects"
@@ -365,8 +380,6 @@ def check_three_scene(s, pilot=None):
 def check_cutaway(s):
     """-> a problem text, or None. The extra cutaway params (page/cutaway.js) are checked before any frame is drawn."""
     p = s.get("params") or {}; world = p.get("world") or []; ids = [o.get("id") for o in world]
-    if not any(o.get("cut") or o.get("explode") or o.get("ghost") for o in world):
-        return "a 3d-cutaway scene opens something up: give at least one world object cut, explode or ghost (and animate <id>.cut / .explode / .ghost)"
     for o in world:
         if o.get("cut") and not (isinstance(o["cut"], dict) and len(o["cut"].get("normal", [0, 0, 1])) == 3): return f"object {o.get('id')}: cut must be {{normal: [x,y,z], cap: '#hex'}}"
         if o.get("explode") is not None and not isinstance(o.get("explode"), (int, float)): return f"object {o.get('id')}: explode is a distance in scene units"
@@ -399,6 +412,9 @@ def check_scenes(pilot, pid):
             if bad: raise StageError(f"{s['id']}: {bad}")
         elif kind == "kinetic-cards" and not (s.get("spec") and (pilot / s["spec"]).exists()):
             raise StageError(f"{s['id']}: needs \"spec\": a clip spec file inside the topic folder (huashu/<id>.json)")
+    cut_scenes = [s for s in sc if canonical_renderer(s.get("renderer")) == "3d-cutaway"]
+    if cut_scenes and not any(o.get("cut") or o.get("explode") or o.get("ghost") for s in cut_scenes for o in (s.get("params") or {}).get("world") or []):
+        raise StageError("a 3d-cutaway video opens something up: give an object cut, explode or ghost in at least one scene (and animate <id>.cut / .explode / .ghost)")
     try: _, _, built, problems = timing.build(pilot)
     except SystemExit as e: raise StageError(f"timing: {e}")
     if problems: raise StageError("timing problems: " + "; ".join(problems))
@@ -597,6 +613,9 @@ def render_stage(pilot, pid, idea, done, fps, cost, ask=claude_cli.ask, mode="cl
 
 
 def check_stills(pilot, pid):
+    f = pilot / "props3d.js"
+    bad = props_syntax(f) if f.exists() else None                     # fail fast: a broken file would time out every page, one minute each
+    if bad: raise StageError(f"topics/{pid}/props3d.js does not parse as a JavaScript module: {bad}")
     r = run_cmd(py("pipeline.stills3d", str(pilot)), "3D stills and gates")
     rep = read_json(pilot / "video_out" / "stills3d" / "report.json", "stills3d report")
     if rep["problems"]: raise StageError("3D stills check: " + "; ".join(rep["problems"]))

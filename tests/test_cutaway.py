@@ -21,7 +21,7 @@ def test_registered_routed_and_experimental():
 def test_check_cutaway_accepts_good_data_and_names_mistakes():
     assert studio.check_cutaway(scene()) is None
     plain = scene(); plain["params"]["world"][0].pop("cut")
-    assert "opens something up" in studio.check_cutaway(plain)
+    assert studio.check_cutaway(plain) is None                          # a close-up scene may show a part without opening anything
     bad = scene(); bad["params"]["world"][0]["cut"] = {"normal": [0, 1]}
     assert "normal" in studio.check_cutaway(bad)
     assert "id must name" in studio.check_cutaway(scene(labels=[{"at": "start", "id": "ghost", "text": "X"}]))

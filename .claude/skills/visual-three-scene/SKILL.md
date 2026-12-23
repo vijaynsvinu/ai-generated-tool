@@ -1,8 +1,8 @@
 ---
 name: visual-three-scene
-description: Visual type three-scene (EXPERIMENTAL, being rebuilt) - cinematic 3D in Three.js for ANY topic - a real setting chosen from the content (sky, ground, weather, light), the topic's own 3D props written per video, and scene data for a shots director, rendered frame by frame in headless Chromium. Use when brief.json says three-scene, or to extend renderers/three_scene.
+description: Visual type three-scene (READY, the default) - cinematic 3D in Three.js for ANY topic - a real setting chosen from the content (sky, ground, weather, light), the topic's own 3D props written per video, and scene data for a shots director, rendered frame by frame in headless Chromium. Use when brief.json says three-scene, or to extend renderers/three_scene.
 ---
-# visual-three-scene (status: experimental since 2026-12-22)
+# visual-three-scene (status: ready, the default type: user, 2026-12-22)
 
 Why it was rebuilt: the first full studio video (1816, a volcano and summer snow) was rejected. It forced the topic into the microwave sample's parts (a sun sphere as the volcano, heat fields as farmland) in black empty space, with tiny subjects. The parts list must never decide what a video shows: the CONTENT decides, and anything missing is built for that topic.
 

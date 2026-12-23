@@ -1,0 +1,87 @@
+[
+ {"at": "s1.start", "dt": 0.0, "sound": "riser/build", "dur": 1.0, "align": "peak", "weight": 0.4, "role": "riser", "why": "opening sweep from the first frame into the first visual"},
+ {"at": "s1.start", "dt": 1.08, "sound": "cut_hit/sub", "dur": 0.5, "weight": 0.5, "role": "hit_sub", "why": "opening impact in the breath before the case turns see-through"},
+ {"at": "s1.inside", "sound": "whoosh_fast/crisp", "weight": 0.3, "role": "whoosh", "why": "camera pushes in through the case to the balance wheel"},
+ {"at": "s1.eight", "sound": "pro_notify/ding_1822", "weight": 0.35, "role": "ding", "why": "big number 8 appears"},
+ {"at": "s1.battery", "sound": "hover_tick/ping", "weight": 0.3, "role": "tick", "why": "glow on the balance wheel fades, the wheel swings on by itself"},
+ {"at": "s1.moving", "sound": "whoosh_fast/tight", "weight": 0.3, "role": "whoosh", "why": "camera pulls back as the movement lifts apart"},
+ {"at": "s1.follow", "sound": "shimmer/m4", "dur": 1.4, "weight": 0.25, "role": "ding", "why": "barrel starts to glow: the energy trail begins"},
+
+ {"at": "s2.start", "sound": "whoosh_fast/crisp", "weight": 0.3, "role": "whoosh", "why": "cut to the barrel, which is sliced open"},
+ {"at": "s2.mainspring", "sound": "hover_tick/ping", "weight": 0.4, "role": "tick", "why": "label MAINSPRING appears"},
+ {"at": "s2.long", "dt": -0.1, "sound": "swipe/paper", "weight": 0.4, "role": "paper", "why": "the metal ribbon stretches out flat"},
+ {"at": "s2.barrel", "sound": "hover_tick/ping", "weight": 0.4, "role": "tick", "why": "label BARREL appears"},
+ {"at": "s2.storing", "dt": -0.45, "sound": "riser/swell", "dur": 1.6, "align": "peak", "weight": 0.3, "role": "riser", "why": "the coil winds tighter and tighter"},
+ {"at": "s2.storing", "sound": "drip/plink", "weight": 0.4, "role": "ding", "why": "text ENERGY STORED appears"},
+ {"at": "s2.turns", "sound": "drip/plink", "weight": 0.35, "role": "ding", "why": "text BARREL TURNS appears as the drum rotates"},
+
+ {"at": "s3.start", "sound": "whoosh_fast/tight", "weight": 0.3, "role": "whoosh", "why": "cut to the barrel driving the gear train"},
+ {"at": "s3.gear", "sound": "hover_tick/ping", "weight": 0.4, "role": "tick", "why": "label GEAR TRAIN appears"},
+ {"at": "s3.toothed", "sound": "whoosh_fast/crisp", "weight": 0.25, "role": "whoosh", "why": "the wheels spread apart into the exploded view"},
+ {"at": "s3.each", "sound": "drip/plink", "weight": 0.35, "role": "ding", "why": "label SLOW appears on the barrel"},
+ {"at": "s3.faster", "sound": "pro_notify/ding_2045", "weight": 0.35, "role": "ding", "why": "label FAST appears on the last wheel"},
+
+ {"at": "s4.start", "dt": -0.3, "sound": "sub_drop/punch", "dur": 0.7, "weight": 0.6, "role": "hit_sub", "why": "turn of the story, in the pause just before the cut to the watch with nothing holding it back"},
+ {"at": "s4.rush", "sound": "riser/tension", "dur": 1.8, "align": "peak", "weight": 0.4, "role": "riser", "why": "wheels blur and the hands race as the spring lets go"},
+ {"at": "s4.rush", "dt": 0.6, "sound": "sub_drop/long", "dur": 0.8, "weight": 0.6, "role": "hit_sub", "why": "the spring has run fully down, in the pause after 'rush'"},
+
+ {"at": "s5.start", "sound": "whoosh_fast/tight", "weight": 0.3, "role": "whoosh", "why": "cut to the last wheels of the train"},
+ {"at": "s5.escape", "sound": "hover_tick/ping", "weight": 0.4, "role": "tick", "why": "label ESCAPE WHEEL appears as the wheel lifts out"},
+ {"at": "s5.caught", "sound": "swipe/paper", "weight": 0.35, "role": "paper", "why": "the pallet fork slides into view"},
+ {"at": "s5.pallet", "sound": "hover_tick/ping", "weight": 0.4, "role": "tick", "why": "label PALLET FORK appears"},
+ {"at": "s5.tooth", "sound": "cut_hit/punch", "dur": 0.6, "weight": 0.45, "role": "hit_sub", "why": "the fork drops onto a tooth and the wheel stops"},
+ {"at": "s5.chain", "sound": "whoosh_fast/crisp", "weight": 0.25, "role": "whoosh", "why": "camera pulls back over the locked wheels"},
+
+ {"at": "s6.start", "sound": "whoosh_fast/tight", "weight": 0.2, "role": "whoosh", "why": "quiet cut to the whole movement, frozen"},
+ {"at": "s6.signal", "sound": "hover_tick/ping", "weight": 0.25, "role": "tick", "why": "the fork lights up, waiting for its signal"},
+
+ {"at": "s7.start", "dt": -0.85, "sound": "riser/build", "dur": 1.8, "align": "peak", "weight": 0.4, "role": "riser", "why": "build-up as the camera closes in on the waiting fork"},
+ {"at": "s7.start", "dt": -0.4, "sound": "impact/deep", "dur": 1.2, "weight": 0.75, "role": "hit_big", "why": "biggest hit, in the silent breath just before the balance wheel is revealed"},
+ {"at": "s7.balance", "sound": "pro_notify/ding_1822", "weight": 0.35, "role": "ding", "why": "label BALANCE WHEEL appears as the light comes up"},
+ {"at": "s7.begin", "sound": "shimmer/m4", "dur": 1.2, "weight": 0.25, "role": "ding", "why": "the swinging balance wheel glows"},
+
+ {"at": "s8.start", "sound": "whoosh_fast/crisp", "weight": 0.3, "role": "whoosh", "why": "cut to the centre of the balance wheel"},
+ {"at": "s8.hairspring", "sound": "hover_tick/ping", "weight": 0.4, "role": "tick", "why": "label HAIRSPRING appears"},
+ {"at": "s8.slows", "sound": "swipe/paper", "weight": 0.3, "role": "paper", "why": "the hairspring slides back into the wheel"},
+ {"at": "s8.turns", "sound": "drip/plink", "weight": 0.35, "role": "ding", "why": "the hairspring glows as the wheel reverses"},
+ {"at": "s8.gravity", "sound": "whoosh_fast/tight", "weight": 0.3, "role": "whoosh", "why": "camera pulls back to make room for the pendulum"},
+ {"at": "s8.pendulum", "sound": "pro_notify/ding_2045", "weight": 0.3, "role": "ding", "why": "the pendulum is fully in view beside the wheel"},
+
+ {"at": "s9.start", "sound": "whoosh_fast/crisp", "weight": 0.3, "role": "whoosh", "why": "cut to the balance wheel, fork and escape wheel together"},
+ {"at": "s9.wheel", "sound": "hover_tick/ping", "weight": 0.35, "role": "tick", "why": "text SLOW MOTION appears"},
+ {"at": "s9.knocks", "sound": "cut_hit/sub", "dur": 0.6, "weight": 0.45, "role": "hit_sub", "why": "the balance wheel knocks the fork"},
+ {"at": "s9.slips", "sound": "swipe/paper", "weight": 0.4, "role": "paper", "why": "the escape wheel slips forward"},
+ {"at": "s9.caught", "sound": "cut_hit/punch", "dur": 0.6, "weight": 0.5, "role": "hit_sub", "why": "the fork catches the next tooth"},
+ {"at": "s9.tick", "dt": -0.5, "sound": "riser/swell", "dur": 1.0, "align": "peak", "weight": 0.3, "role": "riser", "why": "camera pulls out towards the word TICK"},
+ {"at": "s9.tick", "sound": "hover_tick/ping", "weight": 0.5, "role": "tick", "why": "text TICK appears and the fork flashes"},
+
+ {"at": "s10.start", "sound": "whoosh_fast/tight", "weight": 0.3, "role": "whoosh", "why": "cut to the low side view of the slip"},
+ {"at": "s10.nudges", "sound": "drip/plink", "weight": 0.35, "role": "ding", "why": "the glow passes from the escape wheel to the fork"},
+ {"at": "s10.push", "sound": "pro_notify/ding_1822", "weight": 0.35, "role": "ding", "why": "label TINY PUSH appears as the balance wheel lights up"},
+ {"at": "s10.keeps", "sound": "whoosh_fast/crisp", "weight": 0.25, "role": "whoosh", "why": "the balance wheel swings on in the wider view"},
+
+ {"at": "s11.start", "sound": "whoosh_fast/tight", "weight": 0.3, "role": "whoosh", "why": "cut to the open barrel running down"},
+ {"at": "s11.swings", "sound": "drip/plink", "weight": 0.3, "role": "ding", "why": "the first of the two balance wheels appears"},
+ {"at": "s11.small", "sound": "hover_tick/ping", "weight": 0.4, "role": "tick", "why": "label SMALL SWING appears"},
+ {"at": "s11.same", "sound": "pro_notify/ding_2045", "weight": 0.35, "role": "ding", "why": "text NEARLY THE SAME TIME appears"},
+ {"at": "s11.big", "sound": "hover_tick/ping", "weight": 0.4, "role": "tick", "why": "label BIG SWING appears"},
+
+ {"at": "s12.start", "sound": "whoosh_fast/crisp", "weight": 0.3, "role": "whoosh", "why": "cut to the exploded watch"},
+ {"at": "s12.gears", "sound": "swipe/paper", "weight": 0.35, "role": "paper", "why": "the parts slide back together"},
+ {"at": "s12.onestep", "sound": "hover_tick/ping", "weight": 0.4, "role": "tick", "why": "the seconds hand makes one step in close-up"},
+ {"at": "s12.eight", "sound": "pro_notify/ding_1822", "weight": 0.35, "role": "ding", "why": "big number 8 appears again"},
+ {"at": "s12.glide", "sound": "whoosh_fast/tight", "weight": 0.25, "role": "whoosh", "why": "camera pulls back as the hand glides round the dial"},
+
+ {"at": "s13.start", "sound": "whoosh_fast/crisp", "weight": 0.3, "role": "whoosh", "why": "cut to the watch seen from the crown side"},
+ {"at": "s13.full", "sound": "swipe/paper", "weight": 0.35, "role": "paper", "why": "the crown turns and winds the spring"},
+ {"at": "s13.forty", "sound": "pro_notify/ding_2045", "weight": 0.35, "role": "ding", "why": "text 42 HOURS appears"},
+ {"at": "s13.one", "sound": "hover_tick/ping", "weight": 0.35, "role": "tick", "why": "the swing counter appears and starts to climb"},
+ {"at": "s13.million", "dt": -0.45, "sound": "riser/tension", "dur": 1.3, "align": "peak", "weight": 0.35, "role": "riser", "why": "the counter races upwards"},
+ {"at": "s13.million", "sound": "sub_drop/punch", "dur": 0.8, "weight": 0.5, "role": "hit_sub", "why": "the counter lands on 1.2 million"},
+
+ {"at": "s14.start", "sound": "whoosh_fast/tight", "weight": 0.3, "role": "whoosh", "why": "cut back to the whole watch on the workbench"},
+ {"at": "s14.push", "sound": "shimmer/m4", "dur": 1.2, "weight": 0.25, "role": "ding", "why": "the glow runs from the barrel through the gears"},
+ {"at": "s14.swinging", "sound": "pro_notify/ding_1822", "weight": 0.3, "role": "ding", "why": "close on the glowing balance wheel"},
+ {"at": "s14.gears", "sound": "drip/plink", "weight": 0.35, "role": "ding", "why": "the gears light up one after another"},
+ {"at": "s14.done", "dt": 0.15, "sound": "sub_drop/long", "dur": 1.3, "weight": 0.6, "role": "hit_sub", "why": "closing hit after the last word, on the full view of the watch"}
+]

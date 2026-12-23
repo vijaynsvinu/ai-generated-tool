@@ -1,0 +1,14 @@
+{
+ "kind": "trending",
+ "title": "How a Mechanical Watch Keeps Time Without a Battery",
+ "hook": "In the next second, a tiny wheel inside a mechanical watch will swing back and forth eight times, with no battery at all.",
+ "key_number": "a common modern balance wheel beats 28,800 times an hour (8 beats a second, 4 Hz); to be verified in research (Wikipedia: Balance wheel)",
+ "why_viral": "Everyone has seen a watch; almost nobody has seen inside one. Opening it layer by layer (spring, gears, escapement, balance wheel) is a satisfying reveal with a clear 'so that's how' payoff.",
+ "trend_evidence": "3D cutaway explainers are listed at millions of views (RESTRUCTURE.md trend notes: a 3D engineering cutaway at 8.6M), and animated 'how it works' explainers sit among 2026's strongest faceless formats (Opus Pro, Fliki lists). Directional sources.",
+ "novelty_evidence": "n/a",
+ "visual_plan": "One watch on a workbench: the case turns see-through, the movement is cut open, then exploded part by part (mainspring barrel, gear train, escape wheel, pallet fork, balance wheel), each labelled as it is named, ending on the balance wheel ticking.",
+ "difficulty": "medium",
+ "runtime_s": 75,
+ "runtime_why": "Five parts each need one beat to name and show what they do, plus the hook and the payoff: about 70-80 s.",
+ "category": "How it works inside (cutaways)"
+}

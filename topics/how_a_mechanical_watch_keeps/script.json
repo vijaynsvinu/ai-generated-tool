@@ -1,0 +1,166 @@
+{
+ "topic_id": "how_a_mechanical_watch_keeps",
+ "title": "How a Mechanical Watch Keeps Time Without a Battery",
+ "runtime": {
+  "seconds": 127,
+  "why": "a first-time viewer must follow the energy from mainspring to gear train, see why it needs holding back, meet the escape wheel, pallet fork, balance wheel and hairspring one at a time, watch one tick happen, and learn why the beat stays steady and how it reaches the hands"
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "bf_emma",
+  "tone": "curious",
+  "why": "A polished, precise British narrator suits a delicate, finely made machine seen in close-up, and differs from the narrators of the earlier videos."
+ },
+ "music": {
+  "style": "curious",
+  "why": "A light, inquisitive bed suits opening a small machine part by part, sits gently under the polished narrator, and leaves room for the ticking in the close-ups."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "In the next second, a tiny wheel inside this watch will swing eight times, with no battery at all.",
+   "claims": ["beats_per_second"],
+   "visual_hint": "watch on a workbench, already moving; the case turns see-through and the camera pushes in to the swinging balance wheel; big 8",
+   "visual_need": "inner-structure",
+   "emotion": "hook",
+   "stress": ["eight"]
+  },
+  {
+   "id": "b2",
+   "text": "What keeps it moving, and what keeps it on time? Follow the energy.",
+   "claims": [],
+   "visual_hint": "camera orbits as the movement lifts out of the see-through case; a glow starts at the barrel",
+   "visual_need": "inner-structure",
+   "emotion": "playful"
+  },
+  {
+   "id": "b3",
+   "text": "It starts in the mainspring, a long, thin metal ribbon, coiled inside a drum called the barrel.",
+   "claims": [],
+   "visual_hint": "barrel cut open with solid cut faces, showing the coiled ribbon; labels MAINSPRING and BARREL as each is named",
+   "visual_need": "inner-structure",
+   "emotion": "neutral",
+   "stress": ["mainspring"]
+  },
+  {
+   "id": "b4",
+   "text": "Winding coils it tighter, storing energy. As it unwinds, it turns the barrel.",
+   "claims": [],
+   "visual_hint": "top view into the open barrel: the coil tightens around the centre, then relaxes outward while the drum turns",
+   "visual_need": "process-over-time",
+   "emotion": "warm"
+  },
+  {
+   "id": "b5",
+   "text": "The barrel pushes the gear train, a chain of toothed wheels, each one turning faster than the last.",
+   "claims": [],
+   "visual_hint": "exploded view of the gear train, camera trucks along it from the slow barrel to the faster wheels; label GEAR TRAIN",
+   "visual_need": "inner-structure",
+   "emotion": "neutral",
+   "stress": ["faster"]
+  },
+  {
+   "id": "b6",
+   "text": "But with nothing to hold it back, the spring would unwind in one wild rush.",
+   "claims": [],
+   "visual_hint": "wide view: the coil bursts loose, all wheels blur and the hands race around the dial",
+   "visual_need": "process-over-time",
+   "emotion": "urgent",
+   "stress": ["rush"]
+  },
+  {
+   "id": "b7",
+   "text": "So the last wheel, the escape wheel, has teeth made to be caught.",
+   "claims": [],
+   "visual_hint": "the escape wheel lifts out of the train alone, close-up on its hooked teeth; label ESCAPE WHEEL",
+   "visual_need": "inner-structure",
+   "emotion": "neutral"
+  },
+  {
+   "id": "b8",
+   "text": "A small lever, the pallet fork, catches a tooth, and locks the whole chain still.",
+   "claims": [],
+   "visual_hint": "the pallet fork drops in beside the escape wheel, one arm blocks a tooth, everything stops; label PALLET FORK",
+   "visual_need": "inner-structure",
+   "emotion": "serious",
+   "stress": ["locks"]
+  },
+  {
+   "id": "b9",
+   "text": "Now everything waits for a signal to let go.",
+   "claims": [],
+   "visual_hint": "slow pull-back over the frozen movement, light dims, only the fork stays lit",
+   "visual_need": "inner-structure",
+   "emotion": "hush"
+  },
+  {
+   "id": "b10",
+   "text": "It comes from the balance wheel, the tiny wheel from the start.",
+   "claims": [],
+   "visual_hint": "hero reveal: the balance wheel fills the frame, catches the light and begins to swing; label BALANCE WHEEL",
+   "visual_need": "inner-structure",
+   "emotion": "awe",
+   "stress": ["balance"]
+  },
+  {
+   "id": "b11",
+   "text": "At its centre is the hairspring, a fine coil that slows the wheel, turns it around, and sends it back, the way gravity returns a pendulum.",
+   "claims": [],
+   "visual_hint": "close-up from above: the hairspring breathes in and out as the wheel slows, reverses and returns; label HAIRSPRING",
+   "visual_need": "process-over-time",
+   "emotion": "wonder"
+  },
+  {
+   "id": "b12",
+   "text": "Each time the wheel swings through, it knocks the fork aside. The escape wheel slips forward one small step, and is caught again. That sudden stop is the tick you hear.",
+   "claims": [],
+   "visual_hint": "macro slow motion of one tick: balance knocks fork, a tooth slips off one arm, the other arm catches the wheel after half a tooth space; flash on the catch",
+   "visual_need": "process-over-time",
+   "emotion": "excited",
+   "stress": ["tick"]
+  },
+  {
+   "id": "b13",
+   "text": "And as it slips, the escape wheel nudges the fork, and the fork gives the balance wheel a tiny push. That keeps it swinging.",
+   "claims": [],
+   "visual_hint": "replay of the slip, before the catch, from a low side angle: a glow of energy passes from tooth to fork to balance wheel, which swings on",
+   "visual_need": "process-over-time",
+   "emotion": "warm"
+  },
+  {
+   "id": "b14",
+   "text": "As the mainspring runs down, the swings get smaller. But a small swing takes nearly the same time as a big one, so the beat stays nearly steady.",
+   "claims": [],
+   "visual_hint": "two balance wheels side by side, one swinging wide and one narrow, reversing almost together; the barrel behind them relaxes",
+   "visual_need": "process-over-time",
+   "emotion": "wonder",
+   "stress": ["same"]
+  },
+  {
+   "id": "b15",
+   "text": "Every tick also lets the gears, and the hands, move one step. At eight steps a second, the seconds hand seems to glide.",
+   "claims": ["beats_per_second", "seconds_hand_step_deg"],
+   "visual_hint": "the parts slide back together, motion runs up to the dial; close on the tip of the seconds hand making tiny steps, then at full speed",
+   "visual_need": "process-over-time",
+   "emotion": "playful"
+  },
+  {
+   "id": "b16",
+   "text": "In a common modern watch, one full wind lasts about forty-two hours. That's about one point two million swings.",
+   "claims": ["power_reserve_h", "beats_per_full_wind"],
+   "visual_hint": "crown being wound beside the case, then a big counter races up to 1.2 million as the balance wheel swings",
+   "visual_need": "quantity-growth",
+   "emotion": "excited",
+   "stress": ["million"]
+  },
+  {
+   "id": "b17",
+   "text": "So the spring only supplies the push. The time is kept by a tiny swinging wheel, and the gears count every swing.",
+   "claims": [],
+   "visual_hint": "whole watch back on the workbench, case still see-through: glow runs from barrel to balance wheel, then the case closes with the ticking still visible",
+   "visual_need": "inner-structure",
+   "emotion": "warm",
+   "stress": ["push"]
+  }
+ ]
+}

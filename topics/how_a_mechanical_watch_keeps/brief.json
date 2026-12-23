@@ -1,0 +1,18 @@
+{
+ "topic_id": "how_a_mechanical_watch_keeps",
+ "category": "How it works inside (cutaways)",
+ "hook_type": "countdown",
+ "visual_type": "3d-cutaway",
+ "accent_type": null,
+ "look": "interior",
+ "visual_rationale": "Every beat names a part inside the watch (mainspring, gear train, escapement, balance wheel), so the beats need inner structure shown by cutting, exploding and labelling one object.",
+ "runner_up": "three-scene",
+ "chosen_by": "claude",
+ "allow_experimental": {
+  "type": "3d-cutaway",
+  "by": "user",
+  "date": "2026-12-22",
+  "note": "user: 'make a full 3d-cutaway video, so I can review'"
+ },
+ "duration_s": 135.18
+}

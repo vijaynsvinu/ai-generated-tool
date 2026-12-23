@@ -10,6 +10,7 @@ import numpy as np, soundfile as sf
 from pipeline import sfxlib
 
 SR = 44100
+AUDIBLE_PEAK = 0.025      # a ducked effect keeps at least this peak (-32 dBFS): sfx_check calls anything under -40 dBFS inaudible
 UNDER_VOICE_DB = 8.0      # effects that overlap speech sit at least this far under it (sfx_check fails at 0 dB, warns under 3; two cues on one word add up)
 PITCHED = ("tick", "ping", "ding", "whoosh", "paper", "notify", "hover")     # short sounds that may be re-pitched; hits and risers keep their weight
 PITCH_STEPS = (0, 2, -2, 1, -1, 3, -3)        # semitones, cycled per repeat of the same sound: the same file never sounds twice the same
@@ -89,7 +90,9 @@ def build(pilot, total=None, prefer="bank"):
         key = c.get("role") or c["sound"]; k = used.get(key, 0); used[key] = k + 1          # k = how many times this sound was already used in this video
         semis = PITCH_STEPS[k % len(PITCH_STEPS)] if any(w in key for w in PITCHED) else 0
         x = repitch(x, semis)
-        lead = float(np.argmax(np.abs(x)) / sr) if c.get("align") == "peak" else 0.0
+        # a slow swell (shimmer, riser) is near-silent for its first 0.3 s: started on the word it would not be heard there, so its peak goes on the word
+        swell = float(np.abs(x[:int(0.3 * sr)]).max()) < 0.2 * float(np.abs(x).max())
+        lead = float(np.argmax(np.abs(x)) / sr) if c.get("align") == "peak" or swell else 0.0
         fade = min(int(0.02 * SR), len(x) // 4); x = x.copy(); x[-fade:] *= np.linspace(1, 0, fade)   # no clicks at the cut-off
         kind = "sweep" if "whoosh" in key else "side" if any(w in key for w in ("tick", "ping", "ding", "notify", "hover", "paper")) else "centre"
         st = room_tail(x, seed=i + 1) if any(w in key for w in ROOMY) else np.stack([x, x], axis=1)
@@ -103,21 +106,24 @@ def build(pilot, total=None, prefer="bank"):
             seg = voice[va:vb]; vr = float(np.sqrt((seg ** 2).mean())) if len(seg) else 0.0
             ea, eb = max(0, va - a), max(0, min(len(st), vb - a)); er = float(np.sqrt((st[ea:eb].mean(axis=1) ** 2).mean())) if eb > ea else 0.0
             if vr > 0.02 and er > 0: duck = min(1.0, vr * 10 ** (-UNDER_VOICE_DB / 20) / er)
-        track[a:b] += st[:b - a] * duck; placed.append([a, b, st[:b - a], duck, t])
+        floor = min(1.0, AUDIBLE_PEAK / max(float(np.abs(st).max()), 1e-9)); duck = max(duck, floor)
+        track[a:b] += st[:b - a] * duck; placed.append([a, b, st[:b - a], duck, t, floor])
         log.append({"t": round(t, 3), "sound": src, "weight": c.get("weight", 0.5), "ducked_db": round(20 * np.log10(duck), 1), "align": c.get("align", "start"), "why": c.get("why", ""), "pitch_semitones": semis, "pan": kind})
     # second pass: effects that land on the same word add up, so re-measure each word window on the summed track and turn down
     # every effect in a window that is still too close to the voice
     if voice is not None:
         for _ in range(3):
             changed = False
-            for a, b, st, duck, t in placed:
+            for a, b, st, duck, t, _floor in placed:
                 va, vb = max(0, int((t - 0.1) * SR)), min(len(voice), int((t + 0.3) * SR))
                 vr = float(np.sqrt((voice[va:vb] ** 2).mean())) if vb > va else 0.0
                 er = float(np.sqrt((track[va:vb].mean(axis=1) ** 2).mean())) if vb > va else 0.0    # only this window, not the whole track
                 if vr > 0.02 and er > vr * 10 ** (-(UNDER_VOICE_DB - 2) / 20):
                     g = vr * 10 ** (-UNDER_VOICE_DB / 20) / er
                     for p in placed:
-                        if p[0] < vb and p[1] > va: track[p[0]:p[1]] -= p[2] * p[3] * (1 - g); p[3] *= g
+                        if p[0] < vb and p[1] > va:
+                            gi = max(g, p[5] / p[3]) if p[3] > 0 else 1.0          # never below the audible floor
+                            if gi < 1: track[p[0]:p[1]] -= p[2] * p[3] * (1 - gi); p[3] *= gi
                     changed = True
             if not changed: break
         for l, p in zip(log, placed): l["ducked_db"] = round(20 * np.log10(max(p[3], 1e-6)), 1)
