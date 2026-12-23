@@ -20,8 +20,8 @@ EXTRA = ("explanation", "ending", "hook", "variety", "depth")      # optional st
 SEVERITY = ("blocker", "major", "minor")
 PENALTY = {"blocker": 20, "major": 5, "minor": 1}      # measured issues only; judged ones are already inside the rubric scores
 SAFE_TOP, SAFE_BOTTOM = 0.12 * 1920, 0.78 * 1920
-PACE_WPM = (120, 160)      # above 160 = minor, above 170 = major (explainer narration sits near 140-160; the first two videos ran 166 and 186)
-PACE_MAJOR = 170
+PACE_WPM = (130, 190)      # above 190 = minor, above 200 = major: Kokoro at natural speed with full pauses runs about 188 wpm, which the user picked (2026-12-23)
+PACE_MAJOR = 200
 BEAT_SPREAD = 1.25        # a beat reading 25% faster than the median beat sounds rushed
 BEAT_SLOW = 0.85          # a beat reading 15% slower than the median beat sounds like the voice slows down
 MAX_PAUSE = 0.8

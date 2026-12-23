@@ -279,20 +279,20 @@
     }
    ],
    "marks": {
-    "tiny": 1.5,
-    "inside": 2.22,
-    "eight": 3.98,
-    "battery": 6.0,
-    "moving": 8.63,
-    "time": 10.29,
-    "follow": 11.63
+    "tiny": 1.1,
+    "inside": 1.62,
+    "eight": 2.9,
+    "battery": 4.36,
+    "moving": 6.3,
+    "time": 7.48,
+    "follow": 8.52
    },
-   "run_time": 13.2,
+   "run_time": 9.78,
    "hold": 0.0
   },
   "start": 0.0,
-  "end": 13.2,
-  "duration": 13.2,
+  "end": 9.78,
+  "duration": 9.78,
   "overlay": false
  },
  {
@@ -680,23 +680,23 @@
     }
    ],
    "marks": {
-    "starts": 0.18,
-    "mainspring": 0.96,
-    "long": 2.36,
-    "coiled": 3.9,
-    "drum": 5.38,
-    "barrel": 6.16,
-    "winding": 7.37,
-    "storing": 9.43,
-    "unwinds": 11.31,
-    "turns": 12.25
+    "starts": 0.06,
+    "mainspring": 0.6,
+    "long": 1.7,
+    "coiled": 3.2,
+    "drum": 4.0,
+    "barrel": 4.58,
+    "winding": 5.63,
+    "storing": 7.03,
+    "unwinds": 8.43,
+    "turns": 9.11
    },
-   "run_time": 13.95,
+   "run_time": 10.5,
    "hold": 0.0
   },
-  "start": 13.2,
-  "end": 27.15,
-  "duration": 13.95,
+  "start": 9.78,
+  "end": 20.28,
+  "duration": 10.5,
   "overlay": false
  },
  {
@@ -1061,19 +1061,19 @@
     }
    ],
    "marks": {
-    "pushes": 0.5,
-    "gear": 1.32,
-    "chain": 2.68,
-    "toothed": 3.26,
-    "each": 4.72,
-    "faster": 5.76
+    "pushes": 0.26,
+    "gear": 0.88,
+    "chain": 1.86,
+    "toothed": 2.22,
+    "each": 3.3,
+    "faster": 4.04
    },
-   "run_time": 7.99,
+   "run_time": 5.82,
    "hold": 0.0
   },
-  "start": 27.15,
-  "end": 35.14,
-  "duration": 7.99,
+  "start": 20.28,
+  "end": 26.1,
+  "duration": 5.82,
   "overlay": false
  },
  {
@@ -1373,19 +1373,19 @@
     ]
    },
    "marks": {
-    "nothing": 0.36,
-    "hold": 1.08,
-    "spring": 2.44,
-    "unwind": 3.08,
-    "wild": 4.34,
-    "rush": 4.88
+    "nothing": 0.2,
+    "hold": 0.74,
+    "spring": 1.8,
+    "unwind": 2.22,
+    "wild": 3.08,
+    "rush": 3.44
    },
-   "run_time": 6.19,
+   "run_time": 4.57,
    "hold": 0.0
   },
-  "start": 35.14,
-  "end": 41.33,
-  "duration": 6.19,
+  "start": 26.1,
+  "end": 30.67,
+  "duration": 4.57,
   "overlay": false
  },
  {
@@ -1819,23 +1819,23 @@
     }
    ],
    "marks": {
-    "last": 0.36,
-    "escape": 1.48,
-    "teeth": 3.1,
-    "caught": 4.22,
-    "lever": 6.05,
-    "pallet": 6.77,
-    "catches": 7.89,
-    "tooth": 8.49,
-    "locks": 9.45,
-    "chain": 10.11
+    "last": 0.24,
+    "escape": 1.04,
+    "teeth": 2.16,
+    "caught": 3.0,
+    "lever": 4.4,
+    "pallet": 4.92,
+    "catches": 5.7,
+    "tooth": 6.12,
+    "locks": 6.82,
+    "chain": 7.32
    },
-   "run_time": 12.24,
+   "run_time": 9.09,
    "hold": 0.0
   },
-  "start": 41.33,
-  "end": 53.57,
-  "duration": 12.24,
+  "start": 30.67,
+  "end": 39.76,
+  "duration": 9.09,
   "overlay": false
  },
  {
@@ -2079,17 +2079,17 @@
     ]
    },
    "marks": {
-    "everything": 0.28,
-    "waits": 0.84,
-    "signal": 1.82,
-    "let": 2.56
+    "everything": 0.2,
+    "waits": 0.62,
+    "signal": 1.4,
+    "let": 1.92
    },
-   "run_time": 4.25,
+   "run_time": 3.35,
    "hold": 0.0
   },
-  "start": 53.57,
-  "end": 57.82,
-  "duration": 4.25,
+  "start": 39.76,
+  "end": 43.11,
+  "duration": 3.35,
   "overlay": false
  },
  {
@@ -2309,17 +2309,17 @@
     }
    ],
    "marks": {
-    "comes": 0.16,
-    "balance": 0.92,
-    "tiny": 2.54,
-    "begin": 3.86
+    "comes": 0.1,
+    "balance": 0.68,
+    "tiny": 1.86,
+    "begin": 2.82
    },
-   "run_time": 5.34,
+   "run_time": 4.1,
    "hold": 0.0
   },
-  "start": 57.82,
-  "end": 63.16,
-  "duration": 5.34,
+  "start": 43.11,
+  "end": 47.21,
+  "duration": 4.1,
   "overlay": false
  },
  {
@@ -2690,21 +2690,21 @@
     }
    ],
    "marks": {
-    "centre": 0.32,
-    "hairspring": 1.28,
-    "coil": 2.86,
-    "slows": 3.68,
-    "turns": 5.16,
-    "sends": 6.34,
-    "gravity": 7.94,
-    "pendulum": 9.4
+    "centre": 0.16,
+    "hairspring": 0.88,
+    "coil": 2.02,
+    "slows": 2.6,
+    "turns": 3.6,
+    "sends": 4.48,
+    "gravity": 5.68,
+    "pendulum": 6.72
    },
-   "run_time": 10.78,
+   "run_time": 7.88,
    "hold": 0.0
   },
-  "start": 63.16,
-  "end": 73.94,
-  "duration": 10.78,
+  "start": 47.21,
+  "end": 55.09,
+  "duration": 7.88,
   "overlay": false
  },
  {
@@ -3094,21 +3094,21 @@
     }
    ],
    "marks": {
-    "wheel": 0.86,
-    "knocks": 2.18,
-    "aside": 2.98,
-    "slips": 5.12,
-    "step": 6.78,
-    "caught": 7.78,
-    "sudden": 9.3,
-    "tick": 10.66
+    "wheel": 0.6,
+    "knocks": 1.62,
+    "aside": 2.18,
+    "slips": 3.78,
+    "step": 4.94,
+    "caught": 5.68,
+    "sudden": 6.82,
+    "tick": 7.8
    },
-   "run_time": 12.29,
+   "run_time": 9.13,
    "hold": 0.0
   },
-  "start": 73.94,
-  "end": 86.23,
-  "duration": 12.29,
+  "start": 55.09,
+  "end": 64.22,
+  "duration": 9.13,
   "overlay": false
  },
  {
@@ -3421,18 +3421,18 @@
     }
    ],
    "marks": {
-    "slips": 0.52,
-    "nudges": 2.0,
-    "gives": 4.2,
-    "push": 6.16,
-    "keeps": 7.48
+    "slips": 0.3,
+    "nudges": 1.34,
+    "gives": 3.06,
+    "push": 4.44,
+    "keeps": 5.52
    },
-   "run_time": 9.47,
+   "run_time": 7.14,
    "hold": 0.0
   },
-  "start": 86.23,
-  "end": 95.7,
-  "duration": 9.47,
+  "start": 64.22,
+  "end": 71.36,
+  "duration": 7.14,
   "overlay": false
  },
  {
@@ -3795,20 +3795,20 @@
     }
    ],
    "marks": {
-    "runs": 0.96,
-    "swings": 2.3,
-    "small": 4.42,
-    "same": 6.3,
-    "big": 7.38,
-    "beat": 8.62,
-    "steady": 9.78
+    "runs": 0.64,
+    "swings": 1.62,
+    "small": 3.18,
+    "same": 4.58,
+    "big": 5.28,
+    "beat": 6.26,
+    "steady": 7.06
    },
-   "run_time": 11.14,
+   "run_time": 8.22,
    "hold": 0.0
   },
-  "start": 95.7,
-  "end": 106.84,
-  "duration": 11.14,
+  "start": 71.36,
+  "end": 79.58,
+  "duration": 8.22,
   "overlay": false
  },
  {
@@ -4140,20 +4140,20 @@
     }
    ],
    "marks": {
-    "tick": 0.28,
-    "gears": 1.74,
-    "hands": 2.7,
-    "onestep": 3.58,
-    "eight": 5.0,
-    "seconds": 6.74,
-    "glide": 8.22
+    "tick": 0.16,
+    "gears": 1.2,
+    "hands": 1.98,
+    "onestep": 2.62,
+    "eight": 3.72,
+    "seconds": 4.9,
+    "glide": 6.0
    },
-   "run_time": 9.49,
+   "run_time": 7.08,
    "hold": 0.0
   },
-  "start": 106.84,
-  "end": 116.33,
-  "duration": 9.49,
+  "start": 79.58,
+  "end": 86.66,
+  "duration": 7.08,
   "overlay": false
  },
  {
@@ -4440,20 +4440,20 @@
     }
    ],
    "marks": {
-    "modern": 0.62,
-    "full": 2.14,
-    "forty": 3.68,
-    "thats": 5.56,
-    "one": 6.0,
-    "million": 7.44,
-    "swings": 7.44
+    "modern": 0.4,
+    "full": 1.46,
+    "forty": 2.62,
+    "thats": 3.98,
+    "one": 4.3,
+    "million": 5.32,
+    "swings": 5.32
    },
-   "run_time": 8.98,
+   "run_time": 6.62,
    "hold": 0.0
   },
-  "start": 116.33,
-  "end": 125.31,
-  "duration": 8.98,
+  "start": 86.66,
+  "end": 93.28,
+  "duration": 6.62,
   "overlay": false
  },
  {
@@ -4767,19 +4767,19 @@
     ]
    },
    "marks": {
-    "spring": 0.08,
-    "push": 1.96,
-    "time": 3.0,
-    "swinging": 4.52,
-    "gears": 6.28,
-    "done": 7.96
+    "spring": 0.22,
+    "push": 1.34,
+    "time": 2.2,
+    "swinging": 3.32,
+    "gears": 4.64,
+    "done": 5.9
    },
-   "run_time": 8.27,
+   "run_time": 6.16,
    "hold": 1.6
   },
-  "start": 125.31,
-  "end": 135.18,
-  "duration": 9.87,
+  "start": 93.28,
+  "end": 101.04,
+  "duration": 7.76,
   "overlay": false
  }
 ]

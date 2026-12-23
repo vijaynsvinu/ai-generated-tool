@@ -81,9 +81,8 @@ class Kokoro:
 
 
 def synth_all_kokoro(k, beats, name, prof, fit=None):
-    """-> [(sr, pcm)] like synth_all. ONE Kokoro speed for the whole narration: the speed of the words never changes from beat to beat (a per-beat
-    speed search made beats with few pauses sound slowed down and beats with many pauses sound rushed). The first pass runs at speed 1.0; if the
-    overall pace misses the tone's wpm goal by more than 6% everything is synthesised once more at one corrected speed. Pauses carry the rest."""
+    """-> [(sr, pcm)] like synth_all. Kokoro always speaks at its natural speed (1.0): the voice is never slowed or sped up to meet a words-per-minute
+    goal (user rule; slowing to 0.75-0.86 made narrations drag, 2026-12-23). The pace is shaped by the pauses only; `fit` is not used."""
     lang = KOKORO_VOICES.get(name, {}).get("lang") or ("en-gb" if name[:1] == "b" else "en-us")
     n_words = sum(len(b["text"].replace("-", " ").split()) for b in beats)
 
@@ -92,20 +91,15 @@ def synth_all_kokoro(k, beats, name, prof, fit=None):
         for b in beats:
             nm = b.get("voice_name", name)
             sr, pcm = k.say(b["text"].replace("-", " "), nm, round(speed, 3), lang)
-            out.append((sr, tidy(pcm, sr, max(0.3, prof["sentence"] + 0.08))))
+            out.append((sr, tidy(pcm, sr, max(0.25, prof["sentence"] + 0.04))))
         return out
 
-    speed = 1.0; parts = run(speed)
-    total = lambda ps: sum(len(p) / sr for sr, p in ps)
-    wpm = n_words / total(parts) * 60
-    if fit and abs(wpm - fit) > 0.06 * fit:
-        speed = min(KOKORO_SPEED[1], max(KOKORO_SPEED[0], fit / wpm)); parts = run(speed)
-        wpm = n_words / total(parts) * 60
-        if abs(wpm - fit) > 0.10 * fit: print(f"PACE_NOTE: overall {wpm:.0f} wpm against a goal of {fit:.0f} at the limit of Kokoro's safe speed range; the speed stays one value for every beat")
-    synth_all_kokoro.speed = round(speed, 3)
+    parts = run(1.0)
+    synth_all_kokoro.speed = 1.0
     return parts
 
 
+KOKORO_PAUSE = 1.0    # share of the tone profile's pauses that a Kokoro narration keeps (user picked the full pauses over 0.65, 2026-12-23)
 STRESS_DB = 3.0      # extra loudness on a stressed word: intensity is the one emphasis cue that changes neither the pace nor the timing of the words
 
 
@@ -318,6 +312,7 @@ def main():
     asr = WhisperModel(a.whisper, device="cpu", compute_type="int8")
     scale = a.length_scale or prof["length_scale"]
     if engine == "kokoro":
+        prof["gap"] *= KOKORO_PAUSE; prof["sentence"] *= KOKORO_PAUSE            # tighter pauses between beats and sentences
         name = sv.get("name") or "af_heart"
         if name not in KOKORO_VOICES: sys.exit(f"voice.name '{name}' is not an approved Kokoro voice {sorted(KOKORO_VOICES)}")
         k = Kokoro()
