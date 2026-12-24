@@ -1,7 +1,7 @@
 """3d-cutaway: open an object up to show how it works inside: a cutting plane, an exploded view, see-through shells and part labels
 (three-scene engine, shots director, page/cutaway.js).
 
-STATUS: experimental. Scene params are the three-scene "shots" params (setting, props, world, cam, anim, text) plus the cutaway ones:
+STATUS: ready (user, 2026-12-24). Scene params are the three-scene "shots" params (setting, props, world, cam, anim, text) plus the cutaway ones:
 world entries take cut / explode / ghost, params.labels names the parts. See skill visual-3d-cutaway. Contract: renderers/base.py.
 """
 import pathlib

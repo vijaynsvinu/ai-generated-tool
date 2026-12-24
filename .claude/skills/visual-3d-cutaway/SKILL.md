@@ -1,8 +1,8 @@
 ---
 name: visual-3d-cutaway
-description: Visual type 3d-cutaway (EXPERIMENTAL) - cinematic 3D that opens an object up to show how it works inside - a cutting plane with solid cut faces, an exploded view, see-through outer shells and part labels with leader lines - built on the three-scene engine. Use when brief.json says 3d-cutaway (needs the user's recorded allow_experimental until the status is ready), for beats whose visual_need is inner-structure, or to extend renderers/three_scene/page/cutaway.js.
+description: Visual type 3d-cutaway (READY) - cinematic 3D that opens an object up to show how it works inside - a cutting plane with solid cut faces, an exploded view, see-through outer shells and part labels with leader lines - built on the three-scene engine. Use when brief.json says 3d-cutaway, for beats whose visual_need is inner-structure, or to extend renderers/three_scene/page/cutaway.js.
 ---
-# visual-3d-cutaway (status: experimental since 2026-12-22)
+# visual-3d-cutaway (status: ready, approved by the user 2026-12-24 after the mechanical watch video)
 
 **First:** read `topics/<id>/brief.json`. If neither `visual_type` nor `accent_type` is `3d-cutaway`, stop and say so. Then read skill **visual-three-scene** in full: settings, props, camera, text, the meaning check and every rule there apply here too. This skill only adds the cutaway tools.
 

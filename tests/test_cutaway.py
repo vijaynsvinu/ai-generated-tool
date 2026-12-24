@@ -12,9 +12,9 @@ def scene(**params):
     return {"id": "c1", "renderer": "3d-cutaway", "params": {**json.loads(json.dumps(BASE)), **params}}
 
 
-def test_registered_routed_and_experimental():
+def test_registered_routed_and_ready():
     assert "3d-cutaway" in REGISTRY and canonical("3d-cutaway") == "3d-cutaway"
-    assert "3d-cutaway" not in state.ready_types()                     # never picked automatically
+    assert "3d-cutaway" in state.ready_types()                         # approved by the user 2026-12-24
     assert "3d-cutaway" in timing.CAMERA_TYPES and "3d-cutaway" in stills3d.SHOTS_TYPES
 
 

@@ -77,12 +77,12 @@ def test_experimental_type_needs_the_users_recorded_permission(tmp_path, monkeyp
     from pipeline import brief
     monkeypatch.setattr(state, "DB", tmp_path / "s.sqlite")
     t = tmp_path / "t1"; t.mkdir()
-    d = {"topic_id": "t1", "category": "c", "hook_type": "h", "visual_type": "3d-cutaway", "look": "setting", "runner_up": "data-motion", "chosen_by": "claude",
+    d = {"topic_id": "t1", "category": "c", "hook_type": "h", "visual_type": "depth-parallax", "look": "setting", "runner_up": "data-motion", "chosen_by": "claude",
          "visual_rationale": "the beats are places and objects that need lit three dimensional shots"}
     (t / "brief.json").write_text(json.dumps(d), encoding="utf-8")
     with pytest.raises(brief.BriefError, match="allow_experimental"): brief.check(t)
-    d["allow_experimental"] = {"type": "3d-cutaway", "by": "user", "date": "2026-12-22"}; (t / "brief.json").write_text(json.dumps(d), encoding="utf-8")
-    assert brief.check(t)["visual_type"] == "3d-cutaway"
+    d["allow_experimental"] = {"type": "depth-parallax", "by": "user", "date": "2026-12-22"}; (t / "brief.json").write_text(json.dumps(d), encoding="utf-8")
+    assert brief.check(t)["visual_type"] == "depth-parallax"
 
 
 def test_a_broken_props_file_is_caught_before_rendering(tmp_path):
