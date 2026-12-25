@@ -20,7 +20,8 @@ export async function build(stage, scene) {
   const kit = createKit(stage, scene, { camera, shade: P0.setting ? 0.42 : 0 }), P = kit.params, { world, renderer, lerp, smooth, at } = kit;
   const set = P.setting ? buildSetting(world, renderer, P.setting, kit.rng) : null;
   const ctx = { THREE, NOISE, rng: (s) => kit.rng(s), k: scene.width / 1080, groundY: set ? set.groundY : () => 0, sprite: roundSprite, fbm2 };
-  const LIB = { ...BLOCKS, ...(P.props ? (await import("/props.js")).PROPS : {}) };
+  const cast = (P.world || []).some((o) => o.block === "person") ? (await import("/characters.js")).CAST : {};   // stickman-25d only
+  const LIB = { ...BLOCKS, ...cast, ...(P.props ? (await import("/props.js")).PROPS : {}) };
   if (!set) { const [bg, key, rim] = MOODS[P.mood || "deep"];
   world.background = new THREE.Color(bg); world.fog = new THREE.FogExp2(new THREE.Color(bg), 0.028);
 
@@ -36,7 +37,7 @@ export async function build(stage, scene) {
     if (!LIB[o.block]) throw new Error("unknown block " + o.block);
     const b = LIB[o.block](ctx, o), at0 = o.at || [0, 0, 0];
     b.group.position.set(at0[0], o.onGround && set ? set.groundY(at0[0], at0[2]) + at0[1] : at0[1], at0[2]); if (o.rot) b.group.rotation.set(...o.rot); if (o.scale) b.group.scale.setScalar(o.scale);
-    if (set) b.group.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    if (set && !b.character) b.group.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     world.add(b.group); return { o, b };
   });
 
@@ -57,6 +58,8 @@ export async function build(stage, scene) {
   const v = new THREE.Vector3();
   const px = (p) => { v.set(...p).project(camera); return [(v.x + 1) * 540, (1 - v.y) * 960]; };
   const boxes = [];
+  // a character standing outside the picture (waiting for its shot) must not pull the camera back or count as hidden by captions
+  const offstage = (b) => { if (!b.character) return false; const p = b.group.position, m = b.group.children[0].position.x, [x] = px([p.x + m, p.y + 1, p.z]); return x < -60 || x > 1140 || v.z > 1; };
   // how far down the screen an object reaches, with the camera as it is now
   const lowest = (o, b) => {
     let pts = b.outline?.map(([x, y, z]) => [x + b.group.position.x, y + b.group.position.y, z + b.group.position.z]);
@@ -74,7 +77,7 @@ export async function build(stage, scene) {
   // whatever a shot asks for, nothing may end up behind the captions: shift the picture up a little, then move the camera back
   const fit = () => { for (const key of cams) {
     pose(key.t, key.t + (P.t0 || 0));
-    const low = () => { aim(key.v); return Math.max(0, ...objects.filter(({ b }) => !b.backdrop && b.group.visible).map(({ o, b }) => lowest(o, b))); };
+    const low = () => { aim(key.v); objects.forEach(({ b }) => b.face?.(camera)); return Math.max(0, ...objects.filter(({ b }) => !b.backdrop && b.group.visible && !offstage(b)).map(({ o, b }) => lowest(o, b))); };
     key.v[7] = Math.max(0, Math.min(150, low() - 1235));
     for (let i = 0; i < 16 && low() > 1235; i++) for (const k of [0, 1, 2]) key.v[k] = key.v[k + 3] + (key.v[k] - key.v[k + 3]) * 1.03;
   } };
@@ -83,9 +86,10 @@ export async function build(stage, scene) {
     const c = camAt(t), sway = Math.sin(global * 0.55) * 0.05;          // the frame is never completely still
     aim(c, sway, Math.sin(global * 0.4) * 0.03);
     boxes.length = 0; pose(t, global);
+    for (const { b } of objects) b.face?.(camera);                      // flat characters turn to the camera
     if (set) set.update((prop, fallback) => kit.track(`set.${prop}`, t, fallback), global, camera);
     for (const { o, b } of objects) {
-      if (!b.backdrop && b.group.visible) boxes.push({ what: o.id, bottom: lowest(o, b) });
+      if (!b.backdrop && b.group.visible && !offstage(b)) boxes.push({ what: o.id, bottom: lowest(o, b) });
     }
     for (const { m, line, label } of measures) {
       const o = show(m, t), [ax, ay] = px(m.a), [bx, by] = px(m.b), dx = bx - ax, dy = by - ay, n = Math.hypot(dx, dy) || 1, nx = -dy / n * 22, ny = dx / n * 22;

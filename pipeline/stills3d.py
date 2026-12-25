@@ -10,7 +10,7 @@ import argparse, http.server, json, pathlib, sys, threading
 
 STEP_S = 0.25            # sweep step for the caption gate; two hits in a row = at least 0.25 s, three = resting (the render's rule is 0.4 s)
 COLS, ROWS = 6, 4
-SHOTS_TYPES = ("three-scene", "3d-cutaway")      # visual types drawn by the shots director
+SHOTS_TYPES = ("three-scene", "3d-cutaway", "stickman-25d")      # visual types drawn by the shots director
 
 
 def three_scenes(pilot):

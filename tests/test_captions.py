@@ -37,3 +37,14 @@ def test_fast_captions_take_words_from_the_next_one():
     assert [" ".join(x["word"] for x in g) for g in gs] == ["and with no rain", "up there."]
     slow = [w("one", 0.0, 0.5), w("two", 0.6, 1.1), w("three", 1.2, 1.7), w("four", 1.8, 2.3)]
     assert len(steady(chunk(slow, maxw=3), 3)) == 2                     # slow speech is left alone
+
+
+def test_words_with_no_time_are_spread_and_a_comma_does_not_split_a_number():
+    from pipeline.captions import spread, digits
+    w = lambda word, s, e: {"word": word, "start": s, "end": e}
+    out = spread([w("zero", 1.0, 1.0), w("and", 1.0, 1.0), w("that's", 1.0, 1.0), w("true", 1.0, 3.0), w("of", 3.0, 3.3)])
+    assert all(x["end"] - x["start"] > 0.3 for x in out[:4]) and out[3]["end"] == 3.0 and out[4]["start"] == 3.0
+    words = [w(x, i, i + .5) for i, x in enumerate("one in a hundred and fifteen thousand, six hundred.".split())]
+    assert [x["word"] for x in digits(words)][-1] == "115,600."
+    words = [w(x, i, i + .5) for i, x in enumerate("about ten thousand, two people".split())]
+    assert [x["word"] for x in digits(words)] == ["about", "10,000,", "2", "people"]

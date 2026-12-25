@@ -1,0 +1,1226 @@
+[
+ {
+  "id": "s1",
+  "renderer": "stickman-25d",
+  "beats": [
+   "b1"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "note": "A farmer and a child. Sunny June farm: the farmer points towards the child, who walks in and both cheer. Cut on 'snowed' to the farmer's shocked hop as snow falls. Cut on 'New York' to both shivering under a signpost whose two boards swing in, then the farmer points at it. Cut on 'cause' to the child wondering. Cut on 'volcano' to a volcano erupting on top of a globe. On 'the other side' the globe rolls over, the volcano goes underneath, the two stand on top, and a haze and a dotted arrow travel from the volcano to them.",
+   "setting": {
+    "sky": "day",
+    "ground": "field",
+    "weather": "snow",
+    "flat": 10,
+    "hills": 1,
+    "mountains": 10,
+    "sun": [
+     35,
+     38
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "year",
+     "beat": "b1",
+     "phrase": "eighteen",
+     "edge": "start"
+    },
+    {
+     "name": "sixteen",
+     "beat": "b1",
+     "phrase": "sixteen",
+     "edge": "start"
+    },
+    {
+     "name": "snowed",
+     "beat": "b1",
+     "phrase": "snowed",
+     "edge": "start"
+    },
+    {
+     "name": "york",
+     "beat": "b1",
+     "phrase": "New York",
+     "edge": "start"
+    },
+    {
+     "name": "maine",
+     "beat": "b1",
+     "phrase": "Maine",
+     "edge": "start"
+    },
+    {
+     "name": "cause",
+     "beat": "b1",
+     "phrase": "cause",
+     "edge": "start"
+    },
+    {
+     "name": "volcano",
+     "beat": "b1",
+     "phrase": "volcano",
+     "edge": "start"
+    },
+    {
+     "name": "side",
+     "beat": "b1",
+     "phrase": "the other",
+     "edge": "start"
+    },
+    {
+     "name": "world",
+     "beat": "b1",
+     "phrase": "world",
+     "edge": "end"
+    }
+   ],
+   "world": [
+    {
+     "id": "house",
+     "block": "redhouse",
+     "at": [
+      1.7,
+      0,
+      -6
+     ],
+     "rot": [
+      0,
+      -0.35,
+      0
+     ]
+    },
+    {
+     "id": "apple",
+     "block": "orchardtree",
+     "at": [
+      -2.1,
+      0,
+      -4.6
+     ]
+    },
+    {
+     "id": "flock",
+     "block": "birds",
+     "at": [
+      0,
+      3.8,
+      -12
+     ]
+    },
+    {
+     "id": "maize",
+     "block": "maizerows",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "fence",
+     "block": "rail",
+     "at": [
+      0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "id": "chickens",
+     "block": "hens",
+     "at": [
+      0,
+      0,
+      -1.1
+     ]
+    },
+    {
+     "id": "post",
+     "block": "signpost",
+     "at": [
+      0,
+      0,
+      -0.9
+     ],
+     "on": 0
+    },
+    {
+     "id": "farmer",
+     "block": "person",
+     "at": [
+      -0.8,
+      0,
+      0
+     ],
+     "height": 1.7,
+     "skin": "#e0a878",
+     "hair": "tuft",
+     "hairColor": "#5a3a28",
+     "hat": "straw",
+     "outfit": "shirt",
+     "color": "#3f6ea8",
+     "trim": "#34435c",
+     "phase": 0
+    },
+    {
+     "id": "kid",
+     "block": "person",
+     "at": [
+      0.8,
+      0,
+      0
+     ],
+     "height": 1.2,
+     "skin": "#f4c9a0",
+     "hair": "bob",
+     "hairColor": "#8a4a24",
+     "hat": "bonnet",
+     "outfit": "dress",
+     "color": "#b8433a",
+     "trim": "#7a2a28",
+     "phase": 1.7
+    },
+    {
+     "id": "night",
+     "block": "nightsky",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": 0
+    },
+    {
+     "id": "planet",
+     "block": "planet",
+     "at": [
+      0,
+      400,
+      0
+     ],
+     "radius": 1.4,
+     "on": 0
+    },
+    {
+     "id": "farmer_top",
+     "block": "person",
+     "at": [
+      -0.45,
+      401.34,
+      0
+     ],
+     "height": 1.25,
+     "skin": "#e0a878",
+     "hair": "tuft",
+     "hairColor": "#5a3a28",
+     "hat": "straw",
+     "outfit": "shirt",
+     "color": "#3f6ea8",
+     "trim": "#34435c",
+     "phase": 0,
+     "on": 0
+    },
+    {
+     "id": "kid_top",
+     "block": "person",
+     "at": [
+      0.45,
+      401.34,
+      0.02
+     ],
+     "height": 0.9,
+     "skin": "#f4c9a0",
+     "hair": "bob",
+     "hairColor": "#8a4a24",
+     "hat": "bonnet",
+     "outfit": "dress",
+     "color": "#b8433a",
+     "trim": "#7a2a28",
+     "phase": 1.7,
+     "on": 0
+    },
+    {
+     "id": "farmsnow",
+     "block": "flakes",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "count": 260,
+     "span": [
+      5,
+      3.6,
+      4
+     ],
+     "size": 0.085,
+     "seed": 71,
+     "on": 0
+    },
+    {
+     "id": "topsnow",
+     "block": "flakes",
+     "at": [
+      0,
+      401.35,
+      0
+     ],
+     "on": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.3,
+      1.9,
+      8.8
+     ],
+     [
+      0,
+      1.15,
+      0
+     ],
+     42
+    ],
+    [
+     "year+0.9",
+     [
+      0,
+      1.5,
+      6.8
+     ],
+     [
+      0,
+      1.15,
+      0
+     ],
+     42
+    ],
+    [
+     "snowed-0.001",
+     [
+      0,
+      1.5,
+      6.8
+     ],
+     [
+      0,
+      1.15,
+      0
+     ],
+     42
+    ],
+    [
+     "snowed",
+     [
+      -0.8,
+      1.15,
+      5.3
+     ],
+     [
+      -0.8,
+      0.98,
+      0
+     ],
+     42
+    ],
+    [
+     "snowed+0.45",
+     [
+      -0.8,
+      1.02,
+      4.75
+     ],
+     [
+      -0.8,
+      0.92,
+      0
+     ],
+     42
+    ],
+    [
+     "york-0.001",
+     [
+      -0.8,
+      1.02,
+      4.75
+     ],
+     [
+      -0.8,
+      0.92,
+      0
+     ],
+     42
+    ],
+    [
+     "york",
+     [
+      0,
+      1.65,
+      7.6
+     ],
+     [
+      0,
+      1.15,
+      0
+     ],
+     42
+    ],
+    [
+     "york+0.7",
+     [
+      0,
+      1.45,
+      6.6
+     ],
+     [
+      0,
+      1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "maine",
+     [
+      0,
+      1.45,
+      6.6
+     ],
+     [
+      0,
+      1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "maine+0.5",
+     [
+      0.15,
+      1.4,
+      6.3
+     ],
+     [
+      0.05,
+      1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "cause-0.001",
+     [
+      0.15,
+      1.4,
+      6.3
+     ],
+     [
+      0.05,
+      1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "cause",
+     [
+      0.8,
+      0.95,
+      4.2
+     ],
+     [
+      0.8,
+      0.72,
+      0
+     ],
+     42
+    ],
+    [
+     "cause+0.4",
+     [
+      0.8,
+      0.85,
+      3.7
+     ],
+     [
+      0.8,
+      0.7,
+      0
+     ],
+     42
+    ],
+    [
+     "volcano-0.001",
+     [
+      0.8,
+      0.85,
+      3.7
+     ],
+     [
+      0.8,
+      0.7,
+      0
+     ],
+     42
+    ],
+    [
+     "volcano",
+     [
+      0,
+      402.05,
+      5.2
+     ],
+     [
+      0,
+      401.75,
+      0
+     ],
+     42
+    ],
+    [
+     "volcano+0.6",
+     [
+      0,
+      402.0,
+      4.4
+     ],
+     [
+      0,
+      401.8,
+      0
+     ],
+     42
+    ],
+    [
+     "side-0.3",
+     [
+      0,
+      402.0,
+      4.4
+     ],
+     [
+      0,
+      401.8,
+      0
+     ],
+     42
+    ],
+    [
+     "side+0.65",
+     [
+      0,
+      400.6,
+      10.9
+     ],
+     [
+      0,
+      400.44,
+      0
+     ],
+     42
+    ],
+    [
+     "world",
+     [
+      0,
+      400.6,
+      10.9
+     ],
+     [
+      0,
+      400.44,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "set.weather": [
+     [
+      "snowed-0.001",
+      0
+     ],
+     [
+      "snowed+0.25",
+      1
+     ],
+     [
+      "volcano-0.001",
+      1
+     ],
+     [
+      "volcano",
+      0
+     ]
+    ],
+    "set.snow": [
+     [
+      "snowed",
+      0
+     ],
+     [
+      "york",
+      0.45
+     ],
+     [
+      "maine+0.6",
+      0.85
+     ]
+    ],
+    "set.dim": [
+     [
+      "snowed-0.001",
+      0
+     ],
+     [
+      "snowed+0.5",
+      0.3
+     ],
+     [
+      "volcano-0.001",
+      0.3
+     ],
+     [
+      "volcano",
+      0
+     ]
+    ],
+    "house.snow": [
+     [
+      "snowed",
+      0
+     ],
+     [
+      "maine",
+      1
+     ]
+    ],
+    "apple.frost": [
+     [
+      "snowed",
+      0
+     ],
+     [
+      "maine",
+      1
+     ]
+    ],
+    "maize.frost": [
+     [
+      "snowed",
+      0
+     ],
+     [
+      "maine+0.5",
+      1
+     ]
+    ],
+    "flock.on": [
+     [
+      "snowed",
+      1
+     ],
+     [
+      "snowed+0.4",
+      0
+     ]
+    ],
+    "chickens.flap": [
+     [
+      "snowed",
+      0
+     ],
+     [
+      "snowed+0.2",
+      1
+     ],
+     [
+      "york+0.4",
+      1
+     ],
+     [
+      "york+0.8",
+      0
+     ]
+    ],
+    "post.on": [
+     [
+      "york-0.001",
+      0
+     ],
+     [
+      "york",
+      1
+     ],
+     [
+      "cause-0.001",
+      1
+     ],
+     [
+      "cause",
+      0
+     ]
+    ],
+    "post.a": [
+     [
+      "york",
+      0
+     ],
+     [
+      "york+0.35",
+      1
+     ]
+    ],
+    "post.b": [
+     [
+      "maine",
+      0
+     ],
+     [
+      "maine+0.35",
+      1
+     ]
+    ],
+    "farmer.on": [
+     [
+      "volcano-0.001",
+      1
+     ],
+     [
+      "volcano",
+      0
+     ]
+    ],
+    "farmer.face": [
+     [
+      "snowed-0.001",
+      1
+     ],
+     [
+      "snowed",
+      2
+     ],
+     [
+      "york-0.001",
+      2
+     ],
+     [
+      "york",
+      6
+     ]
+    ],
+    "farmer.talk": [
+     [
+      "start",
+      0
+     ],
+     [
+      "year",
+      0.9
+     ],
+     [
+      "sixteen+0.55",
+      0.9
+     ],
+     [
+      "sixteen+0.7",
+      0
+     ]
+    ],
+    "farmer.point": [
+     [
+      "start",
+      0
+     ],
+     [
+      "year-0.2",
+      1
+     ],
+     [
+      "sixteen+0.1",
+      1
+     ],
+     [
+      "sixteen+0.4",
+      0
+     ],
+     [
+      "maine",
+      0
+     ],
+     [
+      "maine+0.3",
+      1
+     ]
+    ],
+    "farmer.cheer": [
+     [
+      "sixteen+0.2",
+      0
+     ],
+     [
+      "sixteen+0.55",
+      1
+     ],
+     [
+      "snowed-0.3",
+      1
+     ],
+     [
+      "snowed",
+      0
+     ]
+    ],
+    "farmer.hop": [
+     [
+      "snowed",
+      0
+     ],
+     [
+      "snowed+0.35",
+      1
+     ]
+    ],
+    "farmer.look": [
+     [
+      "snowed",
+      0
+     ],
+     [
+      "snowed+0.2",
+      -0.8
+     ],
+     [
+      "snowed+0.55",
+      0.7
+     ],
+     [
+      "york",
+      0
+     ],
+     [
+      "maine",
+      0
+     ],
+     [
+      "maine+0.25",
+      0.8
+     ]
+    ],
+    "farmer.cold": [
+     [
+      "york+0.15",
+      0
+     ],
+     [
+      "york+0.45",
+      1
+     ],
+     [
+      "maine",
+      1
+     ],
+     [
+      "maine+0.25",
+      0
+     ]
+    ],
+    "kid.on": [
+     [
+      "volcano-0.001",
+      1
+     ],
+     [
+      "volcano",
+      0
+     ]
+    ],
+    "kid.move": [
+     [
+      "start",
+      1.1
+     ],
+     [
+      "year+0.6",
+      0
+     ]
+    ],
+    "kid.walk": [
+     [
+      "year+0.4",
+      1
+     ],
+     [
+      "year+0.6",
+      0
+     ]
+    ],
+    "kid.face": [
+     [
+      "sixteen-0.01",
+      0
+     ],
+     [
+      "sixteen",
+      1
+     ],
+     [
+      "snowed",
+      1
+     ],
+     [
+      "snowed+0.01",
+      2
+     ],
+     [
+      "york-0.001",
+      2
+     ],
+     [
+      "york",
+      6
+     ],
+     [
+      "maine-0.001",
+      6
+     ],
+     [
+      "maine",
+      2
+     ],
+     [
+      "cause-0.001",
+      2
+     ],
+     [
+      "cause",
+      5
+     ]
+    ],
+    "kid.cheer": [
+     [
+      "year+0.65",
+      0
+     ],
+     [
+      "sixteen+0.7",
+      1
+     ],
+     [
+      "snowed-0.2",
+      1
+     ],
+     [
+      "snowed",
+      0
+     ]
+    ],
+    "kid.hop": [
+     [
+      "snowed+0.1",
+      0
+     ],
+     [
+      "snowed+0.45",
+      1
+     ],
+     [
+      "maine",
+      1
+     ],
+     [
+      "maine+0.35",
+      0
+     ]
+    ],
+    "kid.cold": [
+     [
+      "york",
+      0
+     ],
+     [
+      "york+0.25",
+      1
+     ],
+     [
+      "cause-0.001",
+      1
+     ],
+     [
+      "cause",
+      0
+     ]
+    ],
+    "kid.think": [
+     [
+      "cause",
+      0
+     ],
+     [
+      "cause+0.25",
+      1
+     ]
+    ],
+    "kid.look": [
+     [
+      "cause",
+      -0.6
+     ],
+     [
+      "cause+0.35",
+      0.7
+     ],
+     [
+      "volcano-0.1",
+      -0.3
+     ]
+    ],
+    "kid.talk": [
+     [
+      "cause",
+      0
+     ],
+     [
+      "cause+0.05",
+      0.8
+     ],
+     [
+      "volcano-0.15",
+      0.8
+     ],
+     [
+      "volcano-0.05",
+      0
+     ]
+    ],
+    "night.on": [
+     [
+      "volcano-0.001",
+      0
+     ],
+     [
+      "volcano",
+      1
+     ]
+    ],
+    "planet.on": [
+     [
+      "volcano-0.001",
+      0
+     ],
+     [
+      "volcano",
+      1
+     ]
+    ],
+    "planet.roll": [
+     [
+      "side-0.3",
+      143.6
+     ],
+     [
+      "side+0.65",
+      20
+     ]
+    ],
+    "planet.vsize": [
+     [
+      "side-0.3",
+      1
+     ],
+     [
+      "side+0.65",
+      1.5
+     ]
+    ],
+    "farmsnow.on": [
+     [
+      "snowed",
+      0
+     ],
+     [
+      "snowed+0.2",
+      1
+     ],
+     [
+      "volcano-0.001",
+      1
+     ],
+     [
+      "volcano",
+      0
+     ]
+    ],
+    "planet.erupt": [
+     [
+      "volcano",
+      0.3
+     ],
+     [
+      "volcano+0.45",
+      1
+     ],
+     [
+      "side-0.3",
+      1
+     ],
+     [
+      "side+0.65",
+      0.4
+     ]
+    ],
+    "planet.veil": [
+     [
+      "side",
+      0
+     ],
+     [
+      "world",
+      0.76
+     ]
+    ],
+    "planet.path": [
+     [
+      "side+0.4",
+      0
+     ],
+     [
+      "world",
+      1
+     ]
+    ],
+    "farmer_top.on": [
+     [
+      "side+0.2",
+      0
+     ],
+     [
+      "side+0.45",
+      1
+     ]
+    ],
+    "farmer_top.face": [
+     [
+      "side",
+      6
+     ]
+    ],
+    "farmer_top.cold": [
+     [
+      "side+0.6",
+      1
+     ],
+     [
+      "side+0.85",
+      0
+     ]
+    ],
+    "farmer_top.point": [
+     [
+      "side+0.6",
+      0
+     ],
+     [
+      "side+1.0",
+      1
+     ]
+    ],
+    "farmer_top.look": [
+     [
+      "side+0.3",
+      0
+     ],
+     [
+      "side+0.9",
+      0.8
+     ]
+    ],
+    "kid_top.on": [
+     [
+      "side+0.3",
+      0
+     ],
+     [
+      "side+0.55",
+      1
+     ]
+    ],
+    "kid_top.face": [
+     [
+      "side",
+      2
+     ]
+    ],
+    "kid_top.cold": [
+     [
+      "side",
+      1
+     ]
+    ],
+    "kid_top.look": [
+     [
+      "side+0.4",
+      0
+     ],
+     [
+      "world",
+      0.8
+     ]
+    ],
+    "topsnow.on": [
+     [
+      "side+0.2",
+      0
+     ],
+     [
+      "world",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "year",
+     "out": "cause",
+     "text": "fact:label_june_1816",
+     "py": 110,
+     "size": 58,
+     "spacing": 10,
+     "color": "#ffffff"
+    },
+    {
+     "at": "cause",
+     "out": "volcano",
+     "text": "?",
+     "py": 120,
+     "size": 150,
+     "color": "#ffd34d"
+    }
+   ],
+   "marks": {
+    "year": 0.56,
+    "sixteen": 0.76,
+    "snowed": 2.08,
+    "york": 2.78,
+    "maine": 3.72,
+    "cause": 4.8,
+    "volcano": 5.5,
+    "side": 6.5,
+    "world": 7.68
+   },
+   "run_time": 7.88,
+   "hold": 1.8
+  },
+  "start": 0.0,
+  "end": 9.68,
+  "duration": 9.68,
+  "overlay": false
+ }
+]

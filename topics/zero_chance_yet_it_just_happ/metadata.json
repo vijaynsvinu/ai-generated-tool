@@ -1,0 +1,17 @@
+{
+ "title": "🎯 Zero Chance, Yet It Just Happened 🤯",
+ "description": "🎯 This dart just hit a point it had exactly zero chance of hitting. 🤯\n\nPicture an ideal dart, thrown blind, that lands somewhere on a 34 cm board. A target's chance is its share of the board's area. Now shrink the target.\n\n📏 THE SHRINKING TARGET\n🔹 Center bull: about 1 in 717\n🔹 Dot 1 mm wide: 1 in 115,600\n🔹 Dot as thin as a hair: about 1 in 11.6 million\n🔹 A single point: exactly 0\n\n⏱️ That hair-wide dot is like picking one exact second out of about 134 days.\n\n🧩 Points you can list one by one, even forever, still add up to 0. But the board has too many points to fit in any list, so the whole board keeps its chance of 1.\n\n💡 Inside this model, zero chance does not mean impossible.\n\n📌 Assumptions: the dart tip is a perfect point, the throw is random (not an aiming player), it lands on the board, and equal areas are equally likely. Hair is taken as 0.1 mm wide. A real tip has width, so the exact zero belongs to the mathematical model.\n\n📚 SOURCES\n• Chance as area share, and a single value having probability 0 (MIT 18.05, class 5):\nhttps://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class05-prep-b.pdf\n• Uniform probability and adding rules (MIT 6.436J, lecture 2):\nhttps://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/03cb805c752a7e89e52878e8e6270e34_MIT6_436JF18_lec02.pdf\n• Dartboard and bull sizes (Government of Western Australia):\nhttps://cits.wa.gov.au/sport-and-recreation/sports-dimensions-guide/darts\n• Width of a human hair (nano.gov):\nhttps://www.nano.gov/about-nanotechnology/just-how-small-is-nano\n\n🎙️ Narration is a synthetic voice (Kokoro).\n🎨 Original animation and music.\n\n#Shorts #math #probability #paradox",
+ "tags": [
+  "probability",
+  "zero probability",
+  "dartboard paradox",
+  "almost never",
+  "math"
+ ],
+ "categoryId": "27",
+ "ai_disclosure": true,
+ "thumbnail": {
+  "big": "0%",
+  "small": "chance, yet it happened"
+ }
+}

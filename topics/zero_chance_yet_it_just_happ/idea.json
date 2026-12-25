@@ -1,0 +1,18 @@
+{
+ "kind": "trending",
+ "title": "Zero Chance, Yet It Just Happened",
+ "hook": "This dart just hit a point that it had exactly zero chance of hitting.",
+ "key_number": "Probability exactly 0 for any single point under a uniform continuous model of the dartboard (standard probability theory, 'almost never').",
+ "why_viral": "It sounds like a contradiction, so viewers rewatch and debate whether zero means impossible.",
+ "trend_evidence": "A Short on exactly this dart idea appeared as newly posted in search (youtube.com/shorts/ALfx0u4XtJc). Views were not verified.",
+ "novelty_evidence": "n/a",
+ "visual_plan": "A dart lands, the view zooms endlessly into the point, the target circle shrinks as its probability (area ratio) counts down towards zero, then a line of points shows why infinitely many zeros still cover the board.",
+ "difficulty": "medium",
+ "runtime_s": 70,
+ "runtime_why": "Show the hit, shrink the target, reach zero, separate zero probability from impossible, and say this is an idealised model.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Almost_surely",
+  "https://www.youtube.com/shorts/ALfx0u4XtJc"
+ ],
+ "category": "Math and numbers"
+}

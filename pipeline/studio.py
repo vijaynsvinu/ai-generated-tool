@@ -342,7 +342,18 @@ def props_syntax(f):
     return f"line {where}: " + next((l for l in lines if "Error" in l), "syntax error")
 
 
-def check_three_scene(s, pilot=None):
+def check_stickman(s):
+    """-> a problem text, or None. The character params (page/characters.js) are checked before any frame is drawn."""
+    people = [o for o in (s.get("params") or {}).get("world") or [] if o.get("block") == "person"]
+    hats, outfits, hairs = ("none", "straw", "bonnet", "cap", "tophat", "crown", "hood"), ("shirt", "coat", "dress", "apron", "robe"), ("tuft", "bob", "bald", "curls", "bun")
+    for o in people:
+        if o.get("hat", "none") not in hats: return f"object {o.get('id')}: hat must be one of {list(hats)}"
+        if o.get("outfit", "shirt") not in outfits: return f"object {o.get('id')}: outfit must be one of {list(outfits)}"
+        if o.get("hair", "tuft") not in hairs: return f"object {o.get('id')}: hair must be one of {list(hairs)}"
+    return None
+
+
+def check_three_scene(s, pilot=None, extra=()):
     """-> a problem text, or None. The shots director reads only data (plus the topic's own props3d.js), so it is checked here, before any frame is drawn."""
     from renderers import three_scene as T
     p = s.get("params") or {}
@@ -368,7 +379,7 @@ def check_three_scene(s, pilot=None):
     ids = [o.get("id") for o in world]
     if len(set(ids)) != len(ids) or not all(ids): return "every world object needs a unique id"
     for o in world:
-        if o.get("block") not in T.BLOCKS and o.get("block") not in props: return f"object {o.get('id')}: block must be one of {list(T.BLOCKS)} or a prop in props3d.js"
+        if o.get("block") not in T.BLOCKS and o.get("block") not in props and o.get("block") not in extra: return f"object {o.get('id')}: block must be one of {list(T.BLOCKS)} or a prop in props3d.js"
     cam = p.get("cam")
     if not isinstance(cam, list) or len(cam) < 2 or not all(isinstance(k, list) and len(k) >= 3 and len(k[1]) == 3 and len(k[2]) == 3 for k in cam):
         return "params.cam needs at least 2 keys [at, [x,y,z] eye, [x,y,z] target, fov]"
@@ -406,12 +417,15 @@ def check_scenes(pilot, pid):
                 raise StageError(f"{s['id']}: class {s['params'].get('scene')} not in manim_scenes.py")
         elif kind == "doodle-sketch" and not (s.get("film") and (ROOT / "renderers" / "anidoodle_films" / f"{s['film']}.ts").exists()):
             raise StageError(f"{s['id']}: needs \"film\": a film in renderers/anidoodle_films/<film>.ts")
-        elif kind in ("three-scene", "3d-cutaway"):
-            if kind == "3d-cutaway": s = {**s, "params": {"kind": "film", "film": "shots", "look": "cosmos", **(s.get("params") or {})}}
-            bad = check_three_scene(s, pilot) or (check_cutaway(s) if kind == "3d-cutaway" else None)
+        elif kind in ("three-scene", "3d-cutaway", "stickman-25d"):
+            if kind != "three-scene": s = {**s, "params": {"kind": "film", "film": "shots", "look": "cosmos", **(s.get("params") or {})}}
+            bad = check_three_scene(s, pilot, ("person",) if kind == "stickman-25d" else ()) or (check_cutaway(s) if kind == "3d-cutaway" else check_stickman(s) if kind == "stickman-25d" else None)
             if bad: raise StageError(f"{s['id']}: {bad}")
         elif kind == "kinetic-cards" and not (s.get("spec") and (pilot / s["spec"]).exists()):
             raise StageError(f"{s['id']}: needs \"spec\": a clip spec file inside the topic folder (huashu/<id>.json)")
+    toons = [s for s in sc if canonical_renderer(s.get("renderer")) == "stickman-25d"]
+    if toons and not any(o.get("block") == "person" for s in toons for o in (s.get("params") or {}).get("world") or []):
+        raise StageError("a stickman-25d video is told through characters: put a person block in the world of at least one scene")
     cut_scenes = [s for s in sc if canonical_renderer(s.get("renderer")) == "3d-cutaway"]
     if cut_scenes and not any(o.get("cut") or o.get("explode") or o.get("ghost") for s in cut_scenes for o in (s.get("params") or {}).get("world") or []):
         raise StageError("a 3d-cutaway video opens something up: give an object cut, explode or ghost in at least one scene (and animate <id>.cut / .explode / .ghost)")
@@ -503,6 +517,10 @@ SCENE_RULES = {
                   "animated with \"<id>.cut\" / \"<id>.explode\" / \"<id>.ghost\" (0..1) ON the words that name what is inside; and params.labels [{at, out?, id, part, text, side}] naming the parts as they are spoken. "
                   "Build the object in topics/{pid}/props3d.js as NAMED parts (mesh.name = 'piston', ...; mark the outer casing userData.shell = true) so it can be cut, exploded, seen through and labelled. "
                   "One object per scene, big in frame; at most 3 labels at once; numbers are \"fact:<key>\".",
+    "stickman-25d": "Renderer 'stickman-25d' = A STORY TOLD BY OUR FLAT CHARACTERS inside 3D sets. Read skills visual-stickman-25d and visual-three-scene first (all of both). "
+                    "Scene params are the three-scene ones (setting, props, world, cam, anim, text, sync). Characters are world entries {\"block\":\"person\", at (feet), height, hair, hairColor, hat, outfit, color, trim, phase}; "
+                    "animate \"<id>.face|talk|point|cheer|shrug|cold|think|walk|look|move\" ON the words. Sets and objects are props in topics/{pid}/props3d.js. Someone on screen acts out every sentence: "
+                    "a new framing about every 2 s (move, land, hold), each new place its own lit setting with background life, never a character standing still with nothing happening.",
     "kinetic-cards": "Renderer 'kinetic-cards': each scene has \"spec\": \"huashu/<scene id>.json\" and you write that clip spec inside topics/{pid}/; numbers are \"fact:<key>\". No scene of this type may run over 8 s.",
 }
 

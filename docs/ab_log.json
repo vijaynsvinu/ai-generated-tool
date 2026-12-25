@@ -130,5 +130,34 @@
    "runtime_planned_s": 88,
    "thumbnail_big": "423"
   }
+ },
+ "zero_chance_yet_it_just_happ": {
+  "features": {
+   "title": "🎯 Zero Chance, Yet It Just Happened 🤯",
+   "length_s": 95.4,
+   "words": 286,
+   "hook_emotion": "hook",
+   "hook_type": "statement",
+   "emotions_used": [
+    "awe",
+    "excited",
+    "hook",
+    "hush",
+    "neutral",
+    "playful",
+    "serious",
+    "warm",
+    "wonder"
+   ],
+   "voice_tone": "curious",
+   "voice_speaker": "am_adam",
+   "pace_wpm": 184,
+   "music_style": "surreal",
+   "scenes": 14,
+   "has_3d": false,
+   "idea_kind": "trending",
+   "runtime_planned_s": 115,
+   "thumbnail_big": "0%"
+  }
  }
 }

@@ -1,0 +1,3562 @@
+[
+ {
+  "id": "s1",
+  "renderer": "three-scene",
+  "beats": [
+   "b1"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "field",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "hit",
+     "beat": "b1",
+     "phrase": "hit",
+     "edge": "start"
+    },
+    {
+     "name": "point",
+     "beat": "b1",
+     "phrase": "point",
+     "edge": "start"
+    },
+    {
+     "name": "zero",
+     "beat": "b1",
+     "phrase": "zero",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "board",
+     "block": "board",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm"
+    },
+    {
+     "id": "stand",
+     "block": "stand",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": 0.6
+    },
+    {
+     "id": "d1",
+     "block": "dart",
+     "at": [
+      0.45,
+      2.45,
+      0.02
+     ]
+    },
+    {
+     "id": "m1",
+     "block": "mark",
+     "at": [
+      0.45,
+      2.45,
+      0.05
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -2.6,
+      3.0,
+      10.2
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "point",
+     [
+      -2.0,
+      2.95,
+      10.1
+     ],
+     [
+      0.05,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "zero+0.9",
+     [
+      -1.0,
+      2.8,
+      9.9
+     ],
+     [
+      0.1,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -0.8,
+      2.8,
+      9.8
+     ],
+     [
+      0.1,
+      2.6,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "d1.fly": [
+     [
+      "start",
+      0.3
+     ],
+     [
+      "hit",
+      1
+     ]
+    ],
+    "m1.on": [
+     [
+      "hit",
+      0
+     ],
+     [
+      "hit+0.3",
+      1
+     ]
+    ],
+    "m1.ringOn": [
+     [
+      "point",
+      0
+     ],
+     [
+      "point+0.6",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "zero",
+     "text": "{n}",
+     "n": "fact:point_probability",
+     "py": 190,
+     "size": 180,
+     "color": "#ffd45a"
+    },
+    {
+     "at": "zero+0.35",
+     "text": "chance of that exact point",
+     "py": 390,
+     "size": 48
+    }
+   ],
+   "marks": {
+    "hit": 0.62,
+    "point": 0.88,
+    "zero": 2.12
+   },
+   "run_time": 4.13,
+   "hold": 0.0
+  },
+  "start": 0.0,
+  "end": 4.13,
+  "duration": 4.13,
+  "overlay": false
+ },
+ {
+  "id": "s2",
+  "renderer": "three-scene",
+  "beats": [
+   "b2"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "desert",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "picture",
+     "beat": "b2",
+     "phrase": "picture",
+     "edge": "start"
+    },
+    {
+     "name": "tip",
+     "beat": "b2",
+     "phrase": "tip",
+     "edge": "start"
+    },
+    {
+     "name": "perfect",
+     "beat": "b2",
+     "phrase": "perfect point",
+     "edge": "start"
+    },
+    {
+     "name": "nowidth",
+     "beat": "b2",
+     "phrase": "no width",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "d1",
+     "block": "dart",
+     "at": [
+      -0.75,
+      1.6,
+      0
+     ],
+     "dir": [
+      0.7,
+      0.7,
+      0.15
+     ],
+     "scale": 1.7
+    },
+    {
+     "id": "m1",
+     "block": "mark",
+     "at": [
+      -0.75,
+      1.6,
+      0
+     ],
+     "radius": 0.34
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      1.2,
+      2.6,
+      10.2
+     ],
+     [
+      0,
+      2.4,
+      0
+     ],
+     42
+    ],
+    [
+     "tip",
+     [
+      0.6,
+      2.5,
+      9.8
+     ],
+     [
+      0,
+      2.35,
+      0
+     ],
+     42
+    ],
+    [
+     "tip+1.2",
+     [
+      -0.3,
+      2.4,
+      8.8
+     ],
+     [
+      -0.15,
+      2.3,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -0.5,
+      2.4,
+      8.6
+     ],
+     [
+      -0.15,
+      2.3,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "d1.fly": [
+     [
+      "start",
+      0.75
+     ],
+     [
+      "picture+0.6",
+      1
+     ]
+    ],
+    "m1.ringOn": [
+     [
+      "tip",
+      0
+     ],
+     [
+      "tip+0.6",
+      1
+     ]
+    ],
+    "m1.size": [
+     [
+      "nowidth",
+      1
+     ],
+     [
+      "nowidth+0.8",
+      0.05
+     ]
+    ],
+    "d1.ideal": [
+     [
+      "perfect",
+      0
+     ],
+     [
+      "perfect+0.6",
+      1
+     ],
+     [
+      "nowidth",
+      1
+     ],
+     [
+      "nowidth+0.8",
+      0.35
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "picture",
+     "text": "an ideal dart",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "nowidth",
+     "text": "width of the tip: {n}",
+     "n": "fact:point_probability",
+     "py": 210,
+     "size": 52,
+     "color": "#ffd45a"
+    }
+   ],
+   "marks": {
+    "picture": 0.7,
+    "tip": 2.44,
+    "perfect": 2.94,
+    "nowidth": 3.9
+   },
+   "run_time": 5.42,
+   "hold": 0.0
+  },
+  "start": 4.13,
+  "end": 9.55,
+  "duration": 5.42,
+  "overlay": false
+ },
+ {
+  "id": "s3",
+  "renderer": "three-scene",
+  "beats": [
+   "b3"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "field",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "thrown",
+     "beat": "b3",
+     "phrase": "thrown",
+     "edge": "start"
+    },
+    {
+     "name": "board",
+     "beat": "b3",
+     "phrase": "board",
+     "edge": "start"
+    },
+    {
+     "name": "thirty",
+     "beat": "b3",
+     "phrase": "thirty",
+     "edge": "start"
+    },
+    {
+     "name": "equal",
+     "beat": "b3",
+     "phrase": "Equal",
+     "edge": "start"
+    },
+    {
+     "name": "likely",
+     "beat": "b3",
+     "phrase": "likely",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "board",
+     "block": "board",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm"
+    },
+    {
+     "id": "stand",
+     "block": "stand",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": 0.6
+    },
+    {
+     "id": "d1",
+     "block": "dart",
+     "at": [
+      0.55,
+      2.75,
+      0.02
+     ],
+     "dist": 2
+    },
+    {
+     "id": "hits",
+     "block": "hits",
+     "at": [
+      0,
+      2.1,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      3.8,
+      3.6,
+      9.2
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "thrown+1.6",
+     [
+      1.4,
+      3.0,
+      10
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "thirty",
+     [
+      0,
+      2.9,
+      10
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -0.7,
+      2.9,
+      9.9
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "d1.fly": [
+     [
+      "thrown",
+      0.35
+     ],
+     [
+      "thrown+1.2",
+      1
+     ]
+    ],
+    "hits.n": [
+     [
+      "board",
+      0
+     ],
+     [
+      "thirty",
+      0.3
+     ],
+     [
+      "equal",
+      0.65
+     ],
+     [
+      "end",
+      1
+     ]
+    ],
+    "board.pa": [
+     [
+      "equal",
+      0
+     ],
+     [
+      "equal+0.5",
+      1
+     ]
+    ],
+    "board.pb": [
+     [
+      "equal+0.3",
+      0
+     ],
+     [
+      "equal+0.8",
+      1
+     ]
+    ]
+   },
+   "measures": [
+    {
+     "at": "thirty",
+     "out": "equal",
+     "a": [
+      -1.5,
+      2.1,
+      0.12
+     ],
+     "b": [
+      1.5,
+      2.1,
+      0.12
+     ],
+     "label": ""
+    }
+   ],
+   "text": [
+    {
+     "at": "thrown",
+     "out": "equal",
+     "text": "thrown blind",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "thirty",
+     "out": "equal",
+     "text": "{n} cm across",
+     "n": "fact:board_diameter_cm",
+     "py": 190,
+     "size": 110,
+     "color": "#ffd45a"
+    },
+    {
+     "at": "equal",
+     "text": "two equal areas",
+     "py": 190,
+     "size": 84
+    },
+    {
+     "at": "likely",
+     "text": "equally likely",
+     "py": 390,
+     "size": 52,
+     "color": "#ffd45a"
+    }
+   ],
+   "marks": {
+    "thrown": 0.16,
+    "board": 2.36,
+    "thirty": 3.22,
+    "equal": 5.56,
+    "likely": 6.5
+   },
+   "run_time": 7.75,
+   "hold": 0.0
+  },
+  "start": 9.55,
+  "end": 17.3,
+  "duration": 7.75,
+  "overlay": false
+ },
+ {
+  "id": "s4",
+  "renderer": "three-scene",
+  "beats": [
+   "b4"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "city",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "targets",
+     "beat": "b4",
+     "phrase": "target's",
+     "edge": "start"
+    },
+    {
+     "name": "share",
+     "beat": "b4",
+     "phrase": "share",
+     "edge": "start"
+    },
+    {
+     "name": "whole",
+     "beat": "b4",
+     "phrase": "whole board",
+     "edge": "start"
+    },
+    {
+     "name": "one",
+     "beat": "b4",
+     "phrase": "one",
+     "edge": "start"
+    },
+    {
+     "name": "certain",
+     "beat": "b4",
+     "phrase": "certain",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "board",
+     "block": "board",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm",
+     "patch": 0.42
+    },
+    {
+     "id": "stand",
+     "block": "stand",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": 0.6
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -5.6,
+      2.0,
+      8.2
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "share",
+     [
+      -4.5,
+      2.3,
+      8.9
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "whole+1.2",
+     [
+      0,
+      2.9,
+      10
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0.6,
+      2.9,
+      10
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "board.pa": [
+     [
+      "targets",
+      0
+     ],
+     [
+      "targets+0.5",
+      1
+     ],
+     [
+      "whole",
+      1
+     ],
+     [
+      "whole+0.5",
+      0
+     ]
+    ],
+    "board.flood": [
+     [
+      "whole",
+      0
+     ],
+     [
+      "whole+1.3",
+      1
+     ]
+    ],
+    "board.bright": [
+     [
+      "certain",
+      0
+     ],
+     [
+      "certain+0.5",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "targets",
+     "out": "share",
+     "text": "a target",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "share",
+     "out": "whole",
+     "text": "chance = share of the area",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "one",
+     "text": "{n}",
+     "n": "fact:board_probability",
+     "py": 190,
+     "size": 180,
+     "color": "#ffd45a"
+    },
+    {
+     "at": "certain",
+     "text": "the whole board: certain",
+     "py": 390,
+     "size": 50
+    }
+   ],
+   "marks": {
+    "targets": 0.16,
+    "share": 1.6,
+    "whole": 3.24,
+    "one": 4.28,
+    "certain": 5.04
+   },
+   "run_time": 6.32,
+   "hold": 0.0
+  },
+  "start": 17.3,
+  "end": 23.62,
+  "duration": 6.32,
+  "overlay": false
+ },
+ {
+  "id": "s5",
+  "renderer": "three-scene",
+  "beats": [
+   "b5"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "rock",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "center",
+     "beat": "b5",
+     "phrase": "center circle",
+     "edge": "start"
+    },
+    {
+     "name": "bull",
+     "beat": "b5",
+     "phrase": "bull",
+     "edge": "start"
+    },
+    {
+     "name": "chance",
+     "beat": "b5",
+     "phrase": "one chance",
+     "edge": "start"
+    },
+    {
+     "name": "seven",
+     "beat": "b5",
+     "phrase": "seven",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "board",
+     "block": "board",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm",
+     "shrink": 1,
+     "macro": true
+    },
+    {
+     "id": "stand",
+     "block": "stand",
+     "at": [
+      0,
+      0,
+      -0.25
+     ],
+     "top": 0.6
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -1.8,
+      2.8,
+      10
+     ],
+     [
+      0,
+      2.4,
+      0
+     ],
+     42
+    ],
+    [
+     "bull",
+     [
+      -0.8,
+      2.4,
+      7.5
+     ],
+     [
+      0,
+      2.25,
+      0
+     ],
+     42
+    ],
+    [
+     "bull+1.3",
+     [
+      0,
+      2.15,
+      4.5
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0.25,
+      2.15,
+      4.4
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "board.ring": [
+     [
+      "center",
+      0
+     ],
+     [
+      "center+0.4",
+      1
+     ]
+    ],
+    "stand.on": [
+     [
+      "bull+0.4",
+      1
+     ],
+     [
+      "bull+0.7",
+      0
+     ]
+    ],
+    "board.zoom": [
+     [
+      "bull",
+      0
+     ],
+     [
+      "bull+1.3",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "center",
+     "out": "chance",
+     "text": "the bull",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "chance",
+     "text": "a random throw, not an aimed one",
+     "py": 390,
+     "size": 46
+    },
+    {
+     "at": "seven",
+     "text": "1 in {n}",
+     "n": "fact:one_in_bull",
+     "py": 190,
+     "size": 170,
+     "color": "#ffd45a"
+    }
+   ],
+   "marks": {
+    "center": 0.28,
+    "bull": 1.58,
+    "chance": 2.7,
+    "seven": 3.56
+   },
+   "run_time": 5.7,
+   "hold": 0.0
+  },
+  "start": 23.62,
+  "end": 29.32,
+  "duration": 5.7,
+  "overlay": false
+ },
+ {
+  "id": "s6",
+  "renderer": "three-scene",
+  "beats": [
+   "b6"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "rock",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "shrink",
+     "beat": "b6",
+     "phrase": "Shrink",
+     "edge": "start"
+    },
+    {
+     "name": "dot",
+     "beat": "b6",
+     "phrase": "dot",
+     "edge": "start"
+    },
+    {
+     "name": "now",
+     "beat": "b6",
+     "phrase": "Now it's",
+     "edge": "start"
+    },
+    {
+     "name": "fifteen",
+     "beat": "b6",
+     "phrase": "fifteen",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "board",
+     "block": "board",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm",
+     "ring": 1,
+     "macro": true
+    },
+    {
+     "id": "stand",
+     "block": "stand",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": 0.6,
+     "on": 0
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.8,
+      2.25,
+      4.6
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "now",
+     [
+      0.35,
+      2.15,
+      4.4
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -0.1,
+      2.1,
+      4.2
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "board.shrink": [
+     [
+      "shrink",
+      1
+     ],
+     [
+      "dot+0.5",
+      2
+     ]
+    ],
+    "board.zoom": [
+     [
+      "shrink",
+      1
+     ],
+     [
+      "dot+0.4",
+      1
+     ],
+     [
+      "now+0.5",
+      2
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "shrink",
+     "out": "dot",
+     "text": "shrink the target",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "dot",
+     "text": "a dot {n} mm wide",
+     "n": "fact:dot_diameter_mm",
+     "py": 390,
+     "size": 52
+    },
+    {
+     "at": "fifteen",
+     "text": "1 in {n}",
+     "n": "fact:one_in_dot_1mm",
+     "py": 190,
+     "size": 140,
+     "color": "#ffd45a"
+    }
+   ],
+   "marks": {
+    "shrink": 0.0,
+    "dot": 0.88,
+    "now": 2.7,
+    "fifteen": 3.86
+   },
+   "run_time": 6.22,
+   "hold": 0.0
+  },
+  "start": 29.32,
+  "end": 35.54,
+  "duration": 6.22,
+  "overlay": false
+ },
+ {
+  "id": "s7",
+  "renderer": "three-scene",
+  "beats": [
+   "b7"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "rock",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "thin",
+     "beat": "b7",
+     "phrase": "thin",
+     "edge": "start"
+    },
+    {
+     "name": "hair",
+     "beat": "b7",
+     "phrase": "hair",
+     "edge": "start"
+    },
+    {
+     "name": "eleven",
+     "beat": "b7",
+     "phrase": "eleven",
+     "edge": "start"
+    },
+    {
+     "name": "like",
+     "beat": "b7",
+     "phrase": "Like",
+     "edge": "start"
+    },
+    {
+     "name": "second",
+     "beat": "b7",
+     "phrase": "second",
+     "edge": "start"
+    },
+    {
+     "name": "days",
+     "beat": "b7",
+     "phrase": "days",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "board",
+     "block": "board",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm",
+     "ring": 1,
+     "shrink": 2,
+     "zoom": 2,
+     "macro": true
+    },
+    {
+     "id": "stand",
+     "block": "stand",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": 0.6,
+     "on": 0
+    },
+    {
+     "id": "hair",
+     "block": "hair",
+     "at": [
+      0.72,
+      2.1,
+      0.34
+     ],
+     "radius": 0.3
+    },
+    {
+     "id": "cal",
+     "block": "calendar",
+     "at": [
+      7,
+      2.1,
+      0
+     ],
+     "days": "fact:hair_dot_as_days"
+    },
+    {
+     "id": "stand2",
+     "block": "stand",
+     "at": [
+      7,
+      0,
+      0
+     ],
+     "top": 0.55
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0,
+      2.1,
+      4.5
+     ],
+     [
+      0.15,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "like-0.06",
+     [
+      0.2,
+      2.1,
+      4.5
+     ],
+     [
+      0.25,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "like",
+     [
+      7.5,
+      2.9,
+      10
+     ],
+     [
+      7,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "second+0.9",
+     [
+      7,
+      2.9,
+      9.9
+     ],
+     [
+      7,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      6.5,
+      2.85,
+      9.8
+     ],
+     [
+      7,
+      2.6,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "board.shrink": [
+     [
+      "thin",
+      2
+     ],
+     [
+      "hair",
+      3
+     ]
+    ],
+    "board.zoom": [
+     [
+      "hair+0.5",
+      2
+     ],
+     [
+      "hair+1.5",
+      3
+     ]
+    ],
+    "hair.on": [
+     [
+      "thin+0.2",
+      0
+     ],
+     [
+      "hair",
+      1
+     ]
+    ],
+    "hair.k": [
+     [
+      "hair+0.5",
+      0
+     ],
+     [
+      "hair+1.5",
+      1
+     ]
+    ],
+    "cal.n": [
+     [
+      "like-0.05",
+      0
+     ],
+     [
+      "like+0.25",
+      1
+     ]
+    ],
+    "cal.sec": [
+     [
+      "second",
+      0
+     ],
+     [
+      "second+0.6",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "hair",
+     "out": "like",
+     "text": "as thin as a hair",
+     "px": 270,
+     "py": 390,
+     "size": 52
+    },
+    {
+     "at": "eleven",
+     "out": "like",
+     "text": "1 in {n} million",
+     "n": "fact:one_in_hair_dot_millions",
+     "decimals": 1,
+     "px": 320,
+     "py": 190,
+     "size": 80,
+     "color": "#ffd45a"
+    },
+    {
+     "at": "second",
+     "text": "one single second",
+     "py": 190,
+     "size": 90,
+     "color": "#35e0ff"
+    },
+    {
+     "at": "days",
+     "text": "out of about {n} days",
+     "n": "fact:hair_dot_as_days",
+     "py": 390,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "thin": 0.68,
+    "hair": 1.14,
+    "eleven": 2.74,
+    "like": 4.6,
+    "second": 5.4,
+    "days": 7.6
+   },
+   "run_time": 9.06,
+   "hold": 0.0
+  },
+  "start": 35.54,
+  "end": 44.6,
+  "duration": 9.06,
+  "overlay": false
+ },
+ {
+  "id": "s8",
+  "renderer": "three-scene",
+  "beats": [
+   "b8"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "rock",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "keep",
+     "beat": "b8",
+     "phrase": "keep shrinking",
+     "edge": "start"
+    },
+    {
+     "name": "single",
+     "beat": "b8",
+     "phrase": "single point",
+     "edge": "start"
+    },
+    {
+     "name": "width",
+     "beat": "b8",
+     "phrase": "No width",
+     "edge": "start"
+    },
+    {
+     "name": "area",
+     "beat": "b8",
+     "phrase": "No area",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "board",
+     "block": "board",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm",
+     "ring": 1,
+     "shrink": 3,
+     "zoom": 3,
+     "macro": true
+    },
+    {
+     "id": "stand",
+     "block": "stand",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": 0.6,
+     "on": 0
+    },
+    {
+     "id": "m1",
+     "block": "mark",
+     "at": [
+      0,
+      2.1,
+      0.05
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -0.6,
+      2.2,
+      4.8
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "keep+1",
+     [
+      -0.25,
+      2.15,
+      4.6
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "area",
+     [
+      0,
+      2.1,
+      4.25
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0,
+      2.1,
+      4.2
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "board.shrink": [
+     [
+      "keep",
+      3
+     ],
+     [
+      "single",
+      3.7
+     ],
+     [
+      "width",
+      4.3
+     ],
+     [
+      "area",
+      5.8
+     ],
+     [
+      "area+0.6",
+      8
+     ]
+    ],
+    "board.zoom": [
+     [
+      "keep",
+      3
+     ],
+     [
+      "single",
+      3.7
+     ],
+     [
+      "width",
+      4.7
+     ],
+     [
+      "area",
+      5.2
+     ],
+     [
+      "area+0.6",
+      6
+     ]
+    ],
+    "m1.on": [
+     [
+      "width-0.3",
+      0
+     ],
+     [
+      "width",
+      1
+     ],
+     [
+      "area",
+      1
+     ],
+     [
+      "area+0.5",
+      0.7
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "keep",
+     "out": "width",
+     "text": "keep shrinking",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "width",
+     "text": "width: {n}",
+     "n": "fact:point_probability",
+     "py": 390,
+     "size": 56
+    },
+    {
+     "at": "area",
+     "text": "area: {n}",
+     "n": "fact:point_probability",
+     "py": 190,
+     "size": 150,
+     "color": "#ffd45a"
+    }
+   ],
+   "marks": {
+    "keep": 0.12,
+    "single": 1.54,
+    "width": 2.58,
+    "area": 3.74
+   },
+   "run_time": 5.18,
+   "hold": 0.0
+  },
+  "start": 44.6,
+  "end": 49.78,
+  "duration": 5.18,
+  "overlay": false
+ },
+ {
+  "id": "s9",
+  "renderer": "three-scene",
+  "beats": [
+   "b9"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "field",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "tiny",
+     "beat": "b9",
+     "edge": "start"
+    },
+    {
+     "name": "everypoint",
+     "beat": "b9",
+     "phrase": "point",
+     "edge": "start"
+    },
+    {
+     "name": "including",
+     "beat": "b9",
+     "phrase": "including",
+     "edge": "start"
+    },
+    {
+     "name": "dart",
+     "beat": "b9",
+     "phrase": "dart",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "board",
+     "block": "board",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm"
+    },
+    {
+     "id": "stand",
+     "block": "stand",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": 0.6
+    },
+    {
+     "id": "pts",
+     "block": "points",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "first": [
+      [
+       0.45,
+       0.35
+      ]
+     ],
+     "count": 14,
+     "size": 0.4,
+     "tags": "value",
+     "value": "fact:point_probability"
+    },
+    {
+     "id": "m1",
+     "block": "mark",
+     "at": [
+      0.45,
+      2.45,
+      0.07
+     ],
+     "radius": 0.24,
+     "color": "#35e0ff"
+    },
+    {
+     "id": "d1",
+     "block": "dart",
+     "at": [
+      0.45,
+      2.45,
+      0.02
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0,
+      2.8,
+      10
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "everypoint",
+     [
+      -1.8,
+      3.0,
+      10
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "including",
+     [
+      -1.4,
+      2.9,
+      9.9
+     ],
+     [
+      0.05,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -0.8,
+      2.8,
+      9.8
+     ],
+     [
+      0.1,
+      2.6,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "pts.n": [
+     [
+      "everypoint-2.2",
+      0
+     ],
+     [
+      "everypoint+0.6",
+      14
+     ]
+    ],
+    "m1.on": [
+     [
+      "tiny",
+      0
+     ],
+     [
+      "tiny+0.4",
+      1
+     ]
+    ],
+    "m1.ringOn": [
+     [
+      "including",
+      0
+     ],
+     [
+      "including+0.5",
+      1
+     ]
+    ],
+    "d1.on": [
+     [
+      "dart-0.4",
+      0
+     ],
+     [
+      "dart-0.2",
+      1
+     ]
+    ],
+    "d1.fly": [
+     [
+      "dart-0.3",
+      0
+     ],
+     [
+      "dart+0.2",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "tiny",
+     "out": "everypoint-2.2",
+     "text": "not just tiny",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "everypoint-2.2",
+     "text": "exactly {n}",
+     "n": "fact:point_probability",
+     "py": 190,
+     "size": 170,
+     "color": "#ffd45a"
+    },
+    {
+     "at": "everypoint",
+     "text": "every single point",
+     "py": 390,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "tiny": 0.0,
+    "everypoint": 4.16,
+    "including": 4.76,
+    "dart": 5.5
+   },
+   "run_time": 6.71,
+   "hold": 0.0
+  },
+  "start": 49.78,
+  "end": 56.49,
+  "duration": 6.71,
+  "overlay": false
+ },
+ {
+  "id": "s10",
+  "renderer": "three-scene",
+  "beats": [
+   "b10"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "desert",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "land",
+     "beat": "b10",
+     "phrase": "land",
+     "edge": "start"
+    },
+    {
+     "name": "list",
+     "beat": "b10",
+     "phrase": "List",
+     "edge": "start"
+    },
+    {
+     "name": "first",
+     "beat": "b10",
+     "phrase": "first",
+     "edge": "start"
+    },
+    {
+     "name": "second",
+     "beat": "b10",
+     "phrase": "second",
+     "edge": "start"
+    },
+    {
+     "name": "third",
+     "beat": "b10",
+     "phrase": "third",
+     "edge": "start"
+    },
+    {
+     "name": "forever",
+     "beat": "b10",
+     "phrase": "forever",
+     "edge": "start"
+    },
+    {
+     "name": "zeros",
+     "beat": "b10",
+     "phrase": "zeros",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "board",
+     "block": "board",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm"
+    },
+    {
+     "id": "stand",
+     "block": "stand",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": 0.6
+    },
+    {
+     "id": "pts",
+     "block": "points",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "first": [
+      [
+       -0.8,
+       0.5
+      ],
+      [
+       0.7,
+       0.2
+      ],
+      [
+       -0.1,
+       -0.7
+      ]
+     ],
+     "count": 16,
+     "tags": "index",
+     "size": 0.42
+    },
+    {
+     "id": "d1",
+     "block": "dart",
+     "at": [
+      0.2,
+      2.95,
+      0.02
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      4.6,
+      5.0,
+      8.5
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "list",
+     [
+      2.5,
+      3.6,
+      9.7
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "forever",
+     [
+      -1.3,
+      2.85,
+      9.9
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -1.7,
+      2.85,
+      9.9
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "d1.on": [
+     [
+      "land-0.1",
+      0
+     ],
+     [
+      "land",
+      1
+     ],
+     [
+      "first-0.5",
+      1
+     ],
+     [
+      "first-0.1",
+      0
+     ]
+    ],
+    "d1.fly": [
+     [
+      "land",
+      0
+     ],
+     [
+      "land+0.5",
+      1
+     ]
+    ],
+    "pts.n": [
+     [
+      "first",
+      0
+     ],
+     [
+      "first+0.3",
+      1
+     ],
+     [
+      "second",
+      1
+     ],
+     [
+      "second+0.3",
+      2
+     ],
+     [
+      "third",
+      2
+     ],
+     [
+      "third+0.3",
+      3
+     ],
+     [
+      "forever",
+      3
+     ],
+     [
+      "zeros+0.6",
+      16
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "land",
+     "out": "list",
+     "text": "so how does it land?",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "list",
+     "text": "list the points one by one",
+     "py": 110,
+     "size": 56
+    },
+    {
+     "at": "first",
+     "out": "zeros",
+     "text": "running total: {n}",
+     "n": "fact:countable_points_probability",
+     "py": 390,
+     "size": 54,
+     "color": "#ffd45a"
+    },
+    {
+     "at": "zeros",
+     "text": "{n} + {n} + {n} + … = {n}",
+     "n": "fact:countable_points_probability",
+     "py": 390,
+     "size": 64,
+     "color": "#ffd45a"
+    }
+   ],
+   "marks": {
+    "land": 0.7,
+    "list": 2.12,
+    "first": 3.38,
+    "second": 3.9,
+    "third": 4.46,
+    "forever": 5.08,
+    "zeros": 6.08
+   },
+   "run_time": 8.59,
+   "hold": 0.0
+  },
+  "start": 56.49,
+  "end": 65.08,
+  "duration": 8.59,
+  "overlay": false
+ },
+ {
+  "id": "s11",
+  "renderer": "three-scene",
+  "beats": [
+   "b11"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "city",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "many",
+     "beat": "b11",
+     "phrase": "too many",
+     "edge": "start"
+    },
+    {
+     "name": "list",
+     "beat": "b11",
+     "phrase": "list",
+     "edge": "start"
+    },
+    {
+     "name": "adding",
+     "beat": "b11",
+     "phrase": "adding",
+     "edge": "start"
+    },
+    {
+     "name": "whole",
+     "beat": "b11",
+     "phrase": "whole board",
+     "edge": "start"
+    },
+    {
+     "name": "one",
+     "beat": "b11",
+     "phrase": "one",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "board",
+     "block": "board",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm"
+    },
+    {
+     "id": "stand",
+     "block": "stand",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": 0.6
+    },
+    {
+     "id": "pts",
+     "block": "points",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "first": [
+      [
+       -0.8,
+       0.5
+      ],
+      [
+       0.7,
+       0.2
+      ],
+      [
+       -0.1,
+       -0.7
+      ]
+     ],
+     "count": 16,
+     "tags": "index",
+     "size": 0.42,
+     "n": 16
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -4.8,
+      1.5,
+      8.7
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "adding",
+     [
+      -1.6,
+      2.85,
+      9.9
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "whole+1",
+     [
+      0,
+      2.85,
+      10
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0.3,
+      2.85,
+      9.9
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "board.flood": [
+     [
+      "many",
+      0
+     ],
+     [
+      "list+0.6",
+      0.55
+     ],
+     [
+      "whole+0.6",
+      1
+     ]
+    ],
+    "pts.tagged": [
+     [
+      "list",
+      1
+     ],
+     [
+      "list+0.5",
+      0
+     ]
+    ],
+    "pts.n": [
+     [
+      "adding",
+      16
+     ],
+     [
+      "adding+1.2",
+      0
+     ]
+    ],
+    "board.bright": [
+     [
+      "whole",
+      0
+     ],
+     [
+      "whole+0.6",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "many",
+     "out": "whole",
+     "text": "too many to list",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "adding",
+     "out": "whole",
+     "text": "adding one by one stops here",
+     "py": 390,
+     "size": 50
+    },
+    {
+     "at": "whole",
+     "text": "the whole board",
+     "py": 390,
+     "size": 52
+    },
+    {
+     "at": "one",
+     "text": "{n}",
+     "n": "fact:board_probability",
+     "py": 190,
+     "size": 180,
+     "color": "#ffd45a"
+    }
+   ],
+   "marks": {
+    "many": 0.58,
+    "list": 2.06,
+    "adding": 3.12,
+    "whole": 5.36,
+    "one": 6.96
+   },
+   "run_time": 7.89,
+   "hold": 0.0
+  },
+  "start": 65.08,
+  "end": 72.97,
+  "duration": 7.89,
+  "overlay": false
+ },
+ {
+  "id": "s12",
+  "renderer": "three-scene",
+  "beats": [
+   "b12"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "rock",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "impossible",
+     "beat": "b12",
+     "phrase": "impossible",
+     "edge": "start"
+    },
+    {
+     "name": "nowhere",
+     "beat": "b12",
+     "phrase": "nowhere",
+     "edge": "start"
+    },
+    {
+     "name": "gets",
+     "beat": "b12",
+     "phrase": "gets zero",
+     "edge": "start"
+    },
+    {
+     "name": "alone",
+     "beat": "b12",
+     "phrase": "alone",
+     "edge": "start"
+    },
+    {
+     "name": "happen",
+     "beat": "b12",
+     "phrase": "happen",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "left",
+     "block": "board",
+     "at": [
+      -0.98,
+      2.3,
+      0
+     ],
+     "scale": 0.6,
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm"
+    },
+    {
+     "id": "right",
+     "block": "board",
+     "at": [
+      0.98,
+      2.3,
+      0
+     ],
+     "scale": 0.6,
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm"
+    },
+    {
+     "id": "sl",
+     "block": "stand",
+     "at": [
+      -0.98,
+      0,
+      0
+     ],
+     "top": 1.4,
+     "width": 0.65
+    },
+    {
+     "id": "sr",
+     "block": "stand",
+     "at": [
+      0.98,
+      0,
+      0
+     ],
+     "top": 1.4,
+     "width": 0.65
+    },
+    {
+     "id": "d1",
+     "block": "dart",
+     "at": [
+      -0.82,
+      2.48,
+      0.02
+     ],
+     "scale": 0.65
+    },
+    {
+     "id": "m1",
+     "block": "mark",
+     "at": [
+      -0.82,
+      2.48,
+      0.05
+     ]
+    },
+    {
+     "id": "d2",
+     "block": "dart",
+     "at": [
+      0.7,
+      3.4,
+      0.02
+     ],
+     "scale": 0.65,
+     "dir": [
+      0.9,
+      0.25,
+      0.3
+     ],
+     "dist": 1.6
+    },
+    {
+     "id": "t1",
+     "block": "tag",
+     "at": [
+      -0.98,
+      3.5,
+      0
+     ],
+     "text": "fact:point_probability",
+     "size": 0.66
+    },
+    {
+     "id": "t2",
+     "block": "tag",
+     "at": [
+      0.98,
+      3.5,
+      0
+     ],
+     "text": "fact:empty_event_probability",
+     "size": 0.66
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -0.6,
+      2.7,
+      10.2
+     ],
+     [
+      0,
+      2.35,
+      0
+     ],
+     42
+    ],
+    [
+     "nowhere",
+     [
+      0.6,
+      2.7,
+      10
+     ],
+     [
+      0,
+      2.35,
+      0
+     ],
+     42
+    ],
+    [
+     "alone",
+     [
+      0,
+      2.6,
+      10
+     ],
+     [
+      0,
+      2.35,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0,
+      2.6,
+      9.8
+     ],
+     [
+      0,
+      2.35,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "m1.on": [
+     [
+      "start",
+      0
+     ],
+     [
+      "start+0.4",
+      1
+     ]
+    ],
+    "m1.ringOn": [
+     [
+      "happen",
+      0
+     ],
+     [
+      "happen+0.5",
+      1
+     ]
+    ],
+    "d2.on": [
+     [
+      "impossible-0.3",
+      0
+     ],
+     [
+      "impossible",
+      1
+     ],
+     [
+      "nowhere+0.5",
+      1
+     ],
+     [
+      "nowhere+1.1",
+      0
+     ]
+    ],
+    "d2.fly": [
+     [
+      "impossible",
+      0.7
+     ],
+     [
+      "nowhere",
+      0.9
+     ]
+    ],
+    "t1.on": [
+     [
+      "gets",
+      0
+     ],
+     [
+      "gets+0.4",
+      1
+     ]
+    ],
+    "t2.on": [
+     [
+      "gets+0.2",
+      0
+     ],
+     [
+      "gets+0.6",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "impossible",
+     "out": "gets",
+     "text": "truly impossible",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "nowhere",
+     "out": "gets",
+     "text": "lands nowhere at all",
+     "py": 390,
+     "size": 50
+    },
+    {
+     "at": "alone",
+     "text": "possible",
+     "px": 285,
+     "py": 190,
+     "size": 60,
+     "color": "#ffd45a"
+    },
+    {
+     "at": "alone+0.2",
+     "text": "impossible",
+     "px": 795,
+     "py": 190,
+     "size": 60
+    }
+   ],
+   "marks": {
+    "impossible": 0.54,
+    "nowhere": 2.46,
+    "gets": 3.96,
+    "alone": 5.54,
+    "happen": 7.48
+   },
+   "run_time": 8.41,
+   "hold": 0.0
+  },
+  "start": 72.97,
+  "end": 81.38,
+  "duration": 8.41,
+  "overlay": false
+ },
+ {
+  "id": "s13",
+  "renderer": "three-scene",
+  "beats": [
+   "b13"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "desert",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "real",
+     "beat": "b13",
+     "phrase": "real dart",
+     "edge": "start"
+    },
+    {
+     "name": "width",
+     "beat": "b13",
+     "phrase": "width",
+     "edge": "start"
+    },
+    {
+     "name": "exact",
+     "beat": "b13",
+     "phrase": "exact zero",
+     "edge": "start"
+    },
+    {
+     "name": "mathematical",
+     "beat": "b13",
+     "phrase": "mathematical",
+     "edge": "start"
+    },
+    {
+     "name": "model",
+     "beat": "b13",
+     "phrase": "model",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "rt",
+     "block": "closetip",
+     "at": [
+      -0.82,
+      1.7,
+      0
+     ],
+     "blunt": true
+    },
+    {
+     "id": "it",
+     "block": "closetip",
+     "at": [
+      0.82,
+      1.7,
+      0
+     ],
+     "blunt": false
+    },
+    {
+     "id": "sl",
+     "block": "stand",
+     "at": [
+      -0.82,
+      0,
+      0
+     ],
+     "top": 1.35,
+     "width": 0.55
+    },
+    {
+     "id": "sr",
+     "block": "stand",
+     "at": [
+      0.82,
+      0,
+      0
+     ],
+     "top": 1.35,
+     "width": 0.55
+    },
+    {
+     "id": "frame",
+     "block": "frame",
+     "at": [
+      0.82,
+      2.6,
+      0.6
+     ],
+     "w": 1.5,
+     "h": 2.9
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -1.5,
+      4.0,
+      8.2
+     ],
+     [
+      -0.2,
+      2.55,
+      0
+     ],
+     42
+    ],
+    [
+     "width",
+     [
+      -0.9,
+      3.9,
+      8.3
+     ],
+     [
+      -0.1,
+      2.55,
+      0
+     ],
+     42
+    ],
+    [
+     "exact+0.8",
+     [
+      0,
+      3.9,
+      8.6
+     ],
+     [
+      0,
+      2.55,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0.5,
+      3.85,
+      8.6
+     ],
+     [
+      0,
+      2.55,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "rt.down": [
+     [
+      "real",
+      0
+     ],
+     [
+      "real+0.8",
+      1
+     ]
+    ],
+    "rt.patch": [
+     [
+      "width",
+      0
+     ],
+     [
+      "width+0.5",
+      1
+     ]
+    ],
+    "it.down": [
+     [
+      "exact",
+      0
+     ],
+     [
+      "exact+0.8",
+      1
+     ]
+    ],
+    "it.patch": [
+     [
+      "exact+0.7",
+      0
+     ],
+     [
+      "exact+1.2",
+      1
+     ]
+    ],
+    "frame.on": [
+     [
+      "mathematical",
+      0
+     ],
+     [
+      "mathematical+0.9",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "width",
+     "text": "real tip: has width",
+     "px": 285,
+     "py": 190,
+     "size": 50
+    },
+    {
+     "at": "model",
+     "text": "model: a point",
+     "px": 795,
+     "py": 190,
+     "size": 50,
+     "color": "#ffd45a"
+    }
+   ],
+   "marks": {
+    "real": 0.08,
+    "width": 1.18,
+    "exact": 2.18,
+    "mathematical": 3.82,
+    "model": 4.16
+   },
+   "run_time": 5.6,
+   "hold": 0.0
+  },
+  "start": 81.38,
+  "end": 86.98,
+  "duration": 5.6,
+  "overlay": false
+ },
+ {
+  "id": "s14",
+  "renderer": "three-scene",
+  "beats": [
+   "b14"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "dusk",
+    "ground": "field",
+    "weather": "none",
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "inside",
+     "beat": "b14",
+     "phrase": "inside",
+     "edge": "start"
+    },
+    {
+     "name": "zchance",
+     "beat": "b14",
+     "phrase": "zero chance",
+     "edge": "start"
+    },
+    {
+     "name": "impossible",
+     "beat": "b14",
+     "phrase": "impossible",
+     "edge": "start"
+    },
+    {
+     "name": "something",
+     "beat": "b14",
+     "phrase": "Something",
+     "edge": "start"
+    },
+    {
+     "name": "happens",
+     "beat": "b14",
+     "phrase": "happens",
+     "edge": "start"
+    },
+    {
+     "name": "every",
+     "beat": "b14",
+     "phrase": "every single",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "board",
+     "block": "board",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "bull": "fact:bull_diameter_mm",
+     "dot": "fact:dot_diameter_mm",
+     "hair": "fact:hair_diameter_mm"
+    },
+    {
+     "id": "stand",
+     "block": "stand",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "top": 0.6
+    },
+    {
+     "id": "d1",
+     "block": "dart",
+     "at": [
+      0.45,
+      2.45,
+      0.02
+     ]
+    },
+    {
+     "id": "m1",
+     "block": "mark",
+     "at": [
+      0.45,
+      2.45,
+      0.05
+     ]
+    },
+    {
+     "id": "t1",
+     "block": "tag",
+     "at": [
+      0.2,
+      2.72,
+      0.4
+     ],
+     "text": "fact:point_probability",
+     "size": 0.56
+    },
+    {
+     "id": "d2",
+     "block": "dart",
+     "at": [
+      -0.7,
+      2.6,
+      0.02
+     ],
+     "dir": [
+      -0.5,
+      0.42,
+      0.75
+     ],
+     "color": "#2f7bd8"
+    },
+    {
+     "id": "m2",
+     "block": "mark",
+     "at": [
+      -0.7,
+      2.6,
+      0.05
+     ]
+    },
+    {
+     "id": "t2",
+     "block": "tag",
+     "at": [
+      -0.45,
+      2.88,
+      0.4
+     ],
+     "text": "fact:point_probability",
+     "size": 0.56
+    },
+    {
+     "id": "d3",
+     "block": "dart",
+     "at": [
+      -0.1,
+      1.35,
+      0.02
+     ],
+     "dir": [
+      0.35,
+      0.2,
+      0.92
+     ],
+     "color": "#2fb46a"
+    },
+    {
+     "id": "m3",
+     "block": "mark",
+     "at": [
+      -0.1,
+      1.35,
+      0.05
+     ]
+    },
+    {
+     "id": "t3",
+     "block": "tag",
+     "at": [
+      -0.4,
+      1.6,
+      0.4
+     ],
+     "text": "fact:point_probability",
+     "size": 0.56
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -1.2,
+      2.8,
+      9.9
+     ],
+     [
+      0.1,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "impossible",
+     [
+      -1.8,
+      3.0,
+      9.9
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ],
+    [
+     "every+0.8",
+     [
+      0,
+      2.9,
+      10
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "m1.on": [
+     [
+      "inside",
+      0
+     ],
+     [
+      "inside+0.4",
+      1
+     ]
+    ],
+    "m1.ringOn": [
+     [
+      "inside",
+      0
+     ],
+     [
+      "inside+0.6",
+      1
+     ]
+    ],
+    "t1.on": [
+     [
+      "zchance",
+      0
+     ],
+     [
+      "zchance+0.4",
+      1
+     ]
+    ],
+    "d2.on": [
+     [
+      "something-0.1",
+      0
+     ],
+     [
+      "something",
+      1
+     ]
+    ],
+    "d2.fly": [
+     [
+      "something",
+      0
+     ],
+     [
+      "something+0.6",
+      1
+     ]
+    ],
+    "m2.on": [
+     [
+      "something+0.6",
+      0
+     ],
+     [
+      "something+0.8",
+      1
+     ]
+    ],
+    "m2.ringOn": [
+     [
+      "happens",
+      0
+     ],
+     [
+      "happens+0.4",
+      1
+     ]
+    ],
+    "t2.on": [
+     [
+      "happens",
+      0
+     ],
+     [
+      "happens+0.4",
+      1
+     ]
+    ],
+    "d3.on": [
+     [
+      "every-0.1",
+      0
+     ],
+     [
+      "every",
+      1
+     ]
+    ],
+    "d3.fly": [
+     [
+      "every",
+      0
+     ],
+     [
+      "every+0.45",
+      1
+     ]
+    ],
+    "m3.on": [
+     [
+      "every+0.4",
+      0
+     ],
+     [
+      "every+0.6",
+      1
+     ]
+    ],
+    "m3.ringOn": [
+     [
+      "every+0.4",
+      0
+     ],
+     [
+      "every+0.8",
+      1
+     ]
+    ],
+    "t3.on": [
+     [
+      "every+0.4",
+      0
+     ],
+     [
+      "every+0.8",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "inside",
+     "out": "impossible",
+     "text": "inside the model",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "impossible",
+     "text": "zero chance ≠ impossible",
+     "py": 110,
+     "size": 62,
+     "color": "#ffd45a"
+    },
+    {
+     "at": "every",
+     "text": "on every single throw",
+     "py": 390,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "inside": 0.06,
+    "zchance": 1.42,
+    "impossible": 2.66,
+    "something": 4.12,
+    "happens": 4.92,
+    "every": 5.7
+   },
+   "run_time": 6.83,
+   "hold": 1.6
+  },
+  "start": 86.98,
+  "end": 95.41,
+  "duration": 8.43,
+  "overlay": false
+ }
+]

@@ -11,6 +11,7 @@ Status: `data-motion`, `doodle-sketch` and `kinetic-cards` are ready (the `manim
 | depth-parallax | layered 2.5D (Three.js), art drawn in code | diorama, history, mood | experimental: proof still + 3 s clip rendered 2026-12-19 (1.2-1.4 s per frame, no GPU); generic landscape only, not used in a real video |
 | 3d-comparison | three-scene engine, kind scale_compare, look daylight-lab | true-scale comparisons (planets, sizes) | experimental: proof still + 3 s clip rendered 2026-12-19 (0.42-0.48 s per frame, no GPU); Earth / Jupiter / Sun only, not used in a real video |
 | 3d-cutaway | three-scene engine, shots director + page/cutaway.js (cut plane, exploded view, see-through shells, part labels); objects built as named parts in props3d.js (skill visual-3d-cutaway) | how things work inside: machines, the body, buildings, Earth | ready: approved by the user 2026-12-24 after the full watch video (J6re6RHL_7g); follows the rotation rule |
+| stickman-25d | three-scene engine, shots director + page/characters.js (our own flat characters: faces, poses, walking, talking, costumes) inside 3D sets (skill visual-stickman-25d) | story-told history, what-ifs, thought experiments | experimental: added 2026-12-24, not used in a real video yet |
 
 Extended and trending types (simulation, kinetic-type, whiteboard, code-terminal, map-timeline, cutout-collage, pixel-retro, stickman-25d, 3d-cutaway, 3d-comparison, satisfying-loop, ranking-race, isometric-lowpoly) are listed in `RESTRUCTURE.md` section 3; none is built.
 

@@ -1,0 +1,80 @@
+[
+ {"at": "s1.start", "dt": 0.0, "sound": "riser/build", "role": "riser", "weight": 0.4, "dur": 0.65, "align": "peak", "why": "opening sweep as the dart flies in"},
+ {"at": "s1.hit", "sound": "cut_hit/sub", "role": "hit_sub", "weight": 0.5, "dur": 0.5, "why": "opening impact: dart lands on the board"},
+ {"at": "s1.point", "dt": 0.25, "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "ring snaps around the exact point"},
+ {"at": "s1.zero", "sound": "pro_notify/ding_1822", "role": "ding", "weight": 0.3, "why": "large 0 appears"},
+ {"at": "s1.zero", "dt": 0.45, "sound": "drip/plink", "role": "tick", "weight": 0.3, "why": "label 'chance of that exact point'"},
+
+ {"at": "s2.start", "dt": -0.1, "sound": "whoosh_fast/crisp", "role": "whoosh", "weight": 0.28, "why": "scene change to the ideal dart"},
+ {"at": "s2.picture", "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "label 'an ideal dart'"},
+ {"at": "s2.nowidth", "sound": "whoosh_fast/tight", "role": "whoosh", "weight": 0.3, "why": "tip width shrinks, width 0 label appears"},
+
+ {"at": "s3.start", "dt": -0.1, "sound": "whoosh_fast/crisp", "role": "whoosh", "weight": 0.28, "why": "scene change, 'thrown blind' label"},
+ {"at": "s3.thrown", "dt": 1.2, "sound": "cut_hit/punch", "role": "hit_sub", "weight": 0.4, "why": "blind-thrown dart lands"},
+ {"at": "s3.thirty", "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "34 cm measure and number appear"},
+ {"at": "s3.equal", "sound": "pro_notify/ding_2045", "role": "ding", "weight": 0.28, "why": "two equal areas light up"},
+ {"at": "s3.likely", "sound": "drip/plink", "role": "tick", "weight": 0.35, "why": "label 'equally likely'"},
+
+ {"at": "s4.start", "dt": -0.25, "sound": "whoosh_fast/tight", "role": "whoosh", "weight": 0.28, "why": "scene change to area share"},
+ {"at": "s4.targets", "sound": "drip/plink", "role": "tick", "weight": 0.35, "why": "target patch and label appear"},
+ {"at": "s4.share", "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "label 'chance = share of the area'"},
+ {"at": "s4.one", "sound": "pro_notify/ding_1822", "role": "ding", "weight": 0.3, "why": "number 1 appears"},
+ {"at": "s4.certain", "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "label 'the whole board: certain'"},
+
+ {"at": "s5.start", "dt": -0.25, "sound": "whoosh_fast/crisp", "role": "whoosh", "weight": 0.28, "why": "scene change to the bull"},
+ {"at": "s5.center", "sound": "drip/plink", "role": "tick", "weight": 0.35, "why": "bull ring and label appear"},
+ {"at": "s5.chance", "sound": "hover_tick/ping", "role": "tick", "weight": 0.3, "why": "note 'a random throw' appears"},
+ {"at": "s5.seven", "sound": "pro_notify/ding_2045", "role": "ding", "weight": 0.3, "why": "1 in 717 appears"},
+
+ {"at": "s6.start", "dt": -0.1, "sound": "whoosh_fast/crisp", "role": "whoosh", "weight": 0.3, "why": "scene change, target starts shrinking"},
+ {"at": "s6.dot", "sound": "drip/plink", "role": "tick", "weight": 0.35, "why": "1 mm dot label appears"},
+ {"at": "s6.fifteen", "sound": "pro_notify/ding_1822", "role": "ding", "weight": 0.3, "why": "1 in 115,600 appears"},
+
+ {"at": "s7.start", "dt": -0.1, "sound": "whoosh_fast/tight", "role": "whoosh", "weight": 0.28, "why": "scene change to the hair-thin dot"},
+ {"at": "s7.hair", "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "hair appears with its label"},
+ {"at": "s7.eleven", "sound": "cut_hit/punch", "role": "hit_sub", "weight": 0.4, "why": "1 in 11.6 million appears"},
+ {"at": "s7.like", "sound": "swipe/paper", "role": "paper", "weight": 0.4, "why": "view jumps to the calendar"},
+ {"at": "s7.second", "sound": "pro_notify/ding_2045", "role": "ding", "weight": 0.3, "why": "one single second lights up"},
+ {"at": "s7.days", "sound": "drip/plink", "role": "tick", "weight": 0.35, "why": "label with the number of days"},
+
+ {"at": "s8.start", "dt": -0.2, "sound": "whoosh_fast/crisp", "role": "whoosh", "weight": 0.25, "why": "scene change, 'keep shrinking'"},
+ {"at": "s8.width", "sound": "hover_tick/ping", "role": "tick", "weight": 0.3, "why": "width: 0 appears"},
+ {"at": "s8.area", "sound": "drip/plink", "role": "tick", "weight": 0.3, "why": "area: 0 appears"},
+
+ {"at": "s9.start", "dt": -0.95, "sound": "riser/tension", "role": "riser", "weight": 0.35, "dur": 1.2, "align": "peak", "why": "build-up into the zero payoff"},
+ {"at": "s9.start", "dt": -0.5, "sound": "impact/deep", "role": "hit_big", "weight": 0.65, "dur": 2.0, "why": "biggest impact in the pause before 'exactly zero', covers the scene change"},
+ {"at": "s9.everypoint", "dt": -2.2, "sound": "pro_notify/ding_1822", "role": "ding", "weight": 0.3, "why": "'exactly 0' appears"},
+ {"at": "s9.everypoint", "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "label 'every single point'"},
+ {"at": "s9.dart", "dt": 0.2, "sound": "cut_hit/punch", "role": "hit_sub", "weight": 0.4, "why": "dart lands on the hit point"},
+
+ {"at": "s10.start", "dt": -0.1, "sound": "whoosh_fast/tight", "role": "whoosh", "weight": 0.28, "why": "scene change to listing points"},
+ {"at": "s10.land", "dt": 0.5, "sound": "cut_hit/punch", "role": "hit_sub", "weight": 0.35, "why": "dart lands"},
+ {"at": "s10.list", "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "label 'list the points one by one'"},
+ {"at": "s10.first", "sound": "drip/plink", "role": "tick", "weight": 0.35, "why": "point 1 and running total appear"},
+ {"at": "s10.second", "sound": "drip/plink", "role": "tick", "weight": 0.35, "why": "point 2 appears"},
+ {"at": "s10.third", "sound": "drip/plink", "role": "tick", "weight": 0.35, "why": "point 3 appears"},
+ {"at": "s10.zeros", "sound": "pro_notify/ding_2045", "role": "ding", "weight": 0.3, "why": "0 + 0 + 0 sum appears"},
+
+ {"at": "s11.start", "dt": -0.1, "sound": "whoosh_fast/crisp", "role": "whoosh", "weight": 0.28, "why": "scene change to the whole board"},
+ {"at": "s11.many", "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "label 'too many to list'"},
+ {"at": "s11.adding", "sound": "whoosh_fast/tight", "role": "whoosh", "weight": 0.25, "why": "numbered points vanish, adding rule stops"},
+ {"at": "s11.whole", "dt": 0.6, "sound": "riser/swell", "role": "riser", "weight": 0.3, "dur": 1.0, "align": "peak", "why": "board brightens, label 'the whole board'"},
+ {"at": "s11.one", "sound": "cut_hit/sub", "role": "hit_sub", "weight": 0.45, "why": "number 1 appears"},
+
+ {"at": "s12.start", "dt": -0.1, "sound": "whoosh_fast/tight", "role": "whoosh", "weight": 0.28, "why": "scene change to the two boards"},
+ {"at": "s12.impossible", "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "label 'truly impossible'"},
+ {"at": "s12.nowhere", "sound": "swipe/paper", "role": "paper", "weight": 0.35, "why": "dart misses, label 'lands nowhere'"},
+ {"at": "s12.gets", "sound": "pro_notify/ding_1822", "role": "ding", "weight": 0.3, "why": "both zero tags appear"},
+ {"at": "s12.alone", "sound": "drip/plink", "role": "tick", "weight": 0.35, "why": "labels 'possible' and 'impossible'"},
+
+ {"at": "s13.start", "dt": -0.1, "sound": "whoosh_fast/crisp", "role": "whoosh", "weight": 0.28, "why": "scene change to real tip versus model"},
+ {"at": "s13.width", "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "label 'real tip: has width'"},
+ {"at": "s13.exact", "dt": 0.8, "sound": "drip/plink", "role": "tick", "weight": 0.35, "why": "ideal tip touches its point"},
+ {"at": "s13.model", "sound": "pro_notify/ding_2045", "role": "ding", "weight": 0.28, "why": "label 'model: a point'"},
+
+ {"at": "s14.start", "dt": -0.2, "sound": "whoosh_fast/tight", "role": "whoosh", "weight": 0.28, "why": "scene change back to the first hit"},
+ {"at": "s14.zchance", "sound": "hover_tick/ping", "role": "tick", "weight": 0.35, "why": "0 tag appears on the hit"},
+ {"at": "s14.impossible", "sound": "cut_hit/sub", "role": "hit_sub", "weight": 0.45, "why": "'zero chance is not impossible' appears"},
+ {"at": "s14.something", "dt": 0.6, "sound": "cut_hit/punch", "role": "hit_sub", "weight": 0.35, "why": "blue dart lands"},
+ {"at": "s14.every", "dt": 0.45, "sound": "drip/plink", "role": "tick", "weight": 0.4, "why": "green dart lands, its 0 tag appears"}
+]

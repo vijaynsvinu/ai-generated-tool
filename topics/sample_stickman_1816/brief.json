@@ -1,0 +1,18 @@
+{
+ "topic_id": "sample_stickman_1816",
+ "category": "History by the numbers (unknown gems)",
+ "hook_type": "statement",
+ "duration_s": 9.68,
+ "visual_type": "stickman-25d",
+ "accent_type": null,
+ "look": "setting",
+ "visual_rationale": "Look test of the new flat-character type: a farm family finds snow in June, told through characters who act out the sentences.",
+ "runner_up": "three-scene",
+ "chosen_by": "claude",
+ "allow_experimental": {
+  "type": "stickman-25d",
+  "by": "user",
+  "date": "2026-12-24",
+  "note": "user: 'yes, build the character kit and the 10-second sample'"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "hook_type": "number-shock",
+ "visual_type": "three-scene",
+ "accent_type": null,
+ "look": "dusk",
+ "rationale": "The beats can be shown with one lit dartboard outdoors: concept-metaphor (b1, b2, b9, b11, b14) as the dart, ideal point and flooding board; true-scale-comparison (b5, b7, b13) and quantity-growth (b4, b6) as real targets shrinking; process-over-time (b8, b10) as camera zoom and points lighting in turn; emergent-behaviour (b3) as scattering hits. The one text-led beat (b12) works as two labelled boards, so no accent is needed. Dusk sky lets the glowing point and zero read clearly.",
+ "runner_up": "data-motion",
+ "chosen_by": "claude"
+}

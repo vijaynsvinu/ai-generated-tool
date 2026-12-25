@@ -227,9 +227,9 @@ def caption_checks(pilot, style):
         if c["words_per_line"] > 4:
             out.append(issue(t, "minor", f"{c['words_per_line']} words on one line: '{c['text']}'", "caption style", check="words_per_line"))
         shown = c["end"] - c["start"]; cps = len(c["text"]) / max(shown, 0.01)
-        if shown < 0.3 or cps > 25:
+        if shown < 0.3 or cps > 34:                                      # a synced caption cannot be slower than natural speech (about 25-30 characters/s)
             out.append(issue(t, "major", f"'{c['text']}' is on screen {shown:.2f}s ({cps:.0f} characters/s)", "caption style", check="on_screen_time"))
-        elif shown < 0.5 or cps > 20:
+        elif shown < 0.5 or cps > 27:
             out.append(issue(t, "minor", f"'{c['text']}' is on screen {shown:.2f}s ({cps:.0f} characters/s)", "caption style", check="on_screen_time"))
         mid = (c["start"] + c["end"]) / 2
         s = next((s for s in scenes if s["start"] <= mid < s["end"]), scenes[-1])

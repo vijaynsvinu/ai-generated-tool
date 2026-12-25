@@ -1,0 +1,138 @@
+{
+ "topic_id": "zero_chance_yet_it_just_happ",
+ "title": "Zero Chance, Yet It Just Happened",
+ "runtime": {
+  "seconds": 115,
+  "why": "The viewer must see the hit, learn the idealised dart model, learn chance as area share, watch the target shrink to a point, understand why the zeros do not add up to the board, separate zero from impossible, and know the limit of the model."
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_adam",
+  "tone": "curious",
+  "why": "A deep, steady male voice gives this quiet paradox weight and keeps the logic clear."
+ },
+ "music": {
+  "style": "surreal",
+  "why": "A floating, strange bed suits an endless zoom into a point and leaves room for the calm, deep narrator."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "This dart just hit a point that it had exactly zero chance of hitting.",
+   "claims": ["point_probability"],
+   "visual_hint": "a dart thuds into the board, a ring snaps around the exact hit point, a large 0 appears",
+   "visual_need": "concept-metaphor",
+   "emotion": "hook",
+   "stress": ["zero"]
+  },
+  {
+   "id": "b2",
+   "text": "To see why, picture an ideal dart. Its tip is a perfect point, with no width at all.",
+   "claims": [],
+   "visual_hint": "the real-looking tip sharpens into a single mathematical point, labelled 'ideal dart'",
+   "visual_need": "concept-metaphor",
+   "emotion": "playful"
+  },
+  {
+   "id": "b3",
+   "text": "It's thrown blind, and we know it lands on the board, a circle thirty-four centimeters across. Equal areas are equally likely.",
+   "claims": ["board_diameter_cm"],
+   "visual_hint": "board with a 34 cm measure, random hits scatter evenly, two equal patches in different places light up alike",
+   "visual_need": "emergent-behaviour",
+   "emotion": "neutral"
+  },
+  {
+   "id": "b4",
+   "text": "So a target's chance is simply its share of the board's area. The whole board counts as one, which means certain.",
+   "claims": ["board_probability"],
+   "visual_hint": "a target patch lifts out and is compared with the whole filled board, which is labelled 1 = certain",
+   "visual_need": "quantity-growth",
+   "emotion": "neutral"
+  },
+  {
+   "id": "b5",
+   "text": "The small center circle, called the bull, gets about one chance in seven hundred seventeen.",
+   "claims": ["one_in_bull", "bull_diameter_mm"],
+   "visual_hint": "inner bull glows, counter shows 1 in 717, small note 'random throw, not an aiming player'",
+   "visual_need": "true-scale-comparison",
+   "emotion": "wonder",
+   "stress": ["bull"]
+  },
+  {
+   "id": "b6",
+   "text": "Shrink the target to a dot one millimeter wide. Now it's one in a hundred and fifteen thousand, six hundred.",
+   "claims": ["dot_diameter_mm", "one_in_dot_1mm"],
+   "visual_hint": "zoom in as the target shrinks to a 1 mm dot, counter rolls to 1 in 115,600",
+   "visual_need": "quantity-growth",
+   "emotion": "wonder"
+  },
+  {
+   "id": "b7",
+   "text": "Make the dot as thin as a hair, and it's about one in eleven point six million. Like picking one exact second out of about a hundred and thirty-four days.",
+   "claims": ["hair_diameter_mm", "one_in_hair_dot", "hair_dot_as_days"],
+   "visual_hint": "zoom deeper beside a hair for scale, then a calendar of 134 days with one single second lit",
+   "visual_need": "true-scale-comparison",
+   "emotion": "excited",
+   "stress": ["million"]
+  },
+  {
+   "id": "b8",
+   "text": "Now keep shrinking, all the way to a single point. No width left. No area.",
+   "claims": ["point_probability"],
+   "visual_hint": "endless zoom, the target circle closes to nothing, area readout drains towards 0",
+   "visual_need": "process-over-time",
+   "emotion": "hush"
+  },
+  {
+   "id": "b9",
+   "text": "So its chance isn't just tiny. It's exactly zero. And that's true of every point, including the one the dart hit.",
+   "claims": ["point_probability"],
+   "visual_hint": "a big exact 0, then many points across the board each tagged 0, the hit point among them",
+   "visual_need": "concept-metaphor",
+   "emotion": "awe",
+   "stress": ["exactly", "every"]
+  },
+  {
+   "id": "b10",
+   "text": "Then how can the dart land anywhere? List points one by one, first, second, third, even forever, and their zeros still add up to zero.",
+   "claims": ["countable_points_probability"],
+   "visual_hint": "points light one by one with numbers 1, 2, 3 and onward, a running total stays at 0",
+   "visual_need": "process-over-time",
+   "emotion": "playful"
+  },
+  {
+   "id": "b11",
+   "text": "But the board holds too many points to fit in any list. So that adding rule can't total them up, and the whole board keeps its chance of one.",
+   "claims": ["countable_points_probability", "board_probability"],
+   "visual_hint": "the numbered list cannot keep up as the whole filled area floods with colour, labelled 1; show a filled area, never a line of points",
+   "visual_need": "concept-metaphor",
+   "emotion": "wonder"
+  },
+  {
+   "id": "b12",
+   "text": "Something truly impossible, like the dart landing nowhere at all, also gets zero. So zero alone can't tell you whether something can happen.",
+   "claims": ["empty_event_probability"],
+   "visual_hint": "two cards side by side, 'hit this exact point: 0, possible' and 'land nowhere: 0, impossible'",
+   "visual_need": "text-led",
+   "emotion": "serious",
+   "stress": ["alone"]
+  },
+  {
+   "id": "b13",
+   "text": "A real dart tip has width, so this exact zero belongs to the mathematical model.",
+   "claims": [],
+   "visual_hint": "a real tip covering a small patch, beside the ideal point in a frame labelled 'model'",
+   "visual_need": "true-scale-comparison",
+   "emotion": "neutral"
+  },
+  {
+   "id": "b14",
+   "text": "But inside that model, zero chance does not mean impossible. Something with zero chance happens on every single throw.",
+   "claims": ["point_probability"],
+   "visual_hint": "return to the first hit, the point pulses with 0 beside it, new darts each land on their own 0 point",
+   "visual_need": "concept-metaphor",
+   "emotion": "warm",
+   "stress": ["impossible"]
+  }
+ ]
+}

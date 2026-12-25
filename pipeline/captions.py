@@ -19,6 +19,25 @@ MULT = {"hundred": 100, "thousand": 1000, "million": 1_000_000}
 
 def _bare(w): return re.sub(r"[^a-z]", "", w.lower())
 
+def spread(words, tiny=0.06):
+    """The speech aligner sometimes gives a run of words (almost) no time, and one neighbour all of it: captions then flash past.
+    Such a run, together with the word after it, is shared out again by word length. Other words are untouched."""
+    out = [dict(w) for w in words]; i = 0
+    while i < len(out):
+        if out[i]["end"] - out[i]["start"] >= tiny: i += 1; continue
+        j = i
+        while j < len(out) and out[j]["end"] - out[j]["start"] < tiny: j += 1
+        hi = min(j, len(out) - 1)                                      # include the word after the run (it swallowed the time)
+        t0 = out[i]["start"]
+        while hi < len(out) - 1 and out[hi]["end"] - t0 < 0.2 * (hi - i + 1): hi += 1        # until there is time enough to share
+        t1 = out[hi]["end"]
+        if j - i >= 2 and t1 - t0 > 0:
+            total = sum(len(w["word"]) + 1 for w in out[i:hi + 1]); t = t0
+            for w in out[i:hi + 1]:
+                d = (t1 - t0) * (len(w["word"]) + 1) / total; w["start"], w["end"] = round(t, 3), round(t + d, 3); t += d
+        i = hi + 1
+    return out
+
 def digits(words):
     """'four hundred forty thousand' -> '440,000'. A lone 'one' stays a word ('one more fold')."""
     out, i = [], 0
@@ -61,7 +80,9 @@ def digits(words):
             elif b == "and" and used and (nxt in UNITS or nxt in TENS): pass
             else: break
             used += 1; j += 1
-            if re.search(r"[.,:;?!]$", words[j - 1]["word"]): break
+            if re.search(r"[.,:;?!]$", words[j - 1]["word"]):
+                more = [_bare(w["word"]) for w in words[j:j + 2]]                # "... thousand, six hundred": the number goes on
+                if not (b in ("thousand", "million") and words[j - 1]["word"].endswith(",") and len(more) == 2 and more[0] in UNITS and more[1] == "hundred"): break
         value = total + cur
         # 'two point four five' -> '2.45', 'twelve point two' -> '12.2' (digits spoken one by one after "point")
         if used and j + 1 < len(words) and _bare(words[j]["word"]) == "point" and not re.search(r"[.,:;?!]$", words[j - 1]["word"]):
@@ -183,6 +204,7 @@ class Phrase:
                 on = i == active
                 colour = ACCENT if (on or (it["key"] and i < active)) else WHITE
                 sc = 0.9 + 0.22 * back(p) - (0.08 * ease((p - 1) / 1.0)) if on else 1.0
+                if sc > 1: sc = 1 + (sc - 1) * min(1.0, it["f"].size * 0.28 / max(1.0, it["w"] * 0.14))       # never into the neighbour
                 paste(band, it["img"][colour], it["cx"], it["cy"] + rise, sc, k * (1.0 if i <= active else 0.6))
             elif self.style == "pill":
                 on = i == active
@@ -202,7 +224,7 @@ class Phrase:
 
 def timeline(words, style, total):
     mw = {"bold": 3, "pill": 4, "editorial": 4}[style]
-    gs = steady(chunk(digits(words), maxw=mw), mw)
+    gs = steady(chunk(digits(spread(words)), maxw=mw), mw)
     out = []
     for i, g in enumerate(gs):
         start = g[0]["start"] - 0.08

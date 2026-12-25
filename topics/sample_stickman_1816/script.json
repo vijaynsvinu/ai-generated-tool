@@ -1,0 +1,34 @@
+{
+ "topic_id": "1816_the_year_summer_never_c",
+ "title": "1816: The Year Summer Never Came",
+ "runtime": {
+  "seconds": 9.8,
+  "why": "10 second look test of the rebuilt 3D"
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "bm_george",
+  "tone": "serious",
+  "why": "A measured British male voice suits a historical disaster told as a chain of cause and effect, and differs from the recent female and upbeat male narrators."
+ },
+ "music": {
+  "style": "tense",
+  "why": "A low, uneasy bed fits a slow-building natural disaster and the grave narrator, and sits under the globe, veil and frost visuals without competing."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "In June of eighteen sixteen, it snowed in New York and Maine. The cause was a volcano on the other side of the world.",
+   "claims": [
+    "snow_date"
+   ],
+   "visual_hint": "snowflakes falling on a summer green New England field, then a globe turns to Indonesia",
+   "visual_need": "history-place-time",
+   "emotion": "hook",
+   "stress": [
+    "snowed",
+    "volcano"
+   ]
+  }
+ ]
+}
