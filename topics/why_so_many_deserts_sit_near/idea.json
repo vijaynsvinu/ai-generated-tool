@@ -1,0 +1,18 @@
+{
+ "kind": "trending",
+ "title": "Why So Many Deserts Sit Near 30 Degrees",
+ "hook": "Follow the line thirty degrees from the equator and you keep running into desert.",
+ "key_number": "About 30° north and south, where Hadley-cell air sinks (NASA; NOAA GFDL).",
+ "why_viral": "One line on a globe connects the Sahara, Arabia and Australia, so viewers feel they have cracked a pattern.",
+ "trend_evidence": "Search results showed several 2026 YouTube videos on the Sahara turning green, plus a Short on a green Sahara. None of the retrieved results explained the 30° belt. No view counts were checked.",
+ "novelty_evidence": "n/a",
+ "visual_plan": "Two bands glow at 30° and deserts light up along them. A side view shows air rising at the equator, raining out, travelling poleward, then sinking, warming and drying. A short final beat notes that mountains and cold currents explain other deserts.",
+ "difficulty": "easy",
+ "runtime_s": 55,
+ "runtime_why": "Show the pattern, rising air, rain-out, poleward travel, sinking and drying, and the exceptions.",
+ "sources": [
+  "https://pwg.gsfc.nasa.gov/stargaze/Sweather2.htm",
+  "https://www.gfdl.noaa.gov/wp-content/uploads/files/user_files/io/lect_1_572.pdf"
+ ],
+ "category": "Maps and physical geography"
+}

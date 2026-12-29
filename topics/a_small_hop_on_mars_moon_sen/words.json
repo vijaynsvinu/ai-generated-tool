@@ -1,0 +1,1883 @@
+{
+ "voice": "kokoro-82m-int8",
+ "engine": "kokoro",
+ "speaker": "bm_george",
+ "tone": "calm",
+ "length_scale": null,
+ "fitted_to_wpm": 145,
+ "pace_wpm": 162,
+ "kokoro_speed": 1.0,
+ "sample_rate": 24000,
+ "speech_end": 95.08,
+ "tail": 1.8,
+ "duration": 96.88,
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0.0,
+   "end": 6.18,
+   "emotion": "hook"
+  },
+  {
+   "id": "b2",
+   "start": 6.78,
+   "end": 16.51,
+   "emotion": "neutral"
+  },
+  {
+   "id": "b3",
+   "start": 17.16,
+   "end": 22.06,
+   "emotion": "playful"
+  },
+  {
+   "id": "b4",
+   "start": 22.86,
+   "end": 34.26,
+   "emotion": "wonder"
+  },
+  {
+   "id": "b5",
+   "start": 34.91,
+   "end": 44.92,
+   "emotion": "excited"
+  },
+  {
+   "id": "b6",
+   "start": 45.72,
+   "end": 50.07,
+   "emotion": "wonder"
+  },
+  {
+   "id": "b7",
+   "start": 51.02,
+   "end": 59.64,
+   "emotion": "hush"
+  },
+  {
+   "id": "b8",
+   "start": 60.54,
+   "end": 67.48,
+   "emotion": "awe"
+  },
+  {
+   "id": "b9",
+   "start": 68.23,
+   "end": 78.2,
+   "emotion": "serious"
+  },
+  {
+   "id": "b10",
+   "start": 78.9,
+   "end": 86.95,
+   "emotion": "warm"
+  },
+  {
+   "id": "b11",
+   "start": 87.65,
+   "end": 95.08,
+   "emotion": "warm"
+  }
+ ],
+ "words": [
+  {
+   "beat": "b1",
+   "word": "On",
+   "start": 0.0,
+   "end": 0.12,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "Deimos,",
+   "start": 0.12,
+   "end": 0.54,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "a",
+   "start": 0.88,
+   "end": 1.06,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "tiny",
+   "start": 1.06,
+   "end": 1.28,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "moon",
+   "start": 1.28,
+   "end": 1.64,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "of",
+   "start": 1.64,
+   "end": 1.8,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "Mars,",
+   "start": 1.8,
+   "end": 2.02,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "a",
+   "start": 2.68,
+   "end": 2.78,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "half",
+   "start": 2.78,
+   "end": 2.94,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "metre",
+   "start": 2.94,
+   "end": 3.4,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "jump",
+   "start": 3.4,
+   "end": 3.62,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "could",
+   "start": 3.62,
+   "end": 4.08,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "carry",
+   "start": 4.08,
+   "end": 4.4,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "you",
+   "start": 4.4,
+   "end": 4.56,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "almost",
+   "start": 4.56,
+   "end": 4.82,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "three",
+   "start": 4.82,
+   "end": 5.22,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "kilometres",
+   "start": 5.22,
+   "end": 5.56,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "up.",
+   "start": 5.56,
+   "end": 6.1,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "First,",
+   "start": 6.78,
+   "end": 7.04,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "Earth.",
+   "start": 7.3,
+   "end": 7.42,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "To",
+   "start": 8.1,
+   "end": 8.12,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "rise",
+   "start": 8.12,
+   "end": 8.34,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "half",
+   "start": 8.34,
+   "end": 8.7,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "a",
+   "start": 8.7,
+   "end": 8.82,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "metre,",
+   "start": 8.82,
+   "end": 9.06,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "your",
+   "start": 9.52,
+   "end": 9.62,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "feet",
+   "start": 9.62,
+   "end": 9.94,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "leave",
+   "start": 9.94,
+   "end": 10.22,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "the",
+   "start": 10.22,
+   "end": 10.36,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "ground",
+   "start": 10.36,
+   "end": 10.6,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "at",
+   "start": 10.6,
+   "end": 10.9,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "about",
+   "start": 10.9,
+   "end": 11.08,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "three",
+   "start": 11.08,
+   "end": 11.44,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "metres",
+   "start": 11.44,
+   "end": 11.72,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "a",
+   "start": 11.72,
+   "end": 11.98,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "second.",
+   "start": 11.98,
+   "end": 12.26,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "That's",
+   "start": 13.02,
+   "end": 13.14,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "your",
+   "start": 13.14,
+   "end": 13.24,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "take",
+   "start": 13.24,
+   "end": 13.42,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "off",
+   "start": 13.42,
+   "end": 13.64,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "speed,",
+   "start": 13.64,
+   "end": 13.92,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "and",
+   "start": 14.46,
+   "end": 14.64,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "you're",
+   "start": 14.64,
+   "end": 14.84,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "back",
+   "start": 14.84,
+   "end": 15.02,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "down",
+   "start": 15.02,
+   "end": 15.34,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "in",
+   "start": 15.34,
+   "end": 15.52,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "under",
+   "start": 15.52,
+   "end": 15.82,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "a",
+   "start": 15.82,
+   "end": 15.96,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "second.",
+   "start": 15.96,
+   "end": 16.2,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "Now,",
+   "start": 17.16,
+   "end": 17.38,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "Deimos.",
+   "start": 17.54,
+   "end": 17.94,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "It's",
+   "start": 18.36,
+   "end": 18.64,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "a",
+   "start": 18.64,
+   "end": 18.68,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "lumpy",
+   "start": 18.68,
+   "end": 19.06,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "rock,",
+   "start": 19.06,
+   "end": 19.28,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "only",
+   "start": 19.64,
+   "end": 20.0,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "about",
+   "start": 20.0,
+   "end": 20.22,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "sixteen",
+   "start": 20.22,
+   "end": 20.8,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "kilometres",
+   "start": 20.8,
+   "end": 21.22,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "long.",
+   "start": 21.22,
+   "end": 21.8,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "So",
+   "start": 22.86,
+   "end": 22.98,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "its",
+   "start": 22.98,
+   "end": 23.1,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "gravity,",
+   "start": 23.1,
+   "end": 23.38,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "the",
+   "start": 23.38,
+   "end": 24.12,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "pull",
+   "start": 24.12,
+   "end": 24.32,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "that",
+   "start": 24.32,
+   "end": 24.54,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "brings",
+   "start": 24.54,
+   "end": 24.74,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "you",
+   "start": 24.74,
+   "end": 24.94,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "down,",
+   "start": 24.94,
+   "end": 25.2,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "is",
+   "start": 25.66,
+   "end": 25.84,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "almost",
+   "start": 25.84,
+   "end": 26.06,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "four",
+   "start": 26.06,
+   "end": 26.48,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "thousand",
+   "start": 26.48,
+   "end": 26.82,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "times",
+   "start": 26.82,
+   "end": 27.24,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "weaker",
+   "start": 27.24,
+   "end": 27.62,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "than",
+   "start": 27.62,
+   "end": 28.22,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "Earth's.",
+   "start": 28.22,
+   "end": 28.78,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "A",
+   "start": 29.36,
+   "end": 29.4,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "seventy",
+   "start": 29.4,
+   "end": 29.68,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "kilogram",
+   "start": 29.68,
+   "end": 30.22,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "person",
+   "start": 30.22,
+   "end": 30.74,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "would",
+   "start": 30.74,
+   "end": 31.04,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "press",
+   "start": 31.04,
+   "end": 31.28,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "on",
+   "start": 31.28,
+   "end": 31.48,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "the",
+   "start": 31.48,
+   "end": 31.58,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "ground",
+   "start": 31.58,
+   "end": 31.84,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "like",
+   "start": 31.84,
+   "end": 32.5,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "eighteen",
+   "start": 32.5,
+   "end": 32.92,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "grams",
+   "start": 32.92,
+   "end": 33.34,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "do",
+   "start": 33.34,
+   "end": 33.64,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "on",
+   "start": 33.64,
+   "end": 33.84,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "Earth.",
+   "start": 33.84,
+   "end": 34.14,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "Jump",
+   "start": 34.91,
+   "end": 35.09,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "there,",
+   "start": 35.09,
+   "end": 35.37,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "at",
+   "start": 35.37,
+   "end": 35.63,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "that",
+   "start": 35.63,
+   "end": 35.77,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "same",
+   "start": 35.77,
+   "end": 36.09,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "take",
+   "start": 36.09,
+   "end": 36.35,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "off",
+   "start": 36.35,
+   "end": 36.57,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "speed.",
+   "start": 36.57,
+   "end": 36.87,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "Picture",
+   "start": 37.83,
+   "end": 37.83,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "Deimos",
+   "start": 37.83,
+   "end": 38.33,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "as",
+   "start": 38.33,
+   "end": 38.65,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "a",
+   "start": 38.65,
+   "end": 38.75,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "smooth",
+   "start": 38.75,
+   "end": 39.01,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "ball,",
+   "start": 39.01,
+   "end": 39.45,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "with",
+   "start": 39.45,
+   "end": 40.01,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "no",
+   "start": 40.01,
+   "end": 40.21,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "spacesuit",
+   "start": 40.21,
+   "end": 40.85,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "to",
+   "start": 40.85,
+   "end": 41.03,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "slow",
+   "start": 41.03,
+   "end": 41.25,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "you.",
+   "start": 41.25,
+   "end": 41.55,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "After",
+   "start": 42.33,
+   "end": 42.33,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "about",
+   "start": 42.33,
+   "end": 42.53,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "half",
+   "start": 42.53,
+   "end": 42.79,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "a",
+   "start": 42.79,
+   "end": 42.95,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "minute,",
+   "start": 42.95,
+   "end": 43.15,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "you're",
+   "start": 43.55,
+   "end": 43.79,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "a",
+   "start": 43.79,
+   "end": 43.89,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "hundred",
+   "start": 43.89,
+   "end": 44.17,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "metres",
+   "start": 44.17,
+   "end": 44.43,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "up.",
+   "start": 44.43,
+   "end": 44.83,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "Around",
+   "start": 45.72,
+   "end": 45.92,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "six",
+   "start": 45.92,
+   "end": 46.22,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "minutes,",
+   "start": 46.22,
+   "end": 46.58,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "you",
+   "start": 47.02,
+   "end": 47.12,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "pass",
+   "start": 47.12,
+   "end": 47.32,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "one",
+   "start": 47.32,
+   "end": 47.68,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "kilometre.",
+   "start": 47.68,
+   "end": 48.48,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "And",
+   "start": 48.88,
+   "end": 48.96,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "you're",
+   "start": 48.96,
+   "end": 49.14,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "still",
+   "start": 49.14,
+   "end": 49.34,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "climbing.",
+   "start": 49.34,
+   "end": 49.76,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "If",
+   "start": 51.02,
+   "end": 51.14,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "that",
+   "start": 51.14,
+   "end": 51.3,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "faint",
+   "start": 51.3,
+   "end": 51.56,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "pull",
+   "start": 51.56,
+   "end": 51.94,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "stayed",
+   "start": 51.94,
+   "end": 52.24,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "the",
+   "start": 52.24,
+   "end": 52.48,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "same",
+   "start": 52.48,
+   "end": 52.76,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "all",
+   "start": 52.76,
+   "end": 52.96,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "the",
+   "start": 52.96,
+   "end": 53.12,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "way",
+   "start": 53.12,
+   "end": 53.26,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "up,",
+   "start": 53.26,
+   "end": 53.48,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "you'd",
+   "start": 53.9,
+   "end": 54.04,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "stop",
+   "start": 54.04,
+   "end": 54.24,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "at",
+   "start": 54.24,
+   "end": 54.46,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "about",
+   "start": 54.46,
+   "end": 54.66,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "two",
+   "start": 54.66,
+   "end": 54.98,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "kilometres.",
+   "start": 54.98,
+   "end": 55.3,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "But",
+   "start": 56.24,
+   "end": 56.34,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "it",
+   "start": 56.34,
+   "end": 56.44,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "doesn't.",
+   "start": 56.44,
+   "end": 56.88,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "The",
+   "start": 57.34,
+   "end": 57.36,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "higher",
+   "start": 57.36,
+   "end": 57.6,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "you",
+   "start": 57.6,
+   "end": 57.84,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "go,",
+   "start": 57.84,
+   "end": 58.06,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "the",
+   "start": 58.52,
+   "end": 58.58,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "weaker",
+   "start": 58.58,
+   "end": 58.8,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "it",
+   "start": 58.8,
+   "end": 59.04,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "gets.",
+   "start": 59.04,
+   "end": 59.28,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "So",
+   "start": 60.54,
+   "end": 60.66,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "you",
+   "start": 60.66,
+   "end": 60.78,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "drift",
+   "start": 60.78,
+   "end": 60.94,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "on,",
+   "start": 60.94,
+   "end": 61.24,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "to",
+   "start": 61.24,
+   "end": 61.74,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "almost",
+   "start": 61.74,
+   "end": 61.98,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "three",
+   "start": 61.98,
+   "end": 62.38,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "kilometres,",
+   "start": 62.38,
+   "end": 62.7,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "where",
+   "start": 63.4,
+   "end": 63.74,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "Deimos",
+   "start": 63.74,
+   "end": 64.14,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "pulls",
+   "start": 64.14,
+   "end": 64.46,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "less",
+   "start": 64.46,
+   "end": 64.88,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "than",
+   "start": 64.88,
+   "end": 65.12,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "half",
+   "start": 65.12,
+   "end": 65.4,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "as",
+   "start": 65.4,
+   "end": 65.6,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "hard",
+   "start": 65.6,
+   "end": 65.86,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "as",
+   "start": 65.86,
+   "end": 66.4,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "it",
+   "start": 66.4,
+   "end": 66.52,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "did",
+   "start": 66.52,
+   "end": 66.72,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "at",
+   "start": 66.72,
+   "end": 66.84,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "the",
+   "start": 66.84,
+   "end": 66.92,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "ground.",
+   "start": 66.92,
+   "end": 67.2,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "Why",
+   "start": 68.23,
+   "end": 68.33,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "come",
+   "start": 68.33,
+   "end": 68.55,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "back",
+   "start": 68.55,
+   "end": 68.79,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "at",
+   "start": 68.79,
+   "end": 68.97,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "all,",
+   "start": 68.97,
+   "end": 69.13,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "then?",
+   "start": 69.15,
+   "end": 69.49,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "To",
+   "start": 70.01,
+   "end": 70.09,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "leave",
+   "start": 70.09,
+   "end": 70.27,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "for",
+   "start": 70.27,
+   "end": 70.49,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "good,",
+   "start": 70.49,
+   "end": 70.71,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "you'd",
+   "start": 71.21,
+   "end": 71.31,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "need",
+   "start": 71.31,
+   "end": 71.45,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "what's",
+   "start": 71.45,
+   "end": 71.79,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "called",
+   "start": 71.79,
+   "end": 72.01,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "escape",
+   "start": 72.01,
+   "end": 72.43,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "speed,",
+   "start": 72.43,
+   "end": 72.93,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "about",
+   "start": 73.43,
+   "end": 73.61,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "five",
+   "start": 73.61,
+   "end": 74.11,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "and",
+   "start": 74.11,
+   "end": 74.27,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "a",
+   "start": 74.27,
+   "end": 74.35,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "half",
+   "start": 74.35,
+   "end": 74.55,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "metres",
+   "start": 74.55,
+   "end": 74.79,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "a",
+   "start": 74.79,
+   "end": 75.11,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "second.",
+   "start": 75.11,
+   "end": 75.37,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "You",
+   "start": 76.07,
+   "end": 76.15,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "took",
+   "start": 76.15,
+   "end": 76.31,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "off",
+   "start": 76.31,
+   "end": 76.49,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "with",
+   "start": 76.49,
+   "end": 76.69,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "just",
+   "start": 76.69,
+   "end": 76.93,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "over",
+   "start": 76.93,
+   "end": 77.23,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "half",
+   "start": 77.23,
+   "end": 77.51,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "of",
+   "start": 77.51,
+   "end": 77.71,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "that.",
+   "start": 77.71,
+   "end": 77.91,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "The",
+   "start": 78.9,
+   "end": 78.96,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "pull",
+   "start": 78.96,
+   "end": 79.16,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "wins,",
+   "start": 79.16,
+   "end": 79.5,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "slowly.",
+   "start": 79.58,
+   "end": 80.2,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "About",
+   "start": 81.24,
+   "end": 81.24,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "seventy",
+   "start": 81.24,
+   "end": 81.52,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "minutes",
+   "start": 81.52,
+   "end": 81.94,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "after",
+   "start": 81.94,
+   "end": 82.2,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "take",
+   "start": 82.2,
+   "end": 82.5,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "off,",
+   "start": 82.5,
+   "end": 82.82,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "you",
+   "start": 83.1,
+   "end": 83.18,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "land,",
+   "start": 83.18,
+   "end": 83.4,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "no",
+   "start": 84.08,
+   "end": 84.08,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "faster",
+   "start": 84.08,
+   "end": 84.42,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "than",
+   "start": 84.42,
+   "end": 84.88,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "after",
+   "start": 84.88,
+   "end": 85.16,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "that",
+   "start": 85.16,
+   "end": 85.36,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "half",
+   "start": 85.36,
+   "end": 85.62,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "metre",
+   "start": 85.62,
+   "end": 86.08,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "hop",
+   "start": 86.08,
+   "end": 86.24,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "on",
+   "start": 86.24,
+   "end": 86.5,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "Earth.",
+   "start": 86.5,
+   "end": 86.74,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "Same",
+   "start": 87.65,
+   "end": 87.87,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "take",
+   "start": 87.87,
+   "end": 88.09,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "off",
+   "start": 88.09,
+   "end": 88.31,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "speed,",
+   "start": 88.31,
+   "end": 88.55,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "same",
+   "start": 89.11,
+   "end": 89.39,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "landing",
+   "start": 89.39,
+   "end": 89.69,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "speed.",
+   "start": 89.69,
+   "end": 90.15,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "Deimos",
+   "start": 90.99,
+   "end": 91.23,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "just",
+   "start": 91.23,
+   "end": 91.45,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "puts",
+   "start": 91.45,
+   "end": 91.69,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "almost",
+   "start": 91.69,
+   "end": 91.95,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "three",
+   "start": 91.95,
+   "end": 92.35,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "kilometres,",
+   "start": 92.35,
+   "end": 92.65,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "and",
+   "start": 93.31,
+   "end": 93.55,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "over",
+   "start": 93.55,
+   "end": 93.71,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "an",
+   "start": 93.71,
+   "end": 93.85,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "hour,",
+   "start": 93.85,
+   "end": 94.11,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "in",
+   "start": 94.33,
+   "end": 94.43,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "between.",
+   "start": 94.43,
+   "end": 94.63,
+   "matched": true
+  }
+ ]
+}

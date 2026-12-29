@@ -1,0 +1,1705 @@
+{
+ "voice": "kokoro-82m-int8",
+ "engine": "kokoro",
+ "speaker": "bf_emma",
+ "tone": "curious",
+ "length_scale": null,
+ "fitted_to_wpm": 155,
+ "pace_wpm": 175,
+ "kokoro_speed": 1.0,
+ "sample_rate": 24000,
+ "speech_end": 78.71,
+ "tail": 1.6,
+ "duration": 80.31,
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0.0,
+   "end": 4.51,
+   "emotion": "hook"
+  },
+  {
+   "id": "b2",
+   "start": 5.21,
+   "end": 11.65,
+   "emotion": "wonder"
+  },
+  {
+   "id": "b3",
+   "start": 12.15,
+   "end": 17.03,
+   "emotion": "neutral"
+  },
+  {
+   "id": "b4",
+   "start": 17.53,
+   "end": 21.46,
+   "emotion": "neutral"
+  },
+  {
+   "id": "b5",
+   "start": 22.01,
+   "end": 27.37,
+   "emotion": "playful"
+  },
+  {
+   "id": "b6",
+   "start": 27.92,
+   "end": 33.51,
+   "emotion": "excited"
+  },
+  {
+   "id": "b7",
+   "start": 34.21,
+   "end": 39.63,
+   "emotion": "wonder"
+  },
+  {
+   "id": "b8",
+   "start": 40.13,
+   "end": 44.67,
+   "emotion": "neutral"
+  },
+  {
+   "id": "b9",
+   "start": 45.52,
+   "end": 49.07,
+   "emotion": "hush"
+  },
+  {
+   "id": "b10",
+   "start": 49.87,
+   "end": 56.69,
+   "emotion": "awe"
+  },
+  {
+   "id": "b11",
+   "start": 57.34,
+   "end": 62.41,
+   "emotion": "serious"
+  },
+  {
+   "id": "b12",
+   "start": 62.96,
+   "end": 68.28,
+   "emotion": "playful"
+  },
+  {
+   "id": "b13",
+   "start": 68.78,
+   "end": 73.68,
+   "emotion": "neutral"
+  },
+  {
+   "id": "b14",
+   "start": 74.28,
+   "end": 78.71,
+   "emotion": "warm"
+  }
+ ],
+ "words": [
+  {
+   "beat": "b1",
+   "word": "Follow",
+   "start": 0.0,
+   "end": 0.18,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "the",
+   "start": 0.18,
+   "end": 0.32,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "line",
+   "start": 0.32,
+   "end": 0.52,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "around",
+   "start": 0.52,
+   "end": 0.84,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "thirty",
+   "start": 0.84,
+   "end": 1.18,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "degrees",
+   "start": 1.18,
+   "end": 1.56,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "from",
+   "start": 1.56,
+   "end": 1.88,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "the",
+   "start": 1.88,
+   "end": 2.02,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "equator,",
+   "start": 2.02,
+   "end": 2.5,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "and",
+   "start": 2.98,
+   "end": 3.08,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "you",
+   "start": 3.08,
+   "end": 3.18,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "keep",
+   "start": 3.18,
+   "end": 3.32,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "running",
+   "start": 3.32,
+   "end": 3.56,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "into",
+   "start": 3.56,
+   "end": 3.82,
+   "matched": true
+  },
+  {
+   "beat": "b1",
+   "word": "desert.",
+   "start": 3.82,
+   "end": 4.1,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "Northern",
+   "start": 5.21,
+   "end": 5.49,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "Africa,",
+   "start": 5.49,
+   "end": 5.93,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "Australia,",
+   "start": 6.29,
+   "end": 6.55,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "Mexico,",
+   "start": 6.97,
+   "end": 7.27,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "the",
+   "start": 7.51,
+   "end": 7.57,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "American",
+   "start": 7.57,
+   "end": 7.83,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "Southwest.",
+   "start": 7.83,
+   "end": 8.27,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "Many",
+   "start": 9.15,
+   "end": 9.33,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "deserts",
+   "start": 9.33,
+   "end": 9.57,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "lie",
+   "start": 9.57,
+   "end": 9.93,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "along",
+   "start": 9.93,
+   "end": 10.19,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "this",
+   "start": 10.19,
+   "end": 10.37,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "band,",
+   "start": 10.37,
+   "end": 10.59,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "north",
+   "start": 10.91,
+   "end": 11.01,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "and",
+   "start": 11.01,
+   "end": 11.21,
+   "matched": true
+  },
+  {
+   "beat": "b2",
+   "word": "south.",
+   "start": 11.21,
+   "end": 11.43,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "It's",
+   "start": 12.15,
+   "end": 12.29,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "about",
+   "start": 12.29,
+   "end": 12.45,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "three",
+   "start": 12.45,
+   "end": 12.79,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "thousand",
+   "start": 12.79,
+   "end": 13.11,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "three",
+   "start": 13.11,
+   "end": 13.37,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "hundred",
+   "start": 13.37,
+   "end": 13.67,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "kilometres",
+   "start": 13.67,
+   "end": 13.99,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "from",
+   "start": 13.99,
+   "end": 14.51,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "the",
+   "start": 14.51,
+   "end": 14.63,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "equator,",
+   "start": 14.63,
+   "end": 15.05,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "a",
+   "start": 15.59,
+   "end": 15.69,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "third",
+   "start": 15.69,
+   "end": 15.89,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "of",
+   "start": 15.89,
+   "end": 16.07,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "the",
+   "start": 16.07,
+   "end": 16.15,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "way",
+   "start": 16.15,
+   "end": 16.29,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "to",
+   "start": 16.29,
+   "end": 16.47,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "the",
+   "start": 16.47,
+   "end": 16.57,
+   "matched": true
+  },
+  {
+   "beat": "b3",
+   "word": "pole.",
+   "start": 16.57,
+   "end": 16.75,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "A",
+   "start": 17.53,
+   "end": 17.59,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "desert,",
+   "start": 17.59,
+   "end": 17.79,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "here,",
+   "start": 18.07,
+   "end": 18.21,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "means",
+   "start": 18.49,
+   "end": 18.63,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "under",
+   "start": 18.63,
+   "end": 18.87,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "twenty",
+   "start": 18.87,
+   "end": 19.09,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "five",
+   "start": 19.09,
+   "end": 19.47,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "centimetres",
+   "start": 19.47,
+   "end": 20.05,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "of",
+   "start": 20.05,
+   "end": 20.11,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "rain",
+   "start": 20.11,
+   "end": 20.29,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "or",
+   "start": 20.29,
+   "end": 20.63,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "snow",
+   "start": 20.63,
+   "end": 20.87,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "a",
+   "start": 20.87,
+   "end": 21.07,
+   "matched": true
+  },
+  {
+   "beat": "b4",
+   "word": "year.",
+   "start": 21.07,
+   "end": 21.31,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "Why",
+   "start": 22.01,
+   "end": 22.13,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "so",
+   "start": 22.13,
+   "end": 22.31,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "dry?",
+   "start": 22.31,
+   "end": 22.57,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "Start",
+   "start": 22.85,
+   "end": 23.03,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "somewhere",
+   "start": 23.03,
+   "end": 23.27,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "wet.",
+   "start": 23.27,
+   "end": 23.67,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "At",
+   "start": 24.25,
+   "end": 24.33,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "the",
+   "start": 24.33,
+   "end": 24.43,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "equator,",
+   "start": 24.43,
+   "end": 24.79,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "strong",
+   "start": 24.79,
+   "end": 25.17,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "sunshine",
+   "start": 25.17,
+   "end": 25.51,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "heats",
+   "start": 25.51,
+   "end": 25.97,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "the",
+   "start": 25.97,
+   "end": 26.21,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "air,",
+   "start": 26.21,
+   "end": 26.43,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "and",
+   "start": 26.43,
+   "end": 26.59,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "it",
+   "start": 26.59,
+   "end": 26.69,
+   "matched": true
+  },
+  {
+   "beat": "b5",
+   "word": "rises.",
+   "start": 26.69,
+   "end": 26.91,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "Climbing",
+   "start": 27.92,
+   "end": 28.26,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "air",
+   "start": 28.26,
+   "end": 28.4,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "cools.",
+   "start": 28.4,
+   "end": 29.0,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "Its",
+   "start": 29.52,
+   "end": 29.54,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "water",
+   "start": 29.54,
+   "end": 29.72,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "vapour,",
+   "start": 29.72,
+   "end": 30.28,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "an",
+   "start": 30.28,
+   "end": 30.4,
+   "matched": false
+  },
+  {
+   "beat": "b6",
+   "word": "invisible",
+   "start": 30.4,
+   "end": 30.62,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "gas,",
+   "start": 30.62,
+   "end": 31.1,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "turns",
+   "start": 31.1,
+   "end": 31.48,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "into",
+   "start": 31.48,
+   "end": 31.74,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "clouds,",
+   "start": 31.74,
+   "end": 31.98,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "and",
+   "start": 32.24,
+   "end": 32.4,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "rain",
+   "start": 32.4,
+   "end": 32.58,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "pours",
+   "start": 32.58,
+   "end": 33.02,
+   "matched": true
+  },
+  {
+   "beat": "b6",
+   "word": "down.",
+   "start": 33.02,
+   "end": 33.3,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "Around",
+   "start": 34.21,
+   "end": 34.468,
+   "matched": false
+  },
+  {
+   "beat": "b7",
+   "word": "eighteen",
+   "start": 34.468,
+   "end": 34.726,
+   "matched": false
+  },
+  {
+   "beat": "b7",
+   "word": "kilometres",
+   "start": 34.726,
+   "end": 34.984,
+   "matched": false
+  },
+  {
+   "beat": "b7",
+   "word": "up,",
+   "start": 34.984,
+   "end": 35.242,
+   "matched": false
+  },
+  {
+   "beat": "b7",
+   "word": "about",
+   "start": 35.242,
+   "end": 35.5,
+   "matched": false
+  },
+  {
+   "beat": "b7",
+   "word": "twice",
+   "start": 35.5,
+   "end": 35.758,
+   "matched": false
+  },
+  {
+   "beat": "b7",
+   "word": "the",
+   "start": 35.758,
+   "end": 36.016,
+   "matched": false
+  },
+  {
+   "beat": "b7",
+   "word": "height",
+   "start": 36.016,
+   "end": 36.274,
+   "matched": false
+  },
+  {
+   "beat": "b7",
+   "word": "of",
+   "start": 36.274,
+   "end": 36.532,
+   "matched": false
+  },
+  {
+   "beat": "b7",
+   "word": "Everest,",
+   "start": 36.532,
+   "end": 36.79,
+   "matched": false
+  },
+  {
+   "beat": "b7",
+   "word": "the",
+   "start": 36.79,
+   "end": 37.41,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "air",
+   "start": 37.41,
+   "end": 38.03,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "spreads",
+   "start": 38.03,
+   "end": 38.29,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "out",
+   "start": 38.29,
+   "end": 38.65,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "toward",
+   "start": 38.65,
+   "end": 38.89,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "the",
+   "start": 38.89,
+   "end": 39.05,
+   "matched": true
+  },
+  {
+   "beat": "b7",
+   "word": "poles.",
+   "start": 39.05,
+   "end": 39.27,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "But",
+   "start": 40.13,
+   "end": 40.21,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "Earth's",
+   "start": 40.21,
+   "end": 40.57,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "spin",
+   "start": 40.57,
+   "end": 40.77,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "bends",
+   "start": 40.77,
+   "end": 41.07,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "its",
+   "start": 41.07,
+   "end": 41.29,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "path,",
+   "start": 41.29,
+   "end": 41.59,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "a",
+   "start": 42.01,
+   "end": 42.15,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "big",
+   "start": 42.15,
+   "end": 42.29,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "reason",
+   "start": 42.29,
+   "end": 42.57,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "this",
+   "start": 42.57,
+   "end": 42.81,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "trip",
+   "start": 42.81,
+   "end": 43.03,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "ends",
+   "start": 43.03,
+   "end": 43.33,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "around",
+   "start": 43.33,
+   "end": 43.59,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "thirty",
+   "start": 43.59,
+   "end": 43.89,
+   "matched": true
+  },
+  {
+   "beat": "b8",
+   "word": "degrees.",
+   "start": 43.89,
+   "end": 44.27,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "Now",
+   "start": 45.52,
+   "end": 45.68,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "the",
+   "start": 45.68,
+   "end": 45.88,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "air",
+   "start": 45.88,
+   "end": 46.1,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "has",
+   "start": 46.1,
+   "end": 46.32,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "to",
+   "start": 46.32,
+   "end": 46.46,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "come",
+   "start": 46.46,
+   "end": 46.64,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "down,",
+   "start": 46.64,
+   "end": 46.92,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "with",
+   "start": 47.24,
+   "end": 47.46,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "much",
+   "start": 47.46,
+   "end": 47.64,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "of",
+   "start": 47.64,
+   "end": 47.82,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "its",
+   "start": 47.82,
+   "end": 47.92,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "water",
+   "start": 47.92,
+   "end": 48.16,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "already",
+   "start": 48.16,
+   "end": 48.54,
+   "matched": true
+  },
+  {
+   "beat": "b9",
+   "word": "gone.",
+   "start": 48.54,
+   "end": 48.8,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "As",
+   "start": 49.87,
+   "end": 49.97,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "it",
+   "start": 49.97,
+   "end": 50.07,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "sinks",
+   "start": 50.07,
+   "end": 50.19,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "into",
+   "start": 50.19,
+   "end": 50.45,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "thicker",
+   "start": 50.45,
+   "end": 50.69,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "air,",
+   "start": 50.69,
+   "end": 51.01,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "it",
+   "start": 51.35,
+   "end": 51.49,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "gets",
+   "start": 51.49,
+   "end": 51.61,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "squeezed,",
+   "start": 51.61,
+   "end": 51.95,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "and",
+   "start": 51.95,
+   "end": 52.45,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "warms.",
+   "start": 52.45,
+   "end": 52.97,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "Dry",
+   "start": 53.41,
+   "end": 53.53,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "air",
+   "start": 53.53,
+   "end": 53.87,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "can",
+   "start": 53.87,
+   "end": 54.05,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "gain",
+   "start": 54.05,
+   "end": 54.21,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "about",
+   "start": 54.21,
+   "end": 54.45,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "ten",
+   "start": 54.45,
+   "end": 54.71,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "degrees",
+   "start": 54.71,
+   "end": 55.03,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "Celsius",
+   "start": 55.03,
+   "end": 55.31,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "per",
+   "start": 55.31,
+   "end": 55.75,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "kilometre",
+   "start": 55.75,
+   "end": 56.25,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "of",
+   "start": 56.25,
+   "end": 56.35,
+   "matched": true
+  },
+  {
+   "beat": "b10",
+   "word": "drop.",
+   "start": 56.35,
+   "end": 56.55,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "That",
+   "start": 57.34,
+   "end": 57.44,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "warming",
+   "start": 57.44,
+   "end": 57.6,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "works",
+   "start": 57.6,
+   "end": 57.96,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "against",
+   "start": 57.96,
+   "end": 58.3,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "clouds,",
+   "start": 58.3,
+   "end": 58.62,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "so",
+   "start": 59.32,
+   "end": 59.44,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "little",
+   "start": 59.44,
+   "end": 59.6,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "rain",
+   "start": 59.6,
+   "end": 59.88,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "falls,",
+   "start": 59.88,
+   "end": 60.24,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "and",
+   "start": 60.24,
+   "end": 60.66,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "the",
+   "start": 60.66,
+   "end": 60.76,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "air",
+   "start": 60.76,
+   "end": 60.94,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "heads",
+   "start": 60.94,
+   "end": 61.24,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "back",
+   "start": 61.24,
+   "end": 61.48,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "to",
+   "start": 61.48,
+   "end": 61.68,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "the",
+   "start": 61.68,
+   "end": 61.78,
+   "matched": true
+  },
+  {
+   "beat": "b11",
+   "word": "equator.",
+   "start": 61.78,
+   "end": 62.18,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "Not",
+   "start": 62.96,
+   "end": 63.1,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "every",
+   "start": 63.1,
+   "end": 63.36,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "spot",
+   "start": 63.36,
+   "end": 63.62,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "obeys.",
+   "start": 63.62,
+   "end": 64.24,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "New",
+   "start": 64.68,
+   "end": 64.82,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "Orleans,",
+   "start": 64.82,
+   "end": 65.08,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "on",
+   "start": 65.36,
+   "end": 65.44,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "this",
+   "start": 65.44,
+   "end": 65.54,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "same",
+   "start": 65.54,
+   "end": 65.78,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "line,",
+   "start": 65.78,
+   "end": 66.06,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "gets",
+   "start": 66.34,
+   "end": 66.42,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "over",
+   "start": 66.42,
+   "end": 66.68,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "six",
+   "start": 66.68,
+   "end": 66.9,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "times",
+   "start": 66.9,
+   "end": 67.26,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "the",
+   "start": 67.26,
+   "end": 67.48,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "desert",
+   "start": 67.48,
+   "end": 67.64,
+   "matched": true
+  },
+  {
+   "beat": "b12",
+   "word": "limit.",
+   "start": 67.64,
+   "end": 67.96,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "And",
+   "start": 68.78,
+   "end": 68.88,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "mountains",
+   "start": 68.88,
+   "end": 69.16,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "that",
+   "start": 69.16,
+   "end": 69.54,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "block",
+   "start": 69.54,
+   "end": 69.72,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "rain",
+   "start": 69.72,
+   "end": 69.98,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "clouds,",
+   "start": 69.98,
+   "end": 70.28,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "or",
+   "start": 70.28,
+   "end": 70.78,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "cold",
+   "start": 70.78,
+   "end": 71.0,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "ocean",
+   "start": 71.0,
+   "end": 71.44,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "currents,",
+   "start": 71.44,
+   "end": 71.94,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "can",
+   "start": 72.16,
+   "end": 72.44,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "help",
+   "start": 72.44,
+   "end": 72.58,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "make",
+   "start": 72.58,
+   "end": 72.82,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "deserts",
+   "start": 72.82,
+   "end": 73.06,
+   "matched": true
+  },
+  {
+   "beat": "b13",
+   "word": "too.",
+   "start": 73.06,
+   "end": 73.5,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "So",
+   "start": 74.28,
+   "end": 74.4,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "the",
+   "start": 74.4,
+   "end": 74.5,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "loop",
+   "start": 74.5,
+   "end": 74.66,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "that",
+   "start": 74.66,
+   "end": 74.82,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "drenches",
+   "start": 74.82,
+   "end": 75.16,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "the",
+   "start": 75.16,
+   "end": 75.38,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "equator",
+   "start": 75.38,
+   "end": 75.84,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "also",
+   "start": 75.84,
+   "end": 76.24,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "helps",
+   "start": 76.24,
+   "end": 76.64,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "dry",
+   "start": 76.64,
+   "end": 76.94,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "the",
+   "start": 76.94,
+   "end": 77.14,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "land",
+   "start": 77.14,
+   "end": 77.34,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "around",
+   "start": 77.34,
+   "end": 77.6,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "thirty",
+   "start": 77.6,
+   "end": 77.94,
+   "matched": true
+  },
+  {
+   "beat": "b14",
+   "word": "degrees.",
+   "start": 77.94,
+   "end": 78.3,
+   "matched": true
+  }
+ ]
+}

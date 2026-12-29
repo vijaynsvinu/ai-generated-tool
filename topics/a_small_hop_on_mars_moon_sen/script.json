@@ -1,0 +1,116 @@
+{
+ "topic_id": "a_small_hop_on_mars_moon_sen",
+ "title": "A Small Hop on Mars' Moon Sends You 3 km Up",
+ "runtime": {
+  "seconds": 102,
+  "why": "The viewer must see the Earth jump and learn take-off speed, meet Deimos and its weak gravity, follow the same speed upward, understand why fading gravity lifts them higher, then learn escape speed and why they land again."
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "bm_george",
+  "tone": "calm",
+  "why": "A documentary voice suits a slow climb above a tiny moon and a grand reveal of height."
+ },
+ "music": {
+  "style": "glass",
+  "why": "A light glass bed leaves space around the calm narrator and suits the weightless climb over a small moon."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "On Deimos, a tiny moon of Mars, a half-metre jump could carry you almost three kilometres up.",
+   "claims": ["earth_jump_m", "peak_km"],
+   "visual_hint": "original astronaut silhouette leaves a lumpy moon, Mars behind, altitude counter races toward 2.9 km",
+   "visual_need": "hypothetical-with-characters",
+   "emotion": "hook",
+   "stress": ["three"]
+  },
+  {
+   "id": "b2",
+   "text": "First, Earth. To rise half a metre, your feet leave the ground at about three metres a second. That's your take-off speed, and you're back down in under a second.",
+   "claims": ["earth_jump_m", "takeoff_ms", "earth_airtime_s"],
+   "visual_hint": "same figure jumps on Earth to a 0.5 m mark; arrow at the feet labelled take-off speed, 3.1 m/s",
+   "visual_need": "process-over-time",
+   "emotion": "neutral",
+   "stress": ["speed"]
+  },
+  {
+   "id": "b3",
+   "text": "Now, Deimos. It's a lumpy rock, only about sixteen kilometres long.",
+   "claims": ["deimos_long_km", "deimos_mid_km", "deimos_short_km"],
+   "visual_hint": "lumpy moon turns slowly, size ruler about 16 x 12 x 10 km",
+   "visual_need": "true-scale-comparison",
+   "emotion": "playful"
+  },
+  {
+   "id": "b4",
+   "text": "So its gravity, the pull that brings you down, is almost four thousand times weaker than Earth's. A seventy kilogram person would press on the ground like eighteen grams do on Earth.",
+   "claims": ["gravity_ratio", "deimos_g_ms2", "earth_g_ms2", "person_kg", "person_weight_on_deimos_g"],
+   "visual_hint": "long Earth gravity arrow next to a barely visible Deimos arrow; scale under a 70 kg figure reads as 18 g would on Earth",
+   "visual_need": "true-scale-comparison",
+   "emotion": "wonder",
+   "stress": ["thousand"]
+  },
+  {
+   "id": "b5",
+   "text": "Jump there, at that same take-off speed. Picture Deimos as a smooth ball, with no spacesuit to slow you. After about half a minute, you're a hundred metres up.",
+   "claims": ["takeoff_ms", "mark_low_m", "seconds_to_100m"],
+   "visual_hint": "moon becomes a smooth ball, on-screen label 'idealised: smooth ball, no suit, tides and spin ignored'; take-off, camera zooms out, counter passes 100 m, clock about 30 s",
+   "visual_need": "process-over-time",
+   "emotion": "excited",
+   "stress": ["hundred"]
+  },
+  {
+   "id": "b6",
+   "text": "Around six minutes, you pass one kilometre. And you're still climbing.",
+   "claims": ["mark_high_km", "minutes_to_1km"],
+   "visual_hint": "zoom out again, counter passes 1 km, clock about 6 min, figure still rising",
+   "visual_need": "quantity-growth",
+   "emotion": "wonder"
+  },
+  {
+   "id": "b7",
+   "text": "If that faint pull stayed the same all the way up, you'd stop at about two kilometres. But it doesn't. The higher you go, the weaker it gets.",
+   "claims": ["constant_gravity_peak_km"],
+   "visual_hint": "dashed ghost stop line at about 2 km; gravity arrow on the figure shrinks as the figure rises",
+   "visual_need": "concept-metaphor",
+   "emotion": "hush",
+   "stress": ["weaker"]
+  },
+  {
+   "id": "b8",
+   "text": "So you drift on, to almost three kilometres, where Deimos pulls less than half as hard as it did at the ground.",
+   "claims": ["peak_km", "apex_gravity_fraction"],
+   "visual_hint": "wide reveal of the whole moon with the tiny figure at the apex, counter 2.9 km, clock about 35 min, small label 'idealised estimate', gravity arrow under half length",
+   "visual_need": "true-scale-comparison",
+   "emotion": "awe",
+   "stress": ["three"]
+  },
+  {
+   "id": "b9",
+   "text": "Why come back at all, then? To leave for good, you'd need what's called escape speed, about five and a half metres a second. You took off with just over half of that.",
+   "claims": ["escape_ms", "takeoff_ms", "takeoff_percent_of_escape"],
+   "visual_hint": "speed gauge: escape speed mark 5.6 m/s, take-off needle at 3.1 m/s, about 56 percent",
+   "visual_need": "true-scale-comparison",
+   "emotion": "serious",
+   "stress": ["escape"]
+  },
+  {
+   "id": "b10",
+   "text": "The pull wins, slowly. About seventy minutes after take-off, you land, no faster than after that half-metre hop on Earth.",
+   "claims": ["minutes_total", "landing_ms", "earth_jump_m"],
+   "visual_hint": "slow return, clock runs to about 70 min, soft landing, speed 3.1 m/s beside the Earth landing",
+   "visual_need": "process-over-time",
+   "emotion": "warm",
+   "stress": ["seventy"]
+  },
+  {
+   "id": "b11",
+   "text": "Same take-off speed, same landing speed. Deimos just puts almost three kilometres, and over an hour, in between.",
+   "claims": ["takeoff_ms", "landing_ms", "peak_km", "minutes_total"],
+   "visual_hint": "split view: tiny Earth hop beside the tall Deimos arc, matching start and finish points",
+   "visual_need": "true-scale-comparison",
+   "emotion": "warm"
+  }
+ ]
+}

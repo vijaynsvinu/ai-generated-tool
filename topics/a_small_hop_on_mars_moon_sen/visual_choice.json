@@ -1,0 +1,9 @@
+{
+ "hook_type": "comparison",
+ "visual_type": "three-scene",
+ "accent_type": null,
+ "look": "night",
+ "rationale": "Five beats need true-scale-comparison (b3, b4, b8, b9, b11) and three need process-over-time (b2, b5, b10), which a 3D moon, an original astronaut silhouette and a camera pulling back can show in one continuous space. The hypothetical-with-characters hook (b1), quantity-growth climb (b6) and concept-metaphor of fading gravity (b7) fit the same scene with counters and shrinking arrows. A night sky suits the airless Deimos surface with Mars overhead.",
+ "runner_up": "data-motion",
+ "chosen_by": "claude"
+}

@@ -1,0 +1,4459 @@
+[
+ {
+  "id": "s1",
+  "renderer": "three-scene",
+  "beats": [
+   "b1"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "space",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     40,
+     28
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "moon",
+     "beat": "b1",
+     "phrase": "moon",
+     "edge": "start"
+    },
+    {
+     "name": "mars",
+     "beat": "b1",
+     "phrase": "Mars",
+     "edge": "start"
+    },
+    {
+     "name": "half",
+     "beat": "b1",
+     "phrase": "half metre",
+     "edge": "start"
+    },
+    {
+     "name": "carry",
+     "beat": "b1",
+     "phrase": "carry",
+     "edge": "start"
+    },
+    {
+     "name": "three",
+     "beat": "b1",
+     "phrase": "three",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "stars",
+     "block": "starshell"
+    },
+    {
+     "id": "mars",
+     "block": "redplanet",
+     "radius": 13,
+     "at": [
+      -19,
+      3,
+      -120
+     ]
+    },
+    {
+     "id": "moon",
+     "block": "moonbody",
+     "size": [
+      "fact:deimos_long_km",
+      "fact:deimos_mid_km",
+      "fact:deimos_short_km"
+     ],
+     "rkm": "fact:deimos_radius_km",
+     "unit": 0.3,
+     "backdrop": true
+    },
+    {
+     "id": "trail",
+     "block": "beads",
+     "perkm": 0.3,
+     "top": "fact:peak_km",
+     "count": 24,
+     "r": 0.035,
+     "at": [
+      0,
+      1.8,
+      0
+     ]
+    },
+    {
+     "id": "me",
+     "block": "jumper",
+     "size": 0.62,
+     "perkm": 0.3,
+     "suit": 1,
+     "at": [
+      0,
+      1.8,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.3,
+      2.6,
+      12.0
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "moon",
+     [
+      0.2,
+      2.6,
+      12.2
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "mars",
+     [
+      -0.3,
+      2.7,
+      12.8
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "half",
+     [
+      -0.15,
+      2.9,
+      12.2
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     42
+    ],
+    [
+     "carry",
+     [
+      0,
+      3.0,
+      12.6
+     ],
+     [
+      0,
+      2.15,
+      0
+     ],
+     42
+    ],
+    [
+     "three+0.6",
+     [
+      0.2,
+      3.0,
+      13.6
+     ],
+     [
+      0,
+      2.2,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0.3,
+      3.0,
+      14.0
+     ],
+     [
+      0,
+      2.2,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "moon.turn": [
+     [
+      "start",
+      -0.25
+     ],
+     [
+      "end",
+      0.15
+     ]
+    ],
+    "me.crouch": [
+     [
+      "half",
+      0
+     ],
+     [
+      "half+0.5",
+      1
+     ],
+     [
+      "carry-0.1",
+      1
+     ],
+     [
+      "carry+0.2",
+      0
+     ]
+    ],
+    "me.alt": [
+     [
+      "carry",
+      0
+     ],
+     [
+      "three+0.6",
+      "fact:peak_km"
+     ]
+    ],
+    "trail.alt": [
+     [
+      "carry",
+      0
+     ],
+     [
+      "three+0.6",
+      "fact:peak_km"
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "start",
+     "out": "half",
+     "text": "DEIMOS",
+     "py": 110,
+     "size": 62,
+     "spacing": 8
+    },
+    {
+     "at": "moon",
+     "out": "mars",
+     "text": "a tiny moon",
+     "py": 390,
+     "size": 52
+    },
+    {
+     "at": "mars",
+     "out": "half",
+     "text": "a moon of Mars",
+     "py": 190,
+     "size": 92
+    },
+    {
+     "at": "half",
+     "text": "A {n} m jump",
+     "n": "fact:earth_jump_m",
+     "decimals": 1,
+     "py": 110,
+     "size": 62
+    },
+    {
+     "at": "carry",
+     "text": "{n} km up",
+     "n": "fact:peak_km",
+     "decimals": 1,
+     "count": [
+      "carry",
+      "three+0.6"
+     ],
+     "py": 190,
+     "size": 160,
+     "color": "#ffd34d"
+    }
+   ],
+   "marks": {
+    "moon": 1.28,
+    "mars": 1.8,
+    "half": 2.78,
+    "carry": 4.08,
+    "three": 4.82
+   },
+   "run_time": 6.78,
+   "hold": 0.0
+  },
+  "start": 0.0,
+  "end": 6.78,
+  "duration": 6.78,
+  "overlay": false
+ },
+ {
+  "id": "s2",
+  "renderer": "three-scene",
+  "beats": [
+   "b2"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "field",
+    "weather": "none",
+    "sun": [
+     40,
+     38
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "earth",
+     "beat": "b2",
+     "phrase": "Earth",
+     "edge": "start"
+    },
+    {
+     "name": "rise",
+     "beat": "b2",
+     "phrase": "rise",
+     "edge": "start"
+    },
+    {
+     "name": "feet",
+     "beat": "b2",
+     "phrase": "feet",
+     "edge": "start"
+    },
+    {
+     "name": "three",
+     "beat": "b2",
+     "phrase": "three",
+     "edge": "start"
+    },
+    {
+     "name": "takeoff",
+     "beat": "b2",
+     "phrase": "take off speed",
+     "edge": "start"
+    },
+    {
+     "name": "back",
+     "beat": "b2",
+     "phrase": "back",
+     "edge": "start"
+    },
+    {
+     "name": "under",
+     "beat": "b2",
+     "phrase": "under",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "me",
+     "block": "jumper",
+     "size": 1,
+     "rise": "fact:earth_jump_m",
+     "glow": 0.05
+    },
+    {
+     "id": "mark",
+     "block": "dashline",
+     "length": 2.0,
+     "color": "#ffffff",
+     "thick": 0.014,
+     "at": [
+      0,
+      0,
+      0.35
+     ],
+     "km": "fact:earth_jump_m",
+     "perkm": 1
+    },
+    {
+     "id": "speed",
+     "block": "arrow",
+     "len": 1.1,
+     "thick": 0.055,
+     "at": [
+      -0.68,
+      0.03,
+      0.2
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "at": "rise+0.3",
+     "out": "three",
+     "a": [
+      0.8,
+      0,
+      0.3
+     ],
+     "b": [
+      0.8,
+      0.5,
+      0.3
+     ],
+     "label": ""
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      2.4,
+      2.2,
+      9.6
+     ],
+     [
+      0,
+      1.4,
+      0
+     ],
+     42
+    ],
+    [
+     "earth+0.6",
+     [
+      1.2,
+      1.9,
+      8.0
+     ],
+     [
+      0,
+      1.45,
+      0
+     ],
+     42
+    ],
+    [
+     "rise",
+     [
+      0.8,
+      1.8,
+      7.6
+     ],
+     [
+      0,
+      1.5,
+      0
+     ],
+     42
+    ],
+    [
+     "feet",
+     [
+      0.5,
+      1.7,
+      7.4
+     ],
+     [
+      0,
+      1.45,
+      0
+     ],
+     42
+    ],
+    [
+     "feet+0.8",
+     [
+      -0.6,
+      1.0,
+      6.6
+     ],
+     [
+      -0.1,
+      1.2,
+      0
+     ],
+     42
+    ],
+    [
+     "takeoff",
+     [
+      -1.1,
+      1.1,
+      6.8
+     ],
+     [
+      -0.1,
+      1.2,
+      0
+     ],
+     42
+    ],
+    [
+     "back",
+     [
+      0.6,
+      1.8,
+      7.8
+     ],
+     [
+      0,
+      1.5,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      1.5,
+      2.0,
+      8.2
+     ],
+     [
+      0,
+      1.45,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "me.crouch": [
+     [
+      "rise-0.5",
+      0
+     ],
+     [
+      "rise-0.15",
+      0.9
+     ],
+     [
+      "rise+0.2",
+      0
+     ],
+     [
+      "back-0.4",
+      0
+     ],
+     [
+      "back-0.1",
+      0.8
+     ],
+     [
+      "back+0.15",
+      0
+     ],
+     [
+      "back+0.65",
+      0
+     ],
+     [
+      "back+0.85",
+      0.6
+     ],
+     [
+      "back+1.2",
+      0
+     ]
+    ],
+    "me.hop": [
+     [
+      "rise",
+      0
+     ],
+     [
+      "rise+0.7",
+      0.5
+     ],
+     [
+      "rise+0.9",
+      0.5
+     ],
+     [
+      "feet-0.1",
+      1
+     ],
+     [
+      "feet-0.09",
+      0
+     ],
+     [
+      "feet+0.1",
+      0
+     ],
+     [
+      "feet+0.75",
+      1
+     ],
+     [
+      "feet+0.76",
+      0
+     ],
+     [
+      "three",
+      0
+     ],
+     [
+      "three+0.65",
+      1
+     ],
+     [
+      "three+0.66",
+      0
+     ],
+     [
+      "takeoff",
+      0
+     ],
+     [
+      "takeoff+0.65",
+      1
+     ],
+     [
+      "takeoff+0.66",
+      0
+     ],
+     [
+      "back",
+      0
+     ],
+     [
+      "back+0.65",
+      1
+     ]
+    ],
+    "mark.grow": [
+     [
+      "rise",
+      0
+     ],
+     [
+      "rise+0.6",
+      1
+     ]
+    ],
+    "speed.on": [
+     [
+      "three",
+      0
+     ],
+     [
+      "three+0.4",
+      1
+     ],
+     [
+      "back-0.4",
+      1
+     ],
+     [
+      "back",
+      0
+     ]
+    ],
+    "speed.len": [
+     [
+      "three",
+      0.15
+     ],
+     [
+      "three+0.7",
+      1.1
+     ],
+     [
+      "takeoff",
+      1.1
+     ],
+     [
+      "takeoff+0.4",
+      1.35
+     ],
+     [
+      "takeoff+0.9",
+      1.1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "earth",
+     "out": "takeoff",
+     "text": "First, on Earth",
+     "py": 110,
+     "size": 60
+    },
+    {
+     "at": "rise",
+     "out": "three",
+     "text": "{n} m",
+     "n": "fact:earth_jump_m",
+     "decimals": 1,
+     "py": 190,
+     "size": 160
+    },
+    {
+     "at": "three",
+     "out": "back",
+     "text": "{n} m/s",
+     "n": "fact:takeoff_ms",
+     "decimals": 1,
+     "py": 190,
+     "size": 160,
+     "color": "#ffd34d"
+    },
+    {
+     "at": "takeoff",
+     "out": "back",
+     "text": "TAKE-OFF SPEED",
+     "py": 110,
+     "size": 60,
+     "color": "#ffd34d"
+    },
+    {
+     "at": "back",
+     "text": "{n} s",
+     "n": "fact:earth_airtime_s",
+     "decimals": 1,
+     "py": 190,
+     "size": 160
+    },
+    {
+     "at": "under",
+     "text": "in the air, then down",
+     "py": 390,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "earth": 0.52,
+    "rise": 1.34,
+    "feet": 2.84,
+    "three": 4.3,
+    "takeoff": 6.46,
+    "back": 8.06,
+    "under": 8.74
+   },
+   "run_time": 10.38,
+   "hold": 0.0
+  },
+  "start": 6.78,
+  "end": 17.16,
+  "duration": 10.38,
+  "overlay": false
+ },
+ {
+  "id": "s3",
+  "renderer": "three-scene",
+  "beats": [
+   "b3"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "space",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     -35,
+     22
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "deimos",
+     "beat": "b3",
+     "phrase": "Deimos",
+     "edge": "start"
+    },
+    {
+     "name": "lumpy",
+     "beat": "b3",
+     "phrase": "lumpy",
+     "edge": "start"
+    },
+    {
+     "name": "only",
+     "beat": "b3",
+     "phrase": "only",
+     "edge": "start"
+    },
+    {
+     "name": "sixteen",
+     "beat": "b3",
+     "phrase": "sixteen",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "stars",
+     "block": "starshell",
+     "seed": 27
+    },
+    {
+     "id": "mars",
+     "block": "redplanet",
+     "radius": 7,
+     "at": [
+      20,
+      12,
+      -120
+     ]
+    },
+    {
+     "id": "moon",
+     "block": "moonbody",
+     "size": [
+      "fact:deimos_long_km",
+      "fact:deimos_mid_km",
+      "fact:deimos_short_km"
+     ],
+     "rkm": "fact:deimos_radius_km",
+     "unit": 0.3
+    }
+   ],
+   "measures": [
+    {
+     "at": "only",
+     "a": [
+      -2.4,
+      -2.2,
+      0
+     ],
+     "b": [
+      2.4,
+      -2.2,
+      0
+     ],
+     "label": ""
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      3.5,
+      2.2,
+      18.5
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "deimos+0.8",
+     [
+      1.5,
+      1.2,
+      14.0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "lumpy",
+     [
+      1.2,
+      1.0,
+      13.8
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     42
+    ],
+    [
+     "only",
+     [
+      -1.0,
+      0.8,
+      13.6
+     ],
+     [
+      0,
+      -0.1,
+      0
+     ],
+     42
+    ],
+    [
+     "sixteen+0.6",
+     [
+      0,
+      0.3,
+      13.2
+     ],
+     [
+      0,
+      -0.1,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0.3,
+      0.3,
+      13.0
+     ],
+     [
+      0,
+      -0.1,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "moon.turn": [
+     [
+      "start",
+      -0.9
+     ],
+     [
+      "deimos",
+      -0.8
+     ],
+     [
+      "lumpy",
+      -0.55
+     ],
+     [
+      "only",
+      0.15
+     ],
+     [
+      "sixteen",
+      0
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "deimos",
+     "out": "sixteen",
+     "text": "DEIMOS",
+     "py": 110,
+     "size": 62,
+     "spacing": 8
+    },
+    {
+     "at": "lumpy",
+     "out": "only",
+     "text": "a lumpy rock",
+     "py": 190,
+     "size": 52
+    },
+    {
+     "at": "sixteen",
+     "text": "{n} km",
+     "n": "fact:deimos_long_km",
+     "py": 190,
+     "size": 170
+    },
+    {
+     "at": "sixteen",
+     "text": "from end to end, about",
+     "py": 110,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "deimos": 0.38,
+    "lumpy": 1.52,
+    "only": 2.48,
+    "sixteen": 3.06
+   },
+   "run_time": 5.7,
+   "hold": 0.0
+  },
+  "start": 17.16,
+  "end": 22.86,
+  "duration": 5.7,
+  "overlay": false
+ },
+ {
+  "id": "s4",
+  "renderer": "three-scene",
+  "beats": [
+   "b4"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "space",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     28,
+     34
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "gravity",
+     "beat": "b4",
+     "phrase": "gravity",
+     "edge": "start"
+    },
+    {
+     "name": "pull",
+     "beat": "b4",
+     "phrase": "pull",
+     "edge": "start"
+    },
+    {
+     "name": "four",
+     "beat": "b4",
+     "phrase": "four",
+     "edge": "start"
+    },
+    {
+     "name": "weaker",
+     "beat": "b4",
+     "phrase": "weaker",
+     "edge": "start"
+    },
+    {
+     "name": "person",
+     "beat": "b4",
+     "phrase": "seventy",
+     "edge": "start"
+    },
+    {
+     "name": "press",
+     "beat": "b4",
+     "phrase": "press",
+     "edge": "start"
+    },
+    {
+     "name": "eighteen",
+     "beat": "b4",
+     "phrase": "eighteen",
+     "edge": "start"
+    },
+    {
+     "name": "onearth",
+     "beat": "b4",
+     "phrase": "Earth",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "stars",
+     "block": "starshell",
+     "seed": 5
+    },
+    {
+     "id": "grass",
+     "block": "turf",
+     "radius": 0.75,
+     "at": [
+      -1.2,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "rock",
+     "block": "moonbody",
+     "size": [
+      "fact:deimos_long_km",
+      "fact:deimos_mid_km",
+      "fact:deimos_short_km"
+     ],
+     "rkm": "fact:deimos_radius_km",
+     "unit": 0.11,
+     "backdrop": true,
+     "at": [
+      1.2,
+      -0.66,
+      0
+     ]
+    },
+    {
+     "id": "onE",
+     "block": "jumper",
+     "size": 0.8,
+     "perkm": 1,
+     "at": [
+      -1.35,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "onD",
+     "block": "jumper",
+     "size": 0.8,
+     "perkm": 1,
+     "at": [
+      1.05,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "gE",
+     "block": "arrow",
+     "len": 1.8,
+     "thick": 0.085,
+     "down": true,
+     "color": "#ff9d42",
+     "at": [
+      -0.65,
+      1.95,
+      0.4
+     ]
+    },
+    {
+     "id": "gD",
+     "block": "arrow",
+     "len": 0.006,
+     "thick": 0.085,
+     "down": true,
+     "color": "#ff9d42",
+     "at": [
+      1.75,
+      1.45,
+      0.4
+     ]
+    },
+    {
+     "id": "pad",
+     "block": "moonbody",
+     "size": [
+      "fact:deimos_long_km",
+      "fact:deimos_mid_km",
+      "fact:deimos_short_km"
+     ],
+     "rkm": "fact:deimos_radius_km",
+     "unit": 0.14,
+     "backdrop": true,
+     "at": [
+      9.2,
+      -0.8,
+      0
+     ]
+    },
+    {
+     "id": "lawn",
+     "block": "turf",
+     "radius": 0.7,
+     "at": [
+      10.95,
+      0,
+      0.3
+     ]
+    },
+    {
+     "id": "scale",
+     "block": "floorscale",
+     "scale": 0.9,
+     "at": [
+      9.2,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "heavy",
+     "block": "jumper",
+     "size": 0.9,
+     "at": [
+      9.2,
+      0.14,
+      0
+     ]
+    },
+    {
+     "id": "kitchen",
+     "block": "kitchenscale",
+     "at": [
+      10.95,
+      0,
+      0.3
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      1.0,
+      2.0,
+      12.0
+     ],
+     [
+      0,
+      1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "gravity+0.6",
+     [
+      0.4,
+      1.7,
+      10.6
+     ],
+     [
+      0,
+      1.15,
+      0
+     ],
+     42
+    ],
+    [
+     "four",
+     [
+      0,
+      1.6,
+      10.4
+     ],
+     [
+      0,
+      1.15,
+      0
+     ],
+     42
+    ],
+    [
+     "weaker+0.8",
+     [
+      -0.5,
+      1.5,
+      10.0
+     ],
+     [
+      0,
+      1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "person-0.5",
+     [
+      -0.3,
+      1.5,
+      10.2
+     ],
+     [
+      0,
+      1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "person+0.5",
+     [
+      9.6,
+      2.2,
+      9.6
+     ],
+     [
+      10,
+      1.15,
+      0
+     ],
+     42
+    ],
+    [
+     "press",
+     [
+      9.4,
+      2.0,
+      9.2
+     ],
+     [
+      9.9,
+      1.15,
+      0
+     ],
+     42
+    ],
+    [
+     "press+0.9",
+     [
+      9.2,
+      1.6,
+      8.6
+     ],
+     [
+      9.9,
+      1.15,
+      0
+     ],
+     42
+    ],
+    [
+     "eighteen+0.6",
+     [
+      10.3,
+      2.3,
+      9.0
+     ],
+     [
+      10.05,
+      1.15,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      10.8,
+      2.5,
+      8.8
+     ],
+     [
+      10.1,
+      1.15,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "onE.alt": [
+     [
+      "gravity",
+      0
+     ],
+     [
+      "pull-0.1",
+      0.5
+     ],
+     [
+      "pull+0.5",
+      0
+     ]
+    ],
+    "onD.alt": [
+     [
+      "gravity",
+      0
+     ],
+     [
+      "pull-0.1",
+      0.5
+     ],
+     [
+      "weaker+0.8",
+      0.62
+     ]
+    ],
+    "gE.len": [
+     [
+      "pull",
+      0
+     ],
+     [
+      "pull+0.9",
+      1.8
+     ]
+    ],
+    "gD.on": [
+     [
+      "weaker-0.4",
+      0
+     ],
+     [
+      "weaker",
+      1
+     ]
+    ],
+    "heavy.crouch": [
+     [
+      "press",
+      0
+     ],
+     [
+      "press+0.4",
+      0.45
+     ],
+     [
+      "press+1.1",
+      0
+     ]
+    ],
+    "kitchen.on": [
+     [
+      "eighteen-0.3",
+      0
+     ],
+     [
+      "eighteen+0.1",
+      1
+     ]
+    ],
+    "lawn.on": [
+     [
+      "eighteen-0.3",
+      0
+     ],
+     [
+      "eighteen+0.1",
+      1
+     ]
+    ],
+    "kitchen.drop": [
+     [
+      "eighteen",
+      0
+     ],
+     [
+      "eighteen+0.8",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "gravity",
+     "out": "weaker",
+     "text": "GRAVITY: the pull down",
+     "py": 110,
+     "size": 56
+    },
+    {
+     "at": "four",
+     "out": "person",
+     "text": "{n}× weaker",
+     "n": "fact:gravity_ratio",
+     "sig": 2,
+     "count": [
+      "four",
+      "weaker+0.3"
+     ],
+     "py": 190,
+     "size": 136,
+     "color": "#ffd34d"
+    },
+    {
+     "at": "weaker+0.3",
+     "out": "person",
+     "text": "than on Earth",
+     "py": 390,
+     "size": 52
+    },
+    {
+     "at": "person",
+     "out": "eighteen",
+     "text": "A {n} kg person on Deimos",
+     "n": "fact:person_kg",
+     "py": 110,
+     "size": 56
+    },
+    {
+     "at": "eighteen",
+     "text": "{n} g",
+     "n": "fact:person_weight_on_deimos_g",
+     "py": 190,
+     "size": 170,
+     "color": "#7dffc4"
+    },
+    {
+     "at": "onearth",
+     "text": "presses like this on Earth",
+     "py": 390,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "gravity": 0.24,
+    "pull": 1.26,
+    "four": 3.2,
+    "weaker": 4.38,
+    "person": 6.54,
+    "press": 8.18,
+    "eighteen": 9.64,
+    "onearth": 10.98
+   },
+   "run_time": 12.05,
+   "hold": 0.0
+  },
+  "start": 22.86,
+  "end": 34.91,
+  "duration": 12.05,
+  "overlay": false
+ },
+ {
+  "id": "s5",
+  "renderer": "three-scene",
+  "beats": [
+   "b5"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "space",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     20,
+     32
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "same",
+     "beat": "b5",
+     "phrase": "same",
+     "edge": "start"
+    },
+    {
+     "name": "speed",
+     "beat": "b5",
+     "phrase": "speed",
+     "edge": "start"
+    },
+    {
+     "name": "smooth",
+     "beat": "b5",
+     "phrase": "smooth ball",
+     "edge": "start"
+    },
+    {
+     "name": "suit",
+     "beat": "b5",
+     "phrase": "spacesuit",
+     "edge": "start"
+    },
+    {
+     "name": "after",
+     "beat": "b5",
+     "phrase": "After",
+     "edge": "start"
+    },
+    {
+     "name": "hundred",
+     "beat": "b5",
+     "phrase": "hundred",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "stars",
+     "block": "starshell",
+     "seed": 8
+    },
+    {
+     "id": "moon",
+     "block": "moonbody",
+     "size": [
+      "fact:deimos_long_km",
+      "fact:deimos_mid_km",
+      "fact:deimos_short_km"
+     ],
+     "rkm": "fact:deimos_radius_km",
+     "unit": 0.3,
+     "backdrop": true
+    },
+    {
+     "id": "me",
+     "block": "jumper",
+     "size": 0.6,
+     "suit": 1,
+     "at": [
+      0,
+      1.82,
+      0
+     ]
+    },
+    {
+     "id": "v",
+     "block": "arrow",
+     "len": 0.9,
+     "thick": 0.055,
+     "at": [
+      -0.6,
+      1.85,
+      0.2
+     ]
+    },
+    {
+     "id": "ground",
+     "block": "moonground",
+     "rkm": "fact:deimos_radius_km",
+     "unit": 10,
+     "at": [
+      200,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ruler",
+     "block": "post",
+     "height": 1.0,
+     "step": 0.25,
+     "at": [
+      199.3,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "goal",
+     "block": "dashline",
+     "length": 1.6,
+     "km": "fact:mark_low_km",
+     "perkm": 10,
+     "at": [
+      200,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "trail",
+     "block": "beads",
+     "perkm": 10,
+     "top": "fact:mark_low_km",
+     "count": 16,
+     "r": 0.014,
+     "at": [
+      200,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "up",
+     "block": "jumper",
+     "size": 0.34,
+     "perkm": 10,
+     "at": [
+      200,
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      1.8,
+      2.6,
+      13.0
+     ],
+     [
+      0,
+      1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "same",
+     [
+      0.8,
+      2.4,
+      10.0
+     ],
+     [
+      0,
+      1.6,
+      0
+     ],
+     42
+    ],
+    [
+     "speed+0.6",
+     [
+      -0.8,
+      2.6,
+      8.8
+     ],
+     [
+      0,
+      1.9,
+      0
+     ],
+     42
+    ],
+    [
+     "smooth",
+     [
+      -0.4,
+      2.5,
+      10.0
+     ],
+     [
+      0,
+      1.3,
+      0
+     ],
+     42
+    ],
+    [
+     "smooth+1.0",
+     [
+      0.3,
+      2.3,
+      12.5
+     ],
+     [
+      0,
+      0.8,
+      0
+     ],
+     42
+    ],
+    [
+     "suit",
+     [
+      0.3,
+      2.8,
+      11.0
+     ],
+     [
+      0,
+      1.9,
+      0
+     ],
+     42
+    ],
+    [
+     "suit+0.8",
+     [
+      0.2,
+      2.8,
+      8.8
+     ],
+     [
+      0.2,
+      2.15,
+      0
+     ],
+     42
+    ],
+    [
+     "after-0.301",
+     [
+      0.2,
+      2.8,
+      8.6
+     ],
+     [
+      0.1,
+      2.15,
+      0
+     ],
+     42
+    ],
+    [
+     "after-0.3",
+     [
+      200.8,
+      1.2,
+      5.4
+     ],
+     [
+      200,
+      0.8,
+      0
+     ],
+     42
+    ],
+    [
+     "hundred+0.3",
+     [
+      199.6,
+      1.5,
+      6.0
+     ],
+     [
+      200,
+      0.95,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      199.2,
+      1.6,
+      6.2
+     ],
+     [
+      200,
+      0.95,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "moon.lump": [
+     [
+      "smooth",
+      1
+     ],
+     [
+      "smooth+1.1",
+      0
+     ]
+    ],
+    "moon.turn": [
+     [
+      "start",
+      0
+     ],
+     [
+      "smooth",
+      0.3
+     ],
+     [
+      "end",
+      0.5
+     ]
+    ],
+    "me.crouch": [
+     [
+      "same",
+      0
+     ],
+     [
+      "same+0.4",
+      1
+     ],
+     [
+      "speed",
+      1
+     ],
+     [
+      "speed+0.4",
+      0
+     ]
+    ],
+    "me.suit": [
+     [
+      "suit",
+      1
+     ],
+     [
+      "suit+0.8",
+      0
+     ]
+    ],
+    "me.on": [
+     [
+      "after-0.301",
+      1
+     ],
+     [
+      "after-0.3",
+      0
+     ]
+    ],
+    "v.len": [
+     [
+      "speed",
+      0
+     ],
+     [
+      "speed+0.6",
+      0.9
+     ]
+    ],
+    "v.on": [
+     [
+      "after-0.301",
+      1
+     ],
+     [
+      "after-0.3",
+      0
+     ]
+    ],
+    "up.on": [
+     [
+      "after-0.301",
+      0
+     ],
+     [
+      "after-0.3",
+      1
+     ]
+    ],
+    "ruler.grow": [
+     [
+      "after-0.3",
+      0
+     ],
+     [
+      "after+0.5",
+      1
+     ]
+    ],
+    "goal.grow": [
+     [
+      "hundred-0.3",
+      0
+     ],
+     [
+      "hundred+0.2",
+      1
+     ]
+    ],
+    "up.alt": [
+     [
+      "after",
+      0
+     ],
+     [
+      "hundred+0.3",
+      "fact:mark_low_km"
+     ]
+    ],
+    "trail.alt": [
+     [
+      "after",
+      0
+     ],
+     [
+      "hundred+0.3",
+      "fact:mark_low_km"
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "same",
+     "out": "smooth",
+     "text": "SAME TAKE-OFF SPEED",
+     "py": 110,
+     "size": 56
+    },
+    {
+     "at": "speed",
+     "out": "smooth",
+     "text": "{n} m/s",
+     "n": "fact:takeoff_ms",
+     "decimals": 1,
+     "py": 190,
+     "size": 160,
+     "color": "#ffd34d"
+    },
+    {
+     "at": "smooth",
+     "out": "after-0.35",
+     "text": "Idealised: a smooth ball",
+     "py": 110,
+     "size": 56
+    },
+    {
+     "at": "suit",
+     "out": "after-0.35",
+     "text": "no suit, tides or spin",
+     "py": 390,
+     "size": 52
+    },
+    {
+     "at": "after",
+     "text": "{n} m up",
+     "n": "fact:mark_low_m",
+     "count": [
+      "after",
+      "hundred+0.3"
+     ],
+     "py": 190,
+     "size": 160
+    },
+    {
+     "at": "after",
+     "text": "after about {n} seconds",
+     "n": "fact:seconds_to_100m",
+     "count": [
+      "after",
+      "hundred+0.3"
+     ],
+     "py": 110,
+     "size": 56
+    }
+   ],
+   "marks": {
+    "same": 0.86,
+    "speed": 1.66,
+    "smooth": 3.84,
+    "suit": 5.3,
+    "after": 7.42,
+    "hundred": 8.98
+   },
+   "run_time": 10.81,
+   "hold": 0.0
+  },
+  "start": 34.91,
+  "end": 45.72,
+  "duration": 10.81,
+  "overlay": false
+ },
+ {
+  "id": "s6",
+  "renderer": "three-scene",
+  "beats": [
+   "b6"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "space",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     -40,
+     34
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "six",
+     "beat": "b6",
+     "phrase": "six",
+     "edge": "start"
+    },
+    {
+     "name": "km",
+     "beat": "b6",
+     "phrase": "one kilometre",
+     "edge": "start"
+    },
+    {
+     "name": "still",
+     "beat": "b6",
+     "phrase": "still",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "stars",
+     "block": "starshell",
+     "seed": 17
+    },
+    {
+     "id": "moon",
+     "block": "moonbody",
+     "size": [
+      "fact:deimos_long_km",
+      "fact:deimos_mid_km",
+      "fact:deimos_short_km"
+     ],
+     "rkm": "fact:deimos_radius_km",
+     "unit": 1.0,
+     "lump": 0,
+     "backdrop": true,
+     "at": [
+      0,
+      -6.2,
+      0
+     ]
+    },
+    {
+     "id": "goal",
+     "block": "dashline",
+     "length": 1.2,
+     "km": "fact:mark_high_km",
+     "perkm": 1
+    },
+    {
+     "id": "trail",
+     "block": "beads",
+     "perkm": 1,
+     "top": "fact:mark_still_km",
+     "count": 30,
+     "r": 0.02
+    },
+    {
+     "id": "me",
+     "block": "jumper",
+     "size": 0.55,
+     "perkm": 1
+    },
+    {
+     "id": "clock",
+     "block": "stopclock",
+     "full": "fact:minutes_total",
+     "radius": 0.42,
+     "at": [
+      -1.1,
+      1.15,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -0.8,
+      0.8,
+      7.6
+     ],
+     [
+      0,
+      0.9,
+      0
+     ],
+     42
+    ],
+    [
+     "six",
+     [
+      -0.5,
+      0.9,
+      7.8
+     ],
+     [
+      0,
+      1.0,
+      0
+     ],
+     42
+    ],
+    [
+     "km+0.6",
+     [
+      0.3,
+      1.3,
+      8.6
+     ],
+     [
+      0,
+      1.2,
+      0
+     ],
+     42
+    ],
+    [
+     "still",
+     [
+      0.6,
+      1.4,
+      8.8
+     ],
+     [
+      0,
+      1.2,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      1.3,
+      1.2,
+      9.0
+     ],
+     [
+      0,
+      1.35,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "me.alt": [
+     [
+      "start",
+      "fact:mark_low_km"
+     ],
+     [
+      "km+0.4",
+      "fact:mark_high_km"
+     ],
+     [
+      "end",
+      "fact:mark_still_km"
+     ]
+    ],
+    "trail.alt": [
+     [
+      "start",
+      "fact:mark_low_km"
+     ],
+     [
+      "km+0.4",
+      "fact:mark_high_km"
+     ],
+     [
+      "end",
+      "fact:mark_still_km"
+     ]
+    ],
+    "goal.grow": [
+     [
+      "km",
+      0
+     ],
+     [
+      "km+0.5",
+      1
+     ]
+    ],
+    "clock.min": [
+     [
+      "start",
+      0
+     ],
+     [
+      "km+0.4",
+      "fact:minutes_to_1km"
+     ],
+     [
+      "end",
+      "fact:minutes_to_still"
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "six",
+     "out": "still",
+     "text": "{n} min",
+     "n": "fact:minutes_to_1km",
+     "py": 190,
+     "size": 160
+    },
+    {
+     "at": "km",
+     "text": "past {n} km",
+     "n": "fact:mark_high_km",
+     "py": 110,
+     "size": 62,
+     "color": "#ff9db4"
+    },
+    {
+     "at": "still",
+     "text": "still climbing",
+     "py": 190,
+     "size": 110
+    }
+   ],
+   "marks": {
+    "six": 0.2,
+    "km": 1.6,
+    "still": 3.42
+   },
+   "run_time": 5.3,
+   "hold": 0.0
+  },
+  "start": 45.72,
+  "end": 51.02,
+  "duration": 5.3,
+  "overlay": false
+ },
+ {
+  "id": "s7",
+  "renderer": "three-scene",
+  "beats": [
+   "b7"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "space",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     30,
+     26
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "faint",
+     "beat": "b7",
+     "phrase": "faint",
+     "edge": "start"
+    },
+    {
+     "name": "same",
+     "beat": "b7",
+     "phrase": "same",
+     "edge": "start"
+    },
+    {
+     "name": "stop",
+     "beat": "b7",
+     "phrase": "stop",
+     "edge": "start"
+    },
+    {
+     "name": "two",
+     "beat": "b7",
+     "phrase": "two",
+     "edge": "start"
+    },
+    {
+     "name": "but",
+     "beat": "b7",
+     "phrase": "But",
+     "edge": "start"
+    },
+    {
+     "name": "higher",
+     "beat": "b7",
+     "phrase": "higher",
+     "edge": "start"
+    },
+    {
+     "name": "weaker",
+     "beat": "b7",
+     "phrase": "weaker",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "stars",
+     "block": "starshell",
+     "seed": 33
+    },
+    {
+     "id": "moon",
+     "block": "moonbody",
+     "size": [
+      "fact:deimos_long_km",
+      "fact:deimos_mid_km",
+      "fact:deimos_short_km"
+     ],
+     "rkm": "fact:deimos_radius_km",
+     "unit": 0.5,
+     "lump": 0,
+     "backdrop": true,
+     "color": "#8a786c",
+     "at": [
+      0,
+      -3.1,
+      0
+     ]
+    },
+    {
+     "id": "stopline",
+     "block": "dashline",
+     "length": 2.6,
+     "km": "fact:constant_gravity_peak_km",
+     "perkm": 0.5
+    },
+    {
+     "id": "me",
+     "block": "jumper",
+     "size": 0.52,
+     "perkm": 0.5
+    },
+    {
+     "id": "ground",
+     "block": "arrow",
+     "len": 0.8,
+     "thick": 0.05,
+     "down": true,
+     "color": "#ff9d42",
+     "at": [
+      -0.8,
+      0.85,
+      0.2
+     ]
+    },
+    {
+     "id": "flat",
+     "block": "arrow",
+     "len": 0.8,
+     "thick": 0.05,
+     "down": true,
+     "color": "#ff9d42",
+     "perkm": 0.5,
+     "at": [
+      0.48,
+      0.45,
+      0.2
+     ]
+    },
+    {
+     "id": "real",
+     "block": "arrow",
+     "len": 0.8,
+     "thick": 0.05,
+     "down": true,
+     "color": "#ffd34d",
+     "rkm": "fact:deimos_radius_km",
+     "perkm": 0.5,
+     "at": [
+      0.48,
+      0.45,
+      0.2
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      1.4,
+      1.2,
+      8.6
+     ],
+     [
+      0,
+      0.9,
+      0
+     ],
+     42
+    ],
+    [
+     "faint+0.6",
+     [
+      0.6,
+      1.0,
+      8.2
+     ],
+     [
+      0,
+      0.95,
+      0
+     ],
+     42
+    ],
+    [
+     "same",
+     [
+      0.3,
+      1.0,
+      8.6
+     ],
+     [
+      0,
+      1.0,
+      0
+     ],
+     42
+    ],
+    [
+     "two",
+     [
+      0,
+      1.1,
+      9.4
+     ],
+     [
+      0,
+      1.05,
+      0
+     ],
+     42
+    ],
+    [
+     "but",
+     [
+      -0.2,
+      1.1,
+      9.4
+     ],
+     [
+      0,
+      1.05,
+      0
+     ],
+     42
+    ],
+    [
+     "higher",
+     [
+      0,
+      1.3,
+      9.0
+     ],
+     [
+      0,
+      1.1,
+      0
+     ],
+     42
+    ],
+    [
+     "weaker+0.8",
+     [
+      0.8,
+      1.7,
+      9.8
+     ],
+     [
+      0,
+      1.3,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      1.2,
+      1.8,
+      10.0
+     ],
+     [
+      0,
+      1.3,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "flat.on": [
+     [
+      "faint",
+      0
+     ],
+     [
+      "faint+0.4",
+      1
+     ],
+     [
+      "but",
+      1
+     ],
+     [
+      "but+0.4",
+      0
+     ]
+    ],
+    "real.on": [
+     [
+      "but",
+      0
+     ],
+     [
+      "but+0.4",
+      1
+     ]
+    ],
+    "ground.on": [
+     [
+      "higher-0.4",
+      0
+     ],
+     [
+      "higher",
+      1
+     ]
+    ],
+    "me.alt": [
+     [
+      "same",
+      "fact:mark_still_km"
+     ],
+     [
+      "two+0.4",
+      "fact:constant_gravity_peak_km"
+     ],
+     [
+      "but",
+      "fact:constant_gravity_peak_km"
+     ],
+     [
+      "end",
+      "fact:mark_drift_km"
+     ]
+    ],
+    "flat.alt": [
+     [
+      "same",
+      "fact:mark_still_km"
+     ],
+     [
+      "two+0.4",
+      "fact:constant_gravity_peak_km"
+     ],
+     [
+      "but",
+      "fact:constant_gravity_peak_km"
+     ],
+     [
+      "end",
+      "fact:mark_drift_km"
+     ]
+    ],
+    "real.alt": [
+     [
+      "same",
+      "fact:mark_still_km"
+     ],
+     [
+      "two+0.4",
+      "fact:constant_gravity_peak_km"
+     ],
+     [
+      "but",
+      "fact:constant_gravity_peak_km"
+     ],
+     [
+      "end",
+      "fact:mark_drift_km"
+     ]
+    ],
+    "stopline.grow": [
+     [
+      "stop",
+      0
+     ],
+     [
+      "stop+0.6",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "faint",
+     "out": "but",
+     "text": "If the pull never faded",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "two",
+     "out": "but",
+     "text": "{n} km",
+     "n": "fact:constant_gravity_peak_km",
+     "decimals": 1,
+     "py": 190,
+     "size": 160,
+     "color": "#ff9db4"
+    },
+    {
+     "at": "but",
+     "text": "But it does fade",
+     "py": 110,
+     "size": 62,
+     "color": "#ffd34d"
+    },
+    {
+     "at": "weaker",
+     "text": "higher up, weaker pull",
+     "py": 390,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "faint": 0.28,
+    "same": 1.46,
+    "stop": 3.02,
+    "two": 3.64,
+    "but": 5.22,
+    "higher": 6.34,
+    "weaker": 7.56
+   },
+   "run_time": 9.52,
+   "hold": 0.0
+  },
+  "start": 51.02,
+  "end": 60.54,
+  "duration": 9.52,
+  "overlay": false
+ },
+ {
+  "id": "s8",
+  "renderer": "three-scene",
+  "beats": [
+   "b8"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "space",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     20,
+     32
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "drift",
+     "beat": "b8",
+     "phrase": "drift",
+     "edge": "start"
+    },
+    {
+     "name": "three",
+     "beat": "b8",
+     "phrase": "three",
+     "edge": "start"
+    },
+    {
+     "name": "where",
+     "beat": "b8",
+     "phrase": "where",
+     "edge": "start"
+    },
+    {
+     "name": "less",
+     "beat": "b8",
+     "phrase": "less",
+     "edge": "start"
+    },
+    {
+     "name": "ground",
+     "beat": "b8",
+     "phrase": "ground",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "stars",
+     "block": "starshell",
+     "seed": 44
+    },
+    {
+     "id": "moon",
+     "block": "moonbody",
+     "size": [
+      "fact:deimos_long_km",
+      "fact:deimos_mid_km",
+      "fact:deimos_short_km"
+     ],
+     "rkm": "fact:deimos_radius_km",
+     "unit": 0.35,
+     "lump": 0,
+     "backdrop": true
+    },
+    {
+     "id": "trail",
+     "block": "beads",
+     "perkm": 0.35,
+     "top": "fact:peak_km",
+     "count": 26,
+     "r": 0.035,
+     "at": [
+      0,
+      2.17,
+      0
+     ]
+    },
+    {
+     "id": "me",
+     "block": "jumper",
+     "size": 0.8,
+     "perkm": 0.35,
+     "at": [
+      0,
+      2.17,
+      0
+     ]
+    },
+    {
+     "id": "base",
+     "block": "arrow",
+     "len": 1.8,
+     "thick": 0.11,
+     "down": true,
+     "color": "#ff9d42",
+     "at": [
+      -1.1,
+      3.77,
+      0.6
+     ]
+    },
+    {
+     "id": "apex",
+     "block": "arrow",
+     "len": 1.8,
+     "thick": 0.11,
+     "down": true,
+     "color": "#ffd34d",
+     "rkm": "fact:deimos_radius_km",
+     "perkm": 0.35,
+     "at": [
+      0.9,
+      2.75,
+      0.6
+     ]
+    },
+    {
+     "id": "clock",
+     "block": "stopclock",
+     "full": "fact:minutes_total",
+     "radius": 0.55,
+     "at": [
+      1.95,
+      2.6,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.8,
+      3.5,
+      12.6
+     ],
+     [
+      0,
+      2.8,
+      0
+     ],
+     42
+    ],
+    [
+     "drift+0.6",
+     [
+      0.6,
+      3.6,
+      13.4
+     ],
+     [
+      0,
+      2.9,
+      0
+     ],
+     42
+    ],
+    [
+     "three",
+     [
+      0,
+      3.7,
+      15.5
+     ],
+     [
+      0,
+      3.1,
+      0
+     ],
+     42
+    ],
+    [
+     "where",
+     [
+      -0.3,
+      3.7,
+      15.8
+     ],
+     [
+      0,
+      3.1,
+      0
+     ],
+     42
+    ],
+    [
+     "less+0.8",
+     [
+      -1.0,
+      3.8,
+      15.2
+     ],
+     [
+      0,
+      3.1,
+      0
+     ],
+     42
+    ],
+    [
+     "ground",
+     [
+      -1.2,
+      3.8,
+      15.2
+     ],
+     [
+      0,
+      3.1,
+      0
+     ],
+     42
+    ],
+    [
+     "ground+0.8",
+     [
+      -0.4,
+      3.5,
+      15.8
+     ],
+     [
+      0,
+      3.1,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      0,
+      3.5,
+      16.0
+     ],
+     [
+      0,
+      3.1,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "me.alt": [
+     [
+      "start",
+      "fact:mark_drift_km"
+     ],
+     [
+      "three+0.6",
+      "fact:peak_km"
+     ]
+    ],
+    "trail.alt": [
+     [
+      "start",
+      "fact:mark_drift_km"
+     ],
+     [
+      "three+0.6",
+      "fact:peak_km"
+     ]
+    ],
+    "apex.alt": [
+     [
+      "start",
+      "fact:mark_drift_km"
+     ],
+     [
+      "three+0.6",
+      "fact:peak_km"
+     ]
+    ],
+    "apex.on": [
+     [
+      "where",
+      0
+     ],
+     [
+      "where+0.5",
+      1
+     ]
+    ],
+    "base.on": [
+     [
+      "less",
+      0
+     ],
+     [
+      "less+0.5",
+      1
+     ]
+    ],
+    "clock.min": [
+     [
+      "start",
+      "fact:minutes_to_still"
+     ],
+     [
+      "three+0.6",
+      "fact:minutes_up"
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "drift",
+     "out": "three",
+     "text": "drifting on…",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "three",
+     "text": "{n} km",
+     "n": "fact:peak_km",
+     "decimals": 1,
+     "py": 190,
+     "size": 170,
+     "color": "#ffd34d"
+    },
+    {
+     "at": "three",
+     "out": "less",
+     "text": "idealised, figure not to scale",
+     "py": 390,
+     "size": 50
+    },
+    {
+     "at": "less",
+     "text": "under half the ground pull",
+     "py": 390,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "drift": 0.24,
+    "three": 1.44,
+    "where": 2.86,
+    "less": 3.92,
+    "ground": 6.38
+   },
+   "run_time": 7.69,
+   "hold": 0.0
+  },
+  "start": 60.54,
+  "end": 68.23,
+  "duration": 7.69,
+  "overlay": false
+ },
+ {
+  "id": "s9",
+  "renderer": "three-scene",
+  "beats": [
+   "b9"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "space",
+    "ground": "rock",
+    "weather": "none",
+    "mountains": 0,
+    "hills": 0.6,
+    "sun": [
+     35,
+     36
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "why",
+     "beat": "b9",
+     "phrase": "back",
+     "edge": "start"
+    },
+    {
+     "name": "leave",
+     "beat": "b9",
+     "phrase": "leave",
+     "edge": "start"
+    },
+    {
+     "name": "escape",
+     "beat": "b9",
+     "phrase": "escape",
+     "edge": "start"
+    },
+    {
+     "name": "five",
+     "beat": "b9",
+     "phrase": "five",
+     "edge": "start"
+    },
+    {
+     "name": "took",
+     "beat": "b9",
+     "phrase": "took off",
+     "edge": "start"
+    },
+    {
+     "name": "over",
+     "beat": "b9",
+     "phrase": "just over half",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "stars",
+     "block": "starshell",
+     "seed": 51
+    },
+    {
+     "id": "dial",
+     "block": "speeddial",
+     "max": 7,
+     "escape": "fact:escape_ms",
+     "radius": 1.45,
+     "at": [
+      0,
+      1.15,
+      0
+     ]
+    },
+    {
+     "id": "gone",
+     "block": "jumper",
+     "size": 1.2,
+     "perkm": 1,
+     "at": [
+      0,
+      0,
+      1.3
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      2.6,
+      2.2,
+      11.6
+     ],
+     [
+      0,
+      1.6,
+      0
+     ],
+     42
+    ],
+    [
+     "why+0.8",
+     [
+      1.6,
+      2.0,
+      11.2
+     ],
+     [
+      0,
+      1.65,
+      0
+     ],
+     42
+    ],
+    [
+     "leave",
+     [
+      0.6,
+      1.6,
+      11.6
+     ],
+     [
+      0,
+      1.8,
+      0
+     ],
+     42
+    ],
+    [
+     "escape+0.6",
+     [
+      0,
+      1.8,
+      10.8
+     ],
+     [
+      0,
+      1.65,
+      0
+     ],
+     42
+    ],
+    [
+     "five+0.8",
+     [
+      0,
+      1.8,
+      10.2
+     ],
+     [
+      0,
+      1.65,
+      0
+     ],
+     42
+    ],
+    [
+     "took",
+     [
+      -0.6,
+      1.9,
+      10.4
+     ],
+     [
+      0,
+      1.65,
+      0
+     ],
+     42
+    ],
+    [
+     "over+0.8",
+     [
+      -1.4,
+      2.0,
+      10.8
+     ],
+     [
+      0,
+      1.65,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      -1.7,
+      2.1,
+      11.0
+     ],
+     [
+      0,
+      1.65,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "gone.crouch": [
+     [
+      "why",
+      0
+     ],
+     [
+      "why+0.5",
+      1
+     ],
+     [
+      "leave",
+      1
+     ],
+     [
+      "leave+0.3",
+      0
+     ]
+    ],
+    "gone.alt": [
+     [
+      "leave",
+      0
+     ],
+     [
+      "leave+1.8",
+      7
+     ]
+    ],
+    "gone.on": [
+     [
+      "leave+1.7",
+      1
+     ],
+     [
+      "escape",
+      0
+     ]
+    ],
+    "dial.on": [
+     [
+      "leave+1.1",
+      0
+     ],
+     [
+      "leave+1.5",
+      1
+     ]
+    ],
+    "dial.mark": [
+     [
+      "escape",
+      0
+     ],
+     [
+      "escape+0.5",
+      1
+     ]
+    ],
+    "dial.value": [
+     [
+      "five",
+      0
+     ],
+     [
+      "five+0.8",
+      "fact:escape_ms"
+     ],
+     [
+      "took",
+      "fact:escape_ms"
+     ],
+     [
+      "took+0.7",
+      "fact:takeoff_ms"
+     ]
+    ],
+    "dial.fill": [
+     [
+      "over",
+      0
+     ],
+     [
+      "over+0.4",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "why",
+     "out": "leave",
+     "text": "So why come back?",
+     "py": 110,
+     "size": 60
+    },
+    {
+     "at": "leave+1.2",
+     "out": "five",
+     "text": "to leave for good…",
+     "py": 390,
+     "size": 52
+    },
+    {
+     "at": "escape",
+     "out": "took",
+     "text": "ESCAPE SPEED",
+     "py": 110,
+     "size": 62,
+     "color": "#ff8c98"
+    },
+    {
+     "at": "five",
+     "out": "took",
+     "text": "{n} m/s",
+     "n": "fact:escape_ms",
+     "decimals": 1,
+     "py": 190,
+     "size": 160,
+     "color": "#ff8c98"
+    },
+    {
+     "at": "took",
+     "text": "YOUR TAKE-OFF: {n} m/s",
+     "n": "fact:takeoff_ms",
+     "decimals": 1,
+     "py": 110,
+     "size": 60,
+     "color": "#ffd34d"
+    },
+    {
+     "at": "over",
+     "text": "{n}% of escape speed",
+     "n": "fact:takeoff_percent_of_escape",
+     "py": 190,
+     "size": 88
+    }
+   ],
+   "marks": {
+    "why": 0.32,
+    "leave": 1.86,
+    "escape": 3.78,
+    "five": 5.38,
+    "took": 7.92,
+    "over": 8.46
+   },
+   "run_time": 10.67,
+   "hold": 0.0
+  },
+  "start": 68.23,
+  "end": 78.9,
+  "duration": 10.67,
+  "overlay": false
+ },
+ {
+  "id": "s10",
+  "renderer": "three-scene",
+  "beats": [
+   "b10"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "space",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     -30,
+     30
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "wins",
+     "beat": "b10",
+     "phrase": "wins",
+     "edge": "start"
+    },
+    {
+     "name": "seventy",
+     "beat": "b10",
+     "phrase": "seventy",
+     "edge": "start"
+    },
+    {
+     "name": "land",
+     "beat": "b10",
+     "phrase": "land",
+     "edge": "start"
+    },
+    {
+     "name": "faster",
+     "beat": "b10",
+     "phrase": "faster",
+     "edge": "start"
+    },
+    {
+     "name": "hop",
+     "beat": "b10",
+     "phrase": "half metre hop",
+     "edge": "start"
+    },
+    {
+     "name": "onearth",
+     "beat": "b10",
+     "phrase": "Earth",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "stars",
+     "block": "starshell",
+     "seed": 66
+    },
+    {
+     "id": "moon",
+     "block": "moonbody",
+     "size": [
+      "fact:deimos_long_km",
+      "fact:deimos_mid_km",
+      "fact:deimos_short_km"
+     ],
+     "rkm": "fact:deimos_radius_km",
+     "unit": 0.5,
+     "lump": 0,
+     "backdrop": true,
+     "at": [
+      0,
+      -3.1,
+      0
+     ]
+    },
+    {
+     "id": "trail",
+     "block": "beads",
+     "perkm": 0.5,
+     "top": "fact:peak_km",
+     "count": 28,
+     "r": 0.02
+    },
+    {
+     "id": "me",
+     "block": "jumper",
+     "size": 0.5,
+     "perkm": 0.5
+    },
+    {
+     "id": "dust",
+     "block": "puff",
+     "radius": 0.9
+    },
+    {
+     "id": "clock",
+     "block": "stopclock",
+     "full": "fact:minutes_total",
+     "radius": 0.6,
+     "at": [
+      -1.35,
+      1.5,
+      0
+     ]
+    },
+    {
+     "id": "v",
+     "block": "arrow",
+     "len": 0.7,
+     "thick": 0.045,
+     "down": true,
+     "at": [
+      0.45,
+      0.8,
+      0.2
+     ]
+    },
+    {
+     "id": "grass",
+     "block": "turf",
+     "radius": 0.55,
+     "at": [
+      1.45,
+      0.72,
+      0.3
+     ]
+    },
+    {
+     "id": "there",
+     "block": "jumper",
+     "size": 0.5,
+     "rise": 0.25,
+     "at": [
+      1.35,
+      0.72,
+      0.3
+     ]
+    },
+    {
+     "id": "ve",
+     "block": "arrow",
+     "len": 0.7,
+     "thick": 0.045,
+     "down": true,
+     "at": [
+      1.8,
+      1.52,
+      0.4
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      1.6,
+      2.4,
+      11.0
+     ],
+     [
+      0,
+      1.4,
+      0
+     ],
+     42
+    ],
+    [
+     "wins",
+     [
+      1.3,
+      2.2,
+      10.8
+     ],
+     [
+      0,
+      1.35,
+      0
+     ],
+     42
+    ],
+    [
+     "seventy",
+     [
+      0.2,
+      1.8,
+      10.6
+     ],
+     [
+      -0.2,
+      1.2,
+      0
+     ],
+     42
+    ],
+    [
+     "land",
+     [
+      -0.3,
+      1.1,
+      9.8
+     ],
+     [
+      -0.1,
+      0.9,
+      0
+     ],
+     42
+    ],
+    [
+     "faster+0.6",
+     [
+      0,
+      1.1,
+      9.6
+     ],
+     [
+      0,
+      0.9,
+      0
+     ],
+     42
+    ],
+    [
+     "hop+0.8",
+     [
+      0.5,
+      1.4,
+      10.6
+     ],
+     [
+      0.1,
+      1.0,
+      0
+     ],
+     42
+    ],
+    [
+     "onearth+0.6",
+     [
+      0.9,
+      1.5,
+      10.4
+     ],
+     [
+      0.15,
+      1.0,
+      0
+     ],
+     42
+    ],
+    [
+     "end",
+     [
+      1.0,
+      1.5,
+      10.4
+     ],
+     [
+      0.15,
+      1.0,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "me.alt": [
+     [
+      "wins",
+      "fact:peak_km"
+     ],
+     [
+      "seventy",
+      "fact:mark_drift_km"
+     ],
+     [
+      "land",
+      0
+     ]
+    ],
+    "trail.alt": [
+     [
+      "wins",
+      "fact:peak_km"
+     ],
+     [
+      "seventy",
+      "fact:mark_drift_km"
+     ],
+     [
+      "land",
+      0
+     ]
+    ],
+    "me.crouch": [
+     [
+      "land-0.1",
+      0
+     ],
+     [
+      "land+0.15",
+      0.9
+     ],
+     [
+      "land+0.7",
+      0
+     ]
+    ],
+    "dust.burst": [
+     [
+      "land",
+      0
+     ],
+     [
+      "land+1.4",
+      1
+     ]
+    ],
+    "clock.min": [
+     [
+      "wins",
+      "fact:minutes_up"
+     ],
+     [
+      "land",
+      "fact:minutes_total"
+     ]
+    ],
+    "v.on": [
+     [
+      "faster",
+      0
+     ],
+     [
+      "faster+0.4",
+      1
+     ]
+    ],
+    "grass.on": [
+     [
+      "hop-0.3",
+      0
+     ],
+     [
+      "hop+0.1",
+      1
+     ]
+    ],
+    "there.on": [
+     [
+      "hop-0.3",
+      0
+     ],
+     [
+      "hop+0.1",
+      1
+     ]
+    ],
+    "there.hop": [
+     [
+      "hop+0.2",
+      0
+     ],
+     [
+      "hop+0.9",
+      1
+     ]
+    ],
+    "ve.on": [
+     [
+      "onearth",
+      0
+     ],
+     [
+      "onearth+0.4",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "wins",
+     "out": "faster",
+     "text": "The pull wins, slowly",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "seventy",
+     "out": "faster",
+     "text": "{n} min",
+     "n": "fact:minutes_total",
+     "py": 190,
+     "size": 170,
+     "color": "#ffb066"
+    },
+    {
+     "at": "faster",
+     "text": "lands at {n} m/s",
+     "n": "fact:landing_ms",
+     "decimals": 1,
+     "py": 190,
+     "size": 120,
+     "color": "#ffd34d"
+    },
+    {
+     "at": "hop",
+     "text": "same as the Earth hop",
+     "py": 390,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "wins": 0.26,
+    "seventy": 2.34,
+    "land": 4.28,
+    "faster": 5.18,
+    "hop": 6.46,
+    "onearth": 7.6
+   },
+   "run_time": 8.75,
+   "hold": 0.0
+  },
+  "start": 78.9,
+  "end": 87.65,
+  "duration": 8.75,
+  "overlay": false
+ },
+ {
+  "id": "s11",
+  "renderer": "three-scene",
+  "beats": [
+   "b11"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "space",
+    "ground": "none",
+    "weather": "none",
+    "sun": [
+     20,
+     32
+    ]
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "take",
+     "beat": "b11",
+     "phrase": "take off",
+     "edge": "start"
+    },
+    {
+     "name": "landing",
+     "beat": "b11",
+     "phrase": "same landing",
+     "edge": "start"
+    },
+    {
+     "name": "deimos",
+     "beat": "b11",
+     "phrase": "Deimos",
+     "edge": "start"
+    },
+    {
+     "name": "three",
+     "beat": "b11",
+     "phrase": "three",
+     "edge": "start"
+    },
+    {
+     "name": "hour",
+     "beat": "b11",
+     "phrase": "hour",
+     "edge": "start"
+    },
+    {
+     "name": "between",
+     "beat": "b11",
+     "phrase": "between",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "stars",
+     "block": "starshell",
+     "seed": 71
+    },
+    {
+     "id": "grass",
+     "block": "turf",
+     "radius": 0.6,
+     "at": [
+      -1.35,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "moon",
+     "block": "moonbody",
+     "size": [
+      "fact:deimos_long_km",
+      "fact:deimos_mid_km",
+      "fact:deimos_short_km"
+     ],
+     "rkm": "fact:deimos_radius_km",
+     "unit": 0.4,
+     "lump": 0,
+     "backdrop": true,
+     "at": [
+      1.05,
+      -2.48,
+      0
+     ]
+    },
+    {
+     "id": "here",
+     "block": "jumper",
+     "size": 0.56,
+     "rise": 0.28,
+     "at": [
+      -1.45,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "trail",
+     "block": "beads",
+     "perkm": 0.4,
+     "top": "fact:peak_km",
+     "count": 22,
+     "r": 0.022,
+     "at": [
+      1.05,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "there",
+     "block": "jumper",
+     "size": 0.56,
+     "perkm": 0.4,
+     "at": [
+      1.05,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "peakline",
+     "block": "dashline",
+     "length": 1.4,
+     "km": "fact:peak_km",
+     "perkm": 0.4,
+     "at": [
+      1.05,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "clock",
+     "block": "stopclock",
+     "full": "fact:minutes_total",
+     "radius": 0.42,
+     "at": [
+      -0.2,
+      1.15,
+      0
+     ]
+    },
+    {
+     "id": "upE",
+     "block": "arrow",
+     "len": 0.7,
+     "thick": 0.045,
+     "at": [
+      -0.95,
+      0.1,
+      0.3
+     ]
+    },
+    {
+     "id": "upD",
+     "block": "arrow",
+     "len": 0.7,
+     "thick": 0.045,
+     "at": [
+      1.55,
+      0.1,
+      0.3
+     ]
+    },
+    {
+     "id": "downE",
+     "block": "arrow",
+     "len": 0.7,
+     "thick": 0.045,
+     "down": true,
+     "color": "#7dffc4",
+     "at": [
+      -1.95,
+      0.8,
+      0.3
+     ]
+    },
+    {
+     "id": "downD",
+     "block": "arrow",
+     "len": 0.7,
+     "thick": 0.045,
+     "down": true,
+     "color": "#7dffc4",
+     "at": [
+      0.55,
+      0.8,
+      0.3
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0,
+      1.4,
+      12.2
+     ],
+     [
+      0,
+      0.9,
+      0
+     ],
+     42
+    ],
+    [
+     "take+0.8",
+     [
+      -0.3,
+      1.3,
+      11.6
+     ],
+     [
+      0,
+      0.85,
+      0
+     ],
+     42
+    ],
+    [
+     "landing",
+     [
+      -0.4,
+      1.3,
+      11.6
+     ],
+     [
+      0,
+      0.85,
+      0
+     ],
+     42
+    ],
+    [
+     "deimos",
+     [
+      0.2,
+      1.4,
+      11.8
+     ],
+     [
+      0.1,
+      0.95,
+      0
+     ],
+     42
+    ],
+    [
+     "three+0.6",
+     [
+      0.7,
+      1.7,
+      11.6
+     ],
+     [
+      0.15,
+      1.0,
+      0
+     ],
+     42
+    ],
+    [
+     "hour",
+     [
+      0.6,
+      1.6,
+      11.8
+     ],
+     [
+      0.1,
+      1.0,
+      0
+     ],
+     42
+    ],
+    [
+     "between",
+     [
+      0,
+      1.5,
+      12.0
+     ],
+     [
+      0,
+      0.95,
+      0
+     ],
+     42
+    ]
+   ],
+   "anim": {
+    "here.hop": [
+     [
+      "take",
+      0
+     ],
+     [
+      "take+0.65",
+      1
+     ],
+     [
+      "landing",
+      1
+     ],
+     [
+      "landing+0.01",
+      0
+     ],
+     [
+      "landing+0.5",
+      1
+     ],
+     [
+      "deimos",
+      1
+     ],
+     [
+      "deimos+0.01",
+      0
+     ],
+     [
+      "deimos+0.65",
+      1
+     ]
+    ],
+    "there.alt": [
+     [
+      "take",
+      0
+     ],
+     [
+      "landing-0.3",
+      "fact:peak_km"
+     ],
+     [
+      "landing+0.5",
+      0
+     ],
+     [
+      "deimos",
+      0
+     ],
+     [
+      "three+0.3",
+      "fact:peak_km"
+     ],
+     [
+      "hour-0.3",
+      "fact:peak_km"
+     ],
+     [
+      "between",
+      0
+     ]
+    ],
+    "trail.alt": [
+     [
+      "take",
+      0
+     ],
+     [
+      "landing-0.3",
+      "fact:peak_km"
+     ],
+     [
+      "landing+0.5",
+      0
+     ],
+     [
+      "deimos",
+      0
+     ],
+     [
+      "three+0.3",
+      "fact:peak_km"
+     ],
+     [
+      "hour-0.3",
+      "fact:peak_km"
+     ],
+     [
+      "between",
+      0
+     ]
+    ],
+    "clock.on": [
+     [
+      "deimos-0.2",
+      0
+     ],
+     [
+      "deimos+0.1",
+      1
+     ]
+    ],
+    "clock.min": [
+     [
+      "deimos",
+      0
+     ],
+     [
+      "between",
+      "fact:minutes_total"
+     ]
+    ],
+    "upE.on": [
+     [
+      "take",
+      0
+     ],
+     [
+      "take+0.3",
+      1
+     ],
+     [
+      "landing",
+      1
+     ],
+     [
+      "landing+0.3",
+      0
+     ]
+    ],
+    "upD.on": [
+     [
+      "take",
+      0
+     ],
+     [
+      "take+0.3",
+      1
+     ],
+     [
+      "landing",
+      1
+     ],
+     [
+      "landing+0.3",
+      0
+     ]
+    ],
+    "downE.on": [
+     [
+      "landing",
+      0
+     ],
+     [
+      "landing+0.4",
+      1
+     ],
+     [
+      "deimos",
+      1
+     ],
+     [
+      "deimos+0.3",
+      0
+     ]
+    ],
+    "downD.on": [
+     [
+      "landing",
+      0
+     ],
+     [
+      "landing+0.4",
+      1
+     ],
+     [
+      "deimos",
+      1
+     ],
+     [
+      "deimos+0.3",
+      0
+     ]
+    ],
+    "peakline.grow": [
+     [
+      "three",
+      0
+     ],
+     [
+      "three+0.5",
+      1
+     ]
+    ],
+    "there.crouch": [
+     [
+      "between-0.1",
+      0
+     ],
+     [
+      "between",
+      0.7
+     ],
+     [
+      "between+0.2",
+      0
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "take",
+     "out": "landing",
+     "text": "Same take-off speed",
+     "py": 110,
+     "size": 58,
+     "color": "#ffd34d"
+    },
+    {
+     "at": "take",
+     "out": "deimos",
+     "text": "{n} m/s",
+     "n": "fact:takeoff_ms",
+     "decimals": 1,
+     "py": 190,
+     "size": 150
+    },
+    {
+     "at": "landing",
+     "out": "deimos",
+     "text": "Same landing speed",
+     "py": 110,
+     "size": 58,
+     "color": "#7dffc4"
+    },
+    {
+     "at": "deimos",
+     "text": "Earth hop  |  Deimos hop",
+     "py": 110,
+     "size": 56
+    },
+    {
+     "at": "three",
+     "text": "{n} km",
+     "n": "fact:peak_km",
+     "decimals": 1,
+     "py": 190,
+     "size": 170,
+     "color": "#ffd34d"
+    },
+    {
+     "at": "hour",
+     "text": "and {n} minutes in between",
+     "n": "fact:minutes_total",
+     "py": 390,
+     "size": 52
+    }
+   ],
+   "marks": {
+    "take": 0.22,
+    "landing": 1.46,
+    "deimos": 3.34,
+    "three": 4.3,
+    "hour": 6.2,
+    "between": 6.78
+   },
+   "run_time": 7.43,
+   "hold": 1.8,
+   "measures": [
+    {
+     "at": "three",
+     "a": [
+      1.75,
+      0,
+      0
+     ],
+     "b": [
+      1.75,
+      1.16,
+      0
+     ],
+     "label": ""
+    }
+   ]
+  },
+  "start": 87.65,
+  "end": 96.88,
+  "duration": 9.23,
+  "overlay": false
+ }
+]

@@ -1,0 +1,135 @@
+{
+ "topic_id": "why_so_many_deserts_sit_near",
+ "title": "Why So Many Deserts Sit Near 30 Degrees",
+ "runtime": {
+  "seconds": 96,
+  "why": "The viewer must see the pattern, learn where the line is and what counts as desert, follow air rising, raining out, travelling poleward and being turned by Earth's spin, see why sinking air warms and stays dry, then learn the exceptions and the payoff."
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "bf_emma",
+  "tone": "curious",
+  "why": "A polished, clear British voice suits a step by step geography puzzle and changes the narrator from the latest videos."
+ },
+ "music": {
+  "style": "curious",
+  "why": "A light, questioning bed suits following one loop of air across a globe and leaves room for the clear narrator."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "Follow the line around thirty degrees from the equator, and you keep running into desert.",
+   "claims": ["belt_lat_deg"],
+   "visual_hint": "a turning globe, the equator lights up, a glowing line at 30 degrees north sweeps round it and desert patches ignite under it",
+   "visual_need": "ranking-or-geography",
+   "emotion": "hook",
+   "stress": ["desert"]
+  },
+  {
+   "id": "b2",
+   "text": "Northern Africa, Australia, Mexico, the American Southwest. Many deserts lie along this band, north and south.",
+   "claims": ["belt_lat_deg"],
+   "visual_hint": "two soft bands at 30 north and 30 south, each named region lights as it is spoken",
+   "visual_need": "ranking-or-geography",
+   "emotion": "wonder"
+  },
+  {
+   "id": "b3",
+   "text": "It's about three thousand three hundred kilometres from the equator, a third of the way to the pole.",
+   "claims": ["belt_distance_km", "belt_share_of_way_to_pole_pct"],
+   "visual_hint": "an arc measured from equator to the 30 line, about 3,300 km, inside a longer arc to the pole split in three",
+   "visual_need": "true-scale-comparison",
+   "emotion": "neutral"  },
+  {
+   "id": "b4",
+   "text": "A desert, here, means under twenty-five centimetres of rain or snow a year.",
+   "claims": ["desert_rain_cm"],
+   "visual_hint": "a rain gauge holding one year of water stays below a 25 cm mark, label 'desert: under 25 cm a year'",
+   "visual_need": "true-scale-comparison",
+   "emotion": "neutral",
+   "stress": ["twenty", "five"]
+  },
+  {
+   "id": "b5",
+   "text": "Why so dry? Start somewhere wet. At the equator, strong sunshine heats the air, and it rises.",
+   "claims": [],
+   "visual_hint": "switch to a side view from equator to 30 degrees, sunlight hits the ground at the equator, warm air arrows lift",
+   "visual_need": "process-over-time",
+   "emotion": "playful"
+  },
+  {
+   "id": "b6",
+   "text": "Climbing air cools. Its water vapour, an invisible gas, turns into clouds, and rain pours down.",
+   "claims": [],
+   "visual_hint": "the rising parcel cools in colour, faint vapour dots gather into a tall cloud, heavy rain falls",
+   "visual_need": "process-over-time",
+   "emotion": "excited"
+  },
+  {
+   "id": "b7",
+   "text": "Around eighteen kilometres up, about twice the height of Everest, the air spreads out toward the poles.",
+   "claims": ["tropopause_low_km", "tropopause_in_everests"],
+   "visual_hint": "height ruler to 18 km with two stacked Everest outlines beside it, the airflow turns sideways and travels poleward",
+   "visual_need": "true-scale-comparison",
+   "emotion": "wonder",
+   "stress": ["twice"]
+  },
+  {
+   "id": "b8",
+   "text": "But Earth's spin bends its path, a big reason this trip ends around thirty degrees.",
+   "claims": ["belt_lat_deg"],
+   "visual_hint": "seen on the spinning globe, the poleward arrow curves sideways and stops heading north near the 30 line",
+   "visual_need": "process-over-time",
+   "emotion": "neutral"  },
+  {
+   "id": "b9",
+   "text": "Now the air has to come down, with much of its water already gone.",
+   "claims": [],
+   "visual_hint": "side view again, the thin pale parcel pauses high above 30 degrees, an almost empty water meter",
+   "visual_need": "process-over-time",
+   "emotion": "hush"
+  },
+  {
+   "id": "b10",
+   "text": "As it sinks into thicker air, it gets squeezed, and warms. Dry air can gain about ten degrees Celsius per kilometre of drop.",
+   "claims": ["sink_warming_c_per_km"],
+   "visual_hint": "the parcel descends, shrinks as arrows press on it and glows warmer, a counter adds about 10 degrees C for each kilometre step",
+   "visual_need": "quantity-growth",
+   "emotion": "awe",
+   "stress": ["warms", "ten"]
+  },
+  {
+   "id": "b11",
+   "text": "That warming works against clouds, so little rain falls, and the air heads back to the equator.",
+   "claims": [],
+   "visual_hint": "a small cloud evaporates in the sinking air above cracked ground, then a low arrow returns to the equator and closes the loop",
+   "visual_need": "process-over-time",
+   "emotion": "serious"
+  },
+  {
+   "id": "b12",
+   "text": "Not every spot obeys. New Orleans, on this same line, gets over six times the desert limit.",
+   "claims": ["new_orleans_lat_deg", "new_orleans_vs_desert_limit"],
+   "visual_hint": "a pin on New Orleans right on the 30 line, a rain gauge fills to more than six times the desert mark",
+   "visual_need": "true-scale-comparison",
+   "emotion": "playful",
+   "stress": ["six"]
+  },
+  {
+   "id": "b13",
+   "text": "And mountains that block rain clouds, or cold ocean currents, can help make deserts too.",
+   "claims": [],
+   "visual_hint": "two small cutaways: a cloud stopped by a mountain with dry land behind it, and a cool current beside a dry coast",
+   "visual_need": "concept-metaphor",
+   "emotion": "neutral"  },
+  {
+   "id": "b14",
+   "text": "So the loop that drenches the equator also helps dry the land around thirty degrees.",
+   "claims": ["belt_lat_deg"],
+   "visual_hint": "the whole loop runs in one picture, rain at the equator end and desert at the 30 degree end, then back to the globe with both bands glowing",
+   "visual_need": "concept-metaphor",
+   "emotion": "warm",
+   "stress": ["loop"]
+  }
+ ]
+}

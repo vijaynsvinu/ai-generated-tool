@@ -1,0 +1,3876 @@
+[
+ {
+  "id": "s1",
+  "renderer": "three-scene",
+  "beats": [
+   "b1"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "desert",
+    "weather": "none",
+    "sun": [
+     35,
+     45
+    ],
+    "mountains": 6
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "line",
+     "beat": "b1",
+     "phrase": "line",
+     "edge": "start"
+    },
+    {
+     "name": "thirty",
+     "beat": "b1",
+     "phrase": "thirty",
+     "edge": "start"
+    },
+    {
+     "name": "equator",
+     "beat": "b1",
+     "phrase": "equator",
+     "edge": "start"
+    },
+    {
+     "name": "desert",
+     "beat": "b1",
+     "phrase": "desert",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "globe",
+     "block": "worldball",
+     "radius": 2,
+     "lat": "fact:belt_lat_deg",
+     "at": [
+      0,
+      2.75,
+      0
+     ]
+    },
+    {
+     "id": "stand",
+     "block": "disc",
+     "radius": 0.9,
+     "height": 0.7,
+     "color": "#5b4330",
+     "rim": "#d9b06a",
+     "at": [
+      0,
+      0.35,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0,
+      3.0,
+      16.5
+     ],
+     [
+      0,
+      2.2,
+      0
+     ],
+     35
+    ],
+    [
+     "equator",
+     [
+      0,
+      2.9,
+      15.6
+     ],
+     [
+      0,
+      2.2,
+      0
+     ],
+     35
+    ],
+    [
+     "desert",
+     [
+      0,
+      3.1,
+      15.4
+     ],
+     [
+      0,
+      2.2,
+      0
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      0.3,
+      3.3,
+      14.8
+     ],
+     [
+      0,
+      2.25,
+      0
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "globe.sweep": [
+     [
+      "line",
+      0
+     ],
+     [
+      "line+1.7",
+      1
+     ]
+    ],
+    "globe.eq": [
+     [
+      "equator",
+      0
+     ],
+     [
+      "equator+0.5",
+      1
+     ]
+    ],
+    "globe.dry": [
+     [
+      "start",
+      0.45
+     ],
+     [
+      "desert",
+      0.45
+     ],
+     [
+      "desert+0.4",
+      1
+     ]
+    ],
+    "globe.lon": [
+     [
+      "start",
+      40
+     ],
+     [
+      "end",
+      5
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "thirty",
+     "text": "{n}° north",
+     "n": "fact:belt_lat_deg",
+     "py": 110,
+     "size": 90,
+     "color": "#ffd23a"
+    }
+   ],
+   "marks": {
+    "line": 0.32,
+    "thirty": 0.84,
+    "equator": 2.02,
+    "desert": 3.82
+   },
+   "run_time": 5.21,
+   "hold": 0.0
+  },
+  "start": 0.0,
+  "end": 5.21,
+  "duration": 5.21,
+  "overlay": false
+ },
+ {
+  "id": "s2",
+  "renderer": "three-scene",
+  "beats": [
+   "b2"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "desert",
+    "weather": "none",
+    "sun": [
+     -30,
+     40
+    ],
+    "mountains": 10
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "africa",
+     "beat": "b2",
+     "phrase": "Africa",
+     "edge": "start"
+    },
+    {
+     "name": "australia",
+     "beat": "b2",
+     "phrase": "Australia",
+     "edge": "start"
+    },
+    {
+     "name": "mexico",
+     "beat": "b2",
+     "phrase": "Mexico",
+     "edge": "start"
+    },
+    {
+     "name": "southwest",
+     "beat": "b2",
+     "phrase": "American",
+     "edge": "start"
+    },
+    {
+     "name": "many",
+     "beat": "b2",
+     "phrase": "Many",
+     "edge": "start"
+    },
+    {
+     "name": "band",
+     "beat": "b2",
+     "phrase": "band",
+     "edge": "start"
+    },
+    {
+     "name": "south",
+     "beat": "b2",
+     "phrase": "south",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "map",
+     "block": "reliefmap",
+     "width": 5.7,
+     "lat": "fact:belt_lat_deg",
+     "backdrop": true,
+     "at": [
+      0,
+      2.8,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.16,
+      2.8,
+      12.6
+     ],
+     [
+      0.16,
+      2.8,
+      0
+     ],
+     35
+    ],
+    [
+     "africa+0.2",
+     [
+      0.16,
+      2.8,
+      11.8
+     ],
+     [
+      0.16,
+      2.8,
+      0
+     ],
+     35
+    ],
+    [
+     "australia-0.15",
+     [
+      0.18,
+      2.8,
+      11.75
+     ],
+     [
+      0.18,
+      2.8,
+      0
+     ],
+     35
+    ],
+    [
+     "australia+0.2",
+     [
+      1.5,
+      2.8,
+      11.75
+     ],
+     [
+      1.5,
+      2.8,
+      0
+     ],
+     35
+    ],
+    [
+     "mexico-0.15",
+     [
+      1.48,
+      2.8,
+      11.75
+     ],
+     [
+      1.48,
+      2.8,
+      0
+     ],
+     35
+    ],
+    [
+     "mexico+0.2",
+     [
+      -1.35,
+      2.8,
+      11.75
+     ],
+     [
+      -1.35,
+      2.8,
+      0
+     ],
+     35
+    ],
+    [
+     "southwest+0.25",
+     [
+      -1.4,
+      2.8,
+      11.65
+     ],
+     [
+      -1.4,
+      2.8,
+      0
+     ],
+     35
+    ],
+    [
+     "many-0.3",
+     [
+      -1.35,
+      2.8,
+      12.0
+     ],
+     [
+      -1.35,
+      2.8,
+      0
+     ],
+     35
+    ],
+    [
+     "many+0.8",
+     [
+      0,
+      3.0,
+      17.4
+     ],
+     [
+      0,
+      2.8,
+      0
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      0,
+      2.9,
+      16.6
+     ],
+     [
+      0,
+      2.8,
+      0
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "map.africa": [
+     [
+      "africa",
+      0
+     ],
+     [
+      "africa+0.3",
+      1
+     ]
+    ],
+    "map.australia": [
+     [
+      "australia",
+      0
+     ],
+     [
+      "australia+0.3",
+      1
+     ]
+    ],
+    "map.mexico": [
+     [
+      "mexico",
+      0
+     ],
+     [
+      "mexico+0.3",
+      1
+     ]
+    ],
+    "map.southwest": [
+     [
+      "southwest",
+      0
+     ],
+     [
+      "southwest+0.3",
+      1
+     ]
+    ],
+    "map.rest": [
+     [
+      "many",
+      0
+     ],
+     [
+      "many+0.6",
+      1
+     ]
+    ],
+    "map.bandN": [
+     [
+      "start",
+      0.4
+     ],
+     [
+      "band",
+      0.4
+     ],
+     [
+      "band+0.5",
+      1
+     ]
+    ],
+    "map.bandS": [
+     [
+      "start",
+      0.4
+     ],
+     [
+      "south",
+      0.4
+     ],
+     [
+      "south+0.5",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "africa",
+     "out": "australia",
+     "text": "Northern Africa",
+     "py": 140,
+     "size": 70
+    },
+    {
+     "at": "australia",
+     "out": "mexico",
+     "text": "Australia",
+     "py": 140,
+     "size": 70
+    },
+    {
+     "at": "mexico",
+     "out": "southwest",
+     "text": "Mexico",
+     "py": 140,
+     "size": 70
+    },
+    {
+     "at": "southwest",
+     "out": "many",
+     "text": "American Southwest",
+     "py": 140,
+     "size": 70
+    },
+    {
+     "at": "south",
+     "text": "{n}° north and south",
+     "n": "fact:belt_lat_deg",
+     "py": 190,
+     "size": 72,
+     "color": "#ffd23a"
+    }
+   ],
+   "marks": {
+    "africa": 0.28,
+    "australia": 1.08,
+    "mexico": 1.76,
+    "southwest": 2.36,
+    "many": 3.94,
+    "band": 5.16,
+    "south": 6.0
+   },
+   "run_time": 6.94,
+   "hold": 0.0
+  },
+  "start": 5.21,
+  "end": 12.15,
+  "duration": 6.94,
+  "overlay": false
+ },
+ {
+  "id": "s3",
+  "renderer": "three-scene",
+  "beats": [
+   "b3"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "desert",
+    "weather": "none",
+    "sun": [
+     20,
+     40
+    ],
+    "mountains": 6
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "km",
+     "beat": "b3",
+     "phrase": "three thousand",
+     "edge": "start"
+    },
+    {
+     "name": "equator",
+     "beat": "b3",
+     "phrase": "equator",
+     "edge": "start"
+    },
+    {
+     "name": "third",
+     "beat": "b3",
+     "phrase": "third",
+     "edge": "start"
+    },
+    {
+     "name": "pole",
+     "beat": "b3",
+     "phrase": "pole",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "globe",
+     "block": "worldball",
+     "radius": 2,
+     "lat": "fact:belt_lat_deg",
+     "sweep": 1,
+     "lon": 20,
+     "at": [
+      -0.2,
+      2.6,
+      0
+     ]
+    },
+    {
+     "id": "arc",
+     "block": "latarc",
+     "radius": 2,
+     "lat": "fact:belt_lat_deg",
+     "at": [
+      -0.2,
+      2.6,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.9,
+      3.0,
+      18.2
+     ],
+     [
+      0.35,
+      3.0,
+      0
+     ],
+     35
+    ],
+    [
+     "km",
+     [
+      1.0,
+      3.0,
+      17.4
+     ],
+     [
+      0.4,
+      3.0,
+      0
+     ],
+     35
+    ],
+    [
+     "third",
+     [
+      0.4,
+      3.1,
+      17.2
+     ],
+     [
+      0.3,
+      3.0,
+      0
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      0.2,
+      3.2,
+      17.8
+     ],
+     [
+      0.2,
+      3.0,
+      0
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "arc.first": [
+     [
+      "km",
+      0
+     ],
+     [
+      "km+1.1",
+      1
+     ]
+    ],
+    "globe.eq": [
+     [
+      "equator",
+      0
+     ],
+     [
+      "equator+0.4",
+      1
+     ]
+    ],
+    "arc.second": [
+     [
+      "third",
+      0
+     ],
+     [
+      "third+0.5",
+      1
+     ]
+    ],
+    "arc.third": [
+     [
+      "third+0.45",
+      0
+     ],
+     [
+      "pole+0.2",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "km",
+     "text": "about {n} km",
+     "n": "fact:belt_distance_km",
+     "sig": 2,
+     "count": [
+      "km",
+      "km+1.1"
+     ],
+     "py": 190,
+     "size": 118,
+     "color": "#ffd23a"
+    },
+    {
+     "at": "third",
+     "text": "a third of the way to the pole",
+     "py": 110,
+     "size": 54
+    }
+   ],
+   "marks": {
+    "km": 0.3,
+    "equator": 2.48,
+    "third": 3.54,
+    "pole": 4.42
+   },
+   "run_time": 5.38,
+   "hold": 0.0
+  },
+  "start": 12.15,
+  "end": 17.53,
+  "duration": 5.38,
+  "overlay": false
+ },
+ {
+  "id": "s4",
+  "renderer": "three-scene",
+  "beats": [
+   "b4"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "desert",
+    "weather": "none",
+    "sun": [
+     -40,
+     45
+    ],
+    "mountains": 14
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "desert",
+     "beat": "b4",
+     "phrase": "desert",
+     "edge": "start"
+    },
+    {
+     "name": "limit",
+     "beat": "b4",
+     "phrase": "twenty",
+     "edge": "start"
+    },
+    {
+     "name": "rain",
+     "beat": "b4",
+     "phrase": "rain",
+     "edge": "start"
+    },
+    {
+     "name": "year",
+     "beat": "b4",
+     "phrase": "year",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "land",
+     "block": "dryland",
+     "width": 10,
+     "depth": 7,
+     "at": [
+      0,
+      0,
+      -0.5
+     ]
+    },
+    {
+     "id": "gauge",
+     "block": "gauge",
+     "limit": "fact:desert_rain_cm",
+     "unit": 0.1,
+     "tick": 5,
+     "height": 3.4,
+     "radius": 0.62,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      1.6,
+      2.6,
+      13.6
+     ],
+     [
+      0,
+      1.6,
+      0
+     ],
+     35
+    ],
+    [
+     "desert",
+     [
+      1.0,
+      2.4,
+      13.0
+     ],
+     [
+      0,
+      1.6,
+      0
+     ],
+     35
+    ],
+    [
+     "limit",
+     [
+      0,
+      2.6,
+      12.4
+     ],
+     [
+      0,
+      1.85,
+      0
+     ],
+     35
+    ],
+    [
+     "year",
+     [
+      -0.3,
+      2.5,
+      12.2
+     ],
+     [
+      0,
+      1.85,
+      0
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      -0.8,
+      2.4,
+      11.8
+     ],
+     [
+      0,
+      1.85,
+      0
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "gauge.mark": [
+     [
+      "limit",
+      0
+     ],
+     [
+      "limit+0.35",
+      1
+     ]
+    ],
+    "gauge.drops": [
+     [
+      "rain-0.05",
+      0
+     ],
+     [
+      "rain",
+      1
+     ]
+    ],
+    "gauge.level": [
+     [
+      "rain",
+      0
+     ],
+     [
+      "year+0.6",
+      14
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "desert",
+     "out": "limit",
+     "text": "what counts as desert?",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "limit",
+     "text": "under {n} cm a year",
+     "n": "fact:desert_rain_cm",
+     "py": 110,
+     "size": 100,
+     "color": "#ff8a70"
+    }
+   ],
+   "marks": {
+    "desert": 0.06,
+    "limit": 1.34,
+    "rain": 2.58,
+    "year": 3.54
+   },
+   "run_time": 4.48,
+   "hold": 0.0
+  },
+  "start": 17.53,
+  "end": 22.01,
+  "duration": 4.48,
+  "overlay": false
+ },
+ {
+  "id": "s5",
+  "renderer": "three-scene",
+  "beats": [
+   "b5",
+   "b6"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "field",
+    "weather": "none",
+    "sun": [
+     -25,
+     55
+    ],
+    "mountains": 10,
+    "flat": 30
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "why",
+     "beat": "b5",
+     "phrase": "Why",
+     "edge": "start"
+    },
+    {
+     "name": "wet",
+     "beat": "b5",
+     "phrase": "wet",
+     "edge": "start"
+    },
+    {
+     "name": "equator",
+     "beat": "b5",
+     "phrase": "equator",
+     "edge": "start"
+    },
+    {
+     "name": "sunshine",
+     "beat": "b5",
+     "phrase": "sunshine",
+     "edge": "start"
+    },
+    {
+     "name": "rises",
+     "beat": "b5",
+     "phrase": "rises",
+     "edge": "start"
+    },
+    {
+     "name": "cools",
+     "beat": "b6",
+     "phrase": "cools",
+     "edge": "start"
+    },
+    {
+     "name": "vapour",
+     "beat": "b6",
+     "phrase": "vapour",
+     "edge": "start"
+    },
+    {
+     "name": "clouds",
+     "beat": "b6",
+     "phrase": "clouds",
+     "edge": "start"
+    },
+    {
+     "name": "rain",
+     "beat": "b6",
+     "phrase": "rain",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "parched",
+     "block": "dryland",
+     "width": 10,
+     "depth": 7,
+     "seed": 21,
+     "floor": true,
+     "at": [
+      -16,
+      0,
+      -0.5
+     ]
+    },
+    {
+     "id": "eq",
+     "block": "eqline",
+     "length": 9,
+     "at": [
+      0,
+      1.75,
+      3.1
+     ]
+    },
+    {
+     "id": "forest",
+     "block": "jungle",
+     "width": 9,
+     "depth": 7,
+     "count": 170,
+     "clear": 0.8,
+     "at": [
+      0,
+      0,
+      -0.5
+     ]
+    },
+    {
+     "id": "sunlight",
+     "block": "sunbeams",
+     "length": 7,
+     "count": 5,
+     "width": 2.8,
+     "at": [
+      0,
+      0.3,
+      0.4
+     ]
+    },
+    {
+     "id": "air",
+     "block": "flow",
+     "cold": "#3b8ff0",
+     "radius": 0.13,
+     "stagger": 0.15,
+     "paths": [
+      [
+       [
+        -1.3,
+        1.5,
+        0.8
+       ],
+       [
+        -1.55,
+        2.4,
+        0.8
+       ],
+       [
+        -1.05,
+        3.3,
+        0.7
+       ],
+       [
+        -0.9,
+        4.1,
+        0.6
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.5,
+        1.0
+       ],
+       [
+        0.25,
+        2.4,
+        1.0
+       ],
+       [
+        -0.2,
+        3.3,
+        0.9
+       ],
+       [
+        0.0,
+        4.2,
+        0.8
+       ]
+      ],
+      [
+       [
+        1.3,
+        1.5,
+        0.8
+       ],
+       [
+        1.05,
+        2.4,
+        0.8
+       ],
+       [
+        1.55,
+        3.3,
+        0.7
+       ],
+       [
+        0.9,
+        4.1,
+        0.6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "cloud",
+     "block": "raincloud",
+     "spread": [
+      3.6,
+      1.5,
+      1.4
+     ],
+     "size": 0.62,
+     "count": 44,
+     "fall": 3.5,
+     "at": [
+      0,
+      4.4,
+      -0.1
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -15.4,
+      3.6,
+      13.4
+     ],
+     [
+      -16,
+      1.5,
+      0
+     ],
+     35
+    ],
+    [
+     "wet-0.4",
+     [
+      -16.2,
+      3.3,
+      12.6
+     ],
+     [
+      -16,
+      1.5,
+      0
+     ],
+     35
+    ],
+    [
+     "wet+0.35",
+     [
+      1.4,
+      3.6,
+      14.5
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     35
+    ],
+    [
+     "equator",
+     [
+      0.4,
+      3.0,
+      13.6
+     ],
+     [
+      0,
+      2.3,
+      0
+     ],
+     35
+    ],
+    [
+     "rises",
+     [
+      0,
+      2.8,
+      14
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     35
+    ],
+    [
+     "cools",
+     [
+      -0.3,
+      2.3,
+      14.6
+     ],
+     [
+      0,
+      3.0,
+      0
+     ],
+     35
+    ],
+    [
+     "clouds",
+     [
+      -0.5,
+      2.2,
+      15.4
+     ],
+     [
+      0,
+      3.45,
+      0
+     ],
+     35
+    ],
+    [
+     "rain",
+     [
+      0,
+      2.8,
+      15.4
+     ],
+     [
+      0,
+      3.45,
+      0
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      0.8,
+      3.0,
+      14.6
+     ],
+     [
+      0,
+      3.4,
+      0
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "eq.on": [
+     [
+      "equator",
+      0
+     ],
+     [
+      "equator+0.5",
+      1
+     ],
+     [
+      "rises",
+      1
+     ],
+     [
+      "rises+0.4",
+      0
+     ]
+    ],
+    "sunlight.on": [
+     [
+      "sunshine",
+      0
+     ],
+     [
+      "sunshine+0.7",
+      1
+     ],
+     [
+      "cools",
+      1
+     ],
+     [
+      "cools+0.8",
+      0
+     ]
+    ],
+    "air.grow": [
+     [
+      "rises",
+      0
+     ],
+     [
+      "rises+0.9",
+      1
+     ]
+    ],
+    "air.cool": [
+     [
+      "cools",
+      0
+     ],
+     [
+      "cools+0.9",
+      1
+     ]
+    ],
+    "cloud.vapour": [
+     [
+      "vapour",
+      0
+     ],
+     [
+      "vapour+0.6",
+      1
+     ],
+     [
+      "clouds+0.4",
+      1
+     ],
+     [
+      "clouds+1.3",
+      0
+     ]
+    ],
+    "cloud.grow": [
+     [
+      "clouds",
+      0
+     ],
+     [
+      "clouds+1.0",
+      1
+     ]
+    ],
+    "cloud.rain": [
+     [
+      "rain",
+      0
+     ],
+     [
+      "rain+0.6",
+      1
+     ]
+    ],
+    "set.dim": [
+     [
+      "clouds",
+      0
+     ],
+     [
+      "rain+0.6",
+      0.22
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "why",
+     "out": "wet",
+     "text": "why so dry?",
+     "py": 120,
+     "size": 80
+    },
+    {
+     "at": "equator",
+     "out": "cools",
+     "text": "at the equator",
+     "py": 120,
+     "size": 68
+    },
+    {
+     "at": "cools",
+     "out": "vapour",
+     "text": "climbing air cools",
+     "py": 110,
+     "size": 62,
+     "color": "#cfeaff"
+    },
+    {
+     "at": "vapour",
+     "out": "rain",
+     "text": "water vapour: an invisible gas",
+     "py": 110,
+     "size": 56
+    },
+    {
+     "at": "rain",
+     "text": "it pours",
+     "py": 110,
+     "size": 76,
+     "color": "#9fd0ff"
+    }
+   ],
+   "marks": {
+    "why": 0.0,
+    "wet": 1.26,
+    "equator": 2.42,
+    "sunshine": 3.16,
+    "rises": 4.68,
+    "cools": 6.39,
+    "vapour": 7.71,
+    "clouds": 9.73,
+    "rain": 10.39
+   },
+   "run_time": 12.2,
+   "hold": 0.0
+  },
+  "start": 22.01,
+  "end": 34.21,
+  "duration": 12.2,
+  "overlay": false
+ },
+ {
+  "id": "s6",
+  "renderer": "three-scene",
+  "beats": [
+   "b7"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "rock",
+    "weather": "none",
+    "sun": [
+     30,
+     35
+    ],
+    "mountains": 8,
+    "flat": 30
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "climb",
+     "beat": "b7",
+     "edge": "start"
+    },
+    {
+     "name": "height",
+     "beat": "b7",
+     "phrase": "kilometres",
+     "edge": "start"
+    },
+    {
+     "name": "twice",
+     "beat": "b7",
+     "phrase": "twice",
+     "edge": "start"
+    },
+    {
+     "name": "everest",
+     "beat": "b7",
+     "phrase": "Everest",
+     "edge": "start"
+    },
+    {
+     "name": "spreads",
+     "beat": "b7",
+     "phrase": "spreads",
+     "edge": "start"
+    },
+    {
+     "name": "poles",
+     "beat": "b7",
+     "phrase": "poles",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "ruler",
+     "block": "ruler",
+     "km": "fact:tropopause_low_km",
+     "unit": 0.25,
+     "at": [
+      -1.95,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "peaks",
+     "block": "peakstack",
+     "km": "fact:everest_km",
+     "unit": 0.25,
+     "width": 2.2,
+     "at": [
+      -0.35,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "rising",
+     "block": "flow",
+     "radius": 0.12,
+     "color": "#bfe4ff",
+     "paths": [
+      [
+       [
+        1.4,
+        0.6,
+        0.3
+       ],
+       [
+        1.55,
+        1.9,
+        0.3
+       ],
+       [
+        1.3,
+        3.2,
+        0.3
+       ],
+       [
+        1.45,
+        4.35,
+        0.3
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "world",
+     "block": "worldball",
+     "radius": 2,
+     "lat": "fact:belt_lat_deg",
+     "eq": 1,
+     "lon": 20,
+     "backdrop": true,
+     "at": [
+      14,
+      2.6,
+      0
+     ]
+    },
+    {
+     "id": "outward",
+     "block": "flow",
+     "radius": 0.1,
+     "color": "#ff8a2a",
+     "backdrop": true,
+     "paths": [
+      [
+       [
+        16.32,
+        2.72,
+        0.3
+       ],
+       [
+        16.36,
+        3.1,
+        0.3
+       ],
+       [
+        16.24,
+        3.5,
+        0.3
+       ],
+       [
+        16.05,
+        3.66,
+        0.3
+       ]
+      ],
+      [
+       [
+        16.32,
+        2.48,
+        0.3
+       ],
+       [
+        16.36,
+        2.1,
+        0.3
+       ],
+       [
+        16.24,
+        1.7,
+        0.3
+       ],
+       [
+        16.05,
+        1.54,
+        0.3
+       ]
+      ]
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -0.6,
+      2.6,
+      15
+     ],
+     [
+      -0.2,
+      2.2,
+      0
+     ],
+     35
+    ],
+    [
+     "twice",
+     [
+      0,
+      2.6,
+      15.8
+     ],
+     [
+      0,
+      2.3,
+      0
+     ],
+     35
+    ],
+    [
+     "spreads-0.15",
+     [
+      0.2,
+      2.7,
+      16
+     ],
+     [
+      0.2,
+      2.35,
+      0
+     ],
+     35
+    ],
+    [
+     "spreads+0.3",
+     [
+      14.2,
+      2.9,
+      16.4
+     ],
+     [
+      14.2,
+      2.5,
+      0
+     ],
+     35
+    ],
+    [
+     "poles",
+     [
+      14.2,
+      2.9,
+      15.8
+     ],
+     [
+      14.2,
+      2.5,
+      0
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      14.3,
+      2.9,
+      15.4
+     ],
+     [
+      14.2,
+      2.5,
+      0
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "ruler.grow": [
+     [
+      "climb",
+      0
+     ],
+     [
+      "climb+1.0",
+      1
+     ]
+    ],
+    "rising.grow": [
+     [
+      "climb+0.1",
+      0
+     ],
+     [
+      "height+0.6",
+      1
+     ]
+    ],
+    "peaks.first": [
+     [
+      "twice-0.4",
+      0
+     ],
+     [
+      "twice+0.2",
+      1
+     ]
+    ],
+    "peaks.second": [
+     [
+      "twice+0.25",
+      0
+     ],
+     [
+      "everest+0.2",
+      1
+     ]
+    ],
+    "outward.grow": [
+     [
+      "spreads+0.15",
+      0
+     ],
+     [
+      "spreads+0.7",
+      0.85
+     ],
+     [
+      "poles+0.2",
+      1
+     ]
+    ],
+    "world.caps": [
+     [
+      "poles-0.1",
+      0
+     ],
+     [
+      "poles+0.4",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "height",
+     "out": "everest",
+     "text": "about {n} km up",
+     "n": "fact:tropopause_low_km",
+     "py": 110,
+     "size": 100,
+     "color": "#ffb060"
+    },
+    {
+     "at": "everest",
+     "out": "spreads",
+     "text": "about {n}× Everest",
+     "n": "fact:tropopause_in_everests",
+     "py": 110,
+     "size": 84
+    },
+    {
+     "at": "spreads",
+     "text": "toward the poles",
+     "py": 110,
+     "size": 72
+    }
+   ],
+   "marks": {
+    "climb": 0.0,
+    "height": 0.516,
+    "twice": 1.29,
+    "everest": 2.322,
+    "spreads": 3.82,
+    "poles": 4.84
+   },
+   "run_time": 5.92,
+   "hold": 0.0
+  },
+  "start": 34.21,
+  "end": 40.13,
+  "duration": 5.92,
+  "overlay": false
+ },
+ {
+  "id": "s7",
+  "renderer": "three-scene",
+  "beats": [
+   "b8"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "desert",
+    "weather": "none",
+    "sun": [
+     25,
+     55
+    ],
+    "mountains": 6
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "spin",
+     "beat": "b8",
+     "phrase": "spin",
+     "edge": "start"
+    },
+    {
+     "name": "bends",
+     "beat": "b8",
+     "phrase": "bends",
+     "edge": "start"
+    },
+    {
+     "name": "reason",
+     "beat": "b8",
+     "phrase": "reason",
+     "edge": "start"
+    },
+    {
+     "name": "thirty",
+     "beat": "b8",
+     "phrase": "thirty",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "globe",
+     "block": "worldball",
+     "radius": 2,
+     "lat": "fact:belt_lat_deg",
+     "sweep": 1,
+     "eq": 1,
+     "backdrop": true,
+     "at": [
+      0,
+      2.7,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -1.2,
+      5.6,
+      14.6
+     ],
+     [
+      0,
+      2.5,
+      0
+     ],
+     35
+    ],
+    [
+     "bends",
+     [
+      -0.5,
+      6.4,
+      13.6
+     ],
+     [
+      0,
+      2.6,
+      0
+     ],
+     35
+    ],
+    [
+     "reason",
+     [
+      0.3,
+      7.0,
+      12.8
+     ],
+     [
+      0,
+      2.75,
+      0
+     ],
+     35
+    ],
+    [
+     "thirty",
+     [
+      1.0,
+      6.8,
+      12.6
+     ],
+     [
+      0,
+      2.8,
+      0
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      1.5,
+      6.6,
+      12.8
+     ],
+     [
+      0,
+      2.75,
+      0
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "globe.lon": [
+     [
+      "start",
+      50
+     ],
+     [
+      "end",
+      -5
+     ]
+    ],
+    "globe.spinarrow": [
+     [
+      "spin",
+      0
+     ],
+     [
+      "spin+0.5",
+      1
+     ]
+    ],
+    "globe.bend": [
+     [
+      "bends",
+      0
+     ],
+     [
+      "bends+0.9",
+      0.85
+     ],
+     [
+      "thirty+0.3",
+      1
+     ]
+    ],
+    "globe.bandN": [
+     [
+      "thirty",
+      0
+     ],
+     [
+      "thirty+0.5",
+      0.45
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "bends",
+     "out": "thirty",
+     "text": "the path bends east",
+     "py": 130,
+     "size": 66,
+     "color": "#ffb060"
+    },
+    {
+     "at": "thirty",
+     "text": "ends near {n}°",
+     "n": "fact:belt_lat_deg",
+     "py": 130,
+     "size": 80,
+     "color": "#ffd23a"
+    }
+   ],
+   "marks": {
+    "spin": 0.44,
+    "bends": 0.64,
+    "reason": 2.16,
+    "thirty": 3.46
+   },
+   "run_time": 5.39,
+   "hold": 0.0
+  },
+  "start": 40.13,
+  "end": 45.52,
+  "duration": 5.39,
+  "overlay": false
+ },
+ {
+  "id": "s8",
+  "renderer": "three-scene",
+  "beats": [
+   "b9",
+   "b10"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "desert",
+    "weather": "none",
+    "sun": [
+     -35,
+     30
+    ],
+    "mountains": 8
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "air",
+     "beat": "b9",
+     "phrase": "air",
+     "edge": "start"
+    },
+    {
+     "name": "down",
+     "beat": "b9",
+     "phrase": "down",
+     "edge": "start"
+    },
+    {
+     "name": "water",
+     "beat": "b9",
+     "phrase": "water",
+     "edge": "start"
+    },
+    {
+     "name": "sinks",
+     "beat": "b10",
+     "phrase": "sinks",
+     "edge": "start"
+    },
+    {
+     "name": "thicker",
+     "beat": "b10",
+     "phrase": "thicker",
+     "edge": "start"
+    },
+    {
+     "name": "squeezed",
+     "beat": "b10",
+     "phrase": "squeezed",
+     "edge": "start"
+    },
+    {
+     "name": "warms",
+     "beat": "b10",
+     "phrase": "warms",
+     "edge": "start"
+    },
+    {
+     "name": "ten",
+     "beat": "b10",
+     "phrase": "ten",
+     "edge": "start"
+    },
+    {
+     "name": "kilometre",
+     "beat": "b10",
+     "phrase": "kilometre",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "land",
+     "block": "dryland",
+     "width": 12,
+     "depth": 8,
+     "seed": 31,
+     "at": [
+      0,
+      0,
+      -2
+     ]
+    },
+    {
+     "id": "parcel",
+     "block": "airpack",
+     "radius": 1.0,
+     "at": [
+      -0.15,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "heat",
+     "block": "thermo",
+     "height": 3.0,
+     "at": [
+      -2.0,
+      1.4,
+      0
+     ]
+    },
+    {
+     "id": "steps",
+     "block": "kmsteps",
+     "gap": 1.0,
+     "count": 3,
+     "width": 0.55,
+     "at": [
+      1.95,
+      1.6,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.6,
+      3.8,
+      14.6
+     ],
+     [
+      0,
+      3.4,
+      0
+     ],
+     35
+    ],
+    [
+     "down",
+     [
+      0.3,
+      3.9,
+      15.2
+     ],
+     [
+      0,
+      3.2,
+      0
+     ],
+     35
+    ],
+    [
+     "sinks",
+     [
+      0,
+      3.6,
+      15.4
+     ],
+     [
+      0,
+      3.0,
+      0
+     ],
+     35
+    ],
+    [
+     "warms",
+     [
+      -0.3,
+      3.2,
+      14.8
+     ],
+     [
+      0,
+      2.85,
+      0
+     ],
+     35
+    ],
+    [
+     "kilometre",
+     [
+      0.2,
+      3.0,
+      15.0
+     ],
+     [
+      0,
+      2.8,
+      0
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      0.6,
+      3.0,
+      15.2
+     ],
+     [
+      0,
+      2.8,
+      0
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "parcel.on": [
+     [
+      "start",
+      1
+     ]
+    ],
+    "parcel.y": [
+     [
+      "air",
+      4.3
+     ],
+     [
+      "down",
+      4.3
+     ],
+     [
+      "down+1.0",
+      3.7
+     ],
+     [
+      "sinks",
+      3.7
+     ],
+     [
+      "squeezed",
+      3.3
+     ],
+     [
+      "warms",
+      2.9
+     ],
+     [
+      "ten",
+      2.5
+     ],
+     [
+      "kilometre",
+      2.1
+     ],
+     [
+      "kilometre+0.6",
+      1.7
+     ]
+    ],
+    "parcel.drops": [
+     [
+      "start",
+      0.18
+     ],
+     [
+      "water",
+      0.18
+     ],
+     [
+      "water+1.4",
+      0.045
+     ]
+    ],
+    "steps.on": [
+     [
+      "sinks",
+      0
+     ],
+     [
+      "sinks+0.35",
+      1
+     ]
+    ],
+    "parcel.press": [
+     [
+      "thicker",
+      0
+     ],
+     [
+      "thicker+0.4",
+      1
+     ]
+    ],
+    "parcel.squeeze": [
+     [
+      "squeezed",
+      0
+     ],
+     [
+      "squeezed+0.6",
+      0.6
+     ],
+     [
+      "kilometre",
+      0.75
+     ],
+     [
+      "kilometre+0.6",
+      1
+     ]
+    ],
+    "parcel.warm": [
+     [
+      "warms",
+      0
+     ],
+     [
+      "warms+0.6",
+      0.55
+     ],
+     [
+      "ten",
+      0.6
+     ],
+     [
+      "kilometre+0.6",
+      1
+     ]
+    ],
+    "heat.on": [
+     [
+      "squeezed",
+      0
+     ],
+     [
+      "squeezed+0.35",
+      1
+     ]
+    ],
+    "heat.heat": [
+     [
+      "warms",
+      0.12
+     ],
+     [
+      "warms+0.6",
+      0.42
+     ],
+     [
+      "ten",
+      0.45
+     ],
+     [
+      "ten+0.6",
+      0.68
+     ],
+     [
+      "kilometre",
+      0.7
+     ],
+     [
+      "kilometre+0.6",
+      0.95
+     ]
+    ],
+    "steps.k1": [
+     [
+      "squeezed",
+      0
+     ],
+     [
+      "squeezed+0.4",
+      1
+     ]
+    ],
+    "steps.k2": [
+     [
+      "ten",
+      0
+     ],
+     [
+      "ten+0.4",
+      1
+     ]
+    ],
+    "steps.k3": [
+     [
+      "kilometre",
+      0
+     ],
+     [
+      "kilometre+0.4",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "air",
+     "out": "water",
+     "text": "now it has to come down",
+     "py": 110,
+     "size": 58
+    },
+    {
+     "at": "water",
+     "out": "sinks",
+     "text": "much of its water: gone",
+     "py": 110,
+     "size": 60,
+     "color": "#9fd0ff"
+    },
+    {
+     "at": "sinks",
+     "out": "warms",
+     "text": "sinking",
+     "py": 110,
+     "size": 68
+    },
+    {
+     "at": "warms",
+     "out": "ten",
+     "text": "squeezed air warms",
+     "py": 110,
+     "size": 64,
+     "color": "#ffb060"
+    },
+    {
+     "at": "ten",
+     "text": "dry air: about +{n} °C per km",
+     "n": "fact:sink_warming_c_per_km",
+     "py": 110,
+     "size": 66,
+     "color": "#ff9a50"
+    }
+   ],
+   "marks": {
+    "air": 0.36,
+    "down": 1.12,
+    "water": 2.4,
+    "sinks": 4.55,
+    "thicker": 4.93,
+    "squeezed": 6.09,
+    "warms": 6.93,
+    "ten": 8.93,
+    "kilometre": 10.23
+   },
+   "run_time": 11.82,
+   "hold": 0.0
+  },
+  "start": 45.52,
+  "end": 57.34,
+  "duration": 11.82,
+  "overlay": false
+ },
+ {
+  "id": "s9",
+  "renderer": "three-scene",
+  "beats": [
+   "b11"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "desert",
+    "weather": "none",
+    "sun": [
+     40,
+     28
+    ],
+    "mountains": 10
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "warming",
+     "beat": "b11",
+     "phrase": "warming",
+     "edge": "start"
+    },
+    {
+     "name": "clouds",
+     "beat": "b11",
+     "phrase": "clouds",
+     "edge": "start"
+    },
+    {
+     "name": "little",
+     "beat": "b11",
+     "phrase": "little",
+     "edge": "start"
+    },
+    {
+     "name": "heads",
+     "beat": "b11",
+     "phrase": "heads",
+     "edge": "start"
+    },
+    {
+     "name": "equator",
+     "beat": "b11",
+     "phrase": "equator",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "land",
+     "block": "dryland",
+     "width": 8,
+     "depth": 6,
+     "seed": 5,
+     "at": [
+      0.5,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "forest",
+     "block": "jungle",
+     "width": 4.5,
+     "depth": 5,
+     "count": 80,
+     "at": [
+      -5.6,
+      0,
+      -0.5
+     ]
+    },
+    {
+     "id": "eq",
+     "block": "eqline",
+     "length": 4.6,
+     "at": [
+      -5.6,
+      1.85,
+      2.2
+     ]
+    },
+    {
+     "id": "wetcloud",
+     "block": "raincloud",
+     "spread": [
+      2.6,
+      1.0,
+      1.0
+     ],
+     "size": 0.5,
+     "count": 26,
+     "fall": 3.0,
+     "seed": 9,
+     "at": [
+      -5.4,
+      4.1,
+      0
+     ]
+    },
+    {
+     "id": "cloud",
+     "block": "raincloud",
+     "spread": [
+      2.4,
+      1.0,
+      1.0
+     ],
+     "size": 0.5,
+     "count": 20,
+     "fall": 3.2,
+     "grow": 1,
+     "at": [
+      0,
+      3.8,
+      0
+     ]
+    },
+    {
+     "id": "sinking",
+     "block": "flow",
+     "radius": 0.12,
+     "color": "#ff8a3a",
+     "paths": [
+      [
+       [
+        -1.8,
+        5.4,
+        0.2
+       ],
+       [
+        -1.65,
+        4.2,
+        0.2
+       ],
+       [
+        -1.85,
+        3.2,
+        0.2
+       ],
+       [
+        -1.7,
+        2.3,
+        0.2
+       ]
+      ],
+      [
+       [
+        1.8,
+        5.4,
+        0.2
+       ],
+       [
+        1.65,
+        4.2,
+        0.2
+       ],
+       [
+        1.85,
+        3.2,
+        0.2
+       ],
+       [
+        1.7,
+        2.3,
+        0.2
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "back",
+     "block": "flow",
+     "radius": 0.23,
+     "color": "#ff9a2a",
+     "paths": [
+      [
+       [
+        2.2,
+        1.7,
+        1.0
+       ],
+       [
+        0.5,
+        1.45,
+        1.2
+       ],
+       [
+        -2.0,
+        1.65,
+        1.8
+       ],
+       [
+        -4.6,
+        2.35,
+        2.4
+       ]
+      ]
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.4,
+      3.6,
+      14
+     ],
+     [
+      0,
+      2.9,
+      0
+     ],
+     35
+    ],
+    [
+     "clouds",
+     [
+      0,
+      3.3,
+      13.2
+     ],
+     [
+      0,
+      2.9,
+      0
+     ],
+     35
+    ],
+    [
+     "heads",
+     [
+      0,
+      3.4,
+      15
+     ],
+     [
+      -0.3,
+      2.6,
+      0
+     ],
+     35
+    ],
+    [
+     "equator",
+     [
+      -3.2,
+      3.8,
+      21.4
+     ],
+     [
+      -3.2,
+      2.5,
+      0
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      -3.3,
+      3.7,
+      20.8
+     ],
+     [
+      -3.3,
+      2.5,
+      0
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "sinking.grow": [
+     [
+      "warming",
+      0
+     ],
+     [
+      "warming+0.8",
+      1
+     ]
+    ],
+    "cloud.grow": [
+     [
+      "clouds",
+      1
+     ],
+     [
+      "little",
+      0.35
+     ],
+     [
+      "little+1.0",
+      0.3
+     ],
+     [
+      "heads",
+      0
+     ]
+    ],
+    "cloud.rain": [
+     [
+      "little",
+      0
+     ],
+     [
+      "little+0.3",
+      0.1
+     ],
+     [
+      "little+1.0",
+      0.1
+     ],
+     [
+      "heads",
+      0
+     ]
+    ],
+    "back.grow": [
+     [
+      "heads",
+      0
+     ],
+     [
+      "equator+0.3",
+      1
+     ]
+    ],
+    "wetcloud.grow": [
+     [
+      "heads",
+      0
+     ],
+     [
+      "equator",
+      1
+     ]
+    ],
+    "wetcloud.rain": [
+     [
+      "equator-0.2",
+      0
+     ],
+     [
+      "equator+0.2",
+      1
+     ]
+    ],
+    "eq.on": [
+     [
+      "equator-0.1",
+      0
+     ],
+     [
+      "equator+0.4",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "warming",
+     "out": "little",
+     "text": "warming works against clouds",
+     "py": 120,
+     "size": 58
+    },
+    {
+     "at": "little",
+     "out": "heads",
+     "text": "so little rain falls",
+     "py": 120,
+     "size": 68,
+     "color": "#ffcf80"
+    },
+    {
+     "at": "heads",
+     "text": "← back to the equator",
+     "py": 120,
+     "size": 66
+    }
+   ],
+   "marks": {
+    "warming": 0.1,
+    "clouds": 0.96,
+    "little": 2.1,
+    "heads": 3.6,
+    "equator": 4.44
+   },
+   "run_time": 5.62,
+   "hold": 0.0
+  },
+  "start": 57.34,
+  "end": 62.96,
+  "duration": 5.62,
+  "overlay": false
+ },
+ {
+  "id": "s10",
+  "renderer": "three-scene",
+  "beats": [
+   "b12"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "overcast",
+    "ground": "city",
+    "weather": "rain",
+    "sun": [
+     10,
+     45
+    ],
+    "mountains": 0
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "spot",
+     "beat": "b12",
+     "phrase": "spot",
+     "edge": "start"
+    },
+    {
+     "name": "orleans",
+     "beat": "b12",
+     "phrase": "New",
+     "edge": "start"
+    },
+    {
+     "name": "line",
+     "beat": "b12",
+     "phrase": "line",
+     "edge": "start"
+    },
+    {
+     "name": "gets",
+     "beat": "b12",
+     "phrase": "gets",
+     "edge": "start"
+    },
+    {
+     "name": "six",
+     "beat": "b12",
+     "phrase": "six",
+     "edge": "start"
+    },
+    {
+     "name": "limit",
+     "beat": "b12",
+     "phrase": "limit",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "town",
+     "block": "southtown",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "dry",
+     "block": "gauge",
+     "limit": "fact:desert_rain_mm",
+     "unit": 0.0025,
+     "tick": 100,
+     "height": 4.3,
+     "radius": 0.45,
+     "snow": false,
+     "level": "fact:desert_rain_mm",
+     "at": [
+      -0.8,
+      0,
+      2.5
+     ]
+    },
+    {
+     "id": "wet",
+     "block": "gauge",
+     "limit": "fact:desert_rain_mm",
+     "unit": 0.0025,
+     "tick": 100,
+     "height": 4.3,
+     "radius": 0.45,
+     "snow": false,
+     "at": [
+      0.8,
+      0,
+      2.5
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      2.2,
+      4.8,
+      18.5
+     ],
+     [
+      0,
+      2.3,
+      0
+     ],
+     35
+    ],
+    [
+     "spot",
+     [
+      1.6,
+      4.4,
+      18
+     ],
+     [
+      0,
+      2.4,
+      0
+     ],
+     35
+    ],
+    [
+     "orleans",
+     [
+      0.6,
+      3.8,
+      17.2
+     ],
+     [
+      -0.2,
+      2.4,
+      1
+     ],
+     35
+    ],
+    [
+     "gets",
+     [
+      0,
+      3.0,
+      17.6
+     ],
+     [
+      0,
+      2.3,
+      2.5
+     ],
+     35
+    ],
+    [
+     "limit",
+     [
+      -0.3,
+      2.8,
+      17.3
+     ],
+     [
+      0,
+      2.3,
+      2.5
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      -0.7,
+      2.8,
+      17.1
+     ],
+     [
+      0,
+      2.3,
+      2.5
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "town.pin": [
+     [
+      "orleans",
+      0
+     ],
+     [
+      "orleans+0.45",
+      1
+     ],
+     [
+      "gets",
+      1
+     ],
+     [
+      "gets+0.25",
+      0
+     ]
+    ],
+    "town.line": [
+     [
+      "line",
+      0
+     ],
+     [
+      "line+0.45",
+      1
+     ]
+    ],
+    "dry.mark": [
+     [
+      "limit",
+      1
+     ],
+     [
+      "limit+0.25",
+      1.5
+     ],
+     [
+      "limit+0.6",
+      1
+     ]
+    ],
+    "dry.on": [
+     [
+      "gets",
+      0
+     ],
+     [
+      "gets+0.3",
+      1
+     ]
+    ],
+    "wet.on": [
+     [
+      "gets",
+      0
+     ],
+     [
+      "gets+0.3",
+      1
+     ]
+    ],
+    "wet.drops": [
+     [
+      "gets-0.05",
+      0
+     ],
+     [
+      "gets",
+      1
+     ]
+    ],
+    "wet.level": [
+     [
+      "gets",
+      0
+     ],
+     [
+      "six+0.8",
+      "fact:new_orleans_rain_mm"
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "spot",
+     "out": "orleans",
+     "text": "not every spot obeys",
+     "py": 110,
+     "size": 62
+    },
+    {
+     "at": "orleans",
+     "out": "gets",
+     "text": "New Orleans",
+     "py": 100,
+     "size": 82
+    },
+    {
+     "at": "six",
+     "text": "over {n}× the limit",
+     "n": "fact:new_orleans_vs_desert_limit",
+     "py": 60,
+     "size": 100,
+     "color": "#8fd0ff"
+    },
+    {
+     "at": "gets",
+     "text": "desert limit",
+     "px": 375,
+     "py": 190,
+     "size": 50,
+     "color": "#ff8a70"
+    },
+    {
+     "at": "gets",
+     "text": "New Orleans",
+     "px": 705,
+     "py": 190,
+     "size": 50
+    }
+   ],
+   "marks": {
+    "spot": 0.4,
+    "orleans": 1.72,
+    "line": 2.82,
+    "gets": 3.38,
+    "six": 3.72,
+    "limit": 4.68
+   },
+   "run_time": 5.82,
+   "hold": 0.0
+  },
+  "start": 62.96,
+  "end": 68.78,
+  "duration": 5.82,
+  "overlay": false
+ },
+ {
+  "id": "s11",
+  "renderer": "three-scene",
+  "beats": [
+   "b13"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "desert",
+    "weather": "none",
+    "sun": [
+     -30,
+     38
+    ],
+    "mountains": 6,
+    "flat": 30
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "mountains",
+     "beat": "b13",
+     "phrase": "mountains",
+     "edge": "start"
+    },
+    {
+     "name": "block",
+     "beat": "b13",
+     "phrase": "block",
+     "edge": "start"
+    },
+    {
+     "name": "clouds",
+     "beat": "b13",
+     "phrase": "clouds",
+     "edge": "start"
+    },
+    {
+     "name": "cold",
+     "beat": "b13",
+     "phrase": "cold",
+     "edge": "start"
+    },
+    {
+     "name": "currents",
+     "beat": "b13",
+     "phrase": "currents",
+     "edge": "start"
+    },
+    {
+     "name": "deserts",
+     "beat": "b13",
+     "phrase": "deserts",
+     "edge": "start"
+    }
+   ],
+   "world": [
+    {
+     "id": "hills",
+     "block": "range",
+     "height": 3.0,
+     "width": 3.4,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "cloud",
+     "block": "raincloud",
+     "spread": [
+      1.7,
+      0.9,
+      1.0
+     ],
+     "size": 0.45,
+     "count": 20,
+     "fall": 2.9,
+     "grow": 1,
+     "at": [
+      -1.5,
+      3.4,
+      0.6
+     ]
+    },
+    {
+     "id": "coast",
+     "block": "drycoast",
+     "at": [
+      16,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "current",
+     "block": "flow",
+     "radius": 0.14,
+     "color": "#7fe4ff",
+     "backdrop": true,
+     "stagger": 0.15,
+     "paths": [
+      [
+       [
+        13.7,
+        0.45,
+        -5.2
+       ],
+       [
+        13.5,
+        0.45,
+        -3.2
+       ],
+       [
+        13.9,
+        0.45,
+        -1.2
+       ],
+       [
+        13.7,
+        0.45,
+        0.6
+       ]
+      ],
+      [
+       [
+        14.6,
+        0.45,
+        -5.5
+       ],
+       [
+        14.4,
+        0.45,
+        -3.4
+       ],
+       [
+        14.8,
+        0.45,
+        -1.3
+       ],
+       [
+        14.6,
+        0.45,
+        1.0
+       ]
+      ],
+      [
+       [
+        15.4,
+        0.45,
+        -5.0
+       ],
+       [
+        15.2,
+        0.45,
+        -3.1
+       ],
+       [
+        15.5,
+        0.45,
+        -1.1
+       ],
+       [
+        15.3,
+        0.45,
+        0.5
+       ]
+      ]
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      -1.4,
+      3.6,
+      15.5
+     ],
+     [
+      -0.2,
+      2.2,
+      0
+     ],
+     35
+    ],
+    [
+     "clouds",
+     [
+      0.2,
+      3.5,
+      14.6
+     ],
+     [
+      0,
+      2.2,
+      0
+     ],
+     35
+    ],
+    [
+     "cold-0.05",
+     [
+      0.6,
+      3.5,
+      14.6
+     ],
+     [
+      0.15,
+      2.2,
+      0
+     ],
+     35
+    ],
+    [
+     "cold+0.65",
+     [
+      15.3,
+      13.6,
+      9.4
+     ],
+     [
+      15.3,
+      0.3,
+      -1.5
+     ],
+     35
+    ],
+    [
+     "deserts-0.2",
+     [
+      15.5,
+      13.4,
+      9.3
+     ],
+     [
+      15.5,
+      0.3,
+      -1.5
+     ],
+     35
+    ],
+    [
+     "deserts+0.5",
+     [
+      17.2,
+      12.6,
+      9.0
+     ],
+     [
+      17.2,
+      0.3,
+      -1.5
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      17.4,
+      12.2,
+      8.7
+     ],
+     [
+      17.4,
+      0.3,
+      -1.5
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "cloud.x": [
+     [
+      "mountains",
+      -1.6
+     ],
+     [
+      "clouds",
+      0
+     ]
+    ],
+    "cloud.rain": [
+     [
+      "block",
+      0
+     ],
+     [
+      "block+0.4",
+      1
+     ]
+    ],
+    "current.grow": [
+     [
+      "cold",
+      0
+     ],
+     [
+      "currents+0.4",
+      1
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "mountains",
+     "out": "clouds",
+     "text": "mountains in the way",
+     "py": 130,
+     "size": 66
+    },
+    {
+     "at": "clouds",
+     "out": "cold",
+     "text": "dry land behind →",
+     "py": 130,
+     "size": 66,
+     "color": "#ffcf80"
+    },
+    {
+     "at": "cold",
+     "out": "deserts",
+     "text": "cold ocean current",
+     "px": 290,
+     "py": 130,
+     "size": 56,
+     "color": "#9fe8ff"
+    },
+    {
+     "at": "deserts",
+     "text": "deserts too",
+     "px": 760,
+     "py": 390,
+     "size": 62
+    }
+   ],
+   "marks": {
+    "mountains": 0.1,
+    "block": 0.76,
+    "clouds": 1.2,
+    "cold": 2.0,
+    "currents": 2.66,
+    "deserts": 4.04
+   },
+   "run_time": 5.5,
+   "hold": 0.0
+  },
+  "start": 68.78,
+  "end": 74.28,
+  "duration": 5.5,
+  "overlay": false
+ },
+ {
+  "id": "s12",
+  "renderer": "three-scene",
+  "beats": [
+   "b14"
+  ],
+  "params": {
+   "kind": "film",
+   "film": "shots",
+   "look": "cosmos",
+   "setting": {
+    "sky": "day",
+    "ground": "desert",
+    "weather": "none",
+    "sun": [
+     30,
+     40
+    ],
+    "mountains": 6
+   },
+   "props": true,
+   "sync": [
+    {
+     "name": "loop",
+     "beat": "b14",
+     "phrase": "loop",
+     "edge": "start"
+    },
+    {
+     "name": "drenches",
+     "beat": "b14",
+     "phrase": "drenches",
+     "edge": "start"
+    },
+    {
+     "name": "dry",
+     "beat": "b14",
+     "phrase": "dry",
+     "edge": "start"
+    },
+    {
+     "name": "thirty",
+     "beat": "b14",
+     "phrase": "thirty",
+     "edge": "start"
+    },
+    {
+     "name": "degrees",
+     "beat": "b14",
+     "phrase": "degrees",
+     "edge": "end"
+    }
+   ],
+   "world": [
+    {
+     "id": "globe",
+     "block": "worldball",
+     "radius": 3,
+     "lat": "fact:belt_lat_deg",
+     "sweep": 1,
+     "eq": 1,
+     "lon": 20,
+     "backdrop": true,
+     "at": [
+      -2.6,
+      3.6,
+      0
+     ]
+    },
+    {
+     "id": "cycle",
+     "block": "bigloop",
+     "radius": 3,
+     "lat": "fact:belt_lat_deg",
+     "at": [
+      -2.6,
+      3.6,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    [
+     "start",
+     [
+      0.6,
+      3.8,
+      17
+     ],
+     [
+      0.3,
+      3.4,
+      0
+     ],
+     35
+    ],
+    [
+     "drenches",
+     [
+      0.6,
+      3.6,
+      16.2
+     ],
+     [
+      0.4,
+      3.4,
+      0
+     ],
+     35
+    ],
+    [
+     "dry-0.3",
+     [
+      0.4,
+      3.6,
+      16.4
+     ],
+     [
+      0.2,
+      3.4,
+      0
+     ],
+     35
+    ],
+    [
+     "dry+0.6",
+     [
+      -1.6,
+      4.2,
+      24.6
+     ],
+     [
+      -1.6,
+      3.4,
+      0
+     ],
+     35
+    ],
+    [
+     "degrees",
+     [
+      -1.6,
+      4.2,
+      24.2
+     ],
+     [
+      -1.6,
+      3.4,
+      0
+     ],
+     35
+    ],
+    [
+     "end",
+     [
+      -1.6,
+      4.2,
+      23.8
+     ],
+     [
+      -1.6,
+      3.4,
+      0
+     ],
+     35
+    ]
+   ],
+   "anim": {
+    "cycle.run": [
+     [
+      "loop",
+      0
+     ],
+     [
+      "loop+1.3",
+      1
+     ]
+    ],
+    "cycle.wet": [
+     [
+      "drenches",
+      0
+     ],
+     [
+      "drenches+0.7",
+      1
+     ]
+    ],
+    "cycle.dryness": [
+     [
+      "dry",
+      0
+     ],
+     [
+      "dry+0.8",
+      1
+     ]
+    ],
+    "globe.dry": [
+     [
+      "dry",
+      0
+     ],
+     [
+      "dry+0.7",
+      1
+     ]
+    ],
+    "globe.bandN": [
+     [
+      "dry",
+      0
+     ],
+     [
+      "thirty+0.5",
+      0.5
+     ]
+    ],
+    "globe.bandS": [
+     [
+      "dry",
+      0
+     ],
+     [
+      "thirty+0.5",
+      0.5
+     ]
+    ]
+   },
+   "text": [
+    {
+     "at": "drenches",
+     "out": "dry",
+     "text": "rain at the equator",
+     "py": 130,
+     "size": 68,
+     "color": "#9fd0ff"
+    },
+    {
+     "at": "dry",
+     "text": "dry land near {n}°",
+     "n": "fact:belt_lat_deg",
+     "py": 130,
+     "size": 76,
+     "color": "#ffd23a"
+    }
+   ],
+   "marks": {
+    "loop": 0.22,
+    "drenches": 0.54,
+    "dry": 2.36,
+    "thirty": 3.32,
+    "degrees": 4.02
+   },
+   "run_time": 4.43,
+   "hold": 1.6
+  },
+  "start": 74.28,
+  "end": 80.31,
+  "duration": 6.03,
+  "overlay": false
+ }
+]

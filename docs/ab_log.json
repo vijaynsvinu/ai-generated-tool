@@ -159,5 +159,63 @@
    "runtime_planned_s": 115,
    "thumbnail_big": "0%"
   }
+ },
+ "a_small_hop_on_mars_moon_sen": {
+  "features": {
+   "title": "🚀 A Tiny Hop on Mars' Moon: Almost 3 km Up 🌑",
+   "length_s": 96.9,
+   "words": 251,
+   "hook_emotion": "hook",
+   "hook_type": "statement",
+   "emotions_used": [
+    "awe",
+    "excited",
+    "hook",
+    "hush",
+    "neutral",
+    "playful",
+    "serious",
+    "warm",
+    "wonder"
+   ],
+   "voice_tone": "calm",
+   "voice_speaker": "bm_george",
+   "pace_wpm": 162,
+   "music_style": "glass",
+   "scenes": 11,
+   "has_3d": false,
+   "idea_kind": "gem",
+   "runtime_planned_s": 102,
+   "thumbnail_big": "2.9 km"
+  }
+ },
+ "why_so_many_deserts_sit_near": {
+  "features": {
+   "title": "🏜️ Why So Many Deserts Sit Near 30 Degrees 🌍",
+   "length_s": 80.3,
+   "words": 228,
+   "hook_emotion": "hook",
+   "hook_type": "statement",
+   "emotions_used": [
+    "awe",
+    "excited",
+    "hook",
+    "hush",
+    "neutral",
+    "playful",
+    "serious",
+    "warm",
+    "wonder"
+   ],
+   "voice_tone": "curious",
+   "voice_speaker": "bf_emma",
+   "pace_wpm": 175,
+   "music_style": "curious",
+   "scenes": 12,
+   "has_3d": false,
+   "idea_kind": "trending",
+   "runtime_planned_s": 96,
+   "thumbnail_big": "30°"
+  }
  }
 }

@@ -1,0 +1,64 @@
+[
+ {"at": "s1.start", "dt": 0.0, "role": "riser", "sound": "riser/build", "dur": 0.9, "align": "peak", "weight": 0.4, "why": "opening sweep into the turning globe"},
+ {"at": "s1.start", "dt": 0.9, "role": "hit_sub", "sound": "cut_hit/sub", "weight": 0.5, "why": "opening impact: the 30° north label lands"},
+ {"at": "s1.equator", "role": "tick", "sound": "hover_tick/ping", "weight": 0.35, "why": "equator line lights up"},
+ {"at": "s1.desert", "role": "ding", "sound": "drip/plink", "weight": 0.35, "why": "desert patches appear"},
+
+ {"at": "s2.start", "role": "whoosh", "sound": "whoosh_fast/crisp", "weight": 0.3, "why": "cut to the relief map, Northern Africa label"},
+ {"at": "s2.australia", "role": "tick", "sound": "drip/plink", "weight": 0.35, "why": "Australia lights up with its label"},
+ {"at": "s2.mexico", "role": "ding", "sound": "pro_notify/ding_1822", "weight": 0.25, "why": "Mexico lights up with its label"},
+ {"at": "s2.southwest", "role": "tick", "sound": "hover_tick/ping", "weight": 0.35, "why": "American Southwest label"},
+ {"at": "s2.many", "role": "ding", "sound": "shimmer/m4", "weight": 0.25, "dur": 1.2, "why": "camera pulls back and the other deserts light up"},
+ {"at": "s2.south","role": "ding", "sound": "pro_notify/ding_2045", "weight": 0.3, "why": "southern band and the 30° north and south label"},
+
+ {"at": "s3.start", "role": "whoosh", "sound": "whoosh_fast/tight", "weight": 0.3, "why": "cut to the globe, distance arc starts"},
+ {"at": "s3.km", "dt": 1.1, "role": "ding", "sound": "pro_notify/ding_1822", "weight": 0.3, "why": "distance counter lands"},
+ {"at": "s3.third", "role": "tick", "sound": "drip/plink", "weight": 0.35, "why": "a third of the way to the pole label"},
+
+ {"at": "s4.start", "role": "whoosh", "sound": "whoosh_fast/crisp", "weight": 0.3, "why": "cut to the rain gauge, desert question label"},
+ {"at": "s4.limit", "role": "ding", "sound": "pro_notify/ding_2045", "weight": 0.35, "why": "desert rain limit mark and label"},
+
+ {"at": "s5.start", "role": "whoosh", "sound": "whoosh_fast/tight", "weight": 0.3, "why": "cut to dry land, why so dry label"},
+ {"at": "s5.equator", "role": "tick", "sound": "hover_tick/ping", "weight": 0.35, "why": "equator line and label over the forest"},
+ {"at": "s5.rises", "role": "riser", "sound": "riser/swell", "weight": 0.3, "align": "peak", "why": "warm air arrows rise"},
+ {"at": "s5.cools", "role": "ding", "sound": "drip/plink", "weight": 0.3, "why": "air turns cold, climbing air cools label"},
+ {"at": "s5.vapour", "role": "ding", "sound": "shimmer/m4", "weight": 0.25, "dur": 1.2, "why": "water vapour dots and label"},
+ {"at": "s5.rain", "role": "hit_sub", "sound": "cut_hit/punch", "weight": 0.4, "why": "rain pours, it pours label"},
+
+ {"at": "s6.start", "role": "whoosh", "sound": "whoosh_fast/crisp", "weight": 0.3, "why": "cut to the height ruler"},
+ {"at": "s6.height", "role": "tick", "sound": "hover_tick/ping", "weight": 0.35, "why": "height label appears"},
+ {"at": "s6.everest", "role": "tick", "sound": "drip/plink", "weight": 0.35, "why": "Everest comparison label"},
+ {"at": "s6.spreads", "role": "whoosh", "sound": "whoosh_fast/tight", "weight": 0.3, "why": "camera sweeps to the globe, air spreads poleward"},
+
+ {"at": "s7.start", "role": "whoosh", "sound": "whoosh_fast/crisp", "weight": 0.3, "why": "cut to the spinning globe"},
+ {"at": "s7.bends", "role": "whoosh", "sound": "whoosh_fast/tight", "weight": 0.25, "why": "path bends east, label appears"},
+ {"at": "s7.thirty", "role": "ding", "sound": "pro_notify/ding_2045", "weight": 0.35, "why": "ends near 30° label"},
+
+ {"at": "s8.start", "role": "whoosh", "sound": "whoosh_fast/crisp", "weight": 0.3, "why": "cut to the air parcel, it has to come down"},
+ {"at": "s8.water", "role": "tick", "sound": "drip/plink", "weight": 0.35, "why": "water drops drain away, label appears"},
+ {"at": "s8.sinks", "dt": -1.17, "role": "riser", "sound": "riser/tension", "dur": 0.9, "weight": 0.35, "align": "peak", "why": "build-up into the sinking parcel"},
+ {"at": "s8.sinks", "dt": -0.7, "role": "hit_big", "sound": "impact/deep", "dur": 1.2, "weight": 0.65, "why": "biggest impact in the pause before the sinking and warming reveal"},
+ {"at": "s8.squeezed", "role": "tick", "sound": "hover_tick/ping", "weight": 0.3, "why": "parcel is squeezed, thermometer and first km step appear"},
+ {"at": "s8.warms", "role": "ding", "sound": "shimmer/m4", "weight": 0.25, "dur": 1.2, "why": "parcel glows warm, squeezed air warms label"},
+ {"at": "s8.ten", "role": "ding", "sound": "pro_notify/ding_1822", "weight": 0.3, "why": "warming per km label and second step"},
+ {"at": "s8.kilometre", "role": "ding", "sound": "pro_notify/ding_2045", "weight": 0.3, "why": "third km step appears"},
+
+ {"at": "s9.start", "role": "whoosh", "sound": "whoosh_fast/tight", "weight": 0.3, "why": "cut to dry ground, warming works against clouds"},
+ {"at": "s9.little", "role": "tick", "sound": "drip/plink", "weight": 0.35, "why": "cloud shrinks, so little rain label"},
+ {"at": "s9.heads", "role": "whoosh", "sound": "whoosh_fast/crisp", "weight": 0.3, "why": "low arrow heads back to the equator"},
+
+ {"at": "s10.start", "role": "whoosh", "sound": "whoosh_fast/tight", "weight": 0.3, "why": "cut to the rainy town"},
+ {"at": "s10.orleans", "role": "tick", "sound": "hover_tick/ping", "weight": 0.4, "why": "New Orleans pin and label"},
+ {"at": "s10.six", "role": "hit_sub", "sound": "cut_hit/sub", "weight": 0.45, "why": "over the desert limit label as the gauge fills"},
+
+ {"at": "s11.start", "role": "whoosh", "sound": "whoosh_fast/crisp", "weight": 0.3, "why": "cut to the mountains, mountains in the way label"},
+ {"at": "s11.clouds", "role": "tick", "sound": "drip/plink", "weight": 0.35, "why": "dry land behind label"},
+ {"at": "s11.cold", "role": "whoosh", "sound": "whoosh_fast/tight", "weight": 0.3, "why": "camera moves to the cold ocean current"},
+ {"at": "s11.deserts", "role": "ding", "sound": "pro_notify/ding_1822", "weight": 0.3, "why": "deserts too label"},
+
+ {"at": "s12.start", "role": "whoosh", "sound": "whoosh_fast/crisp", "weight": 0.3, "why": "cut to the whole loop on the globe"},
+ {"at": "s12.drenches", "role": "tick", "sound": "drip/plink", "weight": 0.35, "why": "rain at the equator label"},
+ {"at": "s12.dry", "role": "tick", "sound": "hover_tick/ping", "weight": 0.35, "why": "dry land label and bands glow"},
+ {"at": "s12.degrees", "dt": -0.3, "role": "riser", "sound": "riser/build", "dur": 1.5, "weight": 0.35, "align": "peak", "why": "build-up over thirty degrees into the closing hit"},
+ {"at": "s12.degrees", "dt": 0.2, "role": "hit_sub","sound": "sub_drop/long", "weight": 0.65, "why": "closing hit after the last word, both bands lit"}
+]

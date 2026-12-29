@@ -1,0 +1,72 @@
+[
+ {"at": "s1.start", "dt": 0.0, "sound": "riser/build", "dur": 0.9, "align": "peak", "weight": 0.4, "role": "riser", "why": "opening sweep from the first frame into the first visual"},
+ {"at": "s1.start", "dt": 0.9, "sound": "cut_hit/sub", "weight": 0.5, "role": "hit_sub", "why": "opening impact on Deimos and the astronaut"},
+ {"at": "s1.mars", "sound": "hover_tick/ping", "weight": 0.3, "role": "tick", "why": "'a moon of Mars' label appears"},
+ {"at": "s1.half", "sound": "drip/plink", "weight": 0.35, "role": "ding", "why": "'A 0.5 m jump' label, the figure crouches"},
+ {"at": "s1.carry", "sound": "whoosh_fast/crisp", "weight": 0.35, "role": "whoosh", "why": "take-off, the km counter starts"},
+ {"at": "s1.three", "dt": 0.6, "sound": "pro_notify/ding_1822", "weight": 0.35, "role": "ding", "why": "counter lands on the peak height"},
+
+ {"at": "s2.start", "sound": "whoosh_fast/tight", "weight": 0.35, "role": "whoosh", "why": "scene change to Earth"},
+ {"at": "s2.rise", "sound": "whoosh_fast/crisp", "weight": 0.3, "role": "whoosh", "why": "Earth jump, the 0.5 m mark draws"},
+ {"at": "s2.three", "sound": "pro_notify/ding_2045", "weight": 0.3, "role": "ding", "why": "take-off speed number and arrow appear"},
+ {"at": "s2.takeoff", "sound": "hover_tick/ping", "weight": 0.35, "role": "tick", "why": "'TAKE-OFF SPEED' label"},
+ {"at": "s2.back", "sound": "pro_notify/ding_1822", "weight": 0.3, "role": "ding", "why": "airtime seconds number appears"},
+ {"at": "s2.back", "dt": 0.65, "sound": "cut_hit/punch", "weight": 0.25, "role": "hit_sub", "why": "figure touches down after the Earth hop"},
+
+ {"at": "s3.start", "sound": "whoosh_fast/tight", "weight": 0.35, "role": "whoosh", "why": "scene change to Deimos"},
+ {"at": "s3.lumpy", "sound": "drip/plink", "weight": 0.35, "role": "tick", "why": "'a lumpy rock' label"},
+ {"at": "s3.sixteen", "sound": "pro_notify/ding_1822", "weight": 0.35, "role": "ding", "why": "length in km appears"},
+
+ {"at": "s4.start", "sound": "whoosh_fast/crisp", "weight": 0.35, "role": "whoosh", "why": "scene change to the gravity comparison"},
+ {"at": "s4.four", "sound": "hover_tick/ping", "weight": 0.35, "role": "tick", "why": "'times weaker' counter starts"},
+ {"at": "s4.weaker", "dt": 0.3, "sound": "pro_notify/ding_2045", "weight": 0.35, "role": "ding", "why": "counter lands, 'than on Earth' appears"},
+ {"at": "s4.person", "sound": "whoosh_fast/tight", "weight": 0.3, "role": "whoosh", "why": "camera moves to the person on the floor scale"},
+ {"at": "s4.eighteen", "sound": "pro_notify/ding_1822", "weight": 0.35, "role": "ding", "why": "grams number appears"},
+ {"at": "s4.onearth", "sound": "hover_tick/ping", "weight": 0.3, "role": "tick", "why": "'presses like this on Earth' label"},
+
+ {"at": "s5.start", "sound": "whoosh_fast/crisp", "weight": 0.35, "role": "whoosh", "why": "scene change back to Deimos"},
+ {"at": "s5.same", "sound": "hover_tick/ping", "weight": 0.3, "role": "tick", "why": "'SAME TAKE-OFF SPEED' label"},
+ {"at": "s5.speed", "sound": "drip/plink", "weight": 0.35, "role": "tick", "why": "same take-off speed number and arrow"},
+ {"at": "s5.smooth", "sound": "shimmer/m4", "dur": 1.2, "weight": 0.25, "role": "ding", "why": "moon smooths into the idealised ball, label appears"},
+ {"at": "s5.suit", "sound": "swipe/paper", "weight": 0.3, "role": "paper", "why": "spacesuit comes off, 'no suit, tides or spin'"},
+ {"at": "s5.after", "dt": -0.3, "sound": "whoosh_fast/tight", "weight": 0.35, "role": "whoosh", "why": "camera cuts to the climb, height counter starts"},
+ {"at": "s5.hundred", "dt": 0.3, "sound": "pro_notify/ding_2045", "weight": 0.35, "role": "ding", "why": "counter reaches the first height mark"},
+
+ {"at": "s6.start", "sound": "whoosh_fast/crisp", "weight": 0.35, "role": "whoosh", "why": "scene change, higher view"},
+ {"at": "s6.six", "dt": 0.25, "sound": "hover_tick/ping", "weight": 0.3, "role": "tick", "why": "minutes number appears"},
+ {"at": "s6.km", "sound": "pro_notify/ding_1822", "weight": 0.35, "role": "ding", "why": "'past 1 km' label and line"},
+ {"at": "s6.still", "sound": "drip/plink", "weight": 0.35, "role": "tick", "why": "'still climbing' label"},
+
+ {"at": "s7.start", "sound": "whoosh_fast/tight", "weight": 0.3, "role": "whoosh", "why": "scene change to the what-if"},
+ {"at": "s7.stop", "sound": "swipe/paper", "weight": 0.3, "role": "paper", "why": "dashed stop line draws"},
+ {"at": "s7.two", "sound": "pro_notify/ding_2045", "weight": 0.3, "role": "ding", "why": "constant-gravity height number"},
+ {"at": "s7.but", "dt": -0.1, "sound": "cut_hit/punch", "weight": 0.4, "role": "hit_sub", "why": "'But it does fade' turns the what-if around"},
+ {"at": "s7.weaker", "sound": "drip/plink", "weight": 0.3, "role": "tick", "why": "'higher up, weaker pull' label"},
+
+ {"at": "s8.start", "dt": -0.25, "sound": "whoosh_fast/crisp", "weight": 0.3, "role": "whoosh", "why": "scene change to the wide apex view"},
+ {"at": "s8.drift", "sound": "riser/tension", "dur": 1.6, "align": "peak", "weight": 0.35, "role": "riser", "why": "build-up as the figure drifts on toward the apex"},
+ {"at": "s8.three", "dt": -0.65, "sound": "impact/deep", "dur": 2.0, "weight": 0.6, "role": "hit_big", "why": "biggest impact in the breath before the apex height reveal"},
+ {"at": "s8.three", "sound": "pro_notify/ding_1822", "weight": 0.35, "role": "ding", "why": "2.9 km number appears"},
+ {"at": "s8.less", "sound": "drip/plink", "weight": 0.3, "role": "tick", "why": "ground-pull arrow and 'under half' label"},
+
+ {"at": "s9.start", "sound": "whoosh_fast/tight", "weight": 0.35, "role": "whoosh", "why": "scene change to the escape question"},
+ {"at": "s9.leave", "sound": "whoosh_fast/crisp", "weight": 0.35, "role": "whoosh", "why": "figure leaves for good"},
+ {"at": "s9.escape", "sound": "pro_notify/ding_2045", "weight": 0.35, "role": "ding", "why": "'ESCAPE SPEED' label and dial mark"},
+ {"at": "s9.five", "sound": "hover_tick/ping", "weight": 0.35, "role": "tick", "why": "escape speed number, needle sweeps"},
+ {"at": "s9.took", "sound": "drip/plink", "weight": 0.35, "role": "tick", "why": "your take-off speed label"},
+ {"at": "s9.over", "sound": "pro_notify/ding_1822", "weight": 0.3, "role": "ding", "why": "percent of escape speed appears"},
+
+ {"at": "s10.start", "sound": "whoosh_fast/crisp", "weight": 0.3, "role": "whoosh", "why": "scene change to the fall back"},
+ {"at": "s10.seventy", "sound": "hover_tick/ping", "weight": 0.35, "role": "tick", "why": "total minutes number appears"},
+ {"at": "s10.land", "sound": "sub_drop/punch", "weight": 0.4, "role": "hit_sub", "why": "landing and dust puff"},
+ {"at": "s10.faster", "sound": "drip/plink", "weight": 0.35, "role": "tick", "why": "landing speed number"},
+ {"at": "s10.hop", "sound": "swipe/paper", "weight": 0.3, "role": "paper", "why": "Earth hop appears alongside"},
+
+ {"at": "s11.start", "sound": "whoosh_fast/tight", "weight": 0.3, "role": "whoosh", "why": "scene change to the side-by-side summary"},
+ {"at": "s11.landing", "sound": "pro_notify/ding_2045", "weight": 0.3, "role": "ding", "why": "'Same landing speed' label"},
+ {"at": "s11.deimos", "sound": "whoosh_fast/crisp", "weight": 0.3, "role": "whoosh", "why": "both hops replay, Deimos figure climbs"},
+ {"at": "s11.three", "dt": -0.5, "sound": "riser/swell", "dur": 1.2, "align": "peak", "weight": 0.35, "role": "riser", "why": "rise into the final height"},
+ {"at": "s11.three", "sound": "sub_drop/long", "weight": 0.45, "role": "hit_sub", "why": "final payoff height appears"},
+ {"at": "s11.hour", "sound": "hover_tick/ping", "weight": 0.35, "role": "tick", "why": "minutes-in-between label"},
+ {"at": "s11.between", "dt": 0.25, "sound": "shimmer/m4", "dur": 1.8, "weight": 0.3, "role": "ding", "why": "figure settles, closing tail"}
+]

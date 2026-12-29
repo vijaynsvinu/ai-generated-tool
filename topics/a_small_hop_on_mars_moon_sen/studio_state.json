@@ -1,0 +1,17 @@
+{
+ "done": [
+  "research",
+  "script",
+  "visual_select",
+  "voice",
+  "scenes",
+  "stills",
+  "sound",
+  "render",
+  "review",
+  "publish_kit"
+ ],
+ "cost": 18.9174323,
+ "iterations": 5,
+ "brief_flow": true
+}

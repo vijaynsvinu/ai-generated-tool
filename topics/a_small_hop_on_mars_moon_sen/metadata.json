@@ -1,0 +1,17 @@
+{
+ "title": "🚀 A Tiny Hop on Mars' Moon: Almost 3 km Up 🌑",
+ "description": "🚀 On Deimos, a tiny moon of Mars, a half-metre jump could carry you almost three kilometres up. 🤯\n\nTake the same take-off speed you need to rise half a metre on Earth, about 3.1 m/s, and use it on Deimos. Gravity there is almost 4,000 times weaker, and it fades even more as you climb. You still come back.\n\n🔢 THE NUMBERS\n🔹 Deimos: a lumpy rock about 16 x 12 x 10 km\n🔹 A 70 kg person presses down like about 18 g does on Earth ⚖️\n🔹 100 m up after about half a minute\n🔹 1 km up after about 6 minutes\n🔹 Top: about 2.9 km, after about 35 minutes 🏔️\n🔹 Landing: about 70 minutes after take-off, at about 3.1 m/s\n🔹 Escape speed: about 5.6 m/s, and the jump has only about 56% of it\n\n💡 If gravity stayed the same all the way up, you would stop at about 2 km. It gets weaker, so you drift on.\n\n📌 Assumptions: an idealised estimate. Deimos is treated as a smooth ball of 6.2 km mean radius, with a straight-up jump, no spacesuit, and Mars's tides and Deimos's spin ignored. Same take-off speed does not mean same effort. Half a metre is the rise of the body's centre of mass. Within JPL's uncertainties the top is roughly 2.5 to 3.3 km.\n\n📚 SOURCES\n• Deimos gravity (GM) and mean radius, NASA JPL:\nhttps://ssd.jpl.nasa.gov/sats/phys_par/\n• Newer JPL ephemeris file, GM cross-check:\nhttps://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/mar099.cmt\n• Deimos size (radii), NASA fact sheet:\nhttps://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\n• Standard Earth gravity, NIST:\nhttps://physics.nist.gov/cgi-bin/cuu/Value?gn\n\n🎙️ Narration is a synthetic voice (Kokoro).\n🎨 Original animation and music, made with code.\n\n#Shorts #space #Mars #physics #Deimos",
+ "tags": [
+  "Deimos",
+  "Mars moon",
+  "low gravity jump",
+  "escape velocity",
+  "space physics"
+ ],
+ "categoryId": "27",
+ "ai_disclosure": true,
+ "thumbnail": {
+  "big": "2.9 km",
+  "small": "From a half-metre jump"
+ }
+}
